@@ -1,5 +1,6 @@
 <script lang="ts">
 	// Types/constants
+	import { childHeadingLevel, type ParentHeadingLevel } from '@/types/heading'
 	import { getUrlLabel, isRepoImageUrl, type LabeledUrl } from '@/schema/url'
 	import { getCodeSnippetLookup, type ResolvedCodeSnippet } from '@/utils/code-snippet-index'
 	import { dataCreditAnchorId, type FullyQualifiedReference } from '@/schema/reference'
@@ -12,27 +13,18 @@
 	const {
 		references,
 		cardBackground = 'primary',
-		headingLevel = 4,
+		parentHeadingLevel,
 	}: {
 		references: FullyQualifiedReference[]
 		cardBackground?: 'primary' | 'secondary'
-		headingLevel?: 2 | 3 | 4 | 5 | 6
+		parentHeadingLevel: ParentHeadingLevel
 	} = $props()
 
 
 	// Internal state
 	let lightbox = $state<{ open: (url: string) => void }>()
 
-	// Long lists show their first few references until expanded. A list is only
-	// cut when that hides at least two references, so "show all" is never for one.
-	const collapsedCount = 2
-	let showAll = $state(false)
-
 	// (Derived)
-	const isCollapsible = $derived(references.length > collapsedCount + 1)
-	const isCollapsed = $derived(isCollapsible && !showAll)
-	const shownReferences = $derived(isCollapsed ? references.slice(0, collapsedCount) : references)
-
 	// Only repo-hosted images are rendered inline or as thumbnails;
 	// rendering an externally-hosted image would leak visitor traffic to
 	// that host, so `isRepoImageUrl` filters those out and they stay plain
@@ -163,7 +155,7 @@
 		class="references"
 		data-card={cardBackground}
 	>
-		<svelte:element this={`h${headingLevel}`} class="sources-heading">
+		<svelte:element this={`h${childHeadingLevel[parentHeadingLevel]}`} class="sources-heading">
 			{totalUrls > 1 ? 'Sources' : 'Source'}
 			{#if totalUrls > 1}
 				({totalUrls})
@@ -171,7 +163,7 @@
 		</svelte:element>
 
 		<ul class="references-list" data-list="gap-2" data-scroll-item="snap-prose">
-			{#each shownReferences as ref, index (index + '::' + ref.urls.map(url => url.url).toSorted().join('|'))}
+			{#each references as ref, index (index + '::' + ref.urls.map(url => url.url).toSorted().join('|'))}
 				{@const refImages = ref.urls.filter(url => isRepoImageUrl(url.url))}
 				{@const inlineImage = index === soleImageRefIndex ? soleImage : undefined}
 				{@const refSnippets = codeSnippetEntries(ref.urls)}
@@ -241,11 +233,11 @@
 									rel="noopener noreferrer"
 								>
 									<cite>{url.label}</cite>
+									<span>{@html CodeIcon}</span>
 									{#if sourceLocation !== url.label}
 										<br>
-										<span class="source-location">{sourceLocation}</span>
+										<code class="source-location">{sourceLocation}</code>
 									{/if}
-									<span>{@html CodeIcon}</span>
 								</a>
 							</figcaption>
 							<!-- The snippet box scrolls, so it is focusable. -->
@@ -352,17 +344,6 @@
 			{/each}
 		</ul>
 
-		{#if isCollapsible}
-			<button
-				class="references-toggle"
-				type="button"
-				aria-expanded={showAll}
-				onclick={() => { showAll = !showAll }}
-			>
-				{showAll ? 'Show fewer sources' : `Show all ${totalUrls} sources`}
-			</button>
-		{/if}
-
 		<ImageLightbox
 			bind:this={lightbox}
 			images={imageUrls}
@@ -387,7 +368,6 @@
 
 	.source-location {
 		font-weight: normal;
-		font-size: 0.85em;
 		color: var(--text-secondary);
 	}
 
@@ -438,8 +418,7 @@
 			inline-size: 100%;
 			max-inline-size: 100%;
 			min-inline-size: 0;
-			/* About 12 lines; the box scrolls itself to the highlighted lines when first shown. */
-			max-block-size: 20em;
+			max-block-size: 32em;
 			overflow: auto;
 
 			padding: 0.75em 1em;
@@ -481,7 +460,7 @@
 			}
 		}
 
-		code {
+		pre > code {
 			display: block;
 			inline-size: max-content;
 			min-inline-size: 100%;
@@ -526,14 +505,6 @@
 		.line-content {
 			flex: 1;
 		}
-	}
-
-	.references-toggle {
-		align-self: start;
-		margin-block-start: 0.75em;
-		padding-inline: 1em;
-		border-radius: 999em;
-		font-weight: 600;
 	}
 
 	.thumbnail {
