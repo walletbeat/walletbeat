@@ -5,7 +5,7 @@ description: "Explains how to contribute to Walletbeat's UI code."
 
 # Walletbeat UI development guide
 
-_Not complete yet!_
+Read the [authoring principles](../authoring/authoring.md) and the [CSS attribute guide](/resources/docs/css-attribute-authoring.md) before making UI changes.
 
 ## Custom UI components for attributes
 

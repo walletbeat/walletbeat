@@ -4241,9 +4241,7 @@ Signer and publication metadata for artifact signing (without reference).
 
 Artifact signing information for a wallet variant when signing is supported.
 
-In wallet feature data, use `Support<WithRef<Nullable<ArtifactSigningPayload>>>` (see `WalletBaseFeatures`) so `ref`, `signer`, or `publication` may be `null` while research is in progress — matching `chainConfigurability`.
-
-During resolution, this feature is normalized all-or-nothing: if any field remains unknown on a supported payload, the resolved value becomes `null`.
+In `WalletBaseFeatures`, `signer` and `publication` may be `null` during research. A supported value requires a `ref`. If either detail is unknown, the resolved feature is `null`.
 
 ```typescript
 type ArtifactSigningDetails = WithRef<ArtifactSigningPayload>

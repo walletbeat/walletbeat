@@ -9,7 +9,7 @@ _This guide aims to help you contribute wallet data to Walletbeat. If you'd like
 
 ## Development setup & workflow
 
-Before you can contribute wallet data to Walletbeat, you need to make a copy of the site and its data and be able to run it on your computer so you can make changes. Please read the [contributor setup guide](/resources/docs/contribute/setup/setup.md) guide if you need help with this. The rest of this guide **assumes you have already set up a Walletbeat development environment**.
+Before you can contribute wallet data to Walletbeat, you need to make a copy of the site and its data and be able to run it on your computer so you can make changes. Read the [contributor setup guide](/resources/docs/contribute/setup/setup.md) if you need help with this. The rest of this guide **assumes you have already set up a Walletbeat development environment**.
 
 ## Wallet data changes
 
@@ -17,16 +17,9 @@ In Walletbeat, data about wallets is called **wallet feature data** (or equivale
 These are defined in such a way that they are all **objective**, **observable** information about a wallet's behavior or code.
 Therefore, your core task when contributing wallet data is to **test a wallet** and **dive into its code** to fill in the wallet feature data for the wallet you are testing.
 
-### Using Claude Code skills
+### Using the wallet skills
 
-If you use [Claude Code](https://claude.ai/code), you can use the following skills to get interactive, step-by-step guidance instead of following this guide manually:
-
-- **`/wallet-create [wallet-name]`** — use this when adding a wallet that does not yet exist in Walletbeat. It walks you through Steps 1–2: entity file, contributor file, wallet skeleton, and site registration.
-- **`/wallet-update [wallet-name]`** — use this when the wallet already exists and you want to populate or update its feature fields. It walks you through Step 3: filling in `null` fields with values and refs.
-
-Both skills cross-reference each other, so if you land on the wrong one you will be pointed in the right direction.
-
----
+If you work with an agent, use [wallet-create](/.agents/skills/wallet-create/SKILL.md) to register a new wallet or [wallet-update](/.agents/skills/wallet-update/SKILL.md) to research the features of an existing wallet. If your agent does not discover these skills, open the files directly. The steps below also work without an agent.
 
 ### Walkthrough assumptions
 
@@ -39,68 +32,25 @@ In this walkthrough, we will assume the following:
 
 ### **Step 0**: Become familiar with the wallet data directory structure
 
-Wallet data is located in the top-level `/data` directory. All files are written in TypeScript, which helps to ensure their validity and conformance. The `/data` directory has the following layout. We will go over each of these in detail in this guide.
+Each wallet has a TypeScript file in [`data/software-wallets/`](/data/software-wallets/), [`data/hardware-wallets/`](/data/hardware-wallets/), or [`data/embedded-wallets/`](/data/embedded-wallets/). Each directory has its own `unrated.tmpl.ts`. The matching registry file, such as [`data/software-wallets.ts`](/data/software-wallets.ts), sits beside the directory. [The combined registry](/data/wallets.ts) reads those lists.
 
-```
-/data
-├── contributors          ← You will need to add a file here
-│   ├── 0xh3rman.ts         if this is your first time contributing!
-│   ├── example.ts        ← Use this as an example.
-│   ├── gabrielkerekes.ts
-│   ├── jiojosbg.ts
-│   └── [...]
-├── eips                  ← You do not need to touch this.
-├── entities              ← Data about entities related to wallets
-│   ├── ackee.ts            (wallet development companies, security auditors,
-│   ├── ambire.ts           RPC providers, transaction simulation services,
-│   ├── biconomy.ts         bundlers, swap quote services,
-│   ├── binance.ts          hardware wallet manufacturers, etc.) all goes here.
-│   ├── cantina.ts
-│   ├── certik.ts
-│   └── [...]
-├── software-wallets      ← Data about software wallets goes here.
-│   ├── ambire.ts           You will most likely add or edit a file in this
-│   ├── elytro.ts           directory!
-│   ├── rabby.ts
-│   ├── [...]
-│   ├── metamask.ts
-│   ├── unrated.tmpl.ts   ← If adding a new software wallet, copy this file as template.
-│   └── [...]
-├── software-wallets.ts   ← The list of all known software wallets goes here.
-├── hardware-wallets      ← Data about hardware wallets goes here.
-│   ├── bitbox.ts           Same idea as software wallets.
-│   ├── cypherock.ts
-│   ├── firefly.ts
-│   ├── gridplus.ts
-│   ├── unrated.tmpl.ts   ← If adding a new hardware wallet, copy this file as template.
-│   └── [...]
-├── hardware-wallets.ts   ← The list of all known hardware wallets goes here.
-├── embedded-wallets      ← Data about embedded wallets goes here.
-├── embedded-wallets.ts   ← The list of all known embedded wallets goes here.
-├── wallet-contracts      ← Data about smart wallets' smart contracts goes here.
-│   ├── ambire-account.ts
-│   ├── metamask-7702-delegator.ts
-│   └── [...]
-└── wallets.ts            ← You do not need to touch this.
-```
-
-_There is also a directory of wallet icons at `/public/images/wallets`._
+Keep [contributors](/data/contributors/), [entities](/data/entities/), and [wallet contracts](/data/wallet-contracts/) in their own directories. Look for an existing entry before adding one. For an existing wallet, check [your contributor entry](#contributor-file) and skip to the fields you want to update.
 
 ### How `/data` fields are encoded
 
 Fields in `/data` must be **written down**. When you add a new property to a wallet, entity, or contributor type, it must be required — not omitted, not `undefined`, and not marked optional with `?`.
 
-Use these three states:
+Use the state the field type allows. If a required value is unknown and the type has no way to express that, get the missing evidence before adding the record.
 
 - **`null`** means "we have not researched this yet."
-- **A `NO_*` sentinel** (`NO_WEBSITE`, `NO_AFFILIATION`, `NO_LOCK_MECHANISM`, …) **or an empty array** means "we checked; there is none / it does not apply."
+- **A sentinel** such as `NO_WEBSITE` or **an empty array**, as specified by the type, means "we checked and there is none or it does not apply."
 - **A concrete value** means "we know what it is."
 
-This is why searching `/data` for `null` finds incomplete research. Omitted fields are invisible.
+Bare `YYYY-MM-DD` dates are UTC, matching the treasury and wallet data collection tools.
 
 Examples:
 
-- `features.security.publicSecurityAudits: null` — we have not looked up audits yet. `[]` — we looked; the wallet has never been audited.
+- `features.security.publicSecurityAudits: null` — we have not looked up audits yet. `[]` — we looked; we found no public audits.
 - `Entity.url: { type: 'NO_WEBSITE' }` — this organization has no website. Do not leave `url` off the object.
 - `Contributor.affiliation: 'NO_AFFILIATION'` — this person has no wallet-development affiliation. Do not use `[]` or omit the field.
 - `WalletMetadata.coinspectId: { type: 'NO_COINSPECT_ID' }` — Coinspect does not list this wallet. `null` means we have not checked yet.
@@ -111,48 +61,19 @@ This applies to wallet **features**, **entities**, **contributors**, and **new w
 
 #### **Step 1.1**: Add an entry for the wallet development entity behind My Little Wallet
 
-- Create a copy of `/data/entities/example.ts` at `/data/entities/big-wallet-corp.ts`, then remove all constants from this file other than `exampleWalletDevelopmentCompany`. Rename it to `bigWalletCorp` and fill in the details.
-- Find an SVG icon of Big Wallet Corp LLC, and crop all the transparent edges out of the SVG. Save it as `/public/images/entities/bigWalletCorp.svg` (the filename matches the `id` field).
-  - _(If you cannot find an SVG version of the icon, find a PNG or JPG version instead, crop it similarly, save it as `/public/images/wallet/bigWalletCorp.png` or `/public/images/wallet/bigWalletCorp.jpg`, and set `icon.extension` to `'png'` or `'jpg'` in the wallet data file. If you do this, you need to set the `icon.width` and `icon.height` fields as well.)_
+- Reuse the developer's entity if one exists. Otherwise, copy `exampleWalletDevelopmentCompany` from [the entity examples](/data/entities/example.ts) to `data/entities/big-wallet-corp.ts`, rename it to `bigWalletCorp`, and fill in every field. Use the company's repository URL here and the wallet's repository URL in its metadata.
+- Check each role in [the entity schema](/src/schema/entity.ts). If the company also runs RPC infrastructure, for instance, set `chainDataProvider` to `true` and add `ChainDataProvider` to its type.
+- Crop the company logo and save it as `public/images/entities/bigWalletCorp.svg`, using the entity's `id` for the filename. Set `icon.extension` to `svg`. For a PNG or JPG, use the matching extension and supply `icon.width` and `icon.height`. Use `NO_ICON` when there is no icon.
 
-You should now have something like this at `/data/entities/big-wallet-corp.ts`:
+#### Contributor file
 
-```typescript
-import type { CorporateEntity, WalletDeveloper } from '@/schema/entity'
+**Step 1.2**. Add your details and disclose any affiliation.
 
-export const bigWalletCorp: CorporateEntity & WalletDeveloper = {
-	id: 'bigWalletCorp',
-	name: 'Big Wallet Corp',
-	legalName: { name: 'Big Wallet Corp LLC', soundsDifferent: false },
-	type: {
-		chainDataProvider: false, // ← Change to `true` if Big Wallet Corp LLC also provides chain data RPC services. You will also need to add `& ChainDataProvider` to the bigWalletCorp type.
-		corporate: true,
-		dataBroker: false,
-		exchange: false,
-		offchainDataProvider: false,
-		securityAuditor: false,
-		transactionBroadcastProvider: false, // ← Change to `true` if Big Wallet Corp LLC also provides transaction broadcast RPC services. You will also need to add `& TransactionBroadcastProvider` to the bigWalletCorp type.
-		walletDeveloper: true,
-	},
-	crunchbase: 'https://www.crunchbase.com/organization/bigwalletcorp',
-	farcaster: { type: 'NO_FARCASTER_PROFILE' },
-	icon: { extension: 'svg' },
-	jurisdiction: 'Atlantis',
-	linkedin: 'https://www.linkedin.com/company/bigwalletcorp/',
-	privacyPolicy: 'https://bigwalletcorp.com/privacypolicy',
-	repoUrl: 'https://github.com/bigwalletcorp', // NOT the wallet repository!
-	twitter: 'https://x.com/bigwalletcorp',
-	url: 'https://bigwalletcorp.com/',
-}
-```
+1. Look for your entry in [the contributors directory](/data/contributors/). Reuse your exported constant. If you need a new entry, copy [the contributor example](/data/contributors/example.ts) to a file named for your nickname, such as `data/contributors/chain-monkey.ts`. Enter your preferred name and, optionally, your profile URL.
+2. Disclose any employment or equity in a wallet developer. For each affiliation, import the developer's entity, creating it first if needed. Check the role and equity with the contributor. Use a role supported by [`Contributor`](/src/schema/wallet.ts). If no role fits, ask for clarification. For no affiliation, follow [the encoding rules](#how-data-fields-are-encoded).
+3. Include your constant once in `metadata.contributors` for the wallet you change. Keep existing contributors.
 
-#### **Step 1.2**: Add yourself as a contributor and enter your affiliation details
-
-Create a copy of `/data/contributors/example.ts` at `/data/contributors/chain-monkey.ts`. Fill in the details.
-
-As an employee of Big Wallet Corp LLC, you have any affiliation to a wallet development company. **This needs to be disclosed** in the `affiliation` field.
-
-You should now have something like this at `/data/contributors/chain-monkey.ts`:
+For example, Chain Monkey works for Big Wallet Corporation LLC and owns equity.
 
 ```typescript
 import type { Contributor } from '@/schema/wallet'
@@ -174,101 +95,45 @@ export const chainMonkey: Contributor = {
 
 - Create a copy of `/data/software-wallets/unrated.tmpl.ts` at `/data/software-wallets/my-little-wallet.ts`.
 - Rename the top-level object from `unratedTemplate` to `myLittleWallet`.
-- Change all `metadata.*` fields such as `id` (set to `'myLittleWallet'`), `displayName`, `lastUpdated` (set to today's date in `YYYY-MM-DD` format), `urls`, etc.
-- Find an SVG icon of the wallet and crop all the transparent edges out of the SVG. Save it as `/public/images/wallet/myLittleWallet.svg` (the filename matches the `metadata.id` field).
-  - _(If you cannot find an SVG version of the icon, find a PNG or JPG version instead, crop it similarly, save it as `/public/images/wallet/myLittleWallet.png` or `/public/images/wallet/myLittleWallet.jpg`, and set `metadata.iconExtension` to `'png'` or `'jpg'` in the wallet data file.)_
-- Set yourself as the sole contributor in `metadata.contributors`.
+- Set `metadata.id` to `'myLittleWallet'`. Use `displayName` in sentences and `tableName` in the comparison table. Set `lastUpdated` to today's UTC date. Replace example URLs with the wallet's own links and remove unused optional links. Check `coinspectId` against the [encoding rules](#how-data-fields-are-encoded).
+- Find an SVG icon of the wallet and crop all the transparent edges out of the SVG. Save it as `/public/images/wallets/myLittleWallet.svg` (the filename matches the `metadata.id` field).
+  - _(If you cannot find an SVG version of the icon, find a PNG or JPG version instead, crop it similarly, save it as `/public/images/wallets/myLittleWallet.png` or `/public/images/wallets/myLittleWallet.jpg`, and set `metadata.iconExtension` to `'png'` or `'jpg'` in the wallet data file.)_
+- Replace the example contributor with your constant. Preserve the template’s feature structure and defaults until you research each field.
 - Update the `variants` field to the set of versions that the wallet has. In this case, since My Little Wallet has a browser extension version and a mobile version, you would set `[Variant.MOBILE]` and `[Variant.BROWSER]` to `true`, and remove the `[Variant.DESKTOP]` field.
 
-At the end of this process, you should have something that looks like this at `/data/software-wallets/my-little-wallet.ts`:
+Use the [software wallet template](/data/software-wallets/unrated.tmpl.ts) for the complete shape. For My Little Wallet, the variants are:
 
 ```typescript
-// [... imports, including:]
-import { chainMonkey } from '@/data/contributors/chain-monkey'
-
-export const myLittleWallet: SoftwareWallet<AttributeGroupId> = {
-	metadata: {
-		id: 'myLittleWallet',
-		displayName: 'My Little Wallet',
-		tableName: 'My Little Wallet',
-		coinspectId: null,
-		contributors: [chainMonkey],
-		iconExtension: 'svg',
-		lastUpdated: '2077-01-01',
-		urls: {
-			docs: ['https://mylittlewallet.com/docs'],
-			extensions: ['https://mylittlewallet.com/extensions'],
-			repositories: ['https://mylittlewallet.com/repo'],
-			socials: {
-				discord: 'https://discord.com/mylittlewallet',
-				farcaster: 'https://farcaster.xyz/mylittlewallet',
-				linkedin: 'https://linkedin.com/mylittlewallet',
-				telegram: 'https://telegram.org/mylittlewallet',
-				x: 'https://x.com/mylittlewallet',
-			},
-			websites: ['https://mylittlewallet.com'],
-		},
-	},
-	features: {/* Do not touch this part yet; this comes in later steps. */},
-	variants: {
-		[Variant.MOBILE]: true,
-		[Variant.BROWSER]: true,
-		// Removed the "Variant.DESKTOP" line, because My Little Wallet has no desktop version.
-	},
+variants: {
+	[Variant.MOBILE]: true,
+	[Variant.BROWSER]: true,
 }
 ```
 
 #### **Step 1.4**: Add the wallet to the list of known software wallets
 
-For the wallet to be shown on the site, it needs to be listed in `/data/software-wallets.ts`. Import your wallet and update the `softwareWallets` object as follows:
+In [the software wallet registry](/data/software-wallets.ts), import the wallet and add it to `softwareWallets`. The other wallet types have their own registries.
 
 ```diff
- import { type RatedWallet, rateWallet } from '@/schema/wallet'
++import { myLittleWallet } from './software-wallets/my-little-wallet'
 
- import { ambire } from './software-wallets/ambire'
- import { elytro } from './software-wallets/elytro'
- // [... other wallets...]
-+import { myLittleWallet } from './software-wallets/my-little-wallet'  // ← Add!
-
- /** Set of all known software wallets. */
  export const softwareWallets = {
- 	ambire,
- 	elytro,
- 	// [... other wallets...]
-+	myLittleWallet, // ← Add!
+     // ...existing wallets
++	myLittleWallet,
  }
 ```
 
 ### **Step 2**: Get the website up and running with the new wallet displayed
 
-You have now added the wallet to Walletbeat's database. You can now run:
+Run `pnpm dev`, open the local URL it prints, and check the new wallet in the comparison table.
 
-```bash
-# Apply consistent formatting:
-$ pnpm fix
-
-# Verify that you did everything right:
-$ pnpm check:all
-# If it complains, fix it until it passes.
-
-# Finally, run the site locally:
-$ pnpm dev
-# [...]
- astro  v5.15.2 ready in 1655 ms
-
-┃ Local    http://localhost:4321/
-┃ Network  use --host to expose
-```
-
-You can now browse the site at `http://localhost:4321/`. You should now see the wallet you added displayed in the comparison table. Of course, everything will be marked "unrated" at first (shown in gray).
-
-![](../images/wallet-in-table-initial.png 'My Little Wallet in the comparison table page')
+![My Little Wallet listed in the comparison table](../images/wallet-in-table-initial.png)
 
 You are now ready to iterate on populating the wallet data.
 
 ### **Step 3**: Populate wallet data
 
-From the template that you copied earlier, you may have noticed that every field inside the `features` object is set to `null`. `null` values in `features` field always mean "unknown". Initially, everything about the wallet is unknown, so everything is set to `null`. Your goal as a wallet data contributor is to **get rid of as many `null`s as you feel confident you can populate**.
+The template preserves the structure of `features`. For instance, it sets `profile` to `WalletProfile.GENERIC` but leaves `multiAddress` unknown. Replace an unknown only when you have evidence.
 
 The general workflow to populate a `null` field with some real data is as follows:
 
@@ -276,7 +141,7 @@ The general workflow to populate a `null` field with some real data is as follow
 - Test the wallet yourself or inspect its code to determine the value that the field should have.
 - Write that value in the wallet data file, usually accompanied by a reference (`ref`, more on this later).
 - Refresh the wallet rating page and observe whether this new data has turned any of the wallet attributes into states other than "unrated".
-- Move on to the next feature field and repeat until there are none left.
+- Repeat for the remaining fields you are researching.
 
 Some fields are more complicated to populate than others. For this guide, we will walk through populating three fields with various degrees of complexity.
 
@@ -288,47 +153,9 @@ This field relates to whether or not the wallet lets you use multiple addresses.
 
 In your code editor, you should be able to click (perhaps `Control+Click` or one of the right-click options, depending on your editor) on the `multiAddress` field inside the wallet data file to jump to the type definition of this `multiAddress` field. Use this technique to figure out how a type is defined:
 
-![](../images/navigate-to-type-definition.gif 'Navigating to a type definition in VSCode')
+![Go to the type definition in VS Code](../images/navigate-to-type-definition.gif)
 
-This brings you to:
-
-```typescript
-export interface WalletBaseFeatures {
-	// [...]
-
-	/** Does the wallet support more than one Ethereum address? */
-	multiAddress: VariantFeature<Support>
-
-	// [...]
-}
-```
-
-`VariantFeature<T>` is a wrapper type you will see nearly everywhere when editing wallet data. It allows you to specify a value one of two ways:
-
-- Either using a value directly:
-
-```typescript
-export const myLittleWallet: SoftwareWallet<AttributeGroupId> = {
-	// [...]
-	features: {
-		multiAddress: /* Some value here */,
-	},
-}
-```
-
-- Either using one value per wallet variant, i.e. different values for each variant the wallet has. In this case, this would be a different value for the browser version and the mobile version.
-
-```typescript
-export const myLittleWallet: SoftwareWallet<AttributeGroupId> = {
-	// [...]
-	features: {
-		multiAddress: {
-			[Variant.BROWSER]: /* Some value for the browser version here */,
-			[Variant.MOBILE]: /* Some value for the mobile version here */,
-		},
-	},
-}
-```
+The type of `multiAddress` is `VariantFeature<Support>`. Use a single value for identical behavior across all variants. Otherwise, supply one entry for every supported variant. A variant you have not tested gets `null`. See [wallet features](/.agents/rules/50-wallet-schema.mdc#wallet-features).
 
 For this example, let us assume that:
 
@@ -340,7 +167,7 @@ You would then use:
 ```typescript
 import { featureSupported, notSupported } from '@/schema/features/support' // Needed imports
 
-export const myLittleWallet: SoftwareWallet<AttributeGroupId> = {
+export const myLittleWallet: SoftwareWallet = {
 	// [...]
 	features: {
 		multiAddress: {
@@ -353,24 +180,9 @@ export const myLittleWallet: SoftwareWallet<AttributeGroupId> = {
 
 The `featureSupported` and `notSupported` constants describe whether a feature is supported or not. In this case, multi-address is supported on the browser version but not on mobile.
 
-If you are confused about how to populate an attribute, you can also always look at another wallet that has the field defined in order to see how that wallet has it. In this case, here is the same field for Ambire (`/data/software-wallets/ambire.ts`):
+For a single value, see `multiAddress: featureSupported` in [Ambire's data](/data/software-wallets/ambire.ts). Check the wallet you are rating before reusing a value.
 
-```typescript
-export const ambire: SoftwareWallet<AttributeGroupId> = {
-	// [...]
-	features: {
-		// [...]
-		multiAddress: featureSupported,
-	},
-	variants: {
-		[Variant.BROWSER]: true,
-	},
-}
-```
-
-This means that Ambire only has a `BROWSER` version, and that this version supports using multiple addresses.
-
-Once you have populated `features.multiAddress` for My Little Wallet, you may notice that **nothing may have changed** on the wallet rating page. Why is this? Because multi-address support is **not** an attribute that Walletbeat rates wallets for. Instead, it acts as input for other attributes that Walletbeat **does** rate wallets for.
+Filling in `features.multiAddress` alone may leave the rating unchanged. Other attributes use this feature as an input.
 
 For example, the **Multi-Address Privacy** attribute only considers wallets that support multiple addresses in the first place to verify that they do not leak the correlation between two of the user's addresses. Rating logic:
 
@@ -381,96 +193,18 @@ For example, the **Multi-Address Privacy** attribute only considers wallets that
 
 _This example walks through the use of the `WithRef` and `Nullable` types, which are used by many feature fields. It also uses the `VariantFeature` and `Support` types explained in the previous example._
 
-Let's look at the `features.chainConfigurability` type definition:
+Read the [feature declaration](/src/schema/features.ts) from the outside in. The type of `chainConfigurability` is `VariantFeature<Support<WithRef<Nullable<ChainConfigurability>>>>`.
 
-```typescript
-export type WalletSoftwareFeatures = WalletBaseFeatures & {
-	// [...]
+- Use `VariantFeature` as in the previous example.
+- Use `notSupported` if chain configuration is unavailable. When it is available, `supported({ ... })` carries the details.
+- `WithRef` requires a `ref` for the supported value. `Nullable` allows an unknown direct property of `ChainConfigurability` during research. Until the direct properties are complete, the [resolved feature](/.agents/rules/50-wallet-schema.mdc#nullable-feature-blobs-partial-research) is `null`.
 
-	/** Level of configurability for chains. */
-	chainConfigurability: VariantFeature<Support<WithRef<Nullable<ChainConfigurability>>>>
-
-	// [...]
-}
-```
-
-This looks complicated; let's take it on type at a time. We have a combination of the following wrapper types:
-
-- `VariantFeature`, which we've already seen in the previous example.
-- `Support`, which we've also seen in the previous example but now with a type parameter. We'll see this later.
-- `WithRef`, which adds a reference (`ref`) field for you to explain the source for the wallet information contained in this field. We'll also see this later.
-- `Nullable`, which allows subfields to be partially `null` in case not all information is known. This means any subfield in `ChainConfigurability` may be set to `null` if you are unsure. _(Note that from a final wallet rating perspective, the entire `features.chainConfigurability` field will be entirely ignored so long as any of its subfields is `null`.)_
-- `ChainConfigurability` is where the actual data specific to the `features.chainConfigurability` field is defined. Let's take a look (`/src/schema/features/self-sovereignty/chain-configurability.ts`):
-
-```typescript
-/**
- * Customization options that exist for chains.
- */
-export interface ChainConfigurability {
-	/** Does the wallet support using Ethereum L1 at all? */
-	l1: Support<SingleChainConfigurability>
-
-	/** Does the wallet support non-L1 Ethereum chains? */
-	nonL1: Support<SingleChainConfigurability>
-
-	/** Does the wallet support adding custom chains? */
-	customChainRpcEndpoint: Support
-}
-```
-
-This is an object with 3 fields: `l1`, `nonL1`, and `customChainRpcEndpoint`.
-
-`customChainRpcEndpoint` is a straightforward `Support` type, which we've already discussed in the previous example. It can be set to either `featureSupported` or `notSupported`.
-
-Let's turn to `l1` and `nonL1`, which are both of type `Support<SingleChainConfigurability>`. This means they can either be set to `notSupported`, **or** to `supported({ /* ... */ })` where the contents of the object in brackets is of type `SingleChainConfigurability`. This `Support<T>` wrapper type is often used for features where Walletbeat needs data (`T`) that only makes sense to populate **if a feature is supported in the first place**. For example, if a wallet only supports the L1 chain, then it would be impossible to say whether or not the wallet allows configuring the RPC endpoint of non-L1 chains.
-
-Let's look at `SingleChainConfigurability` now:
-
-```typescript
-/** Can the wallet's usage of a particular chain be configured? */
-export interface SingleChainConfigurability {
-	/** Can the wallet's RPC endpoint for the chain be configured? */
-	rpcEndpointConfiguration: RpcEndpointConfiguration
-}
-```
-
-This is a simple type with a single field (`rpcEndpointConfiguration`) which can be set to any of the following enum values:
-
-```typescript
-/**
- * Can a chain's RPC endpoint be configured, and if so, when?
- */
-export enum RpcEndpointConfiguration {
-	/**
-	 * It is possible to set a custom RPC endpoint address before the wallet
-	 * makes any sensitive request to its default RPC endpoint setting.
-	 *
-	 * "Sensitive request" is defined as containing any user data, such as the
-	 * user's wallet address.
-	 */
-	YES_BEFORE_ANY_REQUEST = 'YES_BEFORE_ANY_REQUEST',
-
-	/**
-	 * It is possible to set a custom RPC endpoint address, but the wallet makes
-	 * sensitive requests to its default RPC endpoint before the user has a
-	 * chance to get to the configuration options for RPC endpoints.
-	 *
-	 * "Sensitive request" is defined as containing any user data, such as the
-	 * user's wallet address.
-	 */
-	YES_AFTER_OTHER_REQUESTS = 'YES_AFTER_OTHER_REQUESTS',
-
-	/** The RPC endpoint is not configurable by the user. */
-	NO = 'NO',
-}
-```
-
-Putting all these together, let's write the value for the `features.chainConfigurability` for My Little Wallet. In practice, your task here would be to try out the wallet's browser and mobile version. You need to find a way to configure the chain, and determine whether this is possible before the wallet makes any request to that chain's RPC endpoint (we cover network traffic analysis later).
+Check [the testing instructions for chain configuration](/src/schema/features/self-sovereignty/chain-configurability.ts) for each variant. Test Ethereum mainnet (`l1`), other chains (`nonL1`), and adding a custom chain (`customChainRpcEndpoint`) separately. For a supported chain, try to change the RPC endpoint on a fresh install. Watch the network log to tell whether the wallet contacts its default endpoint first. For a supported L1, also [test basic operations with only your L1 node reachable](/resources/docs/wallet-testing/l1-provider-independence/l1-provider-independence.md).
 
 For the sake of this example, we will assume that:
 
 - Chains are **not configurable** at all in the mobile version.
-- The browser version **does not allow** configuring the L1 chain.
+- The browser version **does not support** Ethereum L1.
 - The browser version **allows** modifying non-L1 chains' RPC endpoint before any request to those RPC endpoints is made.
 - The browser version **allows** adding RPC endpoints for custom chains.
 
@@ -480,7 +214,7 @@ import { featureSupported, notSupported, supported } from '@/schema/features/sup
 import { RpcEndpointConfiguration } from '@/schema/features/self-sovereignty/chain-configurability'
 import { refTodo } from '@/schema/reference'
 
-export const myLittleWallet: SoftwareWallet<AttributeGroupId> = {
+export const myLittleWallet: SoftwareWallet = {
 	// [...]
 	features: {
 		chainConfigurability: {
@@ -498,52 +232,17 @@ export const myLittleWallet: SoftwareWallet<AttributeGroupId> = {
 }
 ```
 
-Last field here to populate is the `ref` field, which is part of the `WithRef<T>` wrapper type. `ref` contains one or more `Reference`s, which are one or more URLs that can also come with custom labels and explanations. These are displayed on the Walletbeat site for all **attributes that rely on this particular feature data**.
-
-Here's an example of how you could populate the `ref` field:
+Replace `refTodo` with evidence. For example, a reference to the wallet's documentation could look like this:
 
 ```typescript
-import { featureSupported, notSupported, supported } from '@/schema/features/support'
-import { RpcEndpointConfiguration } from '@/schema/features/self-sovereignty/chain-configurability'
-
-export const myLittleWallet: SoftwareWallet<AttributeGroupId> = {
-	// [...]
-	features: {
-		chainConfigurability: {
-			[Variant.BROWSER]: supported({
-				ref: [
-					// Reference 1: Support article about configuring chains in My Little Wallet.
-					{
-						// URL of the reference.
-						url: 'http://support/bigwalletcorp.com/how-do-i-configure-chains',
-
-						// Label (the text of the clickable link that goes to the URL):
-						label: 'Support page about chain configuration',
-
-						// Markdown explanation as to why this reference is relevant.
-						explanation:
-							'My Little Wallet provides L1-only chain configurability, as documented in its support article.',
-					},
-
-					// Reference 2: Source code of the chain configuration feature.
-					{
-						url: 'http://github.com/bigwalletcorp/my-little-wallet-browser-version/master/src/chain-config.ts',
-						label: 'Source code for chain configuration',
-						// No `explanation` needed here, the link text is already fairly self-evident.
-						// The site will display the link only without explanation text.
-					},
-				],
-				l1: notSupported,
-				nonL1: supported({
-					rpcEndpointConfiguration: RpcEndpointConfiguration.YES_BEFORE_ANY_REQUEST,
-				}),
-				customChainRpcEndpoint: featureSupported,
-			}),
-			[Variant.MOBILE]: notSupported,
-		},
-	},
+ref: {
+	url: 'https://example.com/support/configure-chains',
+	label: 'Support page about chain configuration',
+	explanation: 'Extension users can change the non-L1 RPC URL.',
 }
 ```
+
+For multiple sources, use an array of reference objects. The [source guidelines](#what-counts-as-a-source) explain when documentation is enough.
 
 Reference `label` and `explanation` prose must not contain semicolons or em dashes, as these are common tells of AI-generated prose. Split the clauses into separate sentences instead. URLs and code are exempt. Grammar checks also flag overuse of "gate" and "ship" word families relative to the amount of prose.
 
@@ -551,31 +250,13 @@ Alternatively, you may use `ref: refTodo` as a placeholder for references that y
 
 Some feature fields use `MustRef<T>` instead of `WithRef<T>`. For such features, you **must** provide at least one reference; `refTodo` and `refNotNecessary` will not work. This is used for features where the reference link itself is part of the inherent information to collect. _For example, security audits must be accompanied with a `ref` to the audit report itself._
 
-_In some rare cases, TypeScript's type inference for the `supported(...)` object does not infer the correct type. If this happens, it may be necessary to explicitly specify its type parameter, like this:_
+If TypeScript cannot infer the complete supported value, supply the type parameter `supported<WithRef<ChainConfigurability>>({ ... })`.
 
-```typescript
-export const myLittleWallet: SoftwareWallet<AttributeGroupId> = {
-	// [...]
-	features: {
-		chainConfigurability: {
-			// `supported<T>(...)` satisfies `Support<T>`.
-			[Variant.BROWSER]: supported<WithRef<ChainConfigurability>>({
-				// Same fields as before...
-			}),
-		},
-	},
-}
-```
+Check the [L1 provider independence evaluation](/src/schema/attributes/self-sovereignty/l1-provider-independence.ts) on the wallet page for each variant. Open the details to verify which sources support it.
 
-Now that you have populated the `features.chainConfigurability` field, the **Self-Hosted Node** attribute will light up on the wallet rating!
+![An example rating for self-hosted node support](../images/self-hosted-node-rating.png)
 
-![](../images/self-hosted-node-rating.png)
-
-You can also see the detailed rating along with your `ref` links on the wallet page:
-
-![](../images/self-hosted-node-attribute-details.png)
-
-This feature field is also used in other attributes such as **Chain Verification**, but these other attributes need yet more feature data before they can produce a rating.
+![The attribute details and supporting references](../images/self-hosted-node-attribute-details.png)
 
 #### Example field C (difficult): Data collection (`features.privacy.dataCollection`)
 
@@ -585,11 +266,11 @@ In order to collect this information, you will need to set up your computer and 
 
 After you have populated this data, you should see attributes that rely on this data (such as the **Address Privacy** and **Multi-Address Privacy**) attributes become populated! _(This data is also used by the **Orderflow Transparency** attribute, but that one needs more feature data still.)_
 
-![](../images/privacy-rating.png)
+![Privacy ratings after testing data collection](../images/privacy-rating.png)
 
 #### How to find out how to test a field
 
-- Some type definitions include a "To test:" note with concrete steps. For example, the `features.privacy.addressResolution` fields list the exact strings to type into the send address field.
+- Some type definitions include a "To test:" note with concrete steps. For example, the `features.addressResolution` fields list the exact strings to type into the send address field.
 - The [feature types reference](/resources/docs/features/features.md) collects the documentation for every feature type on a single page.
 - Some fields need more setup than fits in a type comment. These have their own testing guides:
   - [Data collection](/resources/docs/wallet-testing/data-collection/data-collection.md) (`features.privacy.dataCollection`), covered in example C above.
@@ -604,6 +285,10 @@ Every value you enter should be verifiable by someone else. Which kind of source
 - For features that anyone can observe by using the wallet, such as native swaps, multi-chain support or ENS resolution, the wallet's own documentation is an acceptable `ref`.
 - For claims that a user cannot check from the wallet itself, such as having security audits, using a common cryptographic library, or running a light client, the wallet's own statement is not enough. Link to the evidence: the audit report, the source code, or the dependency declaration.
 
+For GitHub code references, link to the exact file at the full commit hash you checked. Include a line range such as `#L146-L150` so the site can show the relevant snippet. If a range would be misleading, use `#not-line-specific` for text or `#binary-file` for a binary. Walletbeat removes these two markers before displaying the link.
+
+For visible behavior, prefer a screenshot that shows the exact state. Save it under `public/references/` and use its repository path starting with `/public/references/`. Correct the reference label or explanation if a grammar check fails. Keep the evidence intact.
+
 #### Rating categories do not mirror the `features` layout
 
 The categories on the site (security, privacy, self-sovereignty, transparency, and so on) group **attributes**, while the `features` object groups **data**. An attribute can read data from anywhere in `features`. For example, the **Account unruggability** attribute appears under self-sovereignty, but it reads `features.security.keysHandling` and `features.security.accountRecovery`.
@@ -616,7 +301,7 @@ If none of the wallet's code is public, set `licensing: fullyClosedSource` (from
 
 ### **Step 4**: Send a PR to Walletbeat and get it merged
 
-Once you have added or updated wallet data, it is time to send a PR (Pull Request) on GitHub with your contributions. See the corresponding section on the [`/CONTRIBUTING.md`](/CONTRIBUTING.md) guide for instructions on this.
+Once you have added or updated wallet data, it is time to send a PR (Pull Request) on GitHub with your contributions. Follow the [contribution workflow](../setup/setup.md#contribution-workflow).
 
 Once the PR is merged, you are done!
 

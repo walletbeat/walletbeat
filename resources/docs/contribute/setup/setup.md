@@ -12,11 +12,11 @@ Thanks for your interest in contributing to Walletbeat!
 
 ## Development setup & workflow
 
-Before you can contribute wallet data to Walletbeat, you need to make a copy of the site and its data, run it on your computer, make changes, and be able to submit them for review. This involves knowing how to use a terminal, set up Git, clone the repository, set up a TypeScript development environment, and make PRs on GitHub. If you are not familiar with these concepts, read this section; otherwise skip ahead. All the guides below **assume you are already familiar with this**.
+Read the [authoring principles](../authoring/authoring.md) before choosing an approach. If you already have Walletbeat running, skip to [verification and signing](#verify-and-sign-changes).
 
 ### Get started
 
-Install [Node.js 26 LTS](https://nodejs.org/en/download) (26.15.1 or later) before installing dependencies.
+Install [Node.js 26 LTS](https://nodejs.org/en/download) (26.15.1 or later) and the [`pnpm`](https://pnpm.io/installation) version specified by `packageManager` in [package.json](/package.json).
 
 1. Clone the repository and install dependencies:
 
@@ -32,44 +32,56 @@ Install [Node.js 26 LTS](https://nodejs.org/en/download) (26.15.1 or later) befo
    pnpm dev
    ```
 
-3. Browse the site at `http://localhost:4321/`.
+3. Open the URL printed by the server, usually `http://localhost:4321/`.
 
-4. Run the tests:
+### Verify and sign changes
 
-   ```bash
-   pnpm check:quick # Quick tests only
-   pnpm check:all   # All CI tests
-   pnpm fix         # Automatically fix formatting problems
-   ```
+[Configure Git to sign commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key) with an SSH or GPG key before your first commit. Set `commit.gpgsign` to `true`. Sign every commit, including fixes. [Add the signing key to GitHub](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits) so GitHub can verify the signature.
 
-If you are not familiar with using a terminal, `git`, `pnpm`, or TypeScript development in general, ask your friendly neighborhood LLM to help you out; these can be very helpful in helping you set up the required dependencies. Note that you need to [sign your commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key) in order to pass CI, i.e. your git `commit.gpgsign` setting needs to be set to `true` and you should have a valid SSH or GPG key set up for commits. If you use GitHub, ensure to [add it to your GitHub profile](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits) to get the "Verified" commit badge.
+1. Before each commit, run `pnpm fix`, then `pnpm check:quick`. The first command formats files and regenerates outputs. The second checks lint, syntax, spelling, types, and project rules. Run this pair once when the change is ready to commit.
+2. Inspect the diff, including generated files. Commit related changes together. Use a subject under 72 characters. If you need more detail, leave a blank line before the explanation.
+3. Run `pnpm check:all` locally on the signed commit. It checks for a signature on the latest commit, runs the unit tests, and builds the site. Inspect changes it produces, including the image cache. If a tracked output belongs in the change, include it and repeat verification on the revised commit.
+
+Resolve failures before you consider the work complete or open a PR. Investigate unrelated failures and report them or fix them separately. Repeat verification after amending or rebasing. CI also checks bundle size and build determinism.
+
+SVG checks can require Inkscape. Reproducibility checks on Linux can require `bwrap`. Only add valid spelling exceptions to `.cspell.json`. Ask the contributor about unfamiliar jargon before adding it. If you change a grammar rule in `tests/utils/grammar.ts`, correct the affected content in the same change.
+
+### Documentation pages
+
+A nested Markdown page publishes at its containing directory. Give a new guide its own directory under `resources/docs/contribute/` so that [Contribute](/resources/docs/contribute/) keeps its index. For example, `authoring/authoring.md` adds a card and a separate page. A Markdown file at the root of [a collection](/src/constants/rendered-collections.ts) uses its filename instead.
+
+Link to repository files and directories. In the built site, follow the card, the links to the page, and its links to sections. Check that sibling cards still work and that each section link reaches the intended heading.
+
+### Agent attribution on GitHub
+
+Include an agent sign-off by default on every GitHub issue, pull request description, review, comment, or reply that an agent writes for you. It belongs in the first draft, even when no code changes. Leave a blank line before it. Commit messages and text written entirely by a person are exempt.
+
+Replace `@username` with the contributor's GitHub handle. Contributors can opt to identify the model and, optionally, the application that ran it.
+
+- **Minimum** — `– 🤖 _an agent on behalf of @username_`
+- **Name the model** — `– 🤖 _[model] on behalf of @username_`
+- **Add the application** — `– 🤖 _[model] via [application] on behalf of @username_`
+
+The application runs the model. For example, `Codex Desktop` and `Codex in T3 Code` identify different environments. `T3 Code` alone identifies only the host. A utility used only to post the message, such as `gh`, does not identify the application.
+
+Follow the contributor's stated preference or a sign-off they approved in the same context. If you are unsure, put the minimum in the draft. Offer the most detailed version you can verify as an alternative and ask which level they prefer. Wait for their answer before posting. Permission to use a sign-off does not grant permission to publish.
+
+When asking, mention that the contributor may remove the sign-off after editing the text themselves if the original remains in [GitHub's edit history](https://docs.github.com/en/communities/moderating-comments-and-conversations/tracking-changes-in-a-comment). Leave this choice to them. An agent must neither remove it for them nor automatically restore it after their edit.
+
+#### Full disclosure for @darrylyeo
+
+When writing for @darrylyeo, use the full disclosure. List each distinct `model via application` pair in order of first contribution. Keep model variants and omit reasoning levels. Use a comma and a space between pairs. Braces group only adjacent entries that share an application or host, as in `{{Model A, Model B} via Codex, Model C via Pi} in T3 Code`. Keep `on behalf of @darrylyeo` outside the group.
+
+- **Pull request descriptions** end with a divider and one collapsed `<details>` block. Use `<summary>🤖 <em>[chain] on behalf of @darrylyeo</em></summary>`. Inside, list the same contributors in the same order and identify what each did, including work on the change, title, description, and media.
+- **Other messages**, including comments and replies, end with `– 🤖 <em>[chain] on behalf of @darrylyeo</em>`. Credit only the agents that contributed to that message.
 
 ### Contribution workflow
 
-At a high-level, any type of contribution to Walletbeat goes like this:
-
-- Clone the repository locally and install dependencies (see above).
-- Make your desired changes; use `pnpm dev` to preview, `pnpm check:quick` to run tests.
-- Once done, verify that your work is complete and passes tests by running `pnpm check:all`. If it does not, fix that first.
-- Create a fork of the Walletbeat repository under your own GitHub account. You can do this by pressing the "Fork" button on the [Walletbeat GitHub repository page](https://github.com/walletbeat/walletbeat)
-- Create a new branch in your local clone of the repository. For example: `git checkout -b my-cool-pr`
-- Commit your changes to the branch. For example: `git add -p` (to review your changes), then `git commit -m 'Make cool changes to Walletbeat.'`
-- Push your branch to your fork: `git push --set-upstream git@github.com:MyGitHubUsername/walletbeat my-cool-pr`
-- Open a Walletbeat PR using the link that the `git push` command has given you.
-
-_Need more help?_: For more help on creating PRs, check out [GitHub's own guide](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request). For help on using `git` in general, ask your favorite large language model to assist.
-
-After sending a PR, a Walletbeat contributor should soon review your changes. If there are problems (test failures, invalid data, etc.), your PR may need further work. You can update your PR by pushing additional changes to the same branch. Follow this workflow:
-
-- Make the requested changes in your editor.
-- Rerun all tests: `pnpm check:all`. If they do not pass, fix that first.
-- Commit your changes: `git add -p` then `git commit -m 'Some more fixes'`
-- Upload your changes to GitHub: `git push`
-- Write a comment on the PR to explain your fixes and to notify your reviewer that they need to take another look at your PR.
-
-Once the PR is merged, you are done!
-
-🫡 **Thank you for contributing to Walletbeat and making the wallet ecosystem stronger!** 🫡
+1. Fork [Walletbeat](https://github.com/walletbeat/walletbeat) and create a branch in your clone. For example, run `git switch -c my-change`.
+2. Make your changes, preview them with `pnpm dev`, and [verify and sign them](#verify-and-sign-changes).
+3. Push the branch to your fork, for example with `git push --set-upstream git@github.com:USERNAME/walletbeat.git my-change`. [Open a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) from that branch.
+4. Use plain, simple English for commits and PRs. Aim for the clarity of ASD-STE100. Summarize this PR's change in the title. In a stack, describe only the change above its base. Show site changes with screenshots or a video. Explain architecture or rating changes in prose or a Mermaid diagram.
+5. After review, verify and sign any updates, push them to the same branch, and tell the reviewer what changed.
 
 ## Choose your adventure
 
@@ -85,6 +97,6 @@ Please read [`/resources/docs/contribute/ui/ui.md`](/resources/docs/contribute/u
 
 Please read the [About page](/src/content/about/mission/mission.md).
 
-### I am a coding agent and I am looking for documentation on the codebase's structure
+### I use a coding agent
 
-Please read all the guides in `/resources/docs/contribute`, as well as the files in the repository's [`.agents`](/.agents) top-level directory.
+Start with [Walletbeat's project instructions](/AGENTS.md). If your agent cannot discover repository skills, open the linked skill files directly.

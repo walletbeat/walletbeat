@@ -2,24 +2,9 @@
 
 Thanks for your interest in contributing to Walletbeat!
 
-## Development setup & workflow
+Start with the [authoring principles](/resources/docs/contribute/authoring/authoring.md) and [contributor setup](/resources/docs/contribute/setup/setup.md). The setup guide covers local development, verification, commit signing, and pull requests.
 
-Please read [`/resources/docs/contribute/setup/setup.md`](/resources/docs/contribute/setup/setup.md).
-
-## Choose your adventure
-
-### I want to add or update wallet data to the site
-
-Please read [`/resources/docs/contribute/wallet-data/wallet-data.md`](/resources/docs/contribute/wallet-data/wallet-data.md).
-
-### I want to make UI/UX changes
-
-Please read [`/resources/docs/contribute/ui/ui.md`](/resources/docs/contribute/ui/ui.md).
-
-### I want to learn more about Walletbeat
-
-Please read the top-level [`README.md`](/README.md).
-
-### I am a coding agent and I am looking for documentation on the codebase's structure
-
-Please read all the guides in `/resources/docs/contribute`.
+- [Add or update wallet data](/resources/docs/contribute/wallet-data/wallet-data.md)
+- [Develop the UI](/resources/docs/contribute/ui/ui.md)
+- [Work with a coding agent](/AGENTS.md) and choose [how to disclose its contributions](/resources/docs/contribute/setup/setup.md#agent-attribution-on-github)
+- [Learn about Walletbeat](/README.md)

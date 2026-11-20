@@ -4,20 +4,18 @@ description: >
   Use when the user gives one or more Ethereum transaction hashes to record in
   the Walletbeat treasury ledger (`governance/treasury/treasury-operations.tsv`),
   or asks to update treasury operations or the treasury transparency report.
-  Fetches each transaction, checks that every address is registered, finds
-  related treasury transactions that are missing, writes the ledger rows,
-  regenerates the Markdown report, and runs `pnpm check:all`.
 argument-hint: '[tx-hash ...]'
 ---
 
-You are recording treasury transactions for Walletbeat.
-The hashes to record are: **$ARGUMENTS**. If this is blank, look for bare hashes at the end of `governance/treasury/treasury-operations.tsv`. If there are none, ask the user for the hashes.
+# Update the treasury
+
+Use the transaction hashes in `$ARGUMENTS` or the request. Otherwise, look for bare hashes at the end of `governance/treasury/treasury-operations.tsv`. If there are none, ask for the hashes.
 
 ## Edit scope
 
 You may edit only these files:
 
-- `governance/treasury/treasury-operations.tsv` (append only)
+- `governance/treasury/treasury-operations.tsv` (append rows or complete pending bare hashes)
 - `governance/treasury/addresses.tsv` (append only)
 - Files that the tools generate: `governance/treasury/price-data.tsv`, `governance/treasury/treasury-transparency.md`, `governance/treasury/*.svg` and `tests/image-integrity/verified-clean-images.json`.
 
@@ -80,27 +78,15 @@ Copy the category and the purpose from earlier rows when the pattern is clear. F
 
 ## Step 5: Write the rows
 
-Replace the bare hashes (if there are any) with complete rows. Put the rows in date order and keep the order in which the transactions happened. Format the rows as follows:
+Complete pending bare hashes in place. Append new rows in transaction order. If an earlier transaction would require changing a completed row or inserting between rows, show the proposed change and ask first. Format the rows as follows:
 
 - Separate the columns with tabs and end the file with a newline.
 - Write amounts with full precision and no trailing zeros (`9.72762645914 ETH`). Never round an amount.
 - Use `A [cat] + B [cat]` for a transaction that has more than one expense, and `X ASSET → Y ASSET` for a swap.
 
-## Step 6: Generate
+## Step 6: Generate and verify
 
-```bash
-pnpm fix
-```
-
-This runs the treasury Markdown generator, which gets the missing prices from CoinGecko into `price-data.tsv` and regenerates `treasury-transparency.md` and the SVG charts. If it fails, show the error and stop (see Edit scope).
-
-## Step 7: Verify
-
-```bash
-pnpm check:all
-```
-
-Run it once, after you write all the rows. Write the output to a file in the scratchpad and read the end of the file. It can update `tests/image-integrity/verified-clean-images.json` because the SVGs changed. This is expected, and CI needs this change. If it fails, show the error and stop.
+After completing all rows, follow [contributor verification](../../../resources/docs/contribute/setup/setup.md#verify-and-sign-changes). Run repository-wide commands in isolation if they might overwrite unrelated edits. If a required change falls outside the edit scope, report it and stop. The treasury generator in `pnpm fix` fills missing CoinGecko prices in `price-data.tsv` and regenerates the Markdown report and SVG charts. For an uncommitted update, run the checks on the working tree and report which commit the signature check covered. Inspect the resulting image cache changes. Save check output outside the repository. Do not stage unrelated changes from the generators.
 
 ## Report
 
@@ -111,4 +97,4 @@ Give the user:
 - Items that you skipped (spam tokens).
 - The result of `pnpm check:all` and the list of changed files (`git status --short`).
 
-Do not commit unless the user tells you to.
+Commit ONLY when the user asks.

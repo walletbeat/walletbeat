@@ -4,16 +4,12 @@ title: CSS attribute authoring
 
 # CSS attribute authoring
 
-Read this methodology together with `src/styles/css-attributes.css`, the relevant
-markup and component styles, and `src/styles/global.css` before changing styles.
-The CSS annotations own each attribute's API; this document owns the authoring
-method. Generated declarations and editor data are derived outputs.
+Apply the [authoring principles](/resources/docs/contribute/authoring/authoring.md)
+to the markup, component styles, and [global defaults](/src/styles/global.css).
+The [CSS annotations](/src/styles/css-attributes.css) define each attribute's API.
+Generated declarations and editor data are derived outputs.
 
 ## Establish ownership before editing
-
-Irreducibility means the smallest sufficient system: each independent fact has one
-owner, dependent values are derived, and required behavior survives reduction.
-Apply this throughout the change, not only during final cleanup.
 
 1. Identify the existing owners of layout, spacing, state, surface, and motion across
    the local and global cascade. Check inherited values and native defaults before
@@ -29,13 +25,14 @@ Apply this throughout the change, not only during final cleanup.
    structure, scroll owners, padding, margins, inheritance, and resets. Temporarily
    disabling and reapplying attributes can isolate the incorrect owner.
 5. A nested container both participates in its parent and establishes its own
-   internal scope. Preserve both responsibilities. Rejection of a particular
-   `:scope` rewrite does not prohibit the existing `@scope` reset mechanism.
+   internal scope. Preserve both responsibilities, including the `@scope` reset.
 
 ## Author selectors and values consistently
 
 - Nest states, pseudo-elements and attribute overrides under their actual owner.
-  The interactive link or summary owns hover/focus, not its decorative glyph.
+  The interactive link or summary owns hover and focus, not its decorative glyph.
+- In Svelte, keep the parent selector local when styling a child component.
+  Scope only the child with `:global(.child)` or a nested `:global { … }` block.
 - Use `[data-name~="token"]` for independently composable whitespace tokens, with
   double-quoted selector values. Retain equality for genuinely exact-value APIs.
 - Factor repeated selectors with `:is()` or `:where()` only while preserving the
@@ -80,13 +77,11 @@ Use this order, omitting inapplicable sections:
 
 Keep comments concise and on topic; preserve meaningful explanations during
 reduction. Avoid descriptions such as “Token for” and commentary about mechanical
-selector edits. The adopted name is `css-attributes`, and `Applied to` supersedes
-`Used by`. Do not revive the earlier separate purpose/default/usage sections.
+selector edits.
 
 Regenerate with `pnpm run generate:css-attributes` and format the outputs whenever
 annotations or tokens change. Include tracked generated outputs in the same atomic
-commit as their source change, and verify regeneration is stable. The earlier
-proposal to ignore generated files was superseded.
+commit as their source change, and verify regeneration is stable.
 
 Preserve native Svelte element attributes when augmenting their types. HTML, Astro
 and Svelte should retain formatted hover documentation, examples, completions and
@@ -98,8 +93,7 @@ prove the editor experience; report any editor verification limitation explicitl
 Review all consumers when changing a shared variable or selector, including layout
 files and breakpoint overrides. Remove displaced declarations, unused identifiers,
 registrations, wrappers and abandoned experiments. Preserve native controls,
-semantics, fallback behavior and reduced-motion requirements. Do not infer a new
-universal property order or a fixed number of audits from historical staging tasks.
+semantics, fallback behavior and reduced-motion requirements.
 
 Check source, generation and emitted browser behavior at their respective owners.
 A parser failure calls for a tooling fix, not a rewrite of valid CSS or runtime JS.
@@ -109,9 +103,4 @@ For behavioral changes, verify the required geometry, interaction and supported
 states across consumers. For motion, inspect actual compositor eligibility and
 trace native input separately from screenshot collection; property names and sparse
 screenshots are insufficient performance evidence. Preserve established boundaries
-when changing easing. Tests must protect requirements, not merely repeat the current
-implementation. Run the repository's required checks for code changes.
-
-The working loop is: read owners → reuse tokens and minimal inputs → change the
-correct owner → remove superseded code → verify consumers and emitted behavior →
-regenerate affected metadata → review the complete diff and commit coherently.
+when changing easing.
