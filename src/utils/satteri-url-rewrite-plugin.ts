@@ -1,32 +1,132 @@
-import { existsSync } from 'node:fs'
+import { execSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { defineHastPlugin } from 'satteri'
 
-import { githubBlobUrl } from '@/constants/github'
+import { repositoryUrl } from '@/constants'
+import { githubBlobUrl, githubTreeUrl } from '@/constants/github'
 import {
-	ALLOWED_GITHUB_URLS,
-	FORBIDDEN_GITHUB_PREFIXES,
-	IMAGE_EXTENSIONS,
+	markdownPageSlug,
 	NON_SERVED_EXTENSIONS,
-	PUBLISHED_URL_PREFIXES,
-	SERVED_REPO_DIRS,
-	SKIPPED_URL_PREFIXES,
 	URL_REWRITE_MAPPINGS,
 } from '@/constants/rendered-collections'
+import { isRepoRelativeLink } from '@/schema/url'
 import { assertStringHasPrefix } from '@/types/utils/text'
 
-function isImageExtension(path: string): boolean {
-	const lower = path.toLowerCase()
+/**
+ * Repository root, derived from this module's location so that URL
+ * classification does not depend on the working directory of the invoking
+ * process.
+ */
+const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 
-	for (const ext of IMAGE_EXTENSIONS) {
-		if (lower.endsWith(ext)) {
-			return true
+/**
+ * Repository content as tracked by git, plus untracked non-ignored files.
+ * Classification by the git index rather than the raw working tree keeps
+ * build output independent of ignored artifacts (build output, dependencies)
+ * and classifies symlinks by their git object type: a symlink is a blob
+ * regardless of what it points at.
+ */
+const REPO_FILES: ReadonlySet<string> = new Set(
+	execSync('git ls-files --cached --others --exclude-standard -z', {
+		cwd: repoRoot,
+		maxBuffer: 64 * 1024 * 1024,
+	})
+		.toString()
+		.split('\0')
+		.filter(Boolean),
+)
+
+/** All ancestor directories of a path, innermost last. */
+function ancestorDirs(file: string): string[] {
+	const dirs: string[] = []
+	let index = file.indexOf('/')
+
+	while (index !== -1) {
+		dirs.push(file.slice(0, index))
+		index = file.indexOf('/', index + 1)
+	}
+
+	return dirs
+}
+
+/** Every directory containing repository content at any depth. */
+const REPO_DIRS: ReadonlySet<string> = new Set([...REPO_FILES].flatMap(ancestorDirs))
+
+/** Every directory with Markdown content at any depth beneath it. */
+const MARKDOWN_DIRS: ReadonlySet<string> = new Set(
+	[...REPO_FILES].filter(file => file.endsWith('.md')).flatMap(ancestorDirs),
+)
+
+/** Root entries of the repository, derived from the same git content model. */
+const REPO_ROOT_ENTRIES: ReadonlySet<string> = new Set(
+	[...REPO_FILES].map(file => file.split('/', 1)[0]),
+)
+
+/**
+ * Implementation extensions of static Astro page routes. Used to test
+ * whether an exact path is a page route the site serves.
+ */
+const PAGE_IMPLEMENTATION_EXTENSIONS = ['.astro', '.md', '.mdx', '.html', '.ts', '.js']
+
+/**
+ * Whether the site itself serves the given repo-root-relative path (no
+ * leading or trailing slash): a public asset served verbatim, or a static
+ * page route under `src/pages`. Dynamic bracketed routes cannot be
+ * enumerated statically; collection routes are handled by
+ * URL_REWRITE_MAPPINGS before this is consulted.
+ */
+function astroServesPath(rel: string): boolean {
+	if (REPO_FILES.has(`public/${rel}`)) {
+		return true
+	}
+
+	if (REPO_DIRS.has(`src/pages/${rel}`)) {
+		return true
+	}
+
+	return PAGE_IMPLEMENTATION_EXTENSIONS.some(extension =>
+		REPO_FILES.has(`src/pages/${rel}${extension}`),
+	)
+}
+
+/**
+ * Extract the repo-root-relative path (leading `/`) from a GitHub blob/tree
+ * URL of this repository, or null when the URL is not one. The branch
+ * component may itself contain slashes, so split points are tried left to
+ * right; fragments are ignored for root-entry matching but retained in the
+ * extracted path. When more than one split point matches, the branch/path
+ * boundary is genuinely ambiguous and null is returned, leaving the original
+ * URL untouched.
+ */
+export function githubInRepoPath(url: string): string | null {
+	const blobPrefix = `${repositoryUrl}/blob/`
+	const treePrefix = `${repositoryUrl}/tree/`
+	const prefix = url.startsWith(blobPrefix)
+		? blobPrefix
+		: url.startsWith(treePrefix)
+			? treePrefix
+			: null
+
+	if (prefix === null) {
+		return null
+	}
+
+	const segments = url.slice(prefix.length).split('/')
+	let matchSplit: number | null = null
+
+	for (let split = 1; split < segments.length; split++) {
+		if (REPO_ROOT_ENTRIES.has(segments[split].split(/[?#]/, 1)[0])) {
+			if (matchSplit !== null) {
+				return null
+			}
+
+			matchSplit = split
 		}
 	}
 
-	return false
+	return matchSplit === null ? null : '/' + segments.slice(matchSplit).join('/')
 }
 
 /**
@@ -41,41 +141,7 @@ function extensionOf(url: string): `.${string}` | '' {
 	return dot >= 0 ? assertStringHasPrefix(basename.slice(dot).toLowerCase(), '.') : ''
 }
 
-/**
- * Whether a GitHub blob/tree URL points to a file with a non-served extension.
- * Such GitHub links are allowed (they are the intended target for non-served
- * files), whereas GitHub links to rendered content are forbidden.
- */
-function isNonServedGithubUrl(url: string): boolean {
-	for (const prefix of FORBIDDEN_GITHUB_PREFIXES) {
-		if (!url.startsWith(prefix)) {
-			continue
-		}
-
-		// After the prefix the URL is `<branch>/<path>`.
-		const rest = url.slice(prefix.length)
-		const slash = rest.indexOf('/')
-
-		if (slash < 0) {
-			continue
-		}
-
-		const filePath = rest.slice(slash + 1)
-		const extension = extensionOf(filePath)
-
-		if (extension !== '' && NON_SERVED_EXTENSIONS.has(extension)) {
-			return true
-		}
-	}
-
-	return false
-}
-
 function resolveRelativeUrl(url: string, sourceDir: string): string {
-	if (url.startsWith('/')) {
-		return url
-	}
-
 	const baseParts = sourceDir.split('/').filter(Boolean)
 	const urlParts = url.split('/')
 	const resultParts = [...baseParts]
@@ -107,29 +173,12 @@ function resolveRelativeUrl(url: string, sourceDir: string): string {
 	return result
 }
 
-function stripFilename(url: string): string {
-	if (isImageExtension(url)) {
-		return url
-	}
-
-	// Preserve query string and hash
-	const hashIdx = url.indexOf('#')
-	const queryIdx = url.indexOf('?')
-	const cutIdx = hashIdx >= 0 ? hashIdx : queryIdx >= 0 ? queryIdx : -1
-	const base = cutIdx >= 0 ? url.slice(0, cutIdx) : url
-	const suffix = cutIdx >= 0 ? url.slice(cutIdx) : ''
-
-	const lastSlash = base.lastIndexOf('/')
-
-	if (lastSlash > 0 && base.slice(lastSlash + 1).endsWith('.md')) {
-		return base.slice(0, lastSlash + 1) + suffix
-	}
-
-	return url
-}
+const markdownPagePath = (path: string) =>
+	path.endsWith('.md') ? markdownPageSlug(path.slice(0, -3)) + '/' : path
 
 /**
- * Rewrite a repo-relative URL to its published site URL.
+ * Rewrite a repository path to its published pathname, retaining an authored
+ * section link. Native and external references are not rewritten.
  *
  * Returns the rewritten URL plus whether a source-tree mapping matched. When
  * no mapping matches the resolved path, the path is returned unchanged
@@ -137,76 +186,111 @@ function stripFilename(url: string): string {
  * is not actually published by the site.
  */
 export function rewriteUrl(url: string, sourceDir: string): { url: string; matched: boolean } {
-	if (SKIPPED_URL_PREFIXES.some(p => url.startsWith(p))) {
+	const rawPathname = url.split(/[?#]/, 1)[0]
+
+	if (!rawPathname || !isRepoRelativeLink(url)) {
 		return { url, matched: false }
 	}
 
-	let resolved = url.startsWith('/') ? url : resolveRelativeUrl(url, sourceDir)
-	const extension = extensionOf(resolved)
+	const suffixIndex = url.search(/[?#]/)
+	const suffix = suffixIndex === -1 ? '' : url.slice(suffixIndex)
 
-	if (extension !== '' && NON_SERVED_EXTENSIONS.has(extension)) {
-		return { url: githubBlobUrl(resolved), matched: true }
+	// URL paths are percent-encoded; decode before consulting the repository.
+	let pathname = rawPathname
+
+	try {
+		pathname = decodeURIComponent(rawPathname)
+	} catch {
+		// Malformed encoding is left undecoded.
 	}
 
-	// Apply prefix mappings (longest match first).
-	const sorted = [...URL_REWRITE_MAPPINGS].sort((a, b) => b.repoPrefix.length - a.repoPrefix.length)
+	const resolved = pathname.startsWith('/')
+		? path.posix.normalize(pathname)
+		: resolveRelativeUrl(pathname, sourceDir)
+	const extension = extensionOf(resolved)
+	const rel = resolved.replace(/^\//, '').replace(/\/+$/, '')
+	const isRepoFile = rel !== '' && REPO_FILES.has(rel)
+	const isRepoDir = rel !== '' && REPO_DIRS.has(rel)
+	const passThrough = { url: resolved + suffix, matched: false }
 
-	for (const mapping of sorted) {
-		if (resolved === mapping.repoPrefix || resolved.startsWith(mapping.repoPrefix)) {
-			if (mapping.stripFilename) {
-				resolved = stripFilename(resolved)
+	// Extensions the site never serves are repository references when the file
+	// is in the repository; a nonexistent one passes through unmatched so the
+	// broken link surfaces as an internal one rather than a GitHub 404.
+	if (extension !== '' && NON_SERVED_EXTENSIONS.has(extension)) {
+		return isRepoFile ? { url: githubBlobUrl(resolved) + suffix, matched: true } : passThrough
+	}
+
+	const mapping = URL_REWRITE_MAPPINGS.find(
+		m => resolved.startsWith(m.repoPrefix) || resolved === m.repoPrefix.slice(0, -1),
+	)
+
+	if (mapping !== undefined) {
+		const relativePath = resolved.slice(mapping.repoPrefix.length)
+		const mapIt = (path: string) =>
+			mapping.urlPrefix + (mapping.stripFilename ? markdownPagePath(path) : path) + suffix
+
+		// Exact source-tree roots of non-collection mappings are repository
+		// directories, not site routes; they fall through to repository
+		// classification below.
+		if (relativePath !== '' || mapping.kind === 'collection') {
+			// Markdown pages map to their index routes syntactically, including
+			// moved or renamed pages, so that redirects carry old links.
+			if (mapping.stripFilename && relativePath.endsWith('.md')) {
+				return { url: mapIt(relativePath), matched: true }
 			}
 
-			const suffix = resolved.slice(mapping.repoPrefix.length)
-			const suffixToUse =
-				mapping.urlPrefix.endsWith('/') && suffix.startsWith('/') ? suffix.slice(1) : suffix
+			if (mapping.kind === 'collection') {
+				if (isRepoFile && extension === '') {
+					// Files without an extension are not served as collection assets.
+					return { url: githubBlobUrl(resolved) + suffix, matched: true }
+				}
 
-			return { url: mapping.urlPrefix + suffixToUse, matched: true }
+				if (isRepoDir && !MARKDOWN_DIRS.has(rel)) {
+					// Directories without Markdown descendants have no index route.
+					return { url: githubTreeUrl(resolved) + suffix, matched: true }
+				}
+
+				if (isRepoFile || isRepoDir) {
+					return { url: mapIt(relativePath), matched: true }
+				}
+
+				// Nonexistent collection content passes through unmatched, except
+				// Markdown pages (handled above) whose redirects must keep working.
+				return passThrough
+			}
+
+			if (mapping.kind === 'public') {
+				// Public files are served verbatim; directories are not routes.
+				if (isRepoFile) {
+					return { url: mapIt(relativePath), matched: true }
+				}
+			}
+
+			if (mapping.kind === 'pages') {
+				// Page implementation sources are not served; their directories
+				// are the routes.
+				if (isRepoFile) {
+					return { url: githubBlobUrl(resolved) + suffix, matched: true }
+				}
+
+				if (isRepoDir) {
+					return { url: mapIt(relativePath), matched: true }
+				}
+			}
 		}
 	}
 
-	// No mapping matched: either a published site path (pass through) or an
-	// in-repo file not served by the site (rewrite to a GitHub link).
-	if (isNonPublishedRepoPath(resolved, process.cwd())) {
-		return { url: githubBlobUrl(resolved), matched: true }
+	// Nothing mapped: the path is either a published site path (pass through)
+	// or repository content the site does not serve. Where repository content
+	// collides with a path the site itself serves (a public asset or a static
+	// page route), the site wins.
+	if ((isRepoFile || isRepoDir) && !astroServesPath(rel)) {
+		const githubUrl = isRepoDir ? githubTreeUrl(resolved) : githubBlobUrl(resolved)
+
+		return { url: githubUrl + suffix, matched: true }
 	}
 
-	return { url: resolved, matched: false }
-}
-
-/**
- * Whether a resolved repo-root-relative URL refers to a path that is NOT served
- * by the site (e.g. a top-level repo file such as `/CONTRIBUTING.md`, a
- * repo-internal directory such as `/.agents`, or a file under a non-collection
- * directory such as `resources/talks`). Such in-repo links are rewritten to
- * point at the file on GitHub rather than served by the site.
- *
- * @param resolved Resolved repo-root-relative URL (leading `/`).
- * @param repoRoot Absolute path to the repository root.
- */
-export function isNonPublishedRepoPath(resolved: string, repoRoot: string): boolean {
-	const rel = resolved.replace(/^\//, '')
-
-	if (!rel) {
-		return false
-	}
-
-	// Directories whose contents are served as site pages or published assets.
-	if (SERVED_REPO_DIRS.some(dir => rel === dir || rel.startsWith(dir + '/'))) {
-		return false
-	}
-
-	// Published rendered-collection URL prefixes (e.g. /about, /docs).
-	if (PUBLISHED_URL_PREFIXES.some(prefix => rel === prefix || rel.startsWith(prefix + '/'))) {
-		return false
-	}
-
-	// Assets served directly from `public/`.
-	if (existsSync(path.join(repoRoot, 'public', rel))) {
-		return false
-	}
-
-	return true
+	return passThrough
 }
 
 export function createUrlRewritePlugin() {
@@ -221,29 +305,26 @@ export function createUrlRewritePlugin() {
 
 				const url = String(node.properties[propKey] ?? '')
 
-				if (!url || typeof url !== 'string') {
+				if (url === '') {
 					return
 				}
 
-				if (SKIPPED_URL_PREFIXES.some(p => url.startsWith(p))) {
-					return
-				}
+				// In-repo GitHub blob/tree URLs are transformed to their
+				// associated site URLs at generation time rather than rewritten in
+				// document sources; documents representing frozen applications keep
+				// their original text. When the linked file is not served by the
+				// site, the original branch-pinned GitHub URL is the correct target
+				// and is kept as-is.
+				const repoPath = githubInRepoPath(url)
 
-				// Check forbidden prefixes
-				for (const prefix of FORBIDDEN_GITHUB_PREFIXES) {
-					if (
-						url.startsWith(prefix) &&
-						!ALLOWED_GITHUB_URLS.has(url) &&
-						!isNonServedGithubUrl(url)
-					) {
-						ctx.report({
-							message: `Forbidden URL prefix: ${prefix} (URL: ${url})`,
-							node,
-							severity: 'error',
-						})
+				if (repoPath !== null) {
+					const { url: rewritten, matched } = rewriteUrl(repoPath, '/')
 
-						return
+					if (matched && !rewritten.startsWith(repositoryUrl)) {
+						ctx.setProperty(node, propKey, rewritten)
 					}
+
+					return
 				}
 
 				// Derive source directory from fileURL
@@ -255,7 +336,6 @@ export function createUrlRewritePlugin() {
 						// letters, where URL pathnames carry a leading slash that would
 						// otherwise break a plain string-prefix comparison).
 						const filePath = fileURLToPath(ctx.fileURL)
-						const repoRoot = process.cwd()
 						const relPath = path.relative(repoRoot, filePath)
 
 						// Only derive a source dir when the file lives under the repo root
@@ -284,17 +364,28 @@ export function createUrlRewritePlugin() {
 	})
 }
 
-export function createStripFirstH1Plugin() {
-	return defineHastPlugin({
-		name: 'strip-first-h1',
+export const createMarkdownStructurePlugin = () =>
+	defineHastPlugin({
+		name: 'markdown-structure',
 		element: {
-			filter: ['h1'],
-			visit(node, ctx) {
-				if (!ctx.data.stripFirstH1Done) {
+			filter: ['h1', 'table'],
+			visit: (node, ctx) => {
+				if (node.tagName === 'table') {
+					ctx.replaceNode(node, {
+						type: 'element',
+						tagName: 'div',
+						properties: {
+							'data-scroll-container': 'inline',
+							tabindex: 0,
+							role: 'region',
+							'aria-label': 'Scrollable table',
+						},
+						children: [node],
+					})
+				} else if (!ctx.data.stripFirstH1Done) {
 					ctx.data.stripFirstH1Done = true
 					ctx.removeNode(node)
 				}
 			},
 		},
 	})
-}

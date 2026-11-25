@@ -3,7 +3,7 @@ import * as path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { RENDERED_MARKDOWN_COLLECTIONS } from '@/constants/rendered-collections'
+import { FROZEN_MARKDOWN_DIRS, MARKDOWN_ASTRO_COLLECTIONS } from '@/constants/rendered-collections'
 import { isRepoRelativeLink } from '@/schema/url'
 import { assertStringHasPrefix } from '@/types/utils/text'
 import {
@@ -15,6 +15,7 @@ import {
 	normalizePath,
 } from '@/utils/codebase'
 import { extractMarkdownLinks } from '@/utils/markdown-utils'
+import { githubInRepoPath } from '@/utils/satteri-url-rewrite-plugin'
 
 import { grammarLint, grammarLintMessages } from './utils/grammar'
 
@@ -24,34 +25,22 @@ import { grammarLint, grammarLintMessages } from './utils/grammar'
  * repo-root-relative, not GitHub blob/tree URLs, so that they resolve to the
  * on-site rendered HTML version during static generation.
  */
-const RENDERED_MARKDOWN_DIRS = Object.values(RENDERED_MARKDOWN_COLLECTIONS).map(c =>
+const RENDERED_MARKDOWN_DIRS = Object.values(MARKDOWN_ASTRO_COLLECTIONS).map(c =>
 	assertStringHasPrefix(c.repoDir, '/').slice(1),
 )
 
 /**
- * Extract the repo-root-relative file path from a `github.com/walletbeat/walletbeat`
- * blob or tree URL. Returns `null` when the URL is not a blob/tree URL for our repo
- * or when no path is present.
- *
- * E.g. `https://github.com/walletbeat/walletbeat/blob/master/governance/treasury/treasury-transparency.md`
- * -> `governance/treasury/treasury-transparency.md`
+ * Repo-root-relative directories whose markdown files represent frozen
+ * documents (e.g. grant applications, meeting minutes): immutable historical
+ * records whose text must never be rewritten. Their links reference paths as
+ * they existed when the document was written, so source-level link existence
+ * and link-style rules do not apply to them; the resolution of their links is
+ * enforced at generation time instead (in-repo GitHub URLs are transformed to
+ * their associated site URLs, and every rendered link must terminate at a real
+ * page — see tests/postbuild/redirects.test.ts).
  */
-function repoRelativePathFromGithubUrl(url: string): string | null {
-	const prefix = 'https://github.com/walletbeat/walletbeat/'
-
-	if (!url.startsWith(prefix)) {
-		return null
-	}
-
-	const rest = url.slice(prefix.length)
-	const kindMatch = /^(blob|tree)\/([^/]+)\/(.+)$/.exec(rest)
-
-	if (!kindMatch) {
-		return null
-	}
-
-	return kindMatch[3]
-}
+const isFrozenMarkdownFile = (filePath: string): boolean =>
+	FROZEN_MARKDOWN_DIRS.some(dir => filePath.startsWith(dir + '/'))
 
 /** Whether a repo-root-relative path refers to a rendered markdown file. */
 function isRenderedMarkdownPath(repoPath: string): boolean {
@@ -90,11 +79,6 @@ function resolveMarkdownLink(markdownFilePath: string, url: string): string {
 const GRAMMAR_CHECK_WHITELIST: Set<string> = new Set([
 	'governance/decisions/2025/walletbeat-hosting.md',
 	'governance/decisions/2026/1ts-security-benchmark/discussion-archive/wallet-security-benchmark-discussion.md',
-	'governance/grants/2025-02-ethereum-foundation-pectra-proactive-grant-round/proposal/proposal.md',
-	'governance/grants/2025-02-ethereum-foundation-pectra-proactive-grant-round/response/2025-03-21-ef-response.md',
-	'governance/grants/2026-04-giveth-ethereum-security-qf-round/project-info.md',
-	'governance/grants/2025-07-ethereum-foundation-esp-grant-proposal/proposal.md',
-	'governance/grants/2025-10-gitcoin-grants-privacy-round/project-info.md',
 	'governance/roadmap/2025/2025-roadmap.md',
 	'governance/treasury/treasury-transparency.md',
 	'public/references/wallets/coinbase-wallet/2026-02-23-questionnaire.md',
@@ -115,19 +99,6 @@ const GRAMMAR_CHECK_WHITELIST: Set<string> = new Set([
 	'resources/files/social-media/threads/2026-01-30 - Okx Wallet/thread.md',
 	'resources/files/social-media/threads/2026-04-22 - Security Best Practices/thread.md',
 	'resources/files/social-media/threads/2026-05-15 - Transaction legibility ERC-8213 ERC-7730/thread.md',
-	'governance/minutes/2025/2025-06-22/2025-06-22.md',
-	'governance/minutes/2025/2025-12-18/2025-12-18.notes.md',
-	'governance/minutes/2026/2026-01-08/2026-01-08.notes.md',
-	'governance/minutes/2026/2026-02-04/2026-02-04.notes.md',
-	'governance/minutes/2026/2026-02-26/2026-02-26-notes.md',
-	'governance/minutes/2026/2026-03-19/2026-03-19-notes.md',
-	'governance/minutes/2026/2026-04-09/2026-04-09-notes.md',
-	'governance/minutes/2026/2026-04-30/2026-04-30.notes.md',
-	'governance/minutes/2026/2026-05-21/2026-05-21.notes.md',
-	'governance/minutes/2026/2026-07-09/2026-07-09.notes.md',
-	'governance/minutes/2026/2026-08-20/2026-08-20.notes.md',
-	'governance/minutes/2026/2026-09-17/2026-09-17.notes.md',
-	'governance/minutes/2026/2026-10-08/2026-10-08.notes.md',
 ])
 
 describe('markdown files', async () => {
@@ -151,7 +122,7 @@ describe('markdown files', async () => {
 			const absPath = path.join(getRepositoryRoot(), filePath)
 			const content = await fs.readFile(absPath, 'utf-8')
 
-			if (!GRAMMAR_CHECK_WHITELIST.has(filePath)) {
+			if (!GRAMMAR_CHECK_WHITELIST.has(filePath) && !isFrozenMarkdownFile(filePath)) {
 				it('has correct grammar', async () => {
 					await grammarLint(content, { language: 'markdown' })
 				})
@@ -172,6 +143,13 @@ describe('markdown files', async () => {
 						(p: string) => !p.startsWith('..'),
 						`Link to ${url} (line ${line}) escapes repository root directory`,
 					)
+
+					// Frozen documents are immutable historical records; their links
+					// reference paths as they existed at writing time and are resolved
+					// at generation time instead.
+					if (isFrozenMarkdownFile(filePath)) {
+						continue
+					}
 
 					// Check if file exists directly or as a directory.
 					// It might be a .md, .astro, .html, etc., or a directory.
@@ -202,8 +180,10 @@ describe('markdown files', async () => {
 
 	describe('rendered markdown files link to in-repo rendered markdown via repo-root-relative paths', () => {
 		it('rejects GitHub blob/tree links to rendered markdown files', async () => {
-			const renderedMarkdownFiles = allMarkdownFiles.filter(filePath =>
-				RENDERED_MARKDOWN_DIRS.some(dir => filePath.startsWith(dir + '/')),
+			const renderedMarkdownFiles = allMarkdownFiles.filter(
+				filePath =>
+					RENDERED_MARKDOWN_DIRS.some(dir => filePath.startsWith(dir + '/')) &&
+					!isFrozenMarkdownFile(filePath),
 			)
 
 			const violations: string[] = []
@@ -214,7 +194,8 @@ describe('markdown files', async () => {
 				const links = extractMarkdownLinks(content)
 
 				for (const { url, line } of links) {
-					const repoPath = repoRelativePathFromGithubUrl(url)
+					const githubPath = githubInRepoPath(url)
+					const repoPath = githubPath?.replace(/^\//, '').split(/[?#]/, 1)[0] ?? null
 
 					if (repoPath !== null && isRenderedMarkdownPath(repoPath)) {
 						violations.push(
@@ -308,7 +289,7 @@ describe('markdown files', async () => {
 	})
 
 	describe('whitelist never grows', () => {
-		const whitelistExpectedSizePleaseNeverIncreaseThis = 40 // If you ever find yourself wanting to increase this, you are doing something wrong. Fix the grammar problems instead.
+		const whitelistExpectedSizePleaseNeverIncreaseThis = 22 // If you ever find yourself wanting to increase this, you are doing something wrong. Fix the grammar problems instead.
 
 		it('has the expected size', () => {
 			expect(GRAMMAR_CHECK_WHITELIST.size).toBe(whitelistExpectedSizePleaseNeverIncreaseThis)

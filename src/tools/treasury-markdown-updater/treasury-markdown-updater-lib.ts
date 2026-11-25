@@ -3,6 +3,7 @@ import * as path from 'path'
 import { loadConfig, optimize } from 'svgo'
 import { Temporal } from 'temporal-polyfill'
 
+import { wbIconEmojiSequences } from '@/styles/wbicons'
 import { assertCalendarDate, type CalendarDate } from '@/types/date'
 import type { NonEmptyArray } from '@/types/utils/non-empty'
 import { Enum } from '@/utils/enum'
@@ -1407,6 +1408,8 @@ export async function treasuryMarkdownUpdate(config: TreasuryMarkdownUpdaterConf
 	const markdownContent = `---
 title: Walletbeat Treasury Transparency Report
 description: 'Overview of Walletbeat treasury addresses and their operational history.'
+shortTitle: 'Treasury transparency report'
+icon: '${wbIconEmojiSequences.funding_transparency}'
 ---
 
 # Walletbeat Treasury Transparency Report
