@@ -2,8 +2,12 @@ import { type Config, getEnsName, getPublicClient } from '@wagmi/core'
 import { mainnet } from '@wagmi/core/chains'
 import { Value } from 'ox'
 
-import { assertCalendarDate, type CalendarDate } from '@/types/date'
-import { assertErc55Address, type Erc55Address, isErc55Address } from '@/types/utils/ethereum-address'
+import { assertCalendarDate, type CalendarDate, dateCompare } from '@/types/date'
+import {
+	assertErc55Address,
+	type Erc55Address,
+	isErc55Address,
+} from '@/types/utils/ethereum-address'
 import { assertTransactionId } from '@/types/utils/ethereum-types'
 import { isRecord } from '@/types/utils/record'
 import { Enum } from '@/utils/enum'
@@ -238,7 +242,7 @@ export function serializeDonationsSnapshot(snapshot: DonationsSnapshot): string 
 	const json: DonationsSnapshotJson = {
 		treasury: treasuryAddress,
 		toBlock: snapshot.toBlock.toString(),
-		transfers: snapshot.transfers.map(transfer => ({
+		transfers: snapshot.transfers.toSorted(compareDonationTransfers).map(transfer => ({
 			blockNumber: transfer.blockNumber.toString(),
 			txHash: transfer.txHash,
 			logIndex: transfer.logIndex,
@@ -478,17 +482,24 @@ export async function scanDonations(
 		start = end + 1n
 	}
 
-	return sortTransfers(transfers)
+	return transfers.toSorted(compareScannedTransfers)
 }
 
-function sortTransfers<T extends ScannedTransfer>(transfers: T[]): T[] {
-	return transfers.toSorted((a, b) =>
-		a.blockNumber === b.blockNumber
-			? a.logIndex - b.logIndex
-			: a.blockNumber < b.blockNumber
-				? -1
-				: 1,
+function compareBigInts(a: bigint, b: bigint): number {
+	return a < b ? -1 : a > b ? 1 : 0
+}
+
+function compareScannedTransfers(a: ScannedTransfer, b: ScannedTransfer): number {
+	return (
+		compareBigInts(a.blockNumber, b.blockNumber) ||
+		a.txHash.localeCompare(b.txHash) ||
+		a.logIndex - b.logIndex
 	)
+}
+
+/** Order donations by `(date, blockNumber, txHash, logIndex)`. */
+export function compareDonationTransfers(a: DonationTransfer, b: DonationTransfer): number {
+	return dateCompare(a.date, b.date) || compareScannedTransfers(a, b)
 }
 
 /** Add newly scanned transfers to a snapshot, ignoring any already present. */
@@ -499,7 +510,9 @@ export function mergeTransfers(
 	const key = (transfer: ScannedTransfer) => `${transfer.txHash}:${transfer.logIndex}`
 	const seen = new Set(existing.map(key))
 
-	return sortTransfers([...existing, ...added.filter(transfer => !seen.has(key(transfer)))])
+	return [...existing, ...added.filter(transfer => !seen.has(key(transfer)))].toSorted(
+		compareDonationTransfers,
+	)
 }
 
 /** Total donated by one address. */
