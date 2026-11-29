@@ -4,11 +4,6 @@ import type {
 	TransactionBroadcastProvider,
 } from '@/schema/entity'
 
-/**
- * BlockRazor operates the RPC endpoints that Zeus bundles for chain 1.
- * Every endpoint starts disabled and is only used once the user enables it
- * in Network Settings.
- */
 export const blockrazor: CorporateEntity & ChainDataProvider & TransactionBroadcastProvider = {
 	id: 'blockrazor',
 	name: 'BlockRazor',
@@ -24,13 +19,13 @@ export const blockrazor: CorporateEntity & ChainDataProvider & TransactionBroadc
 		transactionBroadcastProvider: true,
 		walletDeveloper: false,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: 'https://www.crunchbase.com/organization/blockrazor',
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: 'NO_ICON',
-	jurisdiction: { type: 'UNKNOWN' },
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	jurisdiction: 'Hong Kong',
+	linkedin: 'https://www.linkedin.com/company/blockrazor/',
 	privacyPolicy: 'https://docs.blockrazor.io/statement/privacy-statement',
-	repoUrl: { type: 'NO_REPO' },
+	repoUrl: 'https://github.com/BlockRazorinc',
 	twitter: 'https://x.com/BlockRazor_Inc',
 	url: 'https://blockrazor.io',
 }

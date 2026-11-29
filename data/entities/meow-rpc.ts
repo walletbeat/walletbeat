@@ -4,13 +4,6 @@ import type {
 	TransactionBroadcastProvider,
 } from '@/schema/entity'
 
-/**
- * MeowRPC operates the RPC endpoints that Zeus bundles for chain 42161.
- * Every endpoint starts disabled and is only used once the user enables it
- * in Network Settings.
- *
- * No public privacy policy page for the service could be located.
- */
 export const meowRpc: CorporateEntity & ChainDataProvider & TransactionBroadcastProvider = {
 	id: 'meowRpc',
 	name: 'MeowRPC',

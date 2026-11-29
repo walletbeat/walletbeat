@@ -4,13 +4,6 @@ import type {
 	TransactionBroadcastProvider,
 } from '@/schema/entity'
 
-/**
- * Nodies operates the RPC endpoints that Zeus bundles for chain 56.
- * Every endpoint starts disabled and is only used once the user enables it
- * in Network Settings.
- *
- * No public privacy policy page for the service could be located.
- */
 export const nodies: CorporateEntity & ChainDataProvider & TransactionBroadcastProvider = {
 	id: 'nodies',
 	name: 'Nodies',
@@ -31,8 +24,8 @@ export const nodies: CorporateEntity & ChainDataProvider & TransactionBroadcastP
 	icon: 'NO_ICON',
 	jurisdiction: { type: 'UNKNOWN' },
 	linkedin: 'https://www.linkedin.com/company/nodies',
-	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
+	privacyPolicy: 'https://www.nodies.app/privacy.txt',
 	repoUrl: { type: 'NO_REPO' },
-	twitter: { type: 'NO_TWITTER_URL' },
+	twitter: 'https://x.com/nodies_infra',
 	url: 'https://www.nodies.app',
 }

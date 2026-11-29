@@ -4,11 +4,6 @@ import type {
 	TransactionBroadcastProvider,
 } from '@/schema/entity'
 
-/**
- * MEV Blocker, the RPC endpoint that auctions backrun rights to searchers.
- * Zeus ships `https://rpc.mevblocker.io` as a built-in endpoint and can route
- * transactions through it when MEV Protect is on.
- */
 export const mevBlocker: CorporateEntity & ChainDataProvider & TransactionBroadcastProvider = {
 	id: 'mevBlocker',
 	name: 'MEV Blocker',

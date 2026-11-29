@@ -4,11 +4,6 @@ import type {
 	TransactionBroadcastProvider,
 } from '@/schema/entity'
 
-/**
- * Tenderly operates the RPC endpoints that Zeus bundles for chains 1, 10 and 8453.
- * Every endpoint starts disabled and is only used once the user enables it
- * in Network Settings.
- */
 export const tenderly: CorporateEntity & ChainDataProvider & TransactionBroadcastProvider = {
 	id: 'tenderly',
 	name: 'Tenderly',

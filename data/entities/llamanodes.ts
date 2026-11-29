@@ -4,13 +4,6 @@ import type {
 	TransactionBroadcastProvider,
 } from '@/schema/entity'
 
-/**
- * LlamaNodes operates the RPC endpoints that Zeus bundles for chain 56.
- * Every endpoint starts disabled and is only used once the user enables it
- * in Network Settings.
- *
- * No public privacy policy page for the service could be located.
- */
 export const llamanodes: CorporateEntity & ChainDataProvider & TransactionBroadcastProvider = {
 	id: 'llamanodes',
 	name: 'LlamaNodes',
@@ -33,6 +26,6 @@ export const llamanodes: CorporateEntity & ChainDataProvider & TransactionBroadc
 	linkedin: { type: 'NO_LINKEDIN_URL' },
 	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
 	repoUrl: 'https://github.com/llamanodes',
-	twitter: { type: 'NO_TWITTER_URL' },
-	url: 'https://llamanodes.com',
+	twitter: 'https://x.com/LlamaNodes',
+	url: { type: 'NO_WEBSITE' },
 }

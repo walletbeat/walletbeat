@@ -4,17 +4,10 @@ import type {
 	TransactionBroadcastProvider,
 } from '@/schema/entity'
 
-/**
- * Offchain Labs operates the RPC endpoints that Zeus bundles for chain 42161.
- * Every endpoint starts disabled and is only used once the user enables it
- * in Network Settings.
- *
- * No public privacy policy page for the service could be located.
- */
 export const offchainLabs: CorporateEntity & ChainDataProvider & TransactionBroadcastProvider = {
 	id: 'offchainLabs',
 	name: 'Offchain Labs',
-	legalName: { name: 'Offchain Labs', soundsDifferent: false },
+	legalName: { name: 'Offchain Labs, Inc.', soundsDifferent: false },
 	type: {
 		chainDataProvider: true,
 		corporate: true,
@@ -30,9 +23,9 @@ export const offchainLabs: CorporateEntity & ChainDataProvider & TransactionBroa
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: 'NO_ICON',
 	jurisdiction: { type: 'UNKNOWN' },
-	linkedin: { type: 'NO_LINKEDIN_URL' },
-	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
+	linkedin: 'https://www.linkedin.com/company/offchain-labs-inc',
+	privacyPolicy: 'https://www.offchain.io/privacy',
 	repoUrl: 'https://github.com/OffchainLabs',
-	twitter: { type: 'NO_TWITTER_URL' },
-	url: 'https://www.offchainlabs.com',
+	twitter: 'https://x.com/Offchain',
+	url: 'https://www.offchain.io/',
 }

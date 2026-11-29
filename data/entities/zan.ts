@@ -4,11 +4,6 @@ import type {
 	TransactionBroadcastProvider,
 } from '@/schema/entity'
 
-/**
- * ZAN operates the RPC endpoints that Zeus bundles for chain 56.
- * Every endpoint starts disabled and is only used once the user enables it
- * in Network Settings.
- */
 export const zan: CorporateEntity & ChainDataProvider & TransactionBroadcastProvider = {
 	id: 'zan',
 	name: 'ZAN',

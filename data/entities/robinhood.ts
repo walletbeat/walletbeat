@@ -4,11 +4,6 @@ import type {
 	TransactionBroadcastProvider,
 } from '@/schema/entity'
 
-/**
- * Robinhood operates the RPC endpoints that Zeus bundles for chain 4663.
- * Every endpoint starts disabled and is only used once the user enables it
- * in Network Settings.
- */
 export const robinhood: CorporateEntity & ChainDataProvider & TransactionBroadcastProvider = {
 	id: 'robinhood',
 	name: 'Robinhood',

@@ -4,13 +4,6 @@ import type {
 	TransactionBroadcastProvider,
 } from '@/schema/entity'
 
-/**
- * dRPC operates the RPC endpoints that Zeus bundles for chains 10 and 4663.
- * Every endpoint starts disabled and is only used once the user enables it
- * in Network Settings.
- *
- * No public privacy policy page for the service could be located.
- */
 export const drpc: CorporateEntity & ChainDataProvider & TransactionBroadcastProvider = {
 	id: 'drpc',
 	name: 'dRPC',
@@ -31,7 +24,7 @@ export const drpc: CorporateEntity & ChainDataProvider & TransactionBroadcastPro
 	icon: 'NO_ICON',
 	jurisdiction: { type: 'UNKNOWN' },
 	linkedin: 'https://www.linkedin.com/company/drpc-org',
-	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
+	privacyPolicy: 'https://drpc.org/privacy-policy',
 	repoUrl: { type: 'NO_REPO' },
 	twitter: 'https://x.com/dRPCorg',
 	url: 'https://drpc.org',
