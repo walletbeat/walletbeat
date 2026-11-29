@@ -12,7 +12,12 @@ import donationsSnapshot from '../../../governance/treasury/donations.json'
 import addressesTsv from '../../../governance/treasury/addresses.tsv?raw'
 import { type AddressRow } from '@/tools/treasury-markdown-updater/treasury-markdown-updater-lib'
 import { parseTSV } from '@/utils/tsv'
+import { isDonationsSnapshotJson } from '@/lib/donations'
 import { ethereumErc55Address } from '@/types/utils/ethereum-address'
+
+if (!isDonationsSnapshotJson(donationsSnapshot)) {
+	throw new Error('governance/treasury/donations.json is not a valid donations snapshot')
+}
 
 const excludedSenders = parseTSV<AddressRow>(addressesTsv)
 	.map(row => row.Address)

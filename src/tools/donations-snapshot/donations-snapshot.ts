@@ -12,6 +12,7 @@ import {
 	donationAssets,
 	type DonationsSnapshot,
 	mergeTransfers,
+	isDonationsSnapshotJson,
 	parseDonationsSnapshot,
 	priceTransfers,
 	resolveEnsNames,
@@ -51,14 +52,20 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 	}
 
 	const fullPath = path.join(getRepositoryRoot(), snapshotPath)
-	const previous =
+	const previousJson: unknown =
 		options.full ||
 		!(await access(fullPath).then(
 			() => true,
 			() => false,
 		))
 			? null
-			: parseDonationsSnapshot(JSON.parse(await readFile(fullPath, 'utf-8')))
+			: JSON.parse(await readFile(fullPath, 'utf-8'))
+
+	if (previousJson !== null && !isDonationsSnapshotJson(previousJson)) {
+		throw new Error(`${snapshotPath} is not a valid donations snapshot`)
+	}
+
+	const previous = previousJson === null ? null : parseDonationsSnapshot(previousJson)
 	const fromBlock = previous === null ? treasuryDeployBlock : previous.toBlock + 1n
 	const toBlock = await confirmedBlockNumber(config)
 

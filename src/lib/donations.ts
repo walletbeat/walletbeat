@@ -3,7 +3,7 @@ import { mainnet } from '@wagmi/core/chains'
 import { Value } from 'ox'
 
 import { assertCalendarDate, type CalendarDate } from '@/types/date'
-import { assertErc55Address, type Erc55Address } from '@/types/utils/ethereum-address'
+import { assertErc55Address, type Erc55Address, isErc55Address } from '@/types/utils/ethereum-address'
 import { assertTransactionId } from '@/types/utils/ethereum-types'
 import { isRecord } from '@/types/utils/record'
 import { Enum } from '@/utils/enum'
@@ -161,68 +161,81 @@ export interface DonationsSnapshot {
 	ensNames: Record<Erc55Address, string | null>
 }
 
+/** JSON form of one `DonationTransfer`, with big integers as decimal strings. */
+export interface DonationTransferJson {
+	blockNumber: string
+	txHash: string
+	logIndex: number
+	sender: Erc55Address
+	asset: DonationAsset
+	amount: string
+	date: string
+	usdPrice: string
+}
+
+/** JSON form of a `DonationsSnapshot`, as stored in the snapshot file. */
+export interface DonationsSnapshotJson {
+	treasury: typeof treasuryAddress
+	toBlock: string
+	transfers: DonationTransferJson[]
+	ensNames: Record<Erc55Address, string | null>
+}
+
 function isDecimalString(value: unknown): value is string {
 	return typeof value === 'string' && /^[0-9]+$/.test(value)
 }
 
-function parseTransfer(value: unknown): DonationTransfer {
-	if (
-		!isRecord(value) ||
-		!isDecimalString(value.blockNumber) ||
-		typeof value.txHash !== 'string' ||
-		typeof value.logIndex !== 'number' ||
-		typeof value.sender !== 'string' ||
-		!isDecimalString(value.amount) ||
-		typeof value.date !== 'string' ||
-		!isDecimalString(value.usdPrice)
-	) {
-		throw new Error(`Invalid donation transfer: ${JSON.stringify(value)}`)
-	}
-
-	return {
-		blockNumber: BigInt(value.blockNumber),
-		txHash: assertTransactionId(value.txHash),
-		logIndex: value.logIndex,
-		sender: assertErc55Address(value.sender),
-		asset: donationAssets.assert(value.asset),
-		amount: BigInt(value.amount),
-		date: assertCalendarDate(value.date),
-		usdPrice: BigInt(value.usdPrice),
-	}
+function isDonationTransferJson(value: unknown): value is DonationTransferJson {
+	return (
+		isRecord(value) &&
+		isDecimalString(value.blockNumber) &&
+		typeof value.txHash === 'string' &&
+		typeof value.logIndex === 'number' &&
+		typeof value.sender === 'string' &&
+		isErc55Address(value.sender) &&
+		donationAssets.is(value.asset) &&
+		isDecimalString(value.amount) &&
+		typeof value.date === 'string' &&
+		isDecimalString(value.usdPrice)
+	)
 }
 
-/** Parse a snapshot from its JSON form, validating every field. */
-export function parseDonationsSnapshot(json: unknown): DonationsSnapshot {
-	if (
-		!isRecord(json) ||
-		json.treasury !== treasuryAddress ||
-		!isDecimalString(json.toBlock) ||
-		!Array.isArray(json.transfers) ||
-		!isRecord(json.ensNames)
-	) {
-		throw new Error('Invalid donations snapshot')
-	}
+/** Type predicate for the JSON form of a donations snapshot. */
+export function isDonationsSnapshotJson(json: unknown): json is DonationsSnapshotJson {
+	return (
+		isRecord(json) &&
+		json.treasury === treasuryAddress &&
+		isDecimalString(json.toBlock) &&
+		Array.isArray(json.transfers) &&
+		json.transfers.every(isDonationTransferJson) &&
+		isRecord(json.ensNames) &&
+		Object.entries(json.ensNames).every(
+			([address, name]) => isErc55Address(address) && (name === null || typeof name === 'string'),
+		)
+	)
+}
 
-	const ensNames: Record<Erc55Address, string | null> = {}
-
-	for (const [address, name] of Object.entries(json.ensNames)) {
-		if (name !== null && typeof name !== 'string') {
-			throw new Error(`Invalid ENS name for ${address} in donations snapshot`)
-		}
-
-		ensNames[assertErc55Address(address)] = name
-	}
-
+/** Convert a snapshot from its JSON form. */
+export function parseDonationsSnapshot(json: DonationsSnapshotJson): DonationsSnapshot {
 	return {
 		toBlock: BigInt(json.toBlock),
-		transfers: json.transfers.map(parseTransfer),
-		ensNames,
+		transfers: json.transfers.map(transfer => ({
+			blockNumber: BigInt(transfer.blockNumber),
+			txHash: assertTransactionId(transfer.txHash),
+			logIndex: transfer.logIndex,
+			sender: transfer.sender,
+			asset: transfer.asset,
+			amount: BigInt(transfer.amount),
+			date: assertCalendarDate(transfer.date),
+			usdPrice: BigInt(transfer.usdPrice),
+		})),
+		ensNames: json.ensNames,
 	}
 }
 
 /** Serialize a snapshot to the JSON form that `parseDonationsSnapshot` reads. */
 export function serializeDonationsSnapshot(snapshot: DonationsSnapshot): string {
-	const json = {
+	const json: DonationsSnapshotJson = {
 		treasury: treasuryAddress,
 		toBlock: snapshot.toBlock.toString(),
 		transfers: snapshot.transfers.map(transfer => ({

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte'
 
-	import { parseDonationsSnapshot, rankDonors } from '@/lib/donations'
+	import { type DonationsSnapshotJson, parseDonationsSnapshot, rankDonors } from '@/lib/donations'
 	import type { Erc55Address } from '@/types/utils/ethereum-address'
 	import DonateForm from './DonateForm.svelte'
 	import TopDonors from './TopDonors.svelte'
@@ -11,7 +11,7 @@
 		excludedSenders,
 	}: {
 		/** Contents of the donations snapshot file. */
-		snapshotJson: unknown
+		snapshotJson: DonationsSnapshotJson
 		/** Addresses that never count as donors. */
 		excludedSenders: Erc55Address[]
 	} = $props()
