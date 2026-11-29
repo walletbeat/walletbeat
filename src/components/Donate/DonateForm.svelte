@@ -44,6 +44,7 @@
 		[DonationAsset.USDC]: ['10', '50', '100', '500'],
 		[DonationAsset.USDT]: ['10', '50', '100', '500'],
 		[DonationAsset.DAI]: ['10', '50', '100', '500'],
+		[DonationAsset.WETH]: ['0.01', '0.05', '0.1', '0.5'],
 	}
 
 	const amount = $derived(parseAssetAmount(asset, amountInput))

@@ -35,6 +35,7 @@ export enum DonationAsset {
 	USDC = 'USDC',
 	USDT = 'USDT',
 	DAI = 'DAI',
+	WETH = 'WETH',
 }
 
 export const donationAssets = new Enum<DonationAsset>({
@@ -42,6 +43,7 @@ export const donationAssets = new Enum<DonationAsset>({
 	[DonationAsset.USDC]: true,
 	[DonationAsset.USDT]: true,
 	[DonationAsset.DAI]: true,
+	[DonationAsset.WETH]: true,
 })
 
 interface DonationAssetInfo {
@@ -63,6 +65,10 @@ export const donationAssetInfo: Record<DonationAsset, DonationAssetInfo> = {
 	[DonationAsset.DAI]: {
 		decimals: 18,
 		token: assertErc55Address('0x6B175474E89094C44Da98b954EedeAC495271d0F'),
+	},
+	[DonationAsset.WETH]: {
+		decimals: 18,
+		token: assertErc55Address('0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2'),
 	},
 }
 
@@ -281,8 +287,8 @@ export async function blockDates(
 const stablecoinUsdPrice = 10n ** BigInt(usdPriceDecimals)
 
 /**
- * Date and price each scanned transfer. Stablecoins count as 1 USD; ETH uses
- * `ethUsdPrice` for the transfer's date.
+ * Date and price each scanned transfer. Stablecoins count as 1 USD; ETH and
+ * WETH use `ethUsdPrice` for the transfer's date.
  */
 export async function priceTransfers(
 	config: Config,
@@ -305,7 +311,10 @@ export async function priceTransfers(
 		priced.push({
 			...transfer,
 			date,
-			usdPrice: transfer.asset === DonationAsset.ETH ? await ethUsdPrice(date) : stablecoinUsdPrice,
+			usdPrice:
+				transfer.asset === DonationAsset.ETH || transfer.asset === DonationAsset.WETH
+					? await ethUsdPrice(date)
+					: stablecoinUsdPrice,
 		})
 	}
 

@@ -84,7 +84,9 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 	const dailyEthPrices = new Map<CalendarDate, bigint>([
 		...recordedPrices,
 		...(previous?.transfers ?? [])
-			.filter(transfer => transfer.asset === DonationAsset.ETH)
+			.filter(
+				transfer => transfer.asset === DonationAsset.ETH || transfer.asset === DonationAsset.WETH,
+			)
 			.map((transfer): [CalendarDate, bigint] => [transfer.date, transfer.usdPrice]),
 	])
 	const added = await priceTransfers(config, scanned, async date => {
