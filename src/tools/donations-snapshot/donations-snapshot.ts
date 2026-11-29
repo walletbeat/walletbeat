@@ -1,4 +1,4 @@
-import fs from 'node:fs'
+import { access, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { createConfig, http } from '@wagmi/core'
@@ -52,9 +52,13 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 
 	const fullPath = path.join(getRepositoryRoot(), snapshotPath)
 	const previous =
-		options.full || !fs.existsSync(fullPath)
+		options.full ||
+		!(await access(fullPath).then(
+			() => true,
+			() => false,
+		))
 			? null
-			: parseDonationsSnapshot(JSON.parse(fs.readFileSync(fullPath, 'utf-8')))
+			: parseDonationsSnapshot(JSON.parse(await readFile(fullPath, 'utf-8')))
 	const fromBlock = previous === null ? treasuryDeployBlock : previous.toBlock + 1n
 	const toBlock = await confirmedBlockNumber(config)
 
@@ -69,7 +73,7 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 	// Daily prices already on record are reused before asking CoinGecko, whose
 	// free API only serves the last 365 days.
 	const recordedPrices = parseTSV<PriceDataRow>(
-		fs.readFileSync(path.join(getRepositoryRoot(), priceDataPath), 'utf-8'),
+		await readFile(path.join(getRepositoryRoot(), priceDataPath), 'utf-8'),
 	)
 		.filter(
 			row =>
@@ -114,7 +118,7 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 		ensNames: await resolveEnsNames(config, new Set(transfers.map(transfer => transfer.sender))),
 	}
 
-	fs.writeFileSync(fullPath, serializeDonationsSnapshot(snapshot))
+	await writeFile(fullPath, serializeDonationsSnapshot(snapshot))
 	log(`Wrote ${snapshotPath}.`)
 }
 
