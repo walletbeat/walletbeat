@@ -10,10 +10,8 @@ import DonatePage from '@/components/Donate/DonatePage.svelte'
 // Data
 import donationsSnapshot from '../../../governance/treasury/donations.json'
 import addressesTsv from '../../../governance/treasury/addresses.tsv?raw'
-import {
-	type AddressRow,
-	parseTSV,
-} from '@/tools/treasury-markdown-updater/treasury-markdown-updater-lib'
+import { type AddressRow } from '@/tools/treasury-markdown-updater/treasury-markdown-updater-lib'
+import { parseTSV } from '@/utils/tsv'
 import { ethereumErc55Address } from '@/types/utils/ethereum-address'
 
 const excludedSenders = parseTSV<AddressRow>(addressesTsv)

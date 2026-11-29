@@ -6,6 +6,7 @@ import { Temporal } from 'temporal-polyfill'
 import { assertCalendarDate, type CalendarDate } from '@/types/date'
 import type { NonEmptyArray } from '@/types/utils/non-empty'
 import { Enum } from '@/utils/enum'
+import { parseTSV } from '@/utils/tsv'
 
 import { fetchPrices, normalizeAsset, type PriceDataRow, priceKey } from './crypto-prices-lib'
 
@@ -94,36 +95,6 @@ interface Logger {
  */
 function readFile(filePath: string): string {
 	return fs.readFileSync(filePath, 'utf-8')
-}
-
-/**
- * Parses a TSV string into an array of objects.
- * Uses strict typing avoiding 'any'.
- */
-export function parseTSV<T>(content: string): T[] {
-	const lines = content.trim().split('\n')
-
-	if (lines.length < 2) {
-		return []
-	} // Header + Data required
-
-	const headers = lines[0].split('\t').map(h => h.trim())
-	const result: T[] = []
-
-	for (let i = 1; i < lines.length; i++) {
-		const currentLine = lines[i].split('\t')
-		const rowData: Record<string, string> = {}
-
-		headers.forEach((header, index) => {
-			rowData[header] = currentLine[index] ? currentLine[index].trim() : ''
-		})
-
-		// Cast to unknown first to satisfy compiler when casting to generic T
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- We assume all lines conform to the schema.
-		result.push(rowData as unknown as T)
-	}
-
-	return result
 }
 
 /**

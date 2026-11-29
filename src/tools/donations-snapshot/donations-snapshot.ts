@@ -22,10 +22,10 @@ import {
 	usdPriceDecimals,
 } from '@/lib/donations'
 import { fetchPrices, type PriceDataRow } from '@/tools/treasury-markdown-updater/crypto-prices-lib'
-import { parseTSV } from '@/tools/treasury-markdown-updater/treasury-markdown-updater-lib'
 import { assertCalendarDate, type CalendarDate } from '@/types/date'
 import { getErrorMessage } from '@/types/errors'
 import { getRepositoryRoot } from '@/utils/codebase'
+import { parseTSV } from '@/utils/tsv'
 
 /** Path of the snapshot, relative to the repository root. */
 const snapshotPath = 'governance/treasury/donations.json'
