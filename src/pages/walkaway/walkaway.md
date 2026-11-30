@@ -7,7 +7,7 @@ description: 'The walkaway test checks whether an Ethereum wallet keeps working,
 Applications built on Ethereum should work like tools: once users have them, they keep working, with or without their developers.
 **Ethereum wallets should meet the same standard.**
 
-A self-custodial wallet gives users their keys, yet many wallets still depend on their team to keep working.
+A self-custodial wallet gives users their keys, yet many wallets would fall apart if the team behind them disappears or gets compromised.
 The walkaway test asks a simple question: if the team stopped working on the wallet tomorrow and shut down its servers, could users still use it safely and remain in control of their account?
 
 Wallets are long-lived infrastructure.
