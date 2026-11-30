@@ -83,7 +83,7 @@
 		"fflate": "^0.8.3",
 		"lucide-static": "^1.70.0",
 		"micromark": "^4.0.3",
-		"postcss": "^8.5.32",
+		"postcss": "^8.5.33",
 		"svelte": "5.57.3",
 		"temporal-polyfill": "^1.0.8",
 		"typescript-eslint": "^8.72.2",
