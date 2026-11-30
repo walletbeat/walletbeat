@@ -2,12 +2,17 @@ import type { SoftwareAttributeGroupId } from '@/data/software-wallets'
 import { sentence } from '@/types/content'
 import { setContains } from '@/types/utils/non-empty'
 import { commaListFormat } from '@/types/utils/text'
+import type { RatedWalletStageSlice } from '@/utils/stage'
 
 import { accountPortability } from '../attributes/self-sovereignty/account-portability'
 import { accountUnruggability } from '../attributes/self-sovereignty/account-unruggability'
 import { l1ProviderIndependence } from '../attributes/self-sovereignty/l1-provider-independence'
-import { transactionInclusion } from '../attributes/self-sovereignty/transaction-inclusion'
-import { isSupported } from '../features/support'
+import {
+	TransactionSubmissionL2Support,
+	transactionSubmissionL2TypeName,
+	transactionSubmissionL2Types,
+} from '../features/self-sovereignty/transaction-submission'
+import { isKnownSupported, isSupported } from '../features/support'
 import { isSourcePubliclyVisible } from '../features/transparency/license'
 import {
 	type StageCriterionEvaluation,
@@ -16,9 +21,13 @@ import {
 	variantsMustPassAttribute,
 } from '../stages'
 import { softwareWalletVariants } from '../stages/software-wallet-stages'
-import { evaluateWalletOnWalkawayTest, type WalkawayTestResult, type WalletWalkawayEvaluation, type WalletWalkawayTest } from '../walkaway'
+import {
+	evaluateWalletOnWalkawayTest,
+	type WalkawayTestResult,
+	type WalletWalkawayEvaluation,
+	type WalletWalkawayTest,
+} from '../walkaway'
 import { WalletType } from '../wallet-types'
-import type { RatedWalletStageSlice } from '@/utils/stage'
 
 /**
  * Evaluates whether anyone can rebuild each of a software wallet's variants
@@ -59,6 +68,90 @@ const softwareWalletIndependentReassembly =
 		},
 	)
 
+/**
+ * Evaluates whether users of each of a software wallet's variants can get
+ * their transactions included without relying on intermediaries.
+ *
+ * Every wallet must be able to broadcast L1 transactions on its own. A wallet
+ * with built-in bridging must also support force-withdrawal for every L2 type
+ * that it supports by default, so that users can bring bridged funds back to
+ * L1 without relying on L2 operators.
+ *
+ * A known failure fails the criterion even when other data is unknown.
+ */
+const softwareWalletWalkawayTransactionInclusion =
+	stageCriterionEvaluationPerVariant<SoftwareAttributeGroupId>(
+		softwareWalletVariants,
+		(variantWallet): StageCriterionEvaluation => {
+			const submission = variantWallet.features.selfSovereignty.transactionSubmission
+
+			if (submission === null) {
+				return { rating: StageCriterionRating.UNRATED }
+			}
+
+			const l1Broadcast = [
+				submission.l1.selfBroadcastViaDirectGossip,
+				submission.l1.selfBroadcastViaSelfHostedNode,
+			]
+			const canBroadcastL1 = l1Broadcast.some(isKnownSupported)
+				? true
+				: l1Broadcast.includes(null)
+					? null
+					: false
+			const { chainAbstraction } = variantWallet.features
+			const hasBuiltInBridging =
+				chainAbstraction === null ? null : isSupported(chainAbstraction.bridging.builtInBridging)
+			const supportedL2Types = transactionSubmissionL2Types.filter(
+				l2Type =>
+					submission.l2[l2Type] !==
+					TransactionSubmissionL2Support.NOT_SUPPORTED_BY_WALLET_BY_DEFAULT,
+			)
+			const unknownL2Types = supportedL2Types.filter(l2Type => submission.l2[l2Type] === null)
+			const noForceWithdrawalL2Types = supportedL2Types.filter(
+				l2Type =>
+					submission.l2[l2Type] === TransactionSubmissionL2Support.SUPPORTED_BUT_NO_FORCE_INCLUSION,
+			)
+			const missing = commaListFormat([
+				canBroadcastL1 === false &&
+					'cannot broadcast L1 transactions without relying on intermediaries',
+				hasBuiltInBridging === true &&
+					noForceWithdrawalL2Types.length > 0 &&
+					`lets users bridge funds to L2s but does not support force-withdrawal from ${commaListFormat(noForceWithdrawalL2Types.map(transactionSubmissionL2TypeName))} L2s`,
+			])
+
+			if (missing !== '') {
+				return {
+					rating: StageCriterionRating.FAIL,
+					explanation: sentence(`{{WALLET_NAME}} ${missing}.`),
+				}
+			}
+
+			if (canBroadcastL1 === null) {
+				return { rating: StageCriterionRating.UNRATED }
+			}
+
+			if (hasBuiltInBridging === false) {
+				return {
+					rating: StageCriterionRating.PASS,
+					explanation: sentence(
+						'{{WALLET_NAME}} can broadcast L1 transactions without relying on intermediaries, and does not let users bridge funds to L2s.',
+					),
+				}
+			}
+
+			if (unknownL2Types.length > 0 || noForceWithdrawalL2Types.length > 0) {
+				return { rating: StageCriterionRating.UNRATED }
+			}
+
+			return {
+				rating: StageCriterionRating.PASS,
+				explanation: sentence(
+					'{{WALLET_NAME}} can broadcast L1 transactions without relying on intermediaries, and supports force-withdrawal from every L2 type that it supports.',
+				),
+			}
+		},
+	)
+
 /** The walkaway test for software wallets. */
 export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGroupId> = {
 	id: 'walkaway:software',
@@ -81,14 +174,18 @@ export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGro
 		},
 		{
 			id: 'transaction_inclusion',
-			description: sentence(
-				'The wallet must allow users to withdraw L2 funds to Ethereum L1 without relying on intermediaries.',
-			),
-			rationale: sentence(`
-				If L2 operators stop including the user's transactions, users must still be able to
-				get their funds out by force-withdrawing through Ethereum L1.
+			description: sentence(`
+				The wallet must be able to get its users' transactions included on Ethereum L1 without
+				relying on intermediaries. If the wallet lets users bridge funds to L2s, it must also
+				let them withdraw those funds to Ethereum L1 without relying on intermediaries.
 			`),
-			evaluate: variantsMustPassAttribute(softwareWalletVariants, transactionInclusion),
+			rationale: sentence(`
+				If the wallet's servers or RPC providers stop relaying transactions, users must still
+				be able to get them included on Ethereum L1. A wallet that helps users bridge funds to
+				an L2 must also let them bridge those funds back on their own, by force-withdrawing
+				through Ethereum L1 if L2 operators censor them.
+			`),
+			evaluate: softwareWalletWalkawayTransactionInclusion,
 			displayName: 'Transaction Inclusion',
 		},
 		{
