@@ -1,3 +1,4 @@
+import type { WBIconID } from '@/styles/wbicons'
 import type { Content } from '@/types/content'
 import { getErrorMessage } from '@/types/errors'
 import { type NonEmptyArray, nonEmptyMap } from '@/types/utils/non-empty'
@@ -9,6 +10,17 @@ import {
 	type StageEvaluatableWallet,
 	type WalletStageCriterion,
 } from './stages'
+
+/** A walkaway test criterion. */
+export interface WalkawayCriterion<
+	_AttributeGroupId extends string,
+> extends WalletStageCriterion<_AttributeGroupId> {
+	/**
+	 * Icon shown next to this criterion when it is listed.
+	 * Usually the icon of the attribute that the criterion evaluates.
+	 */
+	icon: WBIconID
+}
 
 /**
  * The walkaway test: whether a wallet keeps working, and keeps its users
@@ -31,7 +43,7 @@ export interface WalletWalkawayTest<_AttributeGroupId extends string> {
 	 * Wallets must `PASS` all of these criteria in order to pass the test.
 	 * Exempt criteria count as passing.
 	 */
-	criteria: NonEmptyArray<WalletStageCriterion<_AttributeGroupId>>
+	criteria: NonEmptyArray<WalkawayCriterion<_AttributeGroupId>>
 
 	/** Returns whether this walkaway test applies to the given wallet. */
 	applicableTo: (wallet: StageEvaluatableWallet<_AttributeGroupId>) => boolean
@@ -53,7 +65,7 @@ export const walkawayTestResults = new Enum<WalkawayTestResult>({
 
 /** The evaluation of one walkaway test criterion for one wallet. */
 export interface WalkawayCriterionEvaluation<_AttributeGroupId extends string> {
-	criterion: WalletStageCriterion<_AttributeGroupId>
+	criterion: WalkawayCriterion<_AttributeGroupId>
 	evaluation: StageCriterionEvaluation
 }
 
