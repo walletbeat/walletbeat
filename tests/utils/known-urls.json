@@ -3840,46 +3840,6 @@
 		"retrieved": "2026-11-18"
 	},
 	{
-		"url": "https://accounts.api.cx.metamask.io",
-		"urlHash": "46b7853015db89fee6fb81706c2323cc112f540b",
-		"retrieved": "2026-11-18"
-	},
-	{
-		"url": "https://notification.api.cx.metamask.io",
-		"urlHash": "b99695ea9ad805c237df2df9be21026d5f8480c9",
-		"retrieved": "2026-11-18"
-	},
-	{
-		"url": "https://trigger.api.cx.metamask.io",
-		"urlHash": "ab5531c0518cec2727796f84df71ae48bcaab9ff",
-		"retrieved": "2026-11-18"
-	},
-	{
-		"url": "https://price.api.cx.metamask.io",
-		"urlHash": "fa5950f5954b814411c74500ad144575da80e9e2",
-		"retrieved": "2026-11-18"
-	},
-	{
-		"url": "https://token.api.cx.metamask.io",
-		"urlHash": "9e7bb30bd13fbf99e51f8f3cca8e25eabe3999c0",
-		"retrieved": "2026-11-18"
-	},
-	{
-		"url": "https://tx-sentinel-ethereum-mainnet.api.cx.metamask.io",
-		"urlHash": "49744ae79595f3d561ee53f1e89a408ed83c4af9",
-		"retrieved": "2026-11-18"
-	},
-	{
-		"url": "https://security-alerts.api.cx.metamask.io",
-		"urlHash": "94c3c75af5953b0f4c30ee736ea0765836efbe37",
-		"retrieved": "2026-11-18"
-	},
-	{
-		"url": "https://tx-sentinel-ethereum-mainnet.api.cx.metamask.io/networks",
-		"urlHash": "27debb5df63d03e6366de0e01213b492e7bdda80",
-		"retrieved": "2026-11-18"
-	},
-	{
 		"url": "https://www.quicknode.com/",
 		"urlHash": "8d9dee2b7c70ebc7f2577d3dbcbd210ffcbda170",
 		"retrieved": "2026-11-18"
@@ -3982,11 +3942,6 @@
 	{
 		"url": "https://github.com/RabbyHub/rabby-mobile/blob/784783cc9ddce0edf90b8a65e5c18bc02b57af00/apps/mobile/src/core/services/customRPCService.ts#L327-L330",
 		"urlHash": "55544fc3a5fe37cbc9d7d0916457655b51ddd514",
-		"retrieved": "2026-11-18"
-	},
-	{
-		"url": "https://api.rabby.io/v1/chainrpc",
-		"urlHash": "2079c96dd98b4edaf0f3b51389dcd79f3821996f",
 		"retrieved": "2026-11-18"
 	},
 	{
@@ -7492,6 +7447,11 @@
 	{
 		"url": "https://medium.com/metamask/security-notice-extension-disk-encryption-issue-d437d4250863",
 		"urlHash": "de545dc7879171d18481a9ca89ba04dd8d25abac",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://protectrpc.flashbots.net/",
+		"urlHash": "38bc4c2c29d26c81970f65e96319c2857112da34",
 		"retrieved": "2026-11-30"
 	}
 ]

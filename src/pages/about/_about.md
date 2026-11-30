@@ -80,7 +80,7 @@ Walletbeat group chats exist on Farcaster and Signal. Communications between Wal
 Walletbeat has received or been awarded the following funding:
 
 - **2025-03**: Received **577.02 USD** from **Ethereum Foundation** as part of
-  [Pectra Proactive Grant Round](https://esp.ethereum.foundation/pectra-pgr):
+  [Pectra Proactive Grant Round](https://esp.ethereum.foundation/):
   [Grant Proposal](/governance/grants/2025-02-ethereum-foundation-pectra-proactive-grant-round/)
 - **2025-07**: Received **106,100 USD** from **Ethereum Foundation** as part of
   [Ethereum Foundation Trillion Dollar Security project](https://blog.ethereum.org/2025/08/20/trillion-dollar-sec-2):

@@ -13,7 +13,7 @@ import { Variant } from '@/schema/variants'
 
 const elytroAudits: SecurityAudit[] = [
 	{
-		ref: 'https://github.com/Elytro-eth/soul-wallet-contract/blob/fc7cc084563ad1bda870df841b77caa9ee3a3661/audits/SlowMist%20Audit%20Report%20-%20Elytro%20Iterative%20Audit%20-%20v1.1.1.pdf#binary-file',
+		ref: 'https://github.com/Elytro-eth/soul-wallet-contract/blob/fc7cc084563ad1bda870df841b77caa9ee3a3661/audits/SlowMist%20Audit%20Report%20-%20SoulWallet.pdf#binary-file',
 		auditDate: '2025-07-07',
 		auditor: slowMist,
 		codeSnapshot: {
