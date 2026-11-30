@@ -52,7 +52,7 @@ export function shouldSkipUrl(url: string): boolean {
 		return false
 	}
 
-	return URLS_TO_SKIP.some(skip => {
+	return [...URLS_TO_SKIP, ...WALLET_ENDPOINTS].some(skip => {
 		const slashIndex = skip.indexOf('/')
 		const skipHost = (slashIndex === -1 ? skip : skip.slice(0, slashIndex)).toLowerCase()
 		const skipPath = slashIndex === -1 ? '' : skip.slice(slashIndex).replace(/\/+$/, '')
