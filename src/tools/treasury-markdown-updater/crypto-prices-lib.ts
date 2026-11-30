@@ -1,4 +1,12 @@
-import { type CalendarDate, daysBetween, today } from '@/types/date'
+import {
+	assertCalendarDate,
+	type CalendarDate,
+	dateCompare,
+	daysBetween,
+	today,
+} from '@/types/date'
+import { Enum } from '@/utils/enum'
+import { parseTSV, serializeTSV } from '@/utils/tsv'
 
 export interface PriceDataRow {
 	Date: CalendarDate
@@ -6,6 +14,14 @@ export interface PriceDataRow {
 	Value: string
 	Denomination: string
 }
+
+/** Columns of the price data TSV file, in order. */
+const priceDataColumns = new Enum<keyof PriceDataRow>({
+	Date: true,
+	Asset: true,
+	Value: true,
+	Denomination: true,
+})
 
 interface CoinGeckoHistoryResponse {
 	market_data: {
@@ -46,6 +62,25 @@ export function normalizeAsset(asset: string): string {
 /** Key used to index price entries: "YYYY-MM-DD|ASSET" */
 export function priceKey(date: CalendarDate, asset: string): string {
 	return `${date}|${asset}`
+}
+
+/** Parse the contents of a price data TSV file into a Map keyed by `priceKey`. */
+export function parsePriceData(content: string): Map<string, PriceDataRow> {
+	return new Map(
+		parseTSV(content, priceDataColumns).map(row => {
+			const date = assertCalendarDate(row.Date)
+
+			return [priceKey(date, row.Asset), { ...row, Date: date }]
+		}),
+	)
+}
+
+/** Serialize price data to the TSV form that `parsePriceData` reads, sorted by date then asset. */
+export function serializePriceData(rows: Iterable<PriceDataRow>): string {
+	return serializeTSV(
+		priceDataColumns,
+		[...rows].toSorted((a, b) => dateCompare(a.Date, b.Date) || a.Asset.localeCompare(b.Asset)),
+	)
 }
 
 // --- Fetching ---

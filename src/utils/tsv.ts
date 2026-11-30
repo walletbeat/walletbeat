@@ -1,45 +1,47 @@
+import type { Enum } from '@/utils/enum'
+
 /**
- * Parses a TSV string into an array of objects.
- * Uses strict typing avoiding 'any'.
+ * Parses a TSV string with a header line into one record per data line,
+ * keeping only `columns`. Throws if the header lacks any of `columns`.
+ * Missing trailing values in a line parse as empty strings.
  */
-export function parseTSV<T>(content: string): T[] {
-	const lines = content.trim().split('\n')
+export function parseTSV<K extends string>(
+	content: string,
+	columns: Enum<K>,
+): Array<Record<K, string>> {
+	const [headerLine, ...lines] = content.trim().split('\n')
+	const headers = headerLine.split('\t').map(header => header.trim())
 
-	if (lines.length < 2) {
-		return []
-	} // Header + Data required
-
-	const headers = lines[0].split('\t').map(h => h.trim())
-	const result: T[] = []
-
-	for (let i = 1; i < lines.length; i++) {
-		const currentLine = lines[i].split('\t')
-		const rowData: Record<string, string> = {}
-
-		headers.forEach((header, index) => {
-			rowData[header] = currentLine[index] ? currentLine[index].trim() : ''
-		})
-
-		// Cast to unknown first to satisfy compiler when casting to generic T
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- We assume all lines conform to the schema.
-		result.push(rowData as unknown as T)
+	for (const column of columns.items) {
+		if (!headers.includes(column)) {
+			throw new Error(`TSV header lacks column "${column}": ${JSON.stringify(headers)}`)
+		}
 	}
 
-	return result
+	return lines.map(line => {
+		const values = line.split('\t')
+		const row: Partial<Record<K, string>> = {}
+
+		for (const column of columns.items) {
+			row[column] = values[headers.indexOf(column)]?.trim() ?? ''
+		}
+
+		return columns.fullRecord(row, '')
+	})
 }
 
 /**
- * Serializes rows to a TSV string with a header line and a trailing newline.
- * Values must not contain tabs or newlines.
+ * Serializes rows to a TSV string with `columns` (in order) as the header line,
+ * and a trailing newline. Values must not contain tabs or newlines.
  */
 export function serializeTSV<K extends string>(
-	columns: readonly K[],
+	columns: Enum<K>,
 	rows: ReadonlyArray<Record<K, string>>,
 ): string {
-	const lines = [columns.join('\t')]
+	const lines = [columns.items.join('\t')]
 
 	for (const row of rows) {
-		const values = columns.map(column => row[column])
+		const values = columns.items.map(column => row[column])
 
 		if (values.some(value => /[\t\n\r]/.test(value))) {
 			throw new Error(`TSV value contains a tab or newline: ${JSON.stringify(values)}`)

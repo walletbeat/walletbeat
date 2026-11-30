@@ -8,7 +8,14 @@ import type { NonEmptyArray } from '@/types/utils/non-empty'
 import { Enum } from '@/utils/enum'
 import { parseTSV } from '@/utils/tsv'
 
-import { fetchPrices, normalizeAsset, type PriceDataRow, priceKey } from './crypto-prices-lib'
+import {
+	fetchPrices,
+	normalizeAsset,
+	parsePriceData,
+	type PriceDataRow,
+	priceKey,
+	serializePriceData,
+} from './crypto-prices-lib'
 
 // --- Treasury Category Enum ---
 
@@ -67,20 +74,39 @@ export interface TreasuryMarkdownUpdaterConfig {
 	test: boolean
 }
 
-export interface AddressRow {
-	Address: string
-	Name: string
-	Control: string
-	Description: string
+const addressColumns = new Enum<'Address' | 'Name' | 'Control' | 'Description'>({
+	Address: true,
+	Name: true,
+	Control: true,
+	Description: true,
+})
+
+/** One row of `governance/treasury/addresses.tsv`. */
+export type AddressRow = Record<(typeof addressColumns.items)[number], string>
+
+/** Parse the contents of `governance/treasury/addresses.tsv`. */
+export function parseAddresses(content: string): AddressRow[] {
+	return parseTSV(content, addressColumns)
 }
 
-interface OperationRow {
+const operationColumns = new Enum<'Date' | 'From' | 'To' | 'Amount' | 'Purpose' | 'ID'>({
+	Date: true,
+	From: true,
+	To: true,
+	Amount: true,
+	Purpose: true,
+	ID: true,
+})
+
+type OperationRow = Record<(typeof operationColumns.items)[number], string> & {
 	Date: CalendarDate
-	From: string
-	To: string
-	Amount: string
-	Purpose: string
-	ID: string
+}
+
+function parseOperations(content: string): OperationRow[] {
+	return parseTSV(content, operationColumns).map(row => ({
+		...row,
+		Date: assertCalendarDate(row.Date),
+	}))
 }
 
 interface Logger {
@@ -546,67 +572,12 @@ function extractAssetPairs(operations: OperationRow[]): Map<string, Set<string>>
 
 /**
  * Read existing price-data.tsv into a Map keyed by "date|asset".
- * Returns an empty Map if the file doesn't exist or has only a header.
+ * Returns an empty Map if the file doesn't exist.
  */
 function readPriceData(filePath: string): Map<string, PriceDataRow> {
-	const existing = new Map<string, PriceDataRow>()
-
-	if (!fs.existsSync(filePath)) {
-		return existing
-	}
-
-	const content = fs.readFileSync(filePath, 'utf-8').trim()
-	const lines = content.split('\n')
-
-	if (lines.length <= 1) {
-		return existing
-	}
-
-	const headers = lines[0].split('\t').map(h => h.trim())
-
-	for (let i = 1; i < lines.length; i++) {
-		const cols = lines[i].split('\t')
-		const row: Record<string, string> = {}
-
-		headers.forEach((h, idx) => {
-			row[h] = cols[idx]?.trim() ?? ''
-		})
-
-		const priceRow = {
-			Date: assertCalendarDate(row['Date']),
-			Asset: row['Asset'],
-			Value: row['Value'],
-			Denomination: row['Denomination'],
-		}
-
-		existing.set(priceKey(priceRow.Date, priceRow.Asset), priceRow)
-	}
-
-	return existing
-}
-
-/**
- * Write price-data.tsv with a header and sorted entries.
- */
-function writePriceData(filePath: string, entries: PriceDataRow[]): void {
-	// Sort by date ascending, then asset ascending
-	const sorted = [...entries].sort((a, b) => {
-		const dateCmp = a.Date.localeCompare(b.Date)
-
-		if (dateCmp !== 0) {
-			return dateCmp
-		}
-
-		return a.Asset.localeCompare(b.Asset)
-	})
-
-	const lines = ['Date\tAsset\tValue\tDenomination']
-
-	for (const row of sorted) {
-		lines.push(`${row.Date}\t${row.Asset}\t${row.Value}\t${row.Denomination}`)
-	}
-
-	fs.writeFileSync(filePath, lines.join('\n') + '\n')
+	return fs.existsSync(filePath)
+		? parsePriceData(readFile(filePath))
+		: new Map<string, PriceDataRow>()
 }
 
 /**
@@ -724,7 +695,7 @@ async function populatePriceData(
 		messages.push(`removed ${extra.length} unused`)
 	}
 
-	writePriceData(priceDataPath, [...existing.values()])
+	fs.writeFileSync(priceDataPath, serializePriceData(existing.values()))
 	logger.info(`Price data synced: ${messages.join(', ')}.`)
 }
 
@@ -857,7 +828,7 @@ export async function generateExpensesOverTimeChart(
 	outputPath: string,
 ): Promise<string> {
 	const operationsRaw = readFile(operationsPath)
-	const operations = parseTSV<OperationRow>(operationsRaw)
+	const operations = parseOperations(operationsRaw)
 
 	const priceData = readPriceData(priceDataPath)
 
@@ -1146,7 +1117,7 @@ export async function generateExpensesBreakdownChart(
 	outputPath: string,
 ): Promise<string> {
 	const operationsRaw = readFile(operationsPath)
-	const operations = parseTSV<OperationRow>(operationsRaw)
+	const operations = parseOperations(operationsRaw)
 	const priceData = readPriceData(priceDataPath)
 
 	// Aggregate expenses by category across all time
@@ -1345,8 +1316,8 @@ export async function treasuryMarkdownUpdate(config: TreasuryMarkdownUpdaterConf
 	// Read and parse source data
 	const addressesRaw = readFile(config.addressesPath)
 	const operationsRaw = readFile(config.operationsPath)
-	const addresses = parseTSV<AddressRow>(addressesRaw)
-	const operations = parseTSV<OperationRow>(operationsRaw)
+	const addresses = parseAddresses(addressesRaw)
+	const operations = parseOperations(operationsRaw)
 
 	// Price data validation/population
 	{

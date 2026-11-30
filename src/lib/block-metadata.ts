@@ -1,6 +1,10 @@
-import { type Config, getPublicClient } from '@wagmi/core'
+import type { Config } from '@wagmi/core'
 
+import { requirePublicClient } from '@/lib/public-client'
 import { assertCalendarDate, type CalendarDate } from '@/types/date'
+import { compareBigInts, isDecimalString } from '@/types/utils/bigint'
+import { isChainId, isHash32 } from '@/types/utils/ethereum-types'
+import { Enum } from '@/utils/enum'
 import { parseTSV, serializeTSV } from '@/utils/tsv'
 
 /** Facts about one block that do not change once the block is final. */
@@ -17,54 +21,47 @@ export interface BlockMetadata {
 export type BlockMetadataMap = Map<string, BlockMetadata>
 
 /** Columns of the block metadata TSV file, in order. */
-const blockMetadataColumns = ['ChainId', 'BlockNumber', 'BlockHash', 'Timestamp'] as const
+const blockMetadataColumns = new Enum<'ChainId' | 'BlockNumber' | 'BlockHash' | 'Timestamp'>({
+	ChainId: true,
+	BlockNumber: true,
+	BlockHash: true,
+	Timestamp: true,
+})
 
 /** Key of a block in a `BlockMetadataMap`. */
 export function blockKey(chainId: number, blockNumber: bigint): string {
 	return `${chainId}:${blockNumber}`
 }
 
-function isBlockHash(value: string): value is `0x${string}` {
-	return /^0x[0-9a-f]{64}$/.test(value)
-}
-
-function parseDecimal(value: string | undefined, column: string, line: number): bigint {
-	if (value === undefined || !/^[0-9]+$/.test(value)) {
-		throw new Error(`Line ${line}: ${column} must be a non-negative integer, got "${value}"`)
-	}
-
-	return BigInt(value)
-}
-
 /** Parse the contents of a block metadata TSV file. */
 export function parseBlockMetadataTsv(content: string): BlockMetadataMap {
 	const metadata: BlockMetadataMap = new Map()
 
-	parseTSV<Partial<Record<string, string>>>(content).forEach((row, index) => {
-		const line = index + 2
-		const chainId = Number(parseDecimal(row.ChainId, 'ChainId', line))
-		const blockNumber = parseDecimal(row.BlockNumber, 'BlockNumber', line)
-		const blockHash = row.BlockHash ?? ''
+	parseTSV(content, blockMetadataColumns).forEach((row, index) => {
+		const chainId = Number(row.ChainId)
 
-		if (!Number.isSafeInteger(chainId) || chainId <= 0) {
-			throw new Error(`Line ${line}: invalid ChainId ${row.ChainId}`)
+		if (
+			!isDecimalString(row.ChainId) ||
+			!isChainId(chainId) ||
+			!isDecimalString(row.BlockNumber) ||
+			!isHash32(row.BlockHash) ||
+			!isDecimalString(row.Timestamp)
+		) {
+			throw new Error(`Invalid block metadata on line ${index + 2}: ${JSON.stringify(row)}`)
 		}
 
-		if (!isBlockHash(blockHash)) {
-			throw new Error(`Line ${line}: BlockHash must be a lowercase 32-byte hex string`)
-		}
-
+		const blockNumber = BigInt(row.BlockNumber)
 		const key = blockKey(chainId, blockNumber)
 
 		if (metadata.has(key)) {
-			throw new Error(`Line ${line}: duplicate entry for block ${key}`)
+			throw new Error(`Duplicate block metadata for ${key} on line ${index + 2}`)
 		}
 
 		metadata.set(key, {
 			chainId,
 			blockNumber,
-			blockHash,
-			timestamp: parseDecimal(row.Timestamp, 'Timestamp', line),
+			blockHash: row.BlockHash,
+			timestamp: BigInt(row.Timestamp),
 		})
 	})
 
@@ -74,11 +71,7 @@ export function parseBlockMetadataTsv(content: string): BlockMetadataMap {
 /** Serialize block metadata to the TSV form that `parseBlockMetadataTsv` reads. */
 export function serializeBlockMetadataTsv(metadata: BlockMetadataMap): string {
 	const rows = [...metadata.values()]
-		.toSorted(
-			(a, b) =>
-				a.chainId - b.chainId ||
-				(a.blockNumber < b.blockNumber ? -1 : a.blockNumber > b.blockNumber ? 1 : 0),
-		)
+		.toSorted((a, b) => a.chainId - b.chainId || compareBigInts(a.blockNumber, b.blockNumber))
 		.map(block => ({
 			ChainId: block.chainId.toString(),
 			BlockNumber: block.blockNumber.toString(),
@@ -99,11 +92,7 @@ export async function fetchBlockMetadata(
 	blockNumbers: Iterable<bigint>,
 	metadata: BlockMetadataMap,
 ): Promise<void> {
-	const client = getPublicClient(config, { chainId })
-
-	if (client === undefined) {
-		throw new Error(`The wagmi config does not include chain ${chainId}`)
-	}
+	const client = requirePublicClient(config, chainId)
 
 	for (const blockNumber of new Set(blockNumbers)) {
 		const key = blockKey(chainId, blockNumber)

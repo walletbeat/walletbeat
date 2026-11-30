@@ -1,5 +1,7 @@
+import { spawn } from 'node:child_process'
 import { access, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { createConfig, http } from '@wagmi/core'
 import { mainnet } from '@wagmi/core/chains'
@@ -12,11 +14,11 @@ import {
 	serializeBlockMetadataTsv,
 } from '@/lib/block-metadata'
 import {
+	assertDonationsSnapshotJson,
 	confirmedBlockNumber,
 	DonationAsset,
 	donationAssets,
 	type DonationsSnapshot,
-	isDonationsSnapshotJson,
 	mergeTransfers,
 	parseDonationsSnapshot,
 	priceTransfers,
@@ -27,11 +29,10 @@ import {
 	treasuryDeployBlock,
 	usdPriceDecimals,
 } from '@/lib/donations'
-import { fetchPrices, type PriceDataRow } from '@/tools/treasury-markdown-updater/crypto-prices-lib'
-import { assertCalendarDate, type CalendarDate } from '@/types/date'
+import { fetchPrices, parsePriceData } from '@/tools/treasury-markdown-updater/crypto-prices-lib'
+import type { CalendarDate } from '@/types/date'
 import { getErrorMessage } from '@/types/errors'
 import { getRepositoryRoot } from '@/utils/codebase'
-import { parseTSV } from '@/utils/tsv'
 
 /** Path of the snapshot, relative to the repository root. */
 const snapshotPath = 'governance/treasury/donations.json'
@@ -44,6 +45,12 @@ const blockDataPath = 'governance/treasury/block-data.tsv'
 
 /** Environment variable that names the RPC endpoint when `--rpc-url` is not given. */
 const rpcUrlEnv = 'RPC_URL'
+
+/** Environment variable through which `helios-wrap.sh` gives its verified RPC endpoint. */
+const heliosRpcEndpointEnv = 'HELIOS_RPC_ENDPOINT'
+
+/** Script that runs a command behind a Helios light client, relative to the repository root. */
+const heliosWrapPath = 'deploy/helios/helios-wrap.sh'
 
 function log(message: string): void {
 	process.stderr.write(`${message}\n`)
@@ -69,11 +76,13 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 			? null
 			: JSON.parse(await readFile(fullPath, 'utf-8'))
 
-	if (previousJson !== null && !isDonationsSnapshotJson(previousJson)) {
-		throw new Error(`${snapshotPath} is not a valid donations snapshot`)
+	let previous: DonationsSnapshot | null = null
+
+	if (previousJson !== null) {
+		assertDonationsSnapshotJson(previousJson)
+		previous = parseDonationsSnapshot(previousJson)
 	}
 
-	const previous = previousJson === null ? null : parseDonationsSnapshot(previousJson)
 	const fromBlock = previous === null ? treasuryDeployBlock : previous.toBlock + 1n
 	const toBlock = await confirmedBlockNumber(config)
 
@@ -100,19 +109,18 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 
 	// Daily prices already on record are reused before asking CoinGecko, whose
 	// free API only serves the last 365 days.
-	const recordedPrices = parseTSV<PriceDataRow>(
-		await readFile(path.join(getRepositoryRoot(), priceDataPath), 'utf-8'),
-	)
+	const recordedPrices = [
+		...parsePriceData(
+			await readFile(path.join(getRepositoryRoot(), priceDataPath), 'utf-8'),
+		).values(),
+	]
 		.filter(
 			row =>
 				donationAssets.is(row.Asset) &&
 				row.Asset === DonationAsset.ETH &&
 				row.Denomination === 'USD',
 		)
-		.map((row): [CalendarDate, bigint] => [
-			assertCalendarDate(row.Date),
-			Value.from(row.Value, usdPriceDecimals),
-		])
+		.map((row): [CalendarDate, bigint] => [row.Date, Value.from(row.Value, usdPriceDecimals)])
 	const dailyEthPrices = new Map<CalendarDate, bigint>([
 		...recordedPrices,
 		...(previous?.transfers ?? [])
@@ -151,6 +159,35 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 }
 
 /**
+ * Run this same command again behind a Helios light client that verifies all
+ * responses from `rpcUrl`, and exit with its exit code.
+ */
+function runBehindHelios(rpcUrl: string): void {
+	const child = spawn(
+		path.join(getRepositoryRoot(), heliosWrapPath),
+		[process.execPath, '--import', 'tsx', fileURLToPath(import.meta.url), ...process.argv.slice(2)],
+		{
+			stdio: 'inherit',
+			env: { ...process.env, ETHEREUM_MAINNET_EXECUTION_RPC_ENDPOINT: rpcUrl },
+		},
+	)
+
+	child.on('error', error => {
+		process.stderr.write(`Error: could not start ${heliosWrapPath}: ${getErrorMessage(error)}\n`)
+		process.exit(1)
+	})
+	child.on('exit', (code, signal) => {
+		if (signal !== null) {
+			process.kill(process.pid, signal)
+
+			return
+		}
+
+		process.exit(code ?? 1)
+	})
+}
+
+/**
  * CLI that records the donations to the Walletbeat treasury, as found in
  * on-chain logs, into a snapshot that the donation page reads.
  */
@@ -160,21 +197,29 @@ cli
 	.command('', 'Update the donations snapshot with blocks added since the last update')
 	.option(
 		'--rpc-url <url>',
-		`Ethereum mainnet RPC endpoint to query (or set ${rpcUrlEnv}). It must serve eth_getLogs over old blocks.`,
+		`Ethereum mainnet execution RPC endpoint (or set ${rpcUrlEnv}). It must serve eth_getLogs over old blocks. A Helios light client verifies its responses.`,
 	)
 	.option('--full', 'Scan again from the treasury deployment block instead of the last snapshot')
 	.action(async (options: { rpcUrl?: string; full?: boolean }) => {
 		try {
+			const heliosRpcUrl = process.env[heliosRpcEndpointEnv]
+
+			if (heliosRpcUrl !== undefined && heliosRpcUrl !== '') {
+				await updateSnapshot({
+					rpcUrl: heliosRpcUrl,
+					full: options.full ?? false,
+				})
+
+				return
+			}
+
 			const rpcUrl = options.rpcUrl ?? process.env[rpcUrlEnv]
 
 			if (rpcUrl === undefined || rpcUrl === '') {
 				throw new Error(`Give an Ethereum mainnet RPC endpoint with --rpc-url or ${rpcUrlEnv}`)
 			}
 
-			await updateSnapshot({
-				rpcUrl,
-				full: options.full ?? false,
-			})
+			runBehindHelios(rpcUrl)
 		} catch (error) {
 			process.stderr.write(`Error: ${getErrorMessage(error)}\n`)
 			process.exit(1)

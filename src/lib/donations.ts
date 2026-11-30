@@ -1,15 +1,17 @@
-import { type Config, getEnsName, getPublicClient } from '@wagmi/core'
+import { type Config, getEnsName } from '@wagmi/core'
 import { mainnet } from '@wagmi/core/chains'
 import { Value } from 'ox'
 
 import { blockDate, type BlockMetadataMap, getBlockMetadata } from '@/lib/block-metadata'
+import { requirePublicClient } from '@/lib/public-client'
 import { assertCalendarDate, type CalendarDate, dateCompare } from '@/types/date'
+import { compareBigInts, isDecimalString } from '@/types/utils/bigint'
 import {
 	assertErc55Address,
 	type Erc55Address,
 	isErc55Address,
 } from '@/types/utils/ethereum-address'
-import { assertTransactionId } from '@/types/utils/ethereum-types'
+import { assertTransactionId, isChainId } from '@/types/utils/ethereum-types'
 import { isRecord } from '@/types/utils/record'
 import { Enum } from '@/utils/enum'
 
@@ -189,16 +191,10 @@ export interface DonationsSnapshotJson {
 	ensNames: Record<Erc55Address, string | null>
 }
 
-function isDecimalString(value: unknown): value is string {
-	return typeof value === 'string' && /^[0-9]+$/.test(value)
-}
-
 function isDonationTransferJson(value: unknown): value is DonationTransferJson {
 	return (
 		isRecord(value) &&
-		typeof value.chainId === 'number' &&
-		Number.isSafeInteger(value.chainId) &&
-		value.chainId > 0 &&
+		isChainId(value.chainId) &&
 		isDecimalString(value.blockNumber) &&
 		typeof value.txHash === 'string' &&
 		typeof value.logIndex === 'number' &&
@@ -224,6 +220,13 @@ export function isDonationsSnapshotJson(json: unknown): json is DonationsSnapsho
 			([address, name]) => isErc55Address(address) && (name === null || typeof name === 'string'),
 		)
 	)
+}
+
+/** Assert that `json` is the JSON form of a donations snapshot. */
+export function assertDonationsSnapshotJson(json: unknown): asserts json is DonationsSnapshotJson {
+	if (!isDonationsSnapshotJson(json)) {
+		throw new Error('Invalid donations snapshot')
+	}
 }
 
 /** Convert a snapshot from its JSON form. */
@@ -270,13 +273,7 @@ export function serializeDonationsSnapshot(snapshot: DonationsSnapshot): string 
 }
 
 function mainnetClient(config: Config) {
-	const client = getPublicClient(config, { chainId: mainnet.id })
-
-	if (client === undefined) {
-		throw new Error('The wagmi config does not include Ethereum mainnet')
-	}
-
-	return client
+	return requirePublicClient(config, mainnet.id)
 }
 
 /** Ask the RPC endpoint behind `config` which chain it serves. */
@@ -469,10 +466,6 @@ export async function scanDonations(
 	return transfers.toSorted(compareScannedTransfers)
 }
 
-function compareBigInts(a: bigint, b: bigint): number {
-	return a < b ? -1 : a > b ? 1 : 0
-}
-
 function compareScannedTransfers(a: ScannedTransfer, b: ScannedTransfer): number {
 	return (
 		a.chainId - b.chainId ||
@@ -550,7 +543,7 @@ export function rankDonors(
 
 	return [...totals.values()]
 		.filter(total => total.usdValue >= minimum)
-		.sort((a, b) => (a.usdValue === b.usdValue ? 0 : a.usdValue > b.usdValue ? -1 : 1))
+		.sort((a, b) => compareBigInts(b.usdValue, a.usdValue))
 }
 
 /** Number of fraction digits shown in formatted asset amounts. */
