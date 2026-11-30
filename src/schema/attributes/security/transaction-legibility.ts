@@ -43,6 +43,7 @@ import {
 } from '@/schema/features/security/transaction-legibility'
 import {
 	featureSupportedNoRef,
+	isKnownSupported,
 	isSupported,
 	notSupportedWithRef,
 	supported,
@@ -125,10 +126,10 @@ function analyzeHardwareFeatures(
 		dataExtraction: { supported: [], missing: [] },
 		messageSigning: { supported: [], missing: [], decodedLocation: null },
 		calldataDigest: calldataDigestLocation,
-		erc4361Supported: erc4361 !== null && isSupported(erc4361),
+		erc4361Supported: isKnownSupported(erc4361),
 	}
 
-	if (erc7730 !== null && isSupported(erc7730)) {
+	if (isKnownSupported(erc7730)) {
 		let hasOnDeviceDecoding = false
 		let hasOffDeviceDecoding = false
 
@@ -387,8 +388,7 @@ function unwrapHardwareErc8213(support: HardwareTransactionLegibilityImplementat
 	calldataDigestLocation: DataLocation | null
 	messageSigningLegibility: HardwareWalletErc8213['messageSigningLegibility'] | null
 } {
-	const erc8213Data =
-		support.erc8213 !== null && isSupported(support.erc8213) ? support.erc8213 : null
+	const erc8213Data = isKnownSupported(support.erc8213) ? support.erc8213 : null
 	let calldataDigestLocation: DataLocation | null = null
 
 	if (erc8213Data !== null && erc8213Data.calldataDisplay !== null) {
@@ -595,10 +595,9 @@ function analyzeSoftwareFeatures({
 	transactionSimulations,
 	transactionDetailsDisplay,
 }: SoftwareTransactionLegibilityImplementation): SoftwareFeatureDetails {
-	const { calldataDisplay, messageSigningLegibility } =
-		erc8213 !== null && isSupported(erc8213)
-			? erc8213
-			: { calldataDisplay: null, messageSigningLegibility: null }
+	const { calldataDisplay, messageSigningLegibility } = isKnownSupported(erc8213)
+		? erc8213
+		: { calldataDisplay: null, messageSigningLegibility: null }
 
 	const isDisplayed = (opt: DataDisplayOptions): boolean =>
 		opt === DataDisplayOptions.SHOWN_BY_DEFAULT || opt === DataDisplayOptions.SHOWN_OPTIONALLY
@@ -618,7 +617,7 @@ function analyzeSoftwareFeatures({
 			calldataDigest: erc8213CalldataDigest,
 			eip712Digest: erc8213Eip712Digest,
 		},
-		erc4361Supported: erc4361 !== null && isSupported(erc4361),
+		erc4361Supported: isKnownSupported(erc4361),
 	}
 
 	// Analyze calldata display
@@ -679,11 +678,8 @@ function analyzeSoftwareFeatures({
 		}
 	}
 
-	const erc7730Data = erc7730 !== null && isSupported(erc7730) ? erc7730 : null
-	const simData =
-		transactionSimulations !== null && isSupported(transactionSimulations)
-			? transactionSimulations
-			: null
+	const erc7730Data = isKnownSupported(erc7730) ? erc7730 : null
+	const simData = isKnownSupported(transactionSimulations) ? transactionSimulations : null
 
 	/**
 	 * No null checks per individual simulation data.
