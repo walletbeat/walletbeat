@@ -312,7 +312,7 @@ importers:
         specifier: ^17.14.0
         version: 17.14.0
       harper.js:
-        specifier: ^3.0.0
+        specifier: 3.0.0
         version: 3.0.0
       lightningcss:
         specifier: ^1.33.0
