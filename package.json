@@ -118,7 +118,7 @@
 		"harper.js": "^3.0.0",
 		"lightningcss": "^1.33.0",
 		"omnipin": "^4.0.2",
-		"ox": "^0.14.63",
+		"ox": "^1.8.16",
 		"p-limit": "^7.3.3",
 		"prettier": "^3.10.1",
 		"prettier-plugin-astro": "^1.1.2",
