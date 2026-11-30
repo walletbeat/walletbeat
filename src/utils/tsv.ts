@@ -27,3 +27,26 @@ export function parseTSV<T>(content: string): T[] {
 
 	return result
 }
+
+/**
+ * Serializes rows to a TSV string with a header line and a trailing newline.
+ * Values must not contain tabs or newlines.
+ */
+export function serializeTSV<K extends string>(
+	columns: readonly K[],
+	rows: ReadonlyArray<Record<K, string>>,
+): string {
+	const lines = [columns.join('\t')]
+
+	for (const row of rows) {
+		const values = columns.map(column => row[column])
+
+		if (values.some(value => /[\t\n\r]/.test(value))) {
+			throw new Error(`TSV value contains a tab or newline: ${JSON.stringify(values)}`)
+		}
+
+		lines.push(values.join('\t'))
+	}
+
+	return `${lines.join('\n')}\n`
+}

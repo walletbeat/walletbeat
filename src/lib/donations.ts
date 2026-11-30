@@ -2,6 +2,7 @@ import { type Config, getEnsName, getPublicClient } from '@wagmi/core'
 import { mainnet } from '@wagmi/core/chains'
 import { Value } from 'ox'
 
+import { blockDate, type BlockMetadataMap, getBlockMetadata } from '@/lib/block-metadata'
 import { assertCalendarDate, type CalendarDate, dateCompare } from '@/types/date'
 import {
 	assertErc55Address,
@@ -288,50 +289,23 @@ export async function confirmedBlockNumber(config: Config): Promise<bigint> {
 	return (await mainnetClient(config).getBlockNumber()) - snapshotConfirmations
 }
 
-/** UTC calendar date of each block. */
-export async function blockDates(
-	config: Config,
-	blockNumbers: Iterable<bigint>,
-): Promise<Map<bigint, CalendarDate>> {
-	const client = mainnetClient(config)
-	const dates = new Map<bigint, CalendarDate>()
-
-	for (const blockNumber of new Set(blockNumbers)) {
-		const { timestamp } = await client.getBlock({ blockNumber })
-
-		dates.set(
-			blockNumber,
-			assertCalendarDate(new Date(Number(timestamp) * 1000).toISOString().slice(0, 10)),
-		)
-	}
-
-	return dates
-}
-
 /** USD price of one unit of a stablecoin, with `usdPriceDecimals` decimals. */
 const stablecoinUsdPrice = 10n ** BigInt(usdPriceDecimals)
 
 /**
- * Date and price each scanned transfer. Stablecoins count as 1 USD; ETH and
- * WETH use `ethUsdPrice` for the transfer's date.
+ * Date and price each scanned transfer. `blocks` must hold the metadata of
+ * every transfer's block. Stablecoins count as 1 USD; ETH and WETH use
+ * `ethUsdPrice` for the transfer's date.
  */
 export async function priceTransfers(
-	config: Config,
 	scanned: ScannedTransfer[],
+	blocks: BlockMetadataMap,
 	ethUsdPrice: (date: CalendarDate) => Promise<bigint>,
 ): Promise<DonationTransfer[]> {
-	const dates = await blockDates(
-		config,
-		scanned.map(transfer => transfer.blockNumber),
-	)
 	const priced: DonationTransfer[] = []
 
 	for (const transfer of scanned) {
-		const date = dates.get(transfer.blockNumber)
-
-		if (date === undefined) {
-			throw new Error(`Missing date for block ${transfer.blockNumber}`)
-		}
+		const date = blockDate(getBlockMetadata(blocks, transfer.chainId, transfer.blockNumber))
 
 		priced.push({
 			...transfer,

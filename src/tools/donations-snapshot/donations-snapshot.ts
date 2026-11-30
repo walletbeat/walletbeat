@@ -7,6 +7,11 @@ import { cac } from 'cac'
 import { Value } from 'ox'
 
 import {
+	fetchBlockMetadata,
+	parseBlockMetadataTsv,
+	serializeBlockMetadataTsv,
+} from '@/lib/block-metadata'
+import {
 	confirmedBlockNumber,
 	DonationAsset,
 	donationAssets,
@@ -33,6 +38,9 @@ const snapshotPath = 'governance/treasury/donations.json'
 
 /** Daily asset prices recorded for the treasury report, relative to the repository root. */
 const priceDataPath = 'governance/treasury/price-data.tsv'
+
+/** Known block hashes and timestamps, relative to the repository root. */
+const blockDataPath = 'governance/treasury/block-data.tsv'
 
 /** Environment variable that names the RPC endpoint when `--rpc-url` is not given. */
 const rpcUrlEnv = 'RPC_URL'
@@ -75,6 +83,19 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 		log(`  scanned up to block ${block}`),
 	)
 
+	log('Looking up block metadata...')
+
+	const blockDataFullPath = path.join(getRepositoryRoot(), blockDataPath)
+	const blocks = parseBlockMetadataTsv(await readFile(blockDataFullPath, 'utf-8'))
+
+	await fetchBlockMetadata(
+		config,
+		mainnet.id,
+		scanned.map(transfer => transfer.blockNumber),
+		blocks,
+	)
+	await writeFile(blockDataFullPath, serializeBlockMetadataTsv(blocks))
+
 	log('Pricing donations at the USD price of their day...')
 
 	// Daily prices already on record are reused before asking CoinGecko, whose
@@ -100,7 +121,7 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 			)
 			.map((transfer): [CalendarDate, bigint] => [transfer.date, transfer.usdPrice]),
 	])
-	const added = await priceTransfers(config, scanned, async date => {
+	const added = await priceTransfers(scanned, blocks, async date => {
 		const known = dailyEthPrices.get(date)
 
 		if (known !== undefined) {
