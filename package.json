@@ -67,15 +67,15 @@
 		"test:browser:record": "playwright test --project=\"recording-*\""
 	},
 	"dependencies": {
-		"@astrojs/sitemap": "^3.7.4",
-		"@astrojs/svelte": "9.1.2",
+		"@astrojs/sitemap": "^3.7.5",
+		"@astrojs/svelte": "9.1.6",
 		"@eslint/js": "^10.0.1",
 		"@floating-ui/dom": "^1.8.0",
 		"@fontsource/space-grotesk": "^5.3.0",
 		"@material-icons/svg": "^1.0.33",
 		"@tanstack/match-sorter-utils": "^9.2.6",
 		"@wagmi/core": "^3.6.9",
-		"astro": "7.4.8",
+		"astro": "7.4.12",
 		"autoprefixer": "^10.6.2",
 		"eslint-plugin-import": "^2.32.0",
 		"eslint-plugin-prettier": "^5.5.7",
@@ -91,7 +91,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@astrojs/markdown-satteri": "^0.4.7",
+		"@astrojs/markdown-satteri": "^0.4.10",
 		"@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
 		"@fleek-platform/cli": "^3.9.4",
 		"@kindspells/astro-shield": "^1.7.1",
