@@ -57,7 +57,6 @@
 	import { renderStrings, slugifyCamelCase } from '@/types/utils/text'
 	import { setItems } from '@/types/utils/non-empty'
 	import { getWalletStageAndLadder } from '@/utils/stage'
-	import { getWalletWalkawayEvaluation } from '@/utils/walkaway'
 	import { getHowIsEvaluatedHeading, getHowToImproveHeading } from '@/utils/attribute-display'
 	import { scoreToColor } from '@/utils/colors'
 	import { getWalletEvalStrings } from '@/utils/evaluation-content'
@@ -773,6 +772,7 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 	import AccountUnruggabilityDetails from './attributes/self-sovereignty/AccountUnruggabilityDetails.svelte'
 	import SecurityNews from '@/views/SecurityNews.svelte'
 	import NavigationItems from '@/views/NavigationItems.svelte'
+	import { getWalletWalkawayEvaluation } from '@/schema/walkaway/software-wallet-walkaway.js'
 </script>
 
 <svelte:head>

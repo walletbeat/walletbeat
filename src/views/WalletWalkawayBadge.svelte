@@ -2,7 +2,7 @@
 	// Types/constants
 	import { stageCriterionRatings } from '@/schema/stages'
 	import type { WalletWalkawayEvaluation } from '@/schema/walkaway'
-	import { walkawayTestResultLabels } from '@/utils/walkaway'
+	import { walkawayTestResultLabels } from '@/schema/walkaway/software-wallet-walkaway'
 
 
 	// Props

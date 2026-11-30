@@ -18,10 +18,9 @@
 	// Types/constants
 	import { StageCriterionRating, stageCriterionRatings } from '@/schema/stages'
 	import { walkawayTestResults } from '@/schema/walkaway'
-	import { softwareWalletWalkawayTest as test } from '@/schema/walkaway/software-wallet-walkaway'
+	import { softwareWalletWalkawayTest as test, walkawayTestResultLabels } from '@/schema/walkaway/software-wallet-walkaway'
 	import { isTypographicContent } from '@/types/content'
 	import { countsAndStatusOfEvaluations } from '@/utils/stage-attributes'
-	import { walkawayTestResultLabels } from '@/utils/walkaway'
 
 
 	// Props

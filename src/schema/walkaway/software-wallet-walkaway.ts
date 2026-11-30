@@ -16,8 +16,9 @@ import {
 	variantsMustPassAttribute,
 } from '../stages'
 import { softwareWalletVariants } from '../stages/software-wallet-stages'
-import type { WalletWalkawayTest } from '../walkaway'
+import { evaluateWalletOnWalkawayTest, type WalkawayTestResult, type WalletWalkawayEvaluation, type WalletWalkawayTest } from '../walkaway'
 import { WalletType } from '../wallet-types'
+import type { RatedWalletStageSlice } from '@/utils/stage'
 
 /**
  * Evaluates whether anyone can rebuild each of a software wallet's variants
@@ -138,3 +139,44 @@ export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGro
 	],
 	applicableTo: wallet => setContains<WalletType>(wallet.types, WalletType.SOFTWARE),
 }
+
+/** All walkaway tests, in display priority order. */
+
+/**
+ * Evaluate a wallet on the first walkaway test that applies to it.
+ * Returns `'NOT_APPLICABLE'` if no walkaway test applies.
+ */
+export function getWalletWalkawayEvaluation(
+	wallet: RatedWalletStageSlice,
+): WalletWalkawayEvaluation<string> | 'NOT_APPLICABLE' {
+	for (const test of allWalkawayTests) {
+		const evaluation = evaluateWalletOnWalkawayTest(wallet, test)
+
+		if (evaluation !== 'NOT_APPLICABLE') {
+			return evaluation
+		}
+	}
+
+	return 'NOT_APPLICABLE'
+}
+
+/**
+ * Walkaway-specific wording for each result.
+ * Icons and colors come from `stageCriterionRatings`.
+ */
+export const walkawayTestResultLabels = {
+	[StageCriterionRating.PASS]: {
+		label: 'Pass',
+		title: 'Passes the walkaway test',
+	},
+	[StageCriterionRating.FAIL]: {
+		label: 'Fail',
+		title: 'Fails the walkaway test',
+	},
+	[StageCriterionRating.UNRATED]: {
+		label: 'Unrated',
+		title: 'Not enough data to rate the walkaway test',
+	},
+} as const satisfies Record<WalkawayTestResult, { label: string; title: string }>
+
+export const allWalkawayTests = [softwareWalletWalkawayTest] as const
