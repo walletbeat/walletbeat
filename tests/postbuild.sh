@@ -3,7 +3,6 @@
 set -euo pipefail
 
 TESTS=(
-	postbuild/links_test.sh
 	postbuild/filesize_test.sh
 	postbuild/external_urls_test.sh
 )

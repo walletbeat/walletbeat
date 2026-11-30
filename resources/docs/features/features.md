@@ -129,7 +129,7 @@ None of the fields in this type should be marked as possibly `undefined`. If you
 
 A set of features for any software wallet.
 
-None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a named sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
+None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a `NO_*` sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
 
 ```typescript
 type WalletSoftwareFeatures = WalletBaseFeatures & {
@@ -208,7 +208,7 @@ type WalletSoftwareFeatures = WalletBaseFeatures & {
 
 A set of features for any hardware wallet.
 
-None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a named sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
+None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a `NO_*` sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
 
 ```typescript
 type WalletHardwareFeatures = WalletBaseFeatures & {
@@ -242,7 +242,7 @@ type WalletHardwareFeatures = WalletBaseFeatures & {
 
 A set of features for any embedded wallet.
 
-None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a named sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
+None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a `NO_*` sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
 
 ```typescript
 type WalletEmbeddedFeatures = WalletBaseFeatures & {
@@ -2467,7 +2467,8 @@ Not visible in the UI — identify by inspecting the wallet's smart contract sou
 - `FRESH_CRYPTO_LIB` = `'FRESH_CRYPTO_LIB'`: FreshCryptoLib — a P-256 verification library.
 - `DAIMO_P256_VERIFIER` = `'DAIMO_P256_VERIFIER'`: Daimo's P-256 verifier contract.
 - `OPEN_ZEPPELIN_P256_VERIFIER` = `'OPEN_ZEPPELIN_P256_VERIFIER'`: OpenZeppelin's P-256 verifier.
-- `WEB_AUTHN_SOL` = `'WEB_AUTHN_SOL'`: WebAuthn.sol — a Solidity library for onchain WebAuthn verification.
+- `WEB_AUTHN_SOL` = `'WEB_AUTHN_SOL'`: Base's WebAuthn.sol (https://github.com/base/webauthn-sol) — a Solidity library for onchain WebAuthn verification.
+- `SOLADY_WEB_AUTHN` = `'SOLADY_WEB_AUTHN'`: Solady's WebAuthn.sol (https://github.com/Vectorized/solady/blob/main/src/utils/WebAuthn.sol), which verifies P-256 signatures with Solady's P256.sol.
 - `OTHER` = `'OTHER'`: A verifier library not listed above. Set `libraryUrl` to the repository or documentation URL.
 
 ---
@@ -2868,7 +2869,7 @@ Security-sensitive Browser Extension permission strings declared in the `permiss
 Scope of web origins that can load resources from the extension via `web_accessible_resources`.
 
 - `NONE` = `'NONE'`: `web_accessible_resources` is absent; no extension resource is reachable from any web page. Most secure default.
-- `SPECIFIC_ORIGINS` = `'SPECIFIC_ORIGINS'`: Only a fixed list of named HTTPS origins may load extension resources.
+- `SPECIFIC_ORIGINS` = `'SPECIFIC_ORIGINS'`: Only a fixed list of HTTPS origins may load extension resources.
 - `HTTPS_ONLY` = `'HTTPS_ONLY'`: Any HTTPS origin may load extension resources.
 - `HTTP_AND_HTTPS` = `'HTTP_AND_HTTPS'`: Any HTTP or HTTPS origin may load extension resources.
 - `UNRESTRICTED` = `'UNRESTRICTED'`: Any origin, including non-web schemes, may load extension resources.
@@ -2880,7 +2881,7 @@ Scope of web origins that can load resources from the extension via `web_accessi
 Scope of extension IDs permitted to open a message channel to the wallet via `externally_connectable`. Ordered from least to most permissive.
 
 - `NONE` = `'NONE'`: No `ids` field listed; no other extension may connect.
-- `SPECIFIC` = `'SPECIFIC'`: Only specific, named extension IDs may connect.
+- `SPECIFIC` = `'SPECIFIC'`: Only specific extension IDs may connect.
 - `ANY` = `'ANY'`: Any installed extension may connect (`"ids": ["*"]`).
 
 ---
