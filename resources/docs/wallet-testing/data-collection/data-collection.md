@@ -5,7 +5,7 @@ description: 'A guide explaining how to set up `mitmproxy`, a critical step to t
 
 # `mitmproxy` guide
 
-_This guide describes how to set up [`mitmproxy`](https://mitmproxy.org) to inspect the network traffic that a wallet generates._
+_This guide describes how to set up [`mitmproxy`](https://www.mitmproxy.org/) to inspect the network traffic that a wallet generates._
 
 ## Why?
 

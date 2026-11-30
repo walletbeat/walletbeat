@@ -21,7 +21,7 @@ Walletbeat is well-positioned to formulate and deliver such a benchmark for the 
 
 ## Prior art
 
-[Coinspect Wallet Security Verification Standard](https://github.com/coinspect/wallet-security-verification-standard) is a great resource and is very detailed in some of its aspects. There's a lot of overlap with the list below and Coinspect's benchmark.
+[Coinspect Wallet Security Verification Standard](https://github.com/coinspect/wallet-security-framework) is a great resource and is very detailed in some of its aspects. There's a lot of overlap with the list below and Coinspect's benchmark.
 
 ## A taxonomy of wallet security improvements
 
@@ -154,7 +154,7 @@ Also in level 2, we can add "easy wins" from the **operational security** catego
     - For browser extension wallets: Chrome manifest permissions, locked-down `accessible_resources`, etc.
     - For mobile wallets: Minimal app permissions, self-imposed firewall rules, etc.
     - In general: Is there any further way in which wallets can lock themselves down that would not break a core user-centric functionality of the wallet?
-    - Coinspect has a good list: https://github.com/coinspect/wallet-security-verification-standard
+    - Coinspect has a good list: https://github.com/coinspect/wallet-security-framework
   - Why level 2: Easy win for operational security; good to get such practices culturally ingrained in the wallet development cycle.
 
 ## Security Level 3: "Hardened wallet development"

@@ -19,7 +19,7 @@ export enum TransactionSubmissionL2Type {
 	 * OP Stack chains (Optimism, Base, Mode, etc.).
 	 * Force inclusion: users can deposit transactions directly via the L1 bridge contract,
 	 * which the sequencer must include.
-	 * Reference: https://docs.optimism.io/stack/transactions/forced-transaction
+	 * Reference: https://docs.optimism.io/op-stack/transactions/forced-transaction
 	 */
 	opStack = 'opStack',
 }

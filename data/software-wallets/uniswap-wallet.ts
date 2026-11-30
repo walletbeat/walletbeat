@@ -134,7 +134,7 @@ const dataLeakReferences: Record<string, References> = {
 		{
 			explanation:
 				'Swaps on Ethereum mainnet are broadcast through Flashbots Protect, which receives the signed transaction and the account address, and is then polled for the transaction status.',
-			url: ['https://rpc.flashbots.net/fast', 'https://protect.flashbots.net'],
+			url: ['https://rpc.flashbots.net/fast', 'https://protectrpc.flashbots.net/'],
 		},
 	],
 	github: [

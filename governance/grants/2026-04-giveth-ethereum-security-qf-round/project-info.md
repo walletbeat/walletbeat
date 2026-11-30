@@ -8,7 +8,7 @@ description: 'Walletbeat application for the 2026 Giveth Ethereum Security Quadr
 ## Round details
 
 - **Round**: Ethereum Security QF Round
-- **Platform**: Giveth (https://giveth.io/)
+- **Platform**: Giveth (https://www.giveth.io/)
 - **Matching pool**: 500 ETH (~$1.09M) from TheDAO Security Fund
 - **Round dates**: April 21 – May 12, 2026
 - **Application deadline**: April 15, 2026 (for pre-round acceptance)

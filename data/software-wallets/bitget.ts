@@ -435,7 +435,7 @@ export const bitget: SoftwareWallet = {
 					ref: {
 						explanation:
 							'The app is closed source. WalletScrutiny: "Build cannot be done because the source code is not publicly available."',
-						url: 'https://walletscrutiny.com/android/com.bitkeep.wallet/',
+						url: 'https://walletscrutiny.com/mobile/com.bitkeep.wallet/',
 					},
 				}),
 			},

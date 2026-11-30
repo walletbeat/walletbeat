@@ -20,8 +20,8 @@ export const cloakedTechnologies: CorporateEntity & WalletDeveloper = {
 	icon: { extension: 'png', height: 256, width: 256 },
 	jurisdiction: { type: 'UNKNOWN' },
 	linkedin: { type: 'NO_LINKEDIN_URL' },
-	privacyPolicy: 'https://clkd.xyz/docs/privacy',
+	privacyPolicy: 'https://www.clkd.xyz/docs/privacy',
 	repoUrl: 'https://github.com/cloakedxyz',
 	twitter: 'https://x.com/staycloakedxyz',
-	url: 'https://clkd.xyz',
+	url: 'https://www.clkd.xyz',
 }

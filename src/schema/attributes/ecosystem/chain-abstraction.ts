@@ -249,13 +249,13 @@ function evaluateChainAbstraction(
 				- Risks involved in L2-to-L2 interoperability (when applicable)
 
 				Bridging assets to an L2 chain also inherently implies accepting the
-				risk of that L2 chain, which [our friends at L2BEAT](https://l2beat/)
+				risk of that L2 chain, which [our friends at L2BEAT](https://ethbeat.org/)
 				do a great job documenting.
 			`),
 			howToImprove: markdown(`
 				{{WALLET_NAME}} should display the risks involved in using its
 				bridging feature by default. These are
-				[well-documented on L2BEAT](https://l2beat.com/). However, wallet
+				[well-documented on L2BEAT](https://ethbeat.org/). However, wallet
 				developers also have a responsibility to make these risks known to
 				users when they bridge assets.
 			`),
@@ -398,7 +398,7 @@ export const chainAbstraction: Attribute = {
 		a built-in bridging feature.
 
 		- This bridging feature must explain the risks involved in bridging assets
-			across chains. Our friends at [L2BEAT](https://l2beat.com/) do a
+			across chains. Our friends at [L2BEAT](https://ethbeat.org/) do a
 			fantastic job documenting this, but wallet developers also have a duty
 			to explain these risks to their users.
 		- For bridge operations where the net fee is larger than 1bps, the wallet

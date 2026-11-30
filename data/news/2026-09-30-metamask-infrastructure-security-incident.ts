@@ -12,7 +12,7 @@ export default {
 	ref: [
 		{
 			label: 'MetaMask: User update',
-			url: 'https://metamask.io/news/user-update',
+			url: 'https://metamask.com/news/user-update',
 		},
 		{
 			label: 'MetaMask on X: Security update',

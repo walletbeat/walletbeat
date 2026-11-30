@@ -54,7 +54,7 @@ At a high-level, any type of contribution to Walletbeat goes like this:
 - Push your branch to your fork: `git push --set-upstream git@github.com:MyGitHubUsername/walletbeat my-cool-pr`
 - Open a Walletbeat PR using the link that the `git push` command has given you.
 
-_Need more help?_: For more help on creating PRs, check out [GitHub's own guide](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request). For help on using `git` in general, ask your favorite large language model to assist.
+_Need more help?_: For more help on creating PRs, check out [GitHub's own guide](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request). For help on using `git` in general, ask your favorite large language model to assist.
 
 After sending a PR, a Walletbeat contributor should soon review your changes. If there are problems (test failures, invalid data, etc.), your PR may need further work. You can update your PR by pushing additional changes to the same branch. Follow this workflow:
 

@@ -11,7 +11,7 @@ export default {
 	type: NewsType.VULNERABILITY,
 	ref: {
 		label: 'Kraken Security Labs: Kraken Identifies Critical Flaw in Trezor Hardware Wallets',
-		url: 'https://blog.kraken.com/security/kraken-identifies-critical-flaw-in-trezor-hardware-wallets',
+		url: 'https://blog.kraken.com/product/security/kraken-identifies-critical-flaw-in-trezor-hardware-wallets',
 	},
 	impact: {
 		category: ImpactCategory.HARDWARE_VULNERABILITY,
