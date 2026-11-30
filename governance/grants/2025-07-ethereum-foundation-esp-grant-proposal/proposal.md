@@ -330,7 +330,7 @@ Walletbeat is very similar to these projects in terms of its approach: a watchdo
 - [DeFiScan](https://www.defiscan.info) focuses on DeFi applications' trustlessness.
 - [DappRank](https://dapprank.eth.link) focuses on decentralized frontends.
 - [Client Diversity](https://clientdiversity.org) focuses on Ethereum node software diversity.
-- [StorageBeat](https://storagebeat.eth.limo) focuses on decentralized storage solutions.
+- StorageBeat focuses on decentralized storage solutions.
 
 Walletbeat is unique in that it focuses on wallets. Wallets are a critical part of the Ethereum ecosystem, as it is the interface by which users interact with it. Nonetheless, these other projects are also critical to Ethereum as an ecosystem, and Walletbeat benefits from them as well; in particular, we have learned a lot from L2BEAT's experience and project structure while building and coming up with the methodology used by Walletbeat.
 

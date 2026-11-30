@@ -68,7 +68,7 @@ A few definitions and notes on the relevant technologies available today.
 - [**DNS**](https://en.wikipedia.org/wiki/Domain_Name_System) (Domain Name System) is the system that stores the names and IP addresses of traditional websites. Control over DNS names cannot be securely split between multiple parties, something which has [led to DeFi frontend compromises](https://x.com/CurveFinance/status/1922199907269501130), making **DNS a non-starter for Walletbeat**. However, details of DNS records are still relevant in the context of gateways which have their own DNS records, as described below.
 - [**ENS**](https://ens.domains) (Ethereum Name Service) is a decentralized domain name system. Domains are registered on the Ethereum blockchain. Domain name data may be stored onchain, or can be configured to point to an offchain resolver service. This data can point to an address such as an IPFS or IPNS address. Users can verify the integrity of onchain ENS data using an Ethereum light client, though no web browser supports this at the moment.
 - [**IPNS**](https://specs.ipfs.tech/ipns/ipns-record/): IPFS provides content-addressed storage only. IPNS is a naming layer on top that allows _some_ layer of indirection, but introduces a layer of key management that lacks the properties that blockchain naming systems would provide: compatibility with multisigs (critical for Walletbeat governance), censorship resistance, and an immutable audit trail of changes.
-- [**IPCM**](https://ipcm.dev/) is an Ethereum smart contract interface [introduced by Pinata](https://pinata.cloud/blog/ipcm-solving-dynamic-ipfs-content-with-blockchain-smart-contracts/) as an [alternative to IPNS](https://pinata.cloud/blog/ipcm-vs-ipns/). It stores an IPFS content hash in an updatable smart contract. This smart contract can be queried by an ENS resolver.
+- [**IPCM**](https://github.com/PinataCloud/ipcm/) is an Ethereum smart contract interface [introduced by Pinata](https://pinata.cloud/blog/ipcm-solving-dynamic-ipfs-content-with-blockchain-smart-contracts/) as an [alternative to IPNS](https://pinata.cloud/blog/ipcm-vs-ipns/). It stores an IPFS content hash in an updatable smart contract. This smart contract can be queried by an ENS resolver.
 - [**ERC-5219**](https://eips.ethereum.org/EIPS/eip-5219) (Contract Resource Requests): A standardized contract interface for onchain HTTP servers, which allows referring to IPFS content hashes. This is very similar in concept to IPCM, but additionally supports non-IPFS and dynamic content.
 - **Safe multisig**: An Ethereum account controlled by `N ≥ 2` entities, for which signing authority typically requires a `k`-of-`N` consensus (with `1 ≤ k ≤ N`). Since Walletbeat aims to decentralize to be controlled by multiple contributors, payments and control over web hosting need to be doable from a multisig wallet, and must not require identifiers over which authority cannot be split across entities (such as email addresses or phone numbers). It is OK if a provider _asks_ for one, so long as it does not unilaterally grant the person owning this identifier the ability to control the account.
 - [**Gateways**](<https://en.wikipedia.org/wiki/Gateway_(telecommunications)>): Trusted, typically-centralized infrastructure that act as proxies between traditional web browsers and decentralized hosting solutions. These are an inevitable compromise due to the aforementioned lack of native browser support for content-addressed storage protocols. These gateway servers receive web (HTTP) requests, fetch the content from the decentralized hosting solution, and serve it to the user's web browser. Whether any of the beneficial properties of decentralized hosting are passed down to the user varies depending on the gateway's design.
@@ -77,7 +77,7 @@ A few definitions and notes on the relevant technologies available today.
 
 Because Walletbeat must feature decentralized control, an ENS domain name is a natural choice as the solution to the naming problem, with the ENS name under the control of a multisig. While a hosting provider may be delegated the ability to update the ENS name records when the site is updated (to make everyday content updates easy), the Walletbeat multisig must be able to revoke this authority and take back control of this at any time, in order to avoid the possibility that a compromised hosting provider takes over the site.
 
-ENS supports this through the use of the ["manager" feature](https://support.ens.domains/en/articles/7902188-managing-a-name). This feature allows selective delegation of the ability to update ENS _records_, but not _ownership changes_, to a different wallet address. This means we can set up the ENS name in such a way that the name itself is owned by a multisig, but record updating can be done separately, either by a different multisig (with possibly looser requirements) or by the hosting provider directly.
+ENS supports this through the use of the ["ownership" feature](https://support.ens.domains/en/collections/19793411-ownership-roles-subnames). This feature allows selective delegation of the ability to update ENS _records_, but not _ownership changes_, to a different wallet address. This means we can set up the ENS name in such a way that the name itself is owned by a multisig, but record updating can be done separately, either by a different multisig (with possibly looser requirements) or by the hosting provider directly.
 
 Putting all of these pieces together, the combination of IPFS and ENS allows the creation of a _multisig-owned_ ENS name with _delegatable record-updating authority_. The ENS records can point to an IPFS content hash, and are updated onchain in an auditable way. If the entity updating ENS records becomes compromised, the ENS-owning multisig can revoke this record-updating authority, then manually override the record to a previous IPFS content hash. The contents of a given IPFS site itself (as addressed by content hash) can't change, due to the verifiability and immutability properties of IPFS.
 
@@ -101,15 +101,15 @@ Vercel is a popular web2 hosting platform for Next.js applications. While it has
 
 ### Fleek
 
-[Fleek](https://fleek.co/) supports ENS domains. ENS content hash updates are supported, but only via IPNS. This makes CI/CD integration easy, but suffers from IPNS's limitations.
+Fleek supports ENS domains. ENS content hash updates are supported, but only via IPNS. This makes CI/CD integration easy, but suffers from IPNS's limitations.
 
 Fleek provides hosted IPFS gateways under a custom DNS name or a Fleek-account-controlled subdomain.
 
-While [Fleek](https://fleek.co/) supports wallet-based sign up, Fleek accounts must have an **attached email address** which can be used to log in without access to the wallet keys. This means control over the email address grants control over the Fleek account, and thus cannot be securely split across multiple people. This means the Fleek-provided gateway URL cannot be the canonical URL of the site, as any compromise of either the Fleek account or of the email address that controls it would be enough to permanently take over the site URL.
+While Fleek supports wallet-based sign up, Fleek accounts must have an **attached email address** which can be used to log in without access to the wallet keys. This means control over the email address grants control over the Fleek account, and thus cannot be securely split across multiple people. This means the Fleek-provided gateway URL cannot be the canonical URL of the site, as any compromise of either the Fleek account or of the email address that controls it would be enough to permanently take over the site URL.
 
 Fleek supports KYC-free crypto payments via Stripe, making it possible for a multisig wallet to fund a Fleek account.
 
-_Note: Fleek used to feature a free hosting tier which Walletbeat used for a while. It was selected because it was easy to get the site off the ground. The [Fleek free hosting tier has since been discounted](https://fleek.co/pricing/), and Walletbeat no longer uses it._
+_Note: Fleek used to feature a free hosting tier which Walletbeat used for a while. It was selected because it was easy to get the site off the ground. The Fleek free hosting tier has since been discounted, and Walletbeat no longer uses it._
 
 #### Fleek scorecard
 
@@ -124,11 +124,11 @@ _Note: Fleek used to feature a free hosting tier which Walletbeat used for a whi
 
 ### Orbiter
 
-[Orbiter](https://orbiter.host/) is an [open-source (GPL-licensed)](https://github.com/orbiterhost/orbiter-backend) hosting solution. Site data is uploaded to IPFS, and an Ethereum smart contract implementing the [IPCM interface](https://ipcm.dev/) is updated to point to the IPFS content hash.
+Orbiter is an [open-source (GPL-licensed)](https://github.com/orbiterhost/orbiter-backend) hosting solution. Site data is uploaded to IPFS, and an Ethereum smart contract implementing the [IPCM interface](https://github.com/PinataCloud/ipcm) is updated to point to the IPFS content hash.
 
 Orbiter supports wallet-based sign up, but Orbiter accounts still need to have an **attached email address** which can be used to log in without access to the wallet keys. This means control over the email address grants control over the Orbiter account, and thus cannot be securely split across multiple people. This doesn't entirely rule out Orbiter, but does mean that additional mitigations need to be in place to account for the case where the Orbiter account is compromised. Specifically, this means we cannot rely on the Orbiter gateway (`*.orbiter.website`), as any compromise of either the Orbiter account or of the email address that controls it would be enough to permanently take over the site URL.
 
-Orbiter supports KYC-free crypto payments via [LoopCrypto](https://loopcrypto.xyz/), making it possible for a multisig wallet to fund an Orbiter account.
+Orbiter supports KYC-free crypto payments via LoopCrypto, making it possible for a multisig wallet to fund an Orbiter account.
 
 Orbiter relies by default on its own offchain resolver at `api.orbiter.host` for IPCM lookups. The multisig owning the ENS name can still override the ENS resolver record away from Orbiter in case of an Orbiter compromise, so the domain remains unruggable. However, this still means that in the non-compromise case, Orbiter is in a position to collect analytics about who is visiting the website based on queries to its resolver, even when browsing sites using a non-Orbiter IPFS gateway. This is not a huge deal for a non-sensitive, non-personalized website such as Walletbeat, but may be a dealbreaker for more sensitive websites.
 
@@ -150,7 +150,7 @@ Orbiter's gateway [returns IPFS CIDs in its HTTP responses](https://farcaster.xy
 
 ### EarthFast
 
-[EarthFast](https://earthfast.com) is a hosting provider pioneering a [service-worker-based client-side content integrity verification feature](https://docs.earthfast.com/overview/architecture). On initial page load, the user's web browser downloads code for a [Service Worker](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers) from one of EarthFast's domain names, which is then used to serve all other page resources. This serving logic features integrity verification: as it proxies requests for the page's resources, it verifies the integrity of these resources against an onchain hash.
+EarthFast is a hosting provider pioneering a [service-worker-based client-side content integrity verification feature](https://docs.earthfast.com/overview/architecture). On initial page load, the user's web browser downloads code for a [Service Worker](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers) from one of EarthFast's domain names, which is then used to serve all other page resources. This serving logic features integrity verification: as it proxies requests for the page's resources, it verifies the integrity of these resources against an onchain hash.
 
 Since service workers are persistent across browser restarts, this effectively provides [Trust-on-First-Use](https://en.wikipedia.org/wiki/Trust_on_first_use) integrity verification for the site: assuming the initial page load and service worker code from the [domain node](https://docs.earthfast.com/overview/architecture#domain-node) is not compromised, the user's current and future visits will feature client-side integrity verification logic.
 
@@ -225,9 +225,9 @@ Blumen does not support [service-worker-based client-side integrity verification
 
 ### Quilibrium
 
-[Quilibrium](https://quilibrium.com/) is a decentralized compute network capable of hosting web applications. One of its components is [QStorage](https://www.qstorage.quilibrium.com/) which can be used for decentralized storage similar to IPFS. Data can be uploaded to QStorage via an S3-compatible API, or by running a Quilibrium node directly.
+[Quilibrium](https://quilibrium.com/) is a decentralized compute network capable of hosting web applications. One of its components is [QStorage](https://docs.quilibrium.com/docs/api/q-storage/overview/) which can be used for decentralized storage similar to IPFS. Data can be uploaded to QStorage via an S3-compatible API, or by running a Quilibrium node directly.
 
-Today, QStorage data can be accessed via a public CDN run by Quilibrium Inc. For example, the [Quorum homepage is on this CDN](https://quorum-www.qstorage.quilibrium.com/).
+Today, QStorage data can be accessed via a public CDN run by Quilibrium Inc.
 
 Other necessary bits such as QNS (Quilibrium Name System) for addressing are on the roadmap but not ready yet; notably, there is no DNS or HTTP gateway for QNS-addressed sites at this time. Content on QStorage currently needs to be addressed by a traditional DNS domain, for which control cannot easily be distributed across multiple people.
 
