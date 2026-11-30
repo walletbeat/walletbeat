@@ -7018,5 +7018,85 @@
 		"url": "https://github.com/walletbeat/walletbeat/blob/master/data/software-wallets/infinex.ts",
 		"urlHash": "830fc87e9a812554348bf9bb653ef7b494ce80fa",
 		"retrieved": "2026-11-30"
-	}
+	},
+	{
+		"url": "https://chromewebstore.google.com/detail/anon-wallet-private-crypt/gnkbgepgknkbhnnbaihklcfkjhbclajk",
+		"urlHash": "e1451976eba341ba2d26cd32a8d7e4f0410e5303",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://discord.com/invite/jjUvWyYjKA",
+		"urlHash": "4b9d6971cbf09e0a939a5b09ebea64bc99eea1ec",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.clkd.xyz",
+		"urlHash": "61c1ec76f874fde4c09e0af1662b444224df66b5",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.clkd.xyz/docs",
+		"urlHash": "38185ccf7a1997d8f710462642b38864f3c868dd",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://discord.com/invite/infinex",
+		"urlHash": "15e4ff843f5e33da45883b95f5af2e2b1a3d9813",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/OathWallet/oath-wallet",
+		"urlHash": "475283c9cee0776f73479b4ccaafac3ed02eb354",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://help.trustwallet.com/",
+		"urlHash": "a64b591c0b507b3a0ec12118b233eaf2339c1d37",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://chromewebstore.google.com/detail/walletchan-web3-wallet/kofbkhbkfhiollbhjkbebajngppmpbgc",
+		"urlHash": "64bf3c606097564150ae60dd6ad34d850cab78e9",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases",
+		"urlHash": "2071986651dbab579a1ce9071eb016d1f312d2ff",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.clkd.xyz/docs/how-it-works#receiving-funds",
+		"urlHash": "59bd036ac2e372170929b2b84cb1571f92ec4a31",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://app.uniswap.org/",
+		"urlHash": "2b7da1f2420e081033fbd711a192c9aa3300a7ad",
+		"retrieved": "2026-11-30"
+	},
+{
+        "url": "https://support.uniswap.org/hc/en-us/articles/30934457771405-Uniswap-Labs-Privacy-Policy",
+        "urlHash": "1227cf0aaae405ad33840171d381ba89f2127d74",
+        "retrieved": "2026-11-30"
+},
+{
+        "url": "https://debank.com/",
+        "urlHash": "4e8a35fb02ff413438b77c042a214faa2c709211",
+        "retrieved": "2026-11-30"
+},
+{
+        "url": "https://rabby.io/docs/privacy/",
+        "urlHash": "268788083e418baa70eeac42a48f1d2c709bf117",
+        "retrieved": "2026-11-30"
+},
+{
+        "url": "https://blog.trezor.io/trezor-security-update-stay-vigilant-against-potential-phishing-attack-bb05015a21f8",
+        "urlHash": "cb29ef5f73e59f11086c8485c629533fde0a5f6d",
+        "retrieved": "2026-11-30"
+},
+{
+        "url": "https://hyperfoundation.org/privacyPolicy",
+        "urlHash": "f7d3469341b94ce25e180115ba6528b7d8c5faf2",
+        "retrieved": "2026-11-30"
+}
 ]

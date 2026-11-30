@@ -16,7 +16,7 @@ export default {
 		},
 		{
 			label: 'Halborn: MetaMask "Demonic" vulnerability disclosure (CVE-2022-32969)',
-			url: 'https://halborn.com/disclosures/demonic-vulnerability/',
+			url: 'https://www.halborn.com/disclosures/demonic-vulnerability',
 		},
 	],
 	impact: {
