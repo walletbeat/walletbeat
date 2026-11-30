@@ -93,14 +93,6 @@
 					data-card="radius-6 padding-6"
 					data-column="gap-4"
 				>
-					<p class="secondary">
-						Each criterion removes a way in which users depend on the wallet team. Together, they let
-						users reach Ethereum through their own node, withdraw their funds from L2s, move their
-						account to another wallet, keep it safe from takeover, and rebuild the wallet from its
-						source code. A wallet passes the walkaway test only if every variant passes all of
-						these criteria.
-					</p>
-
 					<ol data-list="gap-4">
 						{#each test.criteria as criterion, index (criterion.id)}
 							<li
