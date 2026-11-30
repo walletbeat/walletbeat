@@ -7453,5 +7453,10 @@
 		"url": "https://protectrpc.flashbots.net/",
 		"urlHash": "38bc4c2c29d26c81970f65e96319c2857112da34",
 		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://blumen.stauro.dev/docs/#mfa-with-safe",
+		"urlHash": "b2cb2f2f3654bcef4739c544c495d0652c68d989",
+		"retrieved": "2026-11-30"
 	}
 ]

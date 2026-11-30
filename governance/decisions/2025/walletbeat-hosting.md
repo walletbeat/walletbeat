@@ -194,7 +194,7 @@ _Update 2025-12: Blumen is now [Omnipin](https://omnipin.eth.link/). The text be
 
 Unlike the other solutions on this list, [Blumen](https://blumen.stauro.dev/) is a self-custodial tool _(not a service)_ to deploy a static site to decentralized storage. It is the most "DYI" of the other approaches, as it requires the user to provide or pay for their own IPFS storage providers separately. The tool supports several large IPFS providers such as Pinata, Filebase, and Storacha. This avoids being locked into any particular IPFS provider and provides more flexibility, but also requires extra setup work relative to the other options.
 
-Blumen **natively [supports proposing ENS record updates to a Safe multisig](https://blumen.stauro.dev/docs/safe.html)**, automatically creating a Safe wallet proposal to update the ENS domain data when an update to the site is published to IPFS. This avoids the tedious process of creating the ENS record update transaction manually. However, this still means that humans need to manually approve every content update.
+Blumen **natively [supports proposing ENS record updates to a Safe multisig](https://blumen.stauro.dev/docs/#mfa-with-safe)**, automatically creating a Safe wallet proposal to update the ENS domain data when an update to the site is published to IPFS. This avoids the tedious process of creating the ENS record update transaction manually. However, this still means that humans need to manually approve every content update.
 
 Blumen also supports updating ENS records via a standard EOA that it has access to, which can be used to do human-involvement-free updates, though it requires creating and continuously funding an EOA for which the private key lives in CI/CD secrets.
 
