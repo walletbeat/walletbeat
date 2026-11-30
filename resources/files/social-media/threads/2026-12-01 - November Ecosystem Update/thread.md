@@ -15,7 +15,7 @@ The announcement covers what Walletbeat is for: users picking a wallet, wallet d
 https://x.com/walletbeat/status/2118590707715715372 
 
 ---
-November was @EFDevcon month.
+November was @EFDevcon month, and the organizers selected Walletbeat as an Impact Project 🌸
 
 A privacy panel at the Cypherpunk Congress. The Wallet & Transaction Security roundtable at the Ethereum Forward Defence Summit. Four talks. A workshop on building the CROPS-legible dataset. A Security Hub session. And our own booth.
 
