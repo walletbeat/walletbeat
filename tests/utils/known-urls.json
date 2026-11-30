@@ -1365,18 +1365,8 @@
 		"retrieved": "2026-03-19"
 	},
 	{
-		"url": "https://x.com/baseapp",
-		"urlHash": "a39919c5d5cc7eccb1da78806beb96ebffa3e2d3",
-		"retrieved": "2026-03-26"
-	},
-	{
 		"url": "https://farcaster.xyz/baseapp.base.eth",
 		"urlHash": "cc08ee93913fafa6cd1f796c8143244dc8cd27ea",
-		"retrieved": "2026-03-26"
-	},
-	{
-		"url": "https://base.app/",
-		"urlHash": "a8eaf246359dc850b9d97536ced50a7e577898b3",
 		"retrieved": "2026-03-26"
 	},
 	{
@@ -4260,11 +4250,6 @@
 		"retrieved": "2026-11-18"
 	},
 	{
-		"url": "https://github.com/walletbeat/walletbeat/blob/master/data/software-wallets/base-app.ts",
-		"urlHash": "d98fc27ab89c46c3fccd712dcb518ca43bcbb1ed",
-		"retrieved": "2026-11-18"
-	},
-	{
 		"url": "https://github.com/walletbeat/walletbeat/blob/master/data/hardware-wallets/bitbox.ts",
 		"urlHash": "beab8e81d175a23133bd02fe35aee3394facd418",
 		"retrieved": "2026-11-18"
@@ -6523,5 +6508,260 @@
 		"url": "https://github.com/walletbeat/walletbeat/blob/master/data/software-wallets/zeus.ts",
 		"urlHash": "ecdcb6d839efdd97ba7b4f0020fd4abeff5ad956",
 		"retrieved": "2026-11-18"
+	},
+	{
+		"url": "https://casberi.app",
+		"urlHash": "a1e63210529c9b9efe101983dac1f436ba24c450",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://casberi.app/docs.html",
+		"urlHash": "0e86d3e5c025f6bd9c955ac671988f27852c3e45",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/alexanderchopan/casberi",
+		"urlHash": "ee5047578a6366c06ee6e011a7a28b50cf26bec1",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://x.com/casberi_app",
+		"urlHash": "0620f98897a61e552d7ec6429a720ea5ef5070bf",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://x.com/coinbasewallet",
+		"urlHash": "187f9c7614b8b8bbcc35d84d415e1d031ff8b02c",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://support.infinex.xyz/en/",
+		"urlHash": "3768029668854d1745715881475a06580ed06ff7",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://chromewebstore.google.com/detail/infinex/ibcnlnjajdjfjdcogphnhombiegpcnbj",
+		"urlHash": "b1ed1b2ad46401c4409c134cc34f994a6fdac593",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://t.me/infinexbroadcast",
+		"urlHash": "b8ab01fed2282ec4e04fa41f8f200f1257607b82",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://x.com/infinex",
+		"urlHash": "da4db011ce0305ac44bbb56f4da11dc1849d267a",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/alexanderchopan/casberi/blob/b7789bb29e48277dffd6f4871ce7d61c42b8a9dd/Casberi/Casberi.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+		"urlHash": "df9d90d66c0b6740b4655a8d49b0d114acabe70f",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://safefoundation.org/blog/gnosis-safe-raises-usd100-million-led-by-1kx-to-unlock-digital-asset",
+		"urlHash": "4cb938a1d67b5e2271cb79c7e0acf47eaf04c6b2",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/d09c30200d532d36570f4b8c6b886130ebdf7170/.yarnrc.yml#L7",
+		"urlHash": "c0c274b929043d906529e1d81855f38d048b37fd",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/pull/8829",
+		"urlHash": "8272fbaad166c47200abc8924f0680a432799dac",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/pull/8964",
+		"urlHash": "c3f9ca8f8925b9e2b257a72d6d2244c37278f45d",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/releases",
+		"urlHash": "141fa83bcb43b8917e3f8c79fdcfac517512efd7",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://apps.apple.com/us/app/safe-mobile/id6748754793",
+		"urlHash": "a34428397f3dd07272e1fb221687cac4f9abfbfc",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/rules/15670114",
+		"urlHash": "790c02b473fa57fa309a704d9ea7a394efd9379a",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/rules/16698869",
+		"urlHash": "edc7f8439f517c562ceec64eee0d7e5bd1d833af",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://trustwallet.com/blog/product/trust-wallet-to-sunset-support-for-multiple-networks-on-september-15-2026",
+		"urlHash": "0551e9062ff9182d55f94562534d2b878244f68e",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/apps/extension/LICENSE.md#L5-L7",
+		"urlHash": "aeb2644d875027c84d1277345e77bb36045e480c",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://nodejs.org/en/download",
+		"urlHash": "bbb9dcbf6d2bac245eb6b0accd4c9f9f16ac5847",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/base/webauthn-sol",
+		"urlHash": "bcd14ff251bf677c557ab7c8102ae3e901f266d3",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://x.com/0xMattmatt/status/2125306568061431846",
+		"urlHash": "82223a7a3b8600298a6436d4c98c83f19ce8c404",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/AmbireTech/extension/releases/tag/v6.27.0",
+		"urlHash": "d830683845b0c54297cc1c488f20e5d4bb6a3804",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://x.com/darryl__yeo/status/2123450696506982875",
+		"urlHash": "ef789ae577db4607be7d1430aa440447bed92ba7",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://initiatives.thedao.fund/initiative/clear-signing-ratings-fixes-and-ecosystem-adoption-for-hardw",
+		"urlHash": "6696b314b77911a9951ecbb9c7ad1627ecf3ff1a",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://x.com/thedaofund/status/2046971022897819900",
+		"urlHash": "57943b71069f1baebb93df2e5b7f960baf0cb49a",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletbeat/walletbeat/issues/1681",
+		"urlHash": "40c485ab74914af379285ecc76701ccaad6a222a",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://farcaster.xyz/darrylyeo/0xf56b2738",
+		"urlHash": "89efbafb8044e94f6b8529f676388cbfc36c82a8",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://eth.blockscout.com/address/0x9eE457023bB3De16D51A003a247BaEaD7fce313D",
+		"urlHash": "e9ed6be6db4416b5c1f3f25b87721d26429f043f",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://eth.blockscout.com/tx/0xcc8d5ba091cac5462e5f17424a6f8b492a2043048d055fbb9c722613718e7c69",
+		"urlHash": "3b41ce989caacbf47b875baf30a8a2cd20f70a53",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://eth.blockscout.com/tx/0x0841a6a90f9273c3e5174626e40db0dc43cd8b14ea9dc36fbb5ff7f60846915f",
+		"urlHash": "163ce7390548a2b412645dde18cfeaaeb38b91af",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://eth.blockscout.com/tx/0xbdeb93f9a3925e4e55435a5e4d60c6562227d526ea333937e96bfa083e8f7a20",
+		"urlHash": "33f1dc03c8709a5700d3b3b377669a1ca47bf183",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://eth.blockscout.com/tx/0x220b9f2699d9d85cce8cc0eff9f9ed7b89522100ba72860869243bafd5b94ced",
+		"urlHash": "c8c66f1f5bdbcd320b2ded04d24021795ddfc271",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://eth.blockscout.com/tx/0x5ca7d03eeea4c2c5d756dcbd0d521433ab513afa6b6f71c6d8c190c595e226a5",
+		"urlHash": "3d5a9ba7910b728dd907b8696e52035982b1a7cc",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://eth.blockscout.com/tx/0x44e4b58d5860172596740047d8ccb71e4271b590c8315fb33a814ecbc62b2053",
+		"urlHash": "634613a244c624ffb8c25e48e4f9fffe832ec4e5",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://eth.blockscout.com/tx/0xab54ced65649511b8a0bc5c06082a84fc5a0f281285eea5c7aeebd5eab1223f6",
+		"urlHash": "eee95831c58befaa9c14222a33e442a06d301baf",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.ledger.com/blog/security-incident-report",
+		"urlHash": "64c4a4439122fbcbf53661fe246e25c2e922481b",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.ledger.com/blog/a-letter-from-ledger-chairman-ceo-pascal-gauthier-regarding-ledger-connect-kit-exploit",
+		"urlHash": "2cb6a2f27258e75bf62e0772616113f1c75a4624",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://revoke.cash/exploits/ledger-connect-kit",
+		"urlHash": "ba8d907ca6951c439396cc12a7a06db082209246",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.ledger.com/addressing-the-july-2020-e-commerce-and-marketing-data-breach",
+		"urlHash": "4f8772b6fe4c633e81b7d8079955569aef8ceb74",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.ledger.com/message-ledgers-ceo-data-leak",
+		"urlHash": "a90121367a405d64599dd7368319c8c7682cff57",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://docs.fluidkey.com/security/incident-2026-11-19/",
+		"urlHash": "a28bd6d02a7cec8125283eaae6ba76f3106f1206",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/SigNoz/signoz/security/advisories/GHSA-v549-7j2x-qjm5",
+		"urlHash": "6b9f882adbd091575e7b8d562309d7e7e0377821",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/SigNoz/signoz/security/advisories/GHSA-w5pf-xwjh-vr5v",
+		"urlHash": "74606cc3c8bf5b3639d8b7100997a7cf6b4843ba",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://x.com/fluidkey/status/2123510970165436704",
+		"urlHash": "1cb16d11d5d33bd95d0093174f4dfee6f6c8c2e9",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://x.com/fluidkey/status/2123811285934506413",
+		"urlHash": "102b5d8ce730942ace54c8ca5004f6f29e75174b",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://trezor.io/blog/news/data-breach-at-trezor-shipping-partner-skladon",
+		"urlHash": "eb03ede4dc413917cbab28a18469ba1c5f4ef991",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://x.com/Trezor/status/2122363569891135655",
+		"urlHash": "2b76993148159fe588fd48ca98bc5de1ef3fdc50",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://safefoundation.org/blog/safe-ecosystem-foundation-statement",
+		"urlHash": "5f8c6f84bdf92d3cca2714a59a8beca7bfb7ea17",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.ic3.gov/PSA/2025/PSA250226",
+		"urlHash": "0dbb64f5c9de0d4d59a992230eb00ed939877737",
+		"retrieved": "2026-11-30"
 	}
 ]
