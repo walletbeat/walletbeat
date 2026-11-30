@@ -6763,5 +6763,260 @@
 		"url": "https://www.ic3.gov/PSA/2025/PSA250226",
 		"urlHash": "0dbb64f5c9de0d4d59a992230eb00ed939877737",
 		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/AmbireTech/ambire-common/blob/1444b312e28be8271632e6d869d4b60598d908fe/src/services/nameResolvers/resolvers/EnsCompatibleResolver.ts#L84-L104",
+		"urlHash": "9a357144d0f2bbe3159adcfd0f28f2c94900c0c7",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/AmbireTech/extension/blob/903426c773b390a29d1f454310ffc03f5f6f4b2e/.github/workflows/publish-public-release.yml#L146-L153",
+		"urlHash": "6509d25c9aab27a123c9d48656e6d25b35bcc9ed",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/AmbireTech/extension/blob/903426c773b390a29d1f454310ffc03f5f6f4b2e/.github/workflows/build-extensions.yml#L359-L364",
+		"urlHash": "1025be493ba88314cdbefa93055079a0ec4268e7",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/AmbireTech/extension/blob/903426c773b390a29d1f454310ffc03f5f6f4b2e/.github/workflows/dependency-age-gate.yml#L39-L46",
+		"urlHash": "f2c6c19db9bee1f069f6bec69faa29c5166b0be3",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/AmbireTech/extension/blob/903426c773b390a29d1f454310ffc03f5f6f4b2e/check-dep-age.js#L140-L165",
+		"urlHash": "abc95aba49ee731a0bf881965f93dc0871360342",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/AmbireTech/extension/blob/ce1c5b032b2cbceac8139d00cc908ed5db49dcaf/webpack/extension.js#L146-L169",
+		"urlHash": "bf93499f8b5cb553e479f111688b484663db2dee",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/alexanderchopan/casberi/blob/b7789bb29e48277dffd6f4871ce7d61c42b8a9dd/LICENSE",
+		"urlHash": "cb9f5a8d1b0d88232beaf844a35af9ad0b3082ee",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/alexanderchopan/casberi/blob/a341ce9e0f6a34ec90cfe12872c4d3c8f51e1fee/README.md#L88-L96",
+		"urlHash": "05fc78acf9d835c4d086229f45c75c1cddd5bffc",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/alexanderchopan/casberi/blob/b7789bb29e48277dffd6f4871ce7d61c42b8a9dd/Casberi/Casberi/Model/YourAccountSwap.swift#L3-L30",
+		"urlHash": "67a57b1b0a00a7da9f682edf616cca44fdda7ac2",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/alexanderchopan/casberi/blob/b7789bb29e48277dffd6f4871ce7d61c42b8a9dd/Casberi/Casberi/Model/YourAccountPreview.swift#L36-L46",
+		"urlHash": "6c55a410c07f09c587212e9a491829c407e1b887",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/alexanderchopan/casberi/blob/05cc3fcfb91e773fa3e8c2c8060565cf6213a95e/CHANGELOG.md",
+		"urlHash": "a0ecdf867efd47a6c13851b97cdf0652c64993c0",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/cloakedxyz/clkd-stealth/blob/9eb359efdd4ea31f5504bf81e57dcfe6f966dc14/LICENSE#L1-L21",
+		"urlHash": "b94a42312c25e9e51855c8ce9dd22e4198d3c394",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/gemwalletcom/wallet/blob/eb67a811a2748d928e6144b02c1f24a20d2acc72/core/gemstone/src/services/assets/mod.rs#L206-L216",
+		"urlHash": "797303a943ebba30e199e5910405775f76c4ff6f",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/gemwalletcom/wallet/blob/01590487e8bfe55e810fddaf2ef1dd01a0cba7e4/core/gemstone/src/services/wallet_connect/mod.rs#L203-L212",
+		"urlHash": "2cfc6a9fe37b2b8d48776790798eeb1f3d84dda0",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/gemwalletcom/wallet/blob/8bfc0aded1d86fdf7d98897afbe5d1ae44e15062/core/crates/primitives/src/wallet_connector.rs#L21-L38",
+		"urlHash": "b46450a7304626ec37944a3750bd95d12e459baf",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/gemwalletcom/wallet/blob/01590487e8bfe55e810fddaf2ef1dd01a0cba7e4/.gitmodules",
+		"urlHash": "7f7bc153e93da399a8b92627d06cd7a5040f3438",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/gemwalletcom/wallet/blob/01590487e8bfe55e810fddaf2ef1dd01a0cba7e4/android/gradle/libs.versions.toml",
+		"urlHash": "86b5f1656e73379348d1ef2af58059da657302f5",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/MetaMask/metamask-extension/blob/590c4e96293baf990aefd4922bf648dfc7d4f427/ui/pages/confirmations/components/confirm/info/shared/advanced-details/advanced-details.tsx#L92-L112",
+		"urlHash": "21871ef4eda01a104a3852815a42cc7e1b7044dc",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/MetaMask/metamask-extension/blob/590c4e96293baf990aefd4922bf648dfc7d4f427/app/scripts/controllers/preferences-controller.ts#L189",
+		"urlHash": "f5e5349ffb4e12b0b247498e92e7d3d61e13a271",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/RabbyHub/Rabby/blob/7794bfb54e9cf26a72738d3bd8c2058961663d0c/src/ui/views/SelectToAddress/components/EnterAddress.tsx#L157",
+		"urlHash": "f713670abb7622947c6be51dd411f3cbc9ca84fc",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/entries/popup/hooks/useEnsAddress.ts#L21",
+		"urlHash": "b0fe480051f4556510b2c410e459f172268443ad",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/entries/popup/pages/settings/customChain/AddRpcForm.tsx#L41-L51",
+		"urlHash": "f6dfd59083b43d741d5882dc79ffaaf2fb4a7d1f",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/.github/workflows/publish-prod-chrome.yml#L31-L32",
+		"urlHash": "820880208fbf7b1b74ceae268890d606fab47850",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/package.json#L17-L22",
+		"urlHash": "21b723056dbd5e200ddb86fa73370d3d461165ca",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/rainbow-me/rainbow/blob/1753c733bf204c0046b9f16b6e43b594e78f2c81/package.json#L469-L490",
+		"urlHash": "bddeb9ebcc4996885a806b4256fd5f2dc473c3b0",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/6ca3977268dd2635957193b0bd55e4437b4570ea/apps/web/src/components/common/AddressInput/useNameResolver.ts#L21-L36",
+		"urlHash": "f5d0f5b87e3569f0df0dfe19764fa386f94bdcc0",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/6ca3977268dd2635957193b0bd55e4437b4570ea/apps/web/src/hooks/useEnsHubProvider.ts#L31-L45",
+		"urlHash": "b53da25bcdac3956b19e4fc1760b86d63c743b8f",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/6ca3977268dd2635957193b0bd55e4437b4570ea/packages/utils/src/utils/ens.ts#L67-L82",
+		"urlHash": "cc03534b919c9d99e8e4f81a58c325147e261e90",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/6ca3977268dd2635957193b0bd55e4437b4570ea/packages/utils/src/utils/addresses.ts#L37-L54",
+		"urlHash": "2b15c69d5404c25665b44cf4619ec95a93263cbc",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/6ca3977268dd2635957193b0bd55e4437b4570ea/packages/utils/src/utils/validation.ts#L20-L32",
+		"urlHash": "b6652ad3a7ac217bdba093ea103cb8d180946aa7",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/6ca3977268dd2635957193b0bd55e4437b4570ea/apps/mobile/src/features/Send/hooks/useRecipientValidation.ts#L51-L62",
+		"urlHash": "f6bb7a8e998f572f6d4c8e4e92dd20a0d7cebf4d",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/6ca3977268dd2635957193b0bd55e4437b4570ea/apps/mobile/src/features/AddressBook/Contact/schemas/contactSchema.ts#L13-L28",
+		"urlHash": "fb73883ba2c52038992b94b8e288008ca374f05d",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/d09c30200d532d36570f4b8c6b886130ebdf7170/LICENSE#L1-L2",
+		"urlHash": "393ea27d86703e0f4523816e1fe68b0f93187072",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/6ca3977268dd2635957193b0bd55e4437b4570ea/apps/web/src/features/myAccounts/components/AccountsHeader/index.tsx#L54-L69",
+		"urlHash": "bb40ad6666f7cd46e0773472d89aac6a859981b0",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/6ca3977268dd2635957193b0bd55e4437b4570ea/apps/mobile/src/features/AccountsSheet/MyAccounts/MyAccountsFooter.tsx#L29-L37",
+		"urlHash": "2c346ac8eae1b395dd3d1fcdd02c313a3850f5f5",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/ad1f9fd9d9b1ef2885aad0e6fec56ee051067f88/packages/store/src/gateway/AUTO_GENERATED/balances.ts#L1-L18",
+		"urlHash": "461ec1b07179cefa7478058ceb560ee361957d23",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/d09c30200d532d36570f4b8c6b886130ebdf7170/.github/workflows/web-tag-release.yml#L69-L71",
+		"urlHash": "a6a89b4d5e3e1af874d2b99b435066216f9f44cd",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/d09c30200d532d36570f4b8c6b886130ebdf7170/.github/workflows/web-tag-release.yml#L206-L213",
+		"urlHash": "8f134211434ae2284a9beb2e769ae17389fc31c9",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/d09c30200d532d36570f4b8c6b886130ebdf7170/.github/actions/yarn/action.yml#L48-L51",
+		"urlHash": "45a80cb9fe47005b63f3acbda1de60aedb997234",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/trustwallet/wallet-core/blob/d40d24a63d92619167903369308bf0e2f7eb3a59/README.md#L3-L5",
+		"urlHash": "b89a88e54fe3463e35c0e0b5463b1d651457fcec",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/Uniswap/interface/blob/da6d36f71c4d2fd665b0aae1a052a4ffda917b31/packages/wallet/src/features/dappRequests/utils/buildBlockaidScanJsonRpcRequest.ts#L18-L32",
+		"urlHash": "5b821fe23cbe597d4dffcb58abb633b31d817e8e",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletchan/walletchan/blob/7f33e0f3b47516c59cfe682b11ff19d8f44704dc/apps/extension/src/components/Settings/AddChain.tsx#L393-L401",
+		"urlHash": "f00af5cacf08ebba985af992b8c5736dd51911a0",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/apps/extension/src/chrome/provider/inpage/announcement.ts#L7-L58",
+		"urlHash": "387c7572439ead364b92f58ee748de3616dbc343",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/LICENSE.md#L3-L12",
+		"urlHash": "c2064663d57b66021f5394eac83c0e28238d96c6",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/_docs/IMPLEMENTATION.md#L5-L17",
+		"urlHash": "d1fb62e618ae04233af1b5d7ccb539a59ae9aa2e",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/_docs/LEDGER.md#L1-L3",
+		"urlHash": "15e428b71d211d285a498d6de6cc3c59dcbae311",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/zeriontech/zerion-wallet-extension/blob/5ca37d38424c03cc929a1205708bb797bc566f2b/src/ui/components/ReceiverAddressDialog/ReceiverAddressDialog.tsx#L132",
+		"urlHash": "c9668da833c1c5d695ebfd7359196731db00eaa7",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletbeat/walletbeat/blob/master/data/software-wallets/casberi.ts",
+		"urlHash": "d471854e78b90757751404c847102c7b095fd121",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletbeat/walletbeat/blob/master/data/software-wallets/coinbase-wallet.ts",
+		"urlHash": "012e914c4348a8263d3ba473ead006b6b12b3055",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/Vectorized/solady/blob/main/src/utils/WebAuthn.sol",
+		"urlHash": "2de16d16cbeea1b873eb38226b788b11adc67118",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletbeat/walletbeat/blob/master/data/software-wallets/infinex.ts",
+		"urlHash": "830fc87e9a812554348bf9bb653ef7b494ce80fa",
+		"retrieved": "2026-11-30"
 	}
 ]
