@@ -34,7 +34,36 @@ export const URLS_TO_SKIP = [
 ]
 
 /**
- * Returns true if `url` matches an entry in {@link URLS_TO_SKIP}.
+ * Network endpoints that wallets contact (APIs, RPC nodes, telemetry), as
+ * cited in data collection references. They are not pages, and usually
+ * reject a plain GET request, so they are skipped like {@link URLS_TO_SKIP}.
+ */
+export const WALLET_ENDPOINTS = [
+	'p.rainbow.me',
+	'rpc.rainbow.me',
+	'cx.metamask.io',
+	'api.rabby.io',
+	'mainnet.infura.io',
+	'sentry.io/api',
+	'ingest.sentry.io',
+	'ingest.us.sentry.io',
+	'api.hyperliquid.xyz',
+	'api.uniswap.org',
+	'gateway.uniswap.org',
+	'rpc.flashbots.net/fast',
+	'rainbowme-res.cloudinary.com',
+	'rainbowjiumask.dataplane.rudderstack.com',
+	'token-search.rainbow.me',
+	'google-analytics.com/mp/collect',
+	'festats.debank.com/rabby/createTransaction',
+	'metamask.github.io/phishing-warning',
+	'raw.githubusercontent.com/Uniswap/assets',
+	'raw.githubusercontent.com/trustwallet/assets',
+	'api.segment.io',
+]
+
+/**
+ * Returns true if `url` matches an entry in {@link URLS_TO_SKIP} or {@link WALLET_ENDPOINTS}.
  * This avoids the false positives a plain substring check produces,
  * e.g. a skipped host of `sec.gov` must not also match an unrelated host that merely contains that
  * string, such as "sec.gov" appearing as a subdirectory of another domain.
