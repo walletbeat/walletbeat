@@ -1,4 +1,3 @@
-
 /**
  * Parses a TSV string into an array of objects.
  * Uses strict typing avoiding 'any'.

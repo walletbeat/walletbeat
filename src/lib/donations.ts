@@ -140,6 +140,8 @@ const safeEvents = [
 
 /** One inbound transfer to the treasury that counts as a donation. */
 export interface ScannedTransfer {
+	/** EIP-155 chain ID of the chain the transfer happened on. */
+	chainId: number
 	blockNumber: bigint
 	txHash: `0x${string}`
 	logIndex: number
@@ -167,6 +169,7 @@ export interface DonationsSnapshot {
 
 /** JSON form of one `DonationTransfer`, with big integers as decimal strings. */
 export interface DonationTransferJson {
+	chainId: number
 	blockNumber: string
 	txHash: string
 	logIndex: number
@@ -192,6 +195,9 @@ function isDecimalString(value: unknown): value is string {
 function isDonationTransferJson(value: unknown): value is DonationTransferJson {
 	return (
 		isRecord(value) &&
+		typeof value.chainId === 'number' &&
+		Number.isSafeInteger(value.chainId) &&
+		value.chainId > 0 &&
 		isDecimalString(value.blockNumber) &&
 		typeof value.txHash === 'string' &&
 		typeof value.logIndex === 'number' &&
@@ -224,6 +230,7 @@ export function parseDonationsSnapshot(json: DonationsSnapshotJson): DonationsSn
 	return {
 		toBlock: BigInt(json.toBlock),
 		transfers: json.transfers.map(transfer => ({
+			chainId: transfer.chainId,
 			blockNumber: BigInt(transfer.blockNumber),
 			txHash: assertTransactionId(transfer.txHash),
 			logIndex: transfer.logIndex,
@@ -243,6 +250,7 @@ export function serializeDonationsSnapshot(snapshot: DonationsSnapshot): string 
 		treasury: treasuryAddress,
 		toBlock: snapshot.toBlock.toString(),
 		transfers: snapshot.transfers.toSorted(compareDonationTransfers).map(transfer => ({
+			chainId: transfer.chainId,
 			blockNumber: transfer.blockNumber.toString(),
 			txHash: transfer.txHash,
 			logIndex: transfer.logIndex,
@@ -411,6 +419,7 @@ async function scanRange(
 		}
 
 		transfers.push({
+			chainId: mainnet.id,
 			blockNumber: log.blockNumber,
 			txHash: log.transactionHash,
 			logIndex: log.logIndex,
@@ -434,6 +443,7 @@ async function scanRange(
 		}
 
 		transfers.push({
+			chainId: mainnet.id,
 			blockNumber: log.blockNumber,
 			txHash: log.transactionHash,
 			logIndex: log.logIndex,
@@ -491,13 +501,14 @@ function compareBigInts(a: bigint, b: bigint): number {
 
 function compareScannedTransfers(a: ScannedTransfer, b: ScannedTransfer): number {
 	return (
+		a.chainId - b.chainId ||
 		compareBigInts(a.blockNumber, b.blockNumber) ||
 		a.txHash.localeCompare(b.txHash) ||
 		a.logIndex - b.logIndex
 	)
 }
 
-/** Order donations by `(date, blockNumber, txHash, logIndex)`. */
+/** Order donations by `(date, chainId, blockNumber, txHash, logIndex)`. */
 export function compareDonationTransfers(a: DonationTransfer, b: DonationTransfer): number {
 	return dateCompare(a.date, b.date) || compareScannedTransfers(a, b)
 }
@@ -507,7 +518,8 @@ export function mergeTransfers(
 	existing: DonationTransfer[],
 	added: DonationTransfer[],
 ): DonationTransfer[] {
-	const key = (transfer: ScannedTransfer) => `${transfer.txHash}:${transfer.logIndex}`
+	const key = (transfer: ScannedTransfer) =>
+		`${transfer.chainId}:${transfer.txHash}:${transfer.logIndex}`
 	const seen = new Set(existing.map(key))
 
 	return [...existing, ...added.filter(transfer => !seen.has(key(transfer)))].toSorted(
