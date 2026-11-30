@@ -2250,11 +2250,6 @@
 		"retrieved": "2026-08-19"
 	},
 	{
-		"url": "https://l2beat.com",
-		"urlHash": "67e1c6e82ef2592fe3f6112138b6767722bd2ce2",
-		"retrieved": "2026-08-19"
-	},
-	{
 		"url": "https://anticapture.com/",
 		"urlHash": "d748ff68e8e7a77b27755ac32e05bf64ce30e3b5",
 		"retrieved": "2026-08-19"
@@ -2427,11 +2422,6 @@
 	{
 		"url": "https://eips.ethereum.org/EIPS/eip-6963",
 		"urlHash": "be00e80e0e08ccacf831a48cef43469b6fca7e95",
-		"retrieved": "2026-08-19"
-	},
-	{
-		"url": "https://l2beat.com/",
-		"urlHash": "a0d95522f15d5dfef5b0d13009c628774c69c000",
 		"retrieved": "2026-08-19"
 	},
 	{
@@ -7074,29 +7064,94 @@
 		"urlHash": "2b7da1f2420e081033fbd711a192c9aa3300a7ad",
 		"retrieved": "2026-11-30"
 	},
-{
-        "url": "https://support.uniswap.org/hc/en-us/articles/30934457771405-Uniswap-Labs-Privacy-Policy",
-        "urlHash": "1227cf0aaae405ad33840171d381ba89f2127d74",
-        "retrieved": "2026-11-30"
-},
-{
-        "url": "https://debank.com/",
-        "urlHash": "4e8a35fb02ff413438b77c042a214faa2c709211",
-        "retrieved": "2026-11-30"
-},
-{
-        "url": "https://rabby.io/docs/privacy/",
-        "urlHash": "268788083e418baa70eeac42a48f1d2c709bf117",
-        "retrieved": "2026-11-30"
-},
-{
-        "url": "https://blog.trezor.io/trezor-security-update-stay-vigilant-against-potential-phishing-attack-bb05015a21f8",
-        "urlHash": "cb29ef5f73e59f11086c8485c629533fde0a5f6d",
-        "retrieved": "2026-11-30"
-},
-{
-        "url": "https://hyperfoundation.org/privacyPolicy",
-        "urlHash": "f7d3469341b94ce25e180115ba6528b7d8c5faf2",
-        "retrieved": "2026-11-30"
-}
+	{
+		"url": "https://support.uniswap.org/hc/en-us/articles/30934457771405-Uniswap-Labs-Privacy-Policy",
+		"urlHash": "1227cf0aaae405ad33840171d381ba89f2127d74",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://debank.com/",
+		"urlHash": "4e8a35fb02ff413438b77c042a214faa2c709211",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://rabby.io/docs/privacy/",
+		"urlHash": "268788083e418baa70eeac42a48f1d2c709bf117",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://blog.trezor.io/trezor-security-update-stay-vigilant-against-potential-phishing-attack-bb05015a21f8",
+		"urlHash": "cb29ef5f73e59f11086c8485c629533fde0a5f6d",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://hyperfoundation.org/privacyPolicy",
+		"urlHash": "f7d3469341b94ce25e180115ba6528b7d8c5faf2",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.halborn.com/disclosures/demonic-vulnerability",
+		"urlHash": "84bd7c54be2fc8dd0fcdec215954460cee2d504b",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://metamask.com/privacy-notice",
+		"urlHash": "68a8d4f003c111aacb9f3073e95a27b2799d1cdd",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://consensys.com/",
+		"urlHash": "25657cce0ded5f94dc86aec38aca64d7f00dfef2",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://infinex.xyz",
+		"urlHash": "427f7db16f0c66756e2d2a8f8277d8154bbaae6b",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://cointelegraph.com/news/multi-chain-wallet-bitkeep-raises-30m-at-300m-valuation",
+		"urlHash": "a778d10dc8c8c4901041706fa984cefe4e9018a3",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://infinex.xyz/legals/terms-of-use",
+		"urlHash": "2e2ff566eb635caeb0a33fb2e65b75db13193324",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://walletscrutiny.com/mobile/com.bitkeep.wallet/",
+		"urlHash": "f4e69c2624ec31fd7a584244791c7d89df62d489",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://ethbeat.org/privacy/projects/cloaked",
+		"urlHash": "49c1da632aa5efb4cc094491b17981e4e8693f4f",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/Elytro-eth/soul-wallet-contract/blob/fc7cc084563ad1bda870df841b77caa9ee3a3661/contracts/libraries/WebAuthn.sol",
+		"urlHash": "f2bce4d31798dc0bd7589d97fad59fdc16f393b2",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/Elytro-eth/soul-wallet-contract/blob/fc7cc084563ad1bda870df841b77caa9ee3a3661/audits/SlowMist%20Audit%20Report%20-%20SoulWallet.pdf",
+		"urlHash": "55c5e24d5913bcca69ce3d39bdf6d238e53d5e4d",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://ethbeat.org",
+		"urlHash": "c49fe748783058c862aeab8024d77f90f4fe09c8",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://ethbeat.org/",
+		"urlHash": "c60f0e0de0111bd86a55466378a5696e48e5a1e1",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://ethbeat.org/donate",
+		"urlHash": "2b9711fcb08a71e13e5b1d0f851cf5d9a4a20693",
+		"retrieved": "2026-11-30"
+	}
 ]

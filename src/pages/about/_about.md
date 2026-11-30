@@ -13,7 +13,7 @@ The Ethereum ecosystem has gone to painstaking lengths to ensure Ethereum-the-pr
 However, this only matters if users actually get to harness these values.
 
 For that to happen, every layer of the stack needs to be crafted with them in mind.
-Other layers are well-served by our peers at [L2BEAT](https://l2beat.com), [Anticapture](https://anticapture.com/), [DeFiScan](https://www.defiscan.info/), and others.
+Other layers are well-served by our peers at [L2BEAT](https://ethbeat.org), [Anticapture](https://anticapture.com/), [DeFiScan](https://www.defiscan.info/), and others.
 
 **Walletbeat focuses on the last-mile _wallet layer_ of the stack; users' gateway to Ethereum.**  
 **We ensure Ethereum values make it all the way to users.**

@@ -77,7 +77,7 @@ export const cloaked: SoftwareWallet = {
 					{
 						explanation: 'L2BEAT reports that the Cloaked web app is closed source.',
 						label: 'L2BEAT privacy review of Cloaked',
-						url: 'https://l2beat.com/privacy/projects/cloaked',
+						url: 'https://ethbeat.org/privacy/projects/cloaked',
 					},
 				],
 				license: SourceNotAvailableLicense.PROPRIETARY,
