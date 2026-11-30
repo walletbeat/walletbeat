@@ -6,7 +6,7 @@ Check out what happened across Walletbeat and the wallet ecosystem through Novem
 
 ---
 
-Walletbeat is out of beta.
+Walletbeat finally launched!
 
 We dropped the "beta" label and moved from beta.walletbeat.eth to walletbeat.eth, after a year of refining our methodology and stage system and auditing several wallets.
 
@@ -15,13 +15,11 @@ The announcement covers what Walletbeat is for: users picking a wallet, wallet d
 https://x.com/walletbeat/status/2118590707715715372 
 
 ---
-
-Devcon week, in short:
+November was @EFDevcon month.
 
 A privacy panel at the Cypherpunk Congress. The Wallet & Transaction Security roundtable at the Ethereum Forward Defence Summit. Four talks. A workshop on building the CROPS-legible dataset. A Security Hub session. And our own booth.
 
-The @EFDevcon organizers also selected Walletbeat as an Impact Project. Thank you 🌸
-
+Here's our recap 🌸
 https://x.com/walletbeat/status/2123956472337879237
 
 ---
@@ -39,16 +37,29 @@ We also asked people at Devcon one question: "What's your number one complaint a
 
 Open source verifiability, trusted RPC providers, swap fees, complexity, anonymous hardware wallet purchases, and more. Their answers are becoming a video series 👀
 
+https://x.com/walletbeat/status/2125840578856497428
+
+---
+
+Walletbeat was accepted into the ETHSecurity Initiatives Round on @thedaofund
+
+Our initiative: rate hardware and software wallets on clear signing support, publish the results on our website, and work with teams to fix the checks they fail.
+
+Funding is all or nothing, with a $30,000 goal. Individual donations count toward it.
+
+https://initiatives.thedao.fund/initiative/clear-signing-ratings-fixes-and-ecosystem-adoption-for-hardw
+
 ---
 
 Research that turns into shipped features:
 
-@0xMattmatt demoed how ERC-8213 makes hardware wallet verification easier, using @ambire and Keycard.
+ERC-8213 asks wallets to display a digest of what you are about to sign: the calldata digest for transactions, and the domain hash, message hash and EIP-712 digest for typed data. The same digest can then be checked on a second device.
+
+@0xMattmatt demoed it at @dappcon during Berlin Blockchain Week, using @ambire and @Keycard_
 
 Ambire then added ERC-8213 digests to its hardware wallet verification screen.
 
-https://x.com/0xMattmatt/status/2125306568061431846
-https://github.com/AmbireTech/extension/releases/tag/v6.27.0
+https://x.com/0xMattmatt/status/2125306568061431846 https://github.com/AmbireTech/extension/releases/tag/v6.27.0
 
 ---
 
@@ -61,21 +72,13 @@ https://x.com/anondotinc/status/2121219633407574099
 
 ---
 
-A new wallet joined the database: @casberi_app 👇
-
-Casberi is an open-source wallet that already uses Walletbeat's evaluation framework and stage system for its roadmap.
-
-https://walletbeat.eth.limo/casberi/
-
----
-
 Database updates:
 
-New wallets: Casberi, Cloaked, and Infinex.
+New wallets: @casberi_app, @staycloakedxyz, and @infinex
 
-Base App is now listed as Coinbase Wallet.
+Base App now rebranded as @CoinbaseWallet
 
-Deeper data across Gem Wallet, Safe, Rainbow, NuFi, WalletChan, Trust Wallet (now including hardware wallet support), MetaMask, Rabby, Ambire, and Bitget Wallet: transaction legibility, dependency sandboxing, fee display, and chain configurability.
+Deeper data across @GemWalletApp, @safe, @rainbowdotme, @nufiwallet, @WalletChan_, @TrustWallet (now including hardware wallet support), @MetaMask, @Rabby_io, @ambire, and @BitgetWallet: transaction legibility, dependency sandboxing, fee display, and chain configurability.
 
 https://walletbeat.eth.limo/
 
@@ -96,16 +99,6 @@ Fluidkey disclosed unauthorized transfers from 52 accounts, about $1.6M in total
 The attacker exploited an external logging tool running on Fluidkey's servers. Private keys never left users' devices. The service is back online.
 
 https://docs.fluidkey.com/security/incident-2026-11-19/
-
----
-
-Walletbeat was accepted into the ETHSecurity Initiatives Round on @thedaofund
-
-Our initiative: rate hardware and software wallets on clear signing support, publish the results on our website, and work with teams to fix the checks they fail.
-
-Funding is all or nothing, with a $30,000 goal. Individual donations count toward it.
-
-https://initiatives.thedao.fund/initiative/clear-signing-ratings-fixes-and-ecosystem-adoption-for-hardw
 
 ---
 
