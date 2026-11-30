@@ -8,48 +8,52 @@ import { accountUnruggability } from '../attributes/self-sovereignty/account-unr
 import { l1ProviderIndependence } from '../attributes/self-sovereignty/l1-provider-independence'
 import { transactionInclusion } from '../attributes/self-sovereignty/transaction-inclusion'
 import { isSupported } from '../features/support'
+import { isSourcePubliclyVisible } from '../features/transparency/license'
 import {
 	type StageCriterionEvaluation,
 	stageCriterionEvaluationPerVariant,
 	StageCriterionRating,
 	variantsMustPassAttribute,
 } from '../stages'
-import {
-	softwareWalletSourceAvailability,
-	softwareWalletVariants,
-} from '../stages/software-wallet-stages'
+import { softwareWalletVariants } from '../stages/software-wallet-stages'
 import type { WalletWalkawayTest } from '../walkaway'
 import { WalletType } from '../wallet-types'
 
 /**
- * Evaluates whether all of a software wallet's variants can be rebuilt from
- * source by anyone, which requires both reproducible and hermetic builds.
+ * Evaluates whether anyone can rebuild each of a software wallet's variants
+ * from its constituent parts and verify that the result matches the released
+ * wallet. This requires publicly available source code, hermetic builds, and
+ * reproducible builds.
  */
-const softwareWalletBuildVerification =
+const softwareWalletIndependentReassembly =
 	stageCriterionEvaluationPerVariant<SoftwareAttributeGroupId>(
 		softwareWalletVariants,
 		(variantWallet): StageCriterionEvaluation => {
+			const sourceVisible = isSourcePubliclyVisible(variantWallet.features.licensing)
 			const { reproducibleBuilds, hermeticBuilds } =
 				variantWallet.features.transparency.releaseTransparency
-			const unsupported = commaListFormat([
-				reproducibleBuilds !== null && !isSupported(reproducibleBuilds) && 'reproducible',
-				hermeticBuilds !== null && !isSupported(hermeticBuilds) && 'hermetic',
+			const missing = commaListFormat([
+				sourceVisible === false && 'publicly available source code',
+				hermeticBuilds !== null && !isSupported(hermeticBuilds) && 'hermetic builds',
+				reproducibleBuilds !== null && !isSupported(reproducibleBuilds) && 'reproducible builds',
 			])
 
-			if (unsupported !== '') {
+			if (missing !== '') {
 				return {
 					rating: StageCriterionRating.FAIL,
-					explanation: sentence(`{{WALLET_NAME}} does not have ${unsupported} builds.`),
+					explanation: sentence(`{{WALLET_NAME}} does not have ${missing}.`),
 				}
 			}
 
-			if (reproducibleBuilds === null || hermeticBuilds === null) {
+			if (sourceVisible === null || reproducibleBuilds === null || hermeticBuilds === null) {
 				return { rating: StageCriterionRating.UNRATED }
 			}
 
 			return {
 				rating: StageCriterionRating.PASS,
-				explanation: sentence('{{WALLET_NAME}} has reproducible and hermetic builds.'),
+				explanation: sentence(
+					'{{WALLET_NAME}} has publicly available source code, hermetic builds, and reproducible builds.',
+				),
 			}
 		},
 	)
@@ -117,25 +121,19 @@ export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGro
 			displayName: 'Account Unruggability',
 		},
 		{
-			id: 'source_available',
-			description: sentence("The wallet's source code must be publicly available."),
+			id: 'independent_reassembly',
+			description: sentence(
+				'Anyone must be able to build the wallet from its source code and verify that the result matches the released wallet.',
+			),
 			rationale: sentence(`
-				If the wallet team stops publishing releases, anyone must be able to take the source
-				code and build the wallet on their own.
+				If the wallet team stops publishing releases, anyone must be able to rebuild the
+				wallet and confirm that it is the same as the released one. This takes public source
+				code to build from, hermetic builds so that the build does not depend on servers that
+				may go away, and reproducible builds so that the result matches the released wallet
+				exactly.
 			`),
-			evaluate: softwareWalletSourceAvailability,
-			displayName: 'Source Availability',
-		},
-		{
-			id: 'build_verification',
-			description: sentence('The wallet must have reproducible and hermetic builds.'),
-			rationale: sentence(`
-				Access to the source code is not enough on its own. Hermetic builds make sure the
-				wallet can be built from the source code alone, without fetching from servers that
-				may go away. Reproducible builds make sure such a build matches the released wallet.
-			`),
-			evaluate: softwareWalletBuildVerification,
-			displayName: 'Build Verification',
+			evaluate: softwareWalletIndependentReassembly,
+			displayName: 'Independent Reassembly',
 		},
 	],
 	applicableTo: wallet => setContains<WalletType>(wallet.types, WalletType.SOFTWARE),
