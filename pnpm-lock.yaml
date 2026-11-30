@@ -179,7 +179,7 @@ importers:
         specifier: ^3.7.5
         version: 3.7.5
       '@astrojs/svelte':
-        specifier: 9.1.6
+        specifier: ^9.1.6
         version: 9.1.6(@types/node@26.6.6)(@typescript/typescript6@6.0.2)(astro@7.4.12(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(svelte@5.57.3(@typescript-eslint/types@8.72.2))(tsx@4.23.15)(yaml@2.9.1)
       '@eslint/js':
         specifier: ^10.0.1
@@ -197,7 +197,7 @@ importers:
         specifier: ^3.6.9
         version: 3.6.9(@tanstack/query-core@5.90.19)(@typescript/typescript6@6.0.2)(react@18.3.1)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.46.3(@typescript/typescript6@6.0.2)(zod@4.6.7))
       astro:
-        specifier: 7.4.12
+        specifier: ^7.4.12
         version: 7.4.12(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
       autoprefixer:
         specifier: ^10.6.2
@@ -252,7 +252,7 @@ importers:
         specifier: ^1.7.1
         version: 1.7.1(astro@7.4.12(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       '@playwright/test':
-        specifier: 1.65.1
+        specifier: ^1.65.1
         version: 1.65.1
       '@types/node':
         specifier: ^26.6.6
@@ -285,7 +285,7 @@ importers:
         specifier: 10.5.1
         version: 10.5.1
       esbuild:
-        specifier: 0.28.2
+        specifier: ^0.28.2
         version: 0.28.2
       eslint:
         specifier: 10.15.0
