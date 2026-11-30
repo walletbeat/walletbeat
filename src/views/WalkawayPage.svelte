@@ -19,6 +19,7 @@
 	import { StageCriterionRating, stageCriterionRatings } from '@/schema/stages'
 	import { walkawayTestResults } from '@/schema/walkaway'
 	import { softwareWalletWalkawayTest as test, walkawayTestResultLabels } from '@/schema/walkaway/software-wallet-walkaway'
+	import { wbIconEmojiSequences } from '@/styles/wbicons'
 	import { isTypographicContent } from '@/types/content'
 	import { countsAndStatusOfEvaluations } from '@/utils/stage-attributes'
 
@@ -36,6 +37,10 @@
 
 
 	// Derived
+	const passCount = $derived(
+		wallets.filter(wallet => wallet.result === StageCriterionRating.PASS).length,
+	)
+
 	const resultGroups = $derived(
 		walkawayTestResults.items.map(result => ({
 			result,
@@ -64,14 +69,79 @@
 	>
 		<header
 			id="top"
-			data-column="gap-4"
+			class="hero"
 			data-scroll-item="inline-detached padding-match-start"
 		>
-			<h1>{test.label}</h1>
+			<div data-column="gap-4">
+				<h1>{test.label}</h1>
 
-			<div class="intro">
-				{@render children()}
+				<div class="intro">
+					{@render children()}
+				</div>
 			</div>
+
+			<aside
+				class="card scoreboard"
+				data-card="radius-6 padding-6"
+				data-column="gap-5"
+				aria-label="Walkaway test results"
+			>
+				<div data-column="gap-1">
+					<span class="eyebrow">Results</span>
+					<p class="headline">
+						<strong>{passCount}</strong>
+						<span class="secondary">/ {wallets.length} wallets pass</span>
+					</p>
+				</div>
+
+				<ul
+					data-list="unstyled"
+					data-column="gap-4"
+				>
+					{#each resultGroups as { result, display, rating, wallets: groupWallets } (result)}
+						<li
+							data-column="gap-2"
+							style:--accent={rating.color}
+						>
+							<a
+								data-link="camouflaged"
+								data-row="start gap-2"
+								href={`#${result.toLowerCase()}`}
+							>
+								<data
+									data-badge="small"
+									value={result}
+								>
+									<strong>{display.label}</strong>
+								</data>
+								<span class="count">{groupWallets.length}</span>
+							</a>
+
+							{#if groupWallets.length > 0}
+								<div
+									class="wallet-icons"
+									data-row="start gap-1 wrap"
+								>
+									{#each groupWallets as wallet (wallet.id)}
+										<a
+											href={`#wallet-${wallet.id}`}
+											title={wallet.displayName}
+										>
+											<img
+												src={wallet.iconSrc}
+												alt={wallet.displayName}
+												width="24"
+												height="24"
+											/>
+										</a>
+									{/each}
+
+								</div>
+							{/if}
+						</li>
+					{/each}
+				</ul>
+			</aside>
 		</header>
 
 		<section id="criteria">
@@ -93,11 +163,14 @@
 					data-card="radius-6 padding-6"
 					data-column="gap-4"
 				>
-					<ol data-list="gap-4">
-						{#each test.criteria as criterion, index (criterion.id)}
+					<ul
+						class="criteria-list"
+						data-list="gap-4"
+					>
+						{#each test.criteria as criterion (criterion.id)}
 							<li
 								id={criterion.id}
-								data-list-item-marker={`${index + 1}.`}
+								data-list-item-marker={wbIconEmojiSequences[criterion.icon]}
 							>
 								<div data-column="gap-1">
 									<strong>{criterion.displayName}</strong>
@@ -116,7 +189,7 @@
 								</div>
 							</li>
 						{/each}
-					</ol>
+					</ul>
 				</div>
 			</div>
 		</section>
@@ -279,11 +352,58 @@
 		padding-block: 0.75rem;
 	}
 
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+		gap: 2rem;
+		align-items: center;
+
+		@media (max-width: 60rem) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.scoreboard {
+		.eyebrow {
+			font-size: 0.75rem;
+			font-weight: 600;
+			letter-spacing: 0.05em;
+			text-transform: uppercase;
+			color: var(--text-secondary);
+		}
+
+		.headline {
+			margin: 0;
+			display: flex;
+			align-items: baseline;
+			gap: 0.5rem;
+
+			strong {
+				font-size: 2.75rem;
+				line-height: 1;
+				color: var(--accent);
+			}
+		}
+
+		.count {
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+		}
+
+		.wallet-icons img {
+			display: block;
+			border-radius: 0.25rem;
+		}
+	}
+
+	.criteria-list {
+		--list-marker-fontFamily: var(--fontFamily-wbicons-simple);
+	}
+
 	.intro {
 		display: grid;
 		gap: 0.75rem;
 		color: var(--text-secondary);
-		max-width: 65ch;
 		line-height: 1.6;
 
 		:global(p) {

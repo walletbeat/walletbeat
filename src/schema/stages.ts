@@ -21,6 +21,7 @@ import {
 } from './attributes'
 import type { Variant } from './variants'
 import { type RatedWallet, type ResolvedWallet } from './wallet'
+import type { WBIconID } from '@/styles/wbicons'
 
 /**
  * StageEvaluatableWallet is a RatedWallet object for which we omit metadata
@@ -131,6 +132,12 @@ export interface WalletStageCriterion<_AttributeGroupId extends string> {
 
 	/** Evaluate a wallet for this given criterion. */
 	evaluate: (wallet: StageEvaluatableWallet<_AttributeGroupId>) => StageCriterionEvaluation
+
+	/**
+	 * Icon shown next to this criterion when it is listed.
+	 * Usually the icon of the attribute that the criterion evaluates.
+	 */
+	icon: WBIconID
 }
 
 type StageCriterionEvaluateFn = (wallet: StageEvaluatableWallet<string>) => StageCriterionEvaluation

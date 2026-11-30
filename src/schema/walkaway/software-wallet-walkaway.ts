@@ -171,6 +171,7 @@ export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGro
 			`),
 			evaluate: variantsMustPassAttribute(softwareWalletVariants, l1ProviderIndependence),
 			displayName: 'L1 Provider Independence',
+			icon: 'l1_provider_independence',
 		},
 		{
 			id: 'transaction_inclusion',
@@ -187,6 +188,7 @@ export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGro
 			`),
 			evaluate: softwareWalletWalkawayTransactionInclusion,
 			displayName: 'Transaction Inclusion',
+			icon: 'transaction_inclusion',
 		},
 		{
 			id: 'account_portability',
@@ -199,6 +201,7 @@ export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGro
 			`),
 			evaluate: variantsMustPassAttribute(softwareWalletVariants, accountPortability),
 			displayName: 'Account Portability',
+			icon: 'account_portability',
 		},
 		{
 			id: 'account_unruggability',
@@ -217,6 +220,7 @@ export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGro
 				ifNoVariantInScope: null,
 			}),
 			displayName: 'Account Unruggability',
+			icon: 'account_unruggability',
 		},
 		{
 			id: 'independent_reassembly',
@@ -232,6 +236,7 @@ export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGro
 			`),
 			evaluate: softwareWalletIndependentReassembly,
 			displayName: 'Independent Reassembly',
+			icon: 'release_process_transparency',
 		},
 	],
 	applicableTo: wallet => setContains<WalletType>(wallet.types, WalletType.SOFTWARE),
