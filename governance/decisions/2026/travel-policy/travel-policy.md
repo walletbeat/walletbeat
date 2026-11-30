@@ -103,7 +103,7 @@ When applying for reimbursement, the reimbursement expenses must be capped per t
 
 To encourage contributors to book airfare at competitive prices, the maximum amount of reimbursed airfare costs is determined to be the 12-month average of a roundtrip ticket for this flight, as determined using Google Flights. To obtain this figure:
 
-- Go to [Google Flights](https://flights.google.com).
+- Go to [Google Flights](https://www.google.com/travel/flights).
 - Go to the bottom of the page and select:
   - Language: `English (United States)`
   - Location: `United States`

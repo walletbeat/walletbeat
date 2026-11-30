@@ -375,7 +375,7 @@ export const okx: SoftwareWallet = {
 					ref: {
 						explanation: 'The OKX Wallet apps are closed source.',
 						label: 'WalletScrutiny review of the OKX Wallet app',
-						url: 'https://walletscrutiny.com/android/com.okx.wallet/',
+						url: 'https://walletscrutiny.com/mobile/com.okx.wallet/',
 					},
 				}),
 			},

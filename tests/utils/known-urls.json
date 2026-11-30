@@ -7153,5 +7153,150 @@
 		"url": "https://ethbeat.org/donate",
 		"urlHash": "2b9711fcb08a71e13e5b1d0f851cf5d9a4a20693",
 		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://apps.apple.com/us/app/coinbase-wallet-trade-to-win/id1278383455",
+		"urlHash": "722c9bad83c8ac7c9d6226cc9ff049a91b039bed",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://metamask.com/news/introducing-smart-transactions",
+		"urlHash": "ee047ebcbc9dfabd5f2fb3ec3cee8efed36df8e6",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.mtpelerin.com/support",
+		"urlHash": "cc997ce5550acd3ea50c9447f142593a964f9e6c",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://walletscrutiny.com/mobile/com.mtpelerin.bridge/",
+		"urlHash": "095f55a34fc92c9303d9f28f21377365e62237e0",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://walletscrutiny.com/mobile/com.okx.wallet/",
+		"urlHash": "6d0ba455a5b3746bb57ff9af8f4f0fca3511a410",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://help.phantom.com/articles/5985106844435",
+		"urlHash": "6c1529660a3e834cc00e5df65a22563f8a0d6775",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://walletscrutiny.com/mobile/com.wallet.crypto.trustapp/",
+		"urlHash": "f27791fa3e6a7b21f653778a9a8165d88f02da21",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request",
+		"urlHash": "2cc8561c589070f8d11b186b4d782d887207e9fe",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://ethereum-magicians.org/t/erc-8213-wallet-signature-and-calldata-digest-display/24295",
+		"urlHash": "8423e46eaf59da6484b67e9907fe841305aa4710",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://docs.optimism.io/op-stack/transactions/forced-transaction",
+		"urlHash": "28861b71af39972962eaec2f0d8c051f1b633421",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://x.com/SafeLabs_/status/2095159299244802208",
+		"urlHash": "ec3ebe99fa46312d7d67a6c5913961273ffc97a5",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.mitmproxy.org/",
+		"urlHash": "243a62b41d405c75cd07dd12b686bb5cd6fc5032",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://pinata.cloud/blog/ipcm-solving-dynamic-ipfs-content-with-blockchain-smart-contracts/",
+		"urlHash": "9fdfd6288ccf3fc5a6ba11b35cd79562ead43022",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/coinspect/wallet-security-framework",
+		"urlHash": "d49c9e84625c3c2fcc599b03d86afdf4f1947a3e",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.walletbeat.fyi/",
+		"urlHash": "e6afdfbbebc31f4bb064c2f8b261bf59e71957a4",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://wallets.coinspect.com/",
+		"urlHash": "8ab1f5eea3c56664387247f3460a5a477d7109a8",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://wallets.coinspect.com/methodology/",
+		"urlHash": "3a6a1de3d3ee1f7c0d0e7962cd2406b0c7e2f3ad",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.giveth.io/",
+		"urlHash": "de3d8f1a752db8fcfe204ec9553cf0389f59fd5f",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.youtube.com/watch?v=xMu5IoY9Djc",
+		"urlHash": "b46fb5cfc0a7342b37ddd055d65a1300adca38f8",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.youtube.com/watch?v=dxvwrqGBBZE",
+		"urlHash": "86be43d002466d2bacd24b38f817e80066602452",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.youtube.com/watch?v=w9QUkdH9n8I",
+		"urlHash": "2abe209a53b675327e5917fd86c2c230c80a16bc",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://www.youtube.com/watch?v=2rIVB8WH_-I",
+		"urlHash": "391f3574010adacd658c9eff287b4874345ba02e",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://initiatives.thedao.fund/submit/",
+		"urlHash": "0c1a521f6c544705723f6dbfae0f5be4a89694c2",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletbeat/walletbeat/pull/268",
+		"urlHash": "c405e4e933673ed2dbfcbd0b2957c9eaf3a43dfe",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://forum.devcon.org/t/rfp-13-devcon-8-india-community-hubs-closed/8657",
+		"urlHash": "12fe33f26d3ca2ae8e030494f3c027db4c1d0261",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://metamask.com/news/user-update",
+		"urlHash": "fe407dc95b6520c42581160d0e6a38f6b467ef0f",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://blog.kraken.com/product/security/kraken-identifies-critical-flaw-in-trezor-hardware-wallets",
+		"urlHash": "eaa093882243890fff222ba9889878ce522debcd",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://owasp.org/projects/web3-wallet-security",
+		"urlHash": "20e7c6364e86363fb0acaa6ea496b13d4eb8c072",
+		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/walletbeat/walletbeat/tree/master/.agents",
+		"urlHash": "86df2427471b07d6d8e0955acc84f277fa16b0ea",
+		"retrieved": "2026-11-30"
 	}
 ]

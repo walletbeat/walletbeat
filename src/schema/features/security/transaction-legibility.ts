@@ -571,7 +571,7 @@ export type SoftwareMessageSigningLegibility = Record<
  * a hardware wallet, beyond reading it with their eyes?
  *
  * IN FLUX: the industry has not yet standardized this.
- * https://ethereum-magicians.org/t/standardizing-wallet-information-so-humans-can-actually-know-what-they-are-signing/24295
+ * https://ethereum-magicians.org/t/erc-8213-wallet-signature-and-calldata-digest-display/24295
  *
  * To identify: initiate a contract call and observe what the hardware wallet
  * offers beyond text display on the screen.

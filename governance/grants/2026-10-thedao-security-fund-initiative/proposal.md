@@ -5,14 +5,14 @@ Status: Draft
 Grant-recipient: Walletbeat (collective)
 Amount: 30000
 Currency: USD
-Application-form: https://initiatives.thedao.fund/submit
+Application-form: https://initiatives.thedao.fund/submit/
 ---
 
 # TheDAO Security Fund clear signing initiative
 
 Draft of Walletbeat's grant initiative for [TheDAO Security Fund](https://initiatives.thedao.fund).
 Each `##` heading from Title onward is one field of the
-[submission form](https://initiatives.thedao.fund/submit), in form order, so that text pastes into
+[submission form](https://initiatives.thedao.fund/submit/), in form order, so that text pastes into
 the form as is.
 
 ## Title

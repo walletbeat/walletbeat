@@ -147,7 +147,7 @@ export const mtpelerin: SoftwareWallet = {
 						explanation:
 							'The wallet can only be restored from its secret phrase. Mt Pelerin cannot help recover a wallet if the phrase is lost.',
 						label: 'Bridge Wallet FAQ',
-						url: 'https://www.mtpelerin.com/faq',
+						url: 'https://www.mtpelerin.com/support',
 					},
 				}),
 			},
@@ -182,7 +182,7 @@ export const mtpelerin: SoftwareWallet = {
 					explanation:
 						'Mt Pelerin says only the user knows the secret phrase, and that it is kept encrypted on the device and not stored anywhere else.',
 					label: 'Bridge Wallet FAQ',
-					url: 'https://www.mtpelerin.com/faq',
+					url: 'https://www.mtpelerin.com/support',
 				},
 				keyGeneration: KeyGenerationLocation.FULLY_ON_USER_DEVICE,
 				multipartyKeyReconstruction: MultiPartyKeyReconstruction.NON_MULTIPARTY,
@@ -228,7 +228,7 @@ export const mtpelerin: SoftwareWallet = {
 						explanation:
 							'WalletScrutiny could not rebuild the app because its source code is not public.',
 						label: 'WalletScrutiny review of Bridge Wallet for Android',
-						url: 'https://walletscrutiny.com/android/com.mtpelerin.bridge/',
+						url: 'https://walletscrutiny.com/mobile/com.mtpelerin.bridge/',
 					},
 				}),
 			},

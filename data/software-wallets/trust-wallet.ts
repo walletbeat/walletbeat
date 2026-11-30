@@ -131,12 +131,8 @@ export const trustWallet: SoftwareWallet = {
 					{
 						explanation:
 							'The source code of the Trust Wallet Android and iPhone apps is not public.',
-						label: 'WalletScrutiny review of the Trust Wallet Android app',
-						url: 'https://walletscrutiny.com/android/com.wallet.crypto.trustapp/',
-					},
-					{
-						label: 'WalletScrutiny review of the Trust Wallet iPhone app',
-						url: 'https://walletscrutiny.com/iphone/com.sixdays.trust/',
+						label: 'WalletScrutiny review of the Trust Wallet mobile apps',
+						url: 'https://walletscrutiny.com/mobile/com.wallet.crypto.trustapp/',
 					},
 				],
 				license: SourceNotAvailableLicense.PROPRIETARY,
@@ -328,12 +324,8 @@ export const trustWallet: SoftwareWallet = {
 						{
 							explanation:
 								'WalletScrutiny cannot rebuild the Trust Wallet mobile apps because their source code is not public.',
-							label: 'WalletScrutiny review of the Trust Wallet Android app',
-							url: 'https://walletscrutiny.com/android/com.wallet.crypto.trustapp/',
-						},
-						{
-							label: 'WalletScrutiny review of the Trust Wallet iPhone app',
-							url: 'https://walletscrutiny.com/iphone/com.sixdays.trust/',
+							label: 'WalletScrutiny review of the Trust Wallet mobile apps',
+							url: 'https://walletscrutiny.com/mobile/com.wallet.crypto.trustapp/',
 						},
 					],
 				}),

@@ -203,7 +203,7 @@ const dataLeakReferences: Record<string, References> = {
 		{
 			explanation:
 				'MetaMask documents Smart Transactions as routing eligible transactions privately and auctioning them to a network of block builders. The capture shows the transaction submitted to this infrastructure, not whether that particular transaction was auctioned.',
-			url: 'https://metamask.io/news/introducing-smart-transactions',
+			url: 'https://metamask.com/news/introducing-smart-transactions',
 		},
 		{
 			explanation:
