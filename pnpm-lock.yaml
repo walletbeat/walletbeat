@@ -218,8 +218,8 @@ importers:
         specifier: ^0.8.3
         version: 0.8.3
       lucide-static:
-        specifier: ^1.70.0
-        version: 1.70.0
+        specifier: ^1.73.0
+        version: 1.73.0
       micromark:
         specifier: ^4.0.3
         version: 4.0.3(supports-color@7.2.0)
@@ -4444,8 +4444,8 @@ packages:
     resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
     engines: {node: 20 || >=22}
 
-  lucide-static@1.70.0:
-    resolution: {integrity: sha512-A9UgY98g94IuHQY7rl7/AFwHX7T1qNpzryim+Kw5CGhdV2STobtBY+ib/Z44ohyqXEJB88gvXFAeJ87uOOHKLw==}
+  lucide-static@1.73.0:
+    resolution: {integrity: sha512-/FfzdRThAPnDVMk643pzENqYUnxudEON/fyOdh31ZiPiw/seE9VoYeIJPRDTCLDNtnF+5pK6CNwf6IkQMfrJ5w==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
@@ -10532,7 +10532,7 @@ snapshots:
 
   lru-cache@11.5.3: {}
 
-  lucide-static@1.70.0: {}
+  lucide-static@1.73.0: {}
 
   magic-string@0.30.21:
     dependencies:
