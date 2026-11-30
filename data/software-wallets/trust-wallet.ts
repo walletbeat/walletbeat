@@ -68,7 +68,7 @@ export const trustWallet: SoftwareWallet = {
 		iconExtension: 'svg',
 		lastUpdated: '2026-11-11',
 		urls: {
-			docs: ['https://developer.trustwallet.com/developer'],
+			docs: ['https://help.trustwallet.com/'],
 			extensions: [
 				'https://chromewebstore.google.com/detail/trust-wallet/egjidjbpglichdcondbcbdnbeeppgdph',
 			],

@@ -21,7 +21,7 @@ export const cloaked: SoftwareWallet = {
 		iconExtension: 'png',
 		lastUpdated: '2026-10-18',
 		urls: {
-			docs: ['https://clkd.xyz/docs'],
+			docs: ['https://www.clkd.xyz/docs'],
 			repositories: [
 				'https://github.com/cloakedxyz/clkd-stealth',
 				'https://github.com/cloakedxyz/clkd-recovery',
@@ -33,7 +33,7 @@ export const cloaked: SoftwareWallet = {
 				x: 'https://x.com/staycloakedxyz',
 			},
 			webapps: ['https://app.clkd.xyz'],
-			websites: ['https://clkd.xyz'],
+			websites: ['https://www.clkd.xyz'],
 		},
 	},
 	features: {
@@ -103,7 +103,7 @@ export const cloaked: SoftwareWallet = {
 				explanation:
 					'Each payment the user receives lands at a new address that only the user controls. The app shows all of them in one balance.',
 				label: 'Cloaked docs: Receiving funds',
-				url: 'https://clkd.xyz/docs/how-it-works#receiving-funds',
+				url: 'https://www.clkd.xyz/docs/how-it-works#receiving-funds',
 			},
 		}),
 		privacy: {
@@ -113,7 +113,7 @@ export const cloaked: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
-			privacyPolicy: 'https://clkd.xyz/docs/privacy',
+			privacyPolicy: 'https://www.clkd.xyz/docs/privacy',
 			transactionPrivacy: null,
 		},
 		profile: WalletProfile.GENERIC,

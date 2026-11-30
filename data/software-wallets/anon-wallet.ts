@@ -35,7 +35,7 @@ export const anonWallet: SoftwareWallet = {
 			],
 			playstore: 'https://play.google.com/store/apps/details?id=com.ahloop.anon',
 			socials: {
-				discord: 'https://discord.gg/jjUvWyYjKA',
+				discord: 'https://discord.com/invite/jjUvWyYjKA',
 				x: 'https://x.com/anondotinc',
 			},
 			websites: ['https://anon.inc'],

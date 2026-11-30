@@ -20,7 +20,7 @@ export const oath: SoftwareWallet = {
 			others: [
 				{ label: 'Product identity and former Aperture name', url: 'https://oathwallet.org/press' },
 			],
-			repositories: ['https://github.com/devdasx/oath-wallet'],
+			repositories: ['https://github.com/OathWallet/oath-wallet'],
 			socials: { x: 'https://x.com/OathWallet' },
 			websites: ['https://oathwallet.org/'],
 		},
