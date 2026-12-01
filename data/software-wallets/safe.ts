@@ -28,6 +28,7 @@ import {
 	displaysFullTransactionDetails,
 } from '@/schema/features/security/transaction-legibility'
 import { RpcEndpointConfiguration } from '@/schema/features/self-sovereignty/chain-configurability'
+import { BuiltInSwapDefaultApprovalBehavior } from '@/schema/features/self-sovereignty/permissions-management'
 import {
 	TransactionSubmissionL2Support,
 	TransactionSubmissionL2Type,
@@ -486,7 +487,73 @@ export const safe: SoftwareWallet = {
 			},
 		},
 		selfSovereignty: {
-			permissionsManagement: null,
+			permissionsManagement: {
+				[Variant.BROWSER]: {
+					ref: [
+						{
+							explanation:
+								'Safe transaction review for a swap that sells 1 USDC with the built-in swap. The transaction approves the token and places the order together. The approval sets the USDC allowance of the CoW Protocol vault relayer to exactly 1 USDC, the amount sold.',
+							file: 'public/references/wallets/safe/screenshots/2026-11-30-safe-browser-swap-approve-exact-amount.png',
+							label: 'Safe transaction review showing a USDC allowance of exactly 1 for the swap',
+							lastRetrieved: '2026-11-30',
+						},
+						{
+							explanation:
+								'The web app has no page that lists or revokes token approvals. Its security overview defines a token approvals check, but this check is commented out, so the app does not show it.',
+							label: 'Token approvals check commented out',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/web/src/features/security/data/securityChecks.ts#L63-L70',
+						},
+						{
+							explanation:
+								'The built-in swap uses the CoW Swap widget. Safe turns on the `disableInfiniteApprove` setting of the widget.',
+							label: 'Safe swap widget settings',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/web/src/features/swap/helpers/widgetParams.ts#L49-L61',
+						},
+						{
+							explanation:
+								'With `disableInfiniteApprove` turned on, the CoW Swap widget approves only the amount of the trade and never an unlimited amount.',
+							urls: [
+								{
+									label: 'Description of the widget setting',
+									url: 'https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/libs/widget-lib/src/types.ts#L463-L470',
+								},
+								{
+									label: 'Approval amount when the setting is on',
+									url: 'https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/apps/cowswap-frontend/src/modules/erc20Approve/hooks/useGetAmountToSignApprove.tsx#L51-L58',
+								},
+							],
+						},
+						{
+							explanation:
+								'A Safe account approves the token and places the swap order in one transaction. This transaction uses the same approval amount.',
+							urls: [
+								{
+									label: 'Approval amount for Safe accounts',
+									url: 'https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/apps/cowswap-frontend/src/modules/tradeFlow/hooks/useSafeBundleFlowContext.ts#L15-L18',
+								},
+								{
+									label: 'Approval in the Safe swap transaction',
+									url: 'https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/apps/cowswap-frontend/src/modules/tradeFlow/services/safeBundleFlow/safeBundleApprovalFlow.ts#L80-L87',
+								},
+							],
+						},
+					],
+					approvalsManagement: notSupported,
+					builtInSwapApprovals: BuiltInSwapDefaultApprovalBehavior.MINIMAL_AMOUNT,
+				},
+				[Variant.MOBILE]: {
+					ref: [
+						{
+							explanation:
+								'The home screen of the mobile app has only Receive and Send actions. The mobile app has no swap or bridge feature, and no page that lists or revokes token approvals.',
+							label: 'Mobile app home screen actions',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/src/features/Assets/components/AssetsHeader/AssetsHeader.tsx#L35-L72',
+						},
+					],
+					approvalsManagement: notSupported,
+					builtInSwapApprovals: 'NO_BUILT_IN_SWAP',
+				},
+			},
 			transactionSubmission: {
 				l1: {
 					ref: refTodo,
