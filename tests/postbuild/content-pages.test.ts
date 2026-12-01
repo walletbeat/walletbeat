@@ -1,18 +1,20 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, posix, relative, sep } from 'node:path'
 
+import { parseFrontmatter } from 'astro/markdown'
 import { type HastNode, htmlToHast } from 'satteri'
 import { describe, expect, it } from 'vitest'
 
 import {
+	type ContentPagePresentation,
 	MARKDOWN_ASTRO_COLLECTIONS,
 	type MarkdownAstroCollection,
 	NON_SERVED_EXTENSIONS,
 } from '@/constants/rendered-collections'
+import { docSchema } from '@/content.config'
 import { wbIconIDsByEmoji } from '@/styles/wbicons'
 import { assertStringHasPrefix } from '@/types/utils/text'
-import { getRepositoryRoot } from '@/utils/codebase'
-import { parseMarkdownWithFrontmatter } from '@/utils/markdown-utils'
+import { crawlRepositoryIndex, getRepositoryRoot } from '@/utils/codebase'
 import { rewriteUrl } from '@/utils/satteri-url-rewrite-plugin'
 
 import { type Element, elements, sitemapUrls } from './hast-utils'
@@ -22,19 +24,9 @@ const repo = getRepositoryRoot()
 const dist = process.env.DIST_DIR ?? join(repo, 'dist')
 const COLLECTIONS = Object.entries<MarkdownAstroCollection>(MARKDOWN_ASTRO_COLLECTIONS)
 const COLLECTION_ROOTS = COLLECTIONS.map(([name]) => `/${name}/`)
+const repositoryIndex = await crawlRepositoryIndex()
 
-type PagePresentation = {
-	title?: string
-	shortTitle?: string
-	icon?: string
-	order?: number
-	isVisibleInNavigation?: boolean
-}
-
-const stripQuotes = (value: string | undefined): string | undefined =>
-	value?.replace(/^(['"])(.*)\1$/, '$2')
-
-const pagePresentation = new Map<string, PagePresentation>()
+const pagePresentation = new Map<string, ContentPagePresentation>()
 
 const directElements = (node: Element, tag: string) =>
 	node.children.filter(
@@ -75,47 +67,34 @@ const authored = COLLECTIONS.flatMap(([name, { repoDir }]) => {
 			const directory = posix.dirname(path)
 			// Nested documents own their directory URL; files in the collection root own their basename.
 			const route = `/${name}/${directory === '.' ? posix.basename(path, '.md') : directory}/`
-			const { frontmatter } = parseMarkdownWithFrontmatter<{ title: string }>(
-				readFileSync(source, 'utf8'),
-				{ title: true },
+			const presentation = docSchema.parse(
+				parseFrontmatter(readFileSync(source, 'utf8')).frontmatter,
 			)
-			const presentation: {
-				title: string
-				shortTitle?: string
-				icon?: string
-				order?: string
-				isVisibleInNavigation?: boolean | string
-			} = frontmatter
-			const order = presentation.order === undefined ? undefined : Number(presentation.order)
 
 			pagePresentation.set(route, {
-				title: stripQuotes(frontmatter.title) ?? frontmatter.title,
-				shortTitle: stripQuotes(presentation.shortTitle),
-				icon: stripQuotes(presentation.icon),
-				...(order !== undefined && !Number.isNaN(order) ? { order } : {}),
-				...(presentation.isVisibleInNavigation === true ||
-				presentation.isVisibleInNavigation === 'true'
-					? { isVisibleInNavigation: true }
-					: {}),
+				shortTitle: presentation.shortTitle,
+				icon: presentation.icon,
+				order: presentation.order,
+				isVisibleInNavigation: presentation.isVisibleInNavigation,
 			})
 
 			return {
 				source: '/' + relative(repo, source).split(sep).join('/'),
 				route,
-				title: stripQuotes(frontmatter.title) ?? frontmatter.title,
+				title: presentation.title,
 			}
 		})
 })
 
 for (const [name, collection] of COLLECTIONS) {
-	for (const [slug, staticPage] of Object.entries(collection.staticPages ?? {})) {
+	for (const [slug, staticPage] of Object.entries(collection.staticPages)) {
 		pagePresentation.set(`/${name}/${slug}/`, staticPage)
 	}
 }
 
 const staticRoutes = new Set(
 	COLLECTIONS.flatMap(([name, collection]) =>
-		Object.keys(collection.staticPages ?? {}).map(slug => `/${name}/${slug}/`),
+		Object.keys(collection.staticPages).map(slug => `/${name}/${slug}/`),
 	),
 )
 const leafRoutes = new Set([...authored.map(entry => entry.route), ...staticRoutes])
@@ -150,7 +129,10 @@ describe('rendered content collections', () => {
 		)
 
 		for (const { source, route, title } of authored) {
-			expect(rewriteUrl(source, '/'), source).toEqual({ url: route, matched: true })
+			expect(rewriteUrl(source, '/', repositoryIndex), source).toEqual({
+				url: route,
+				matched: true,
+			})
 			const main = one(elements(page(route), 'main'), route)
 
 			expect(pageTitle(main, route), route).toBe(title)

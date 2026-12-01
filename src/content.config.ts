@@ -11,13 +11,14 @@ import { remap } from './types/utils/remap.ts'
 
 export const docSchema = z.object({
 	title: z.string(),
-	description: z.string().optional(),
-	isVisibleInNavigation: z.boolean().optional(),
-	shortTitle: z.string().optional(),
+	description: z.string().nullable().default(null),
+	isVisibleInNavigation: z.boolean().default(false),
+	shortTitle: z.string().nullable().default(null),
 	icon: z
 		.custom<WBIconEmoji>(value => typeof value === 'string' && wbIconIDsByEmoji.has(value))
-		.optional(),
-	order: z.number().optional(),
+		.nullable()
+		.default(null),
+	order: z.number().nullable().default(null),
 })
 
 export const collections = remap(

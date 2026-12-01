@@ -12,10 +12,13 @@ import { defineConfig, fontProviders } from 'astro/config'
 import { assertNonEmptyArray, nonEmptyGet } from './src/types/utils/non-empty'
 
 import { codeSnippetHighlight } from './src/utils/vite-plugin-code-snippet-highlight.mjs'
+import { crawlRepositoryIndex } from './src/utils/codebase'
 import {
 	createMarkdownStructurePlugin,
 	createUrlRewritePlugin,
 } from './src/utils/satteri-url-rewrite-plugin'
+
+const repositoryIndex = await crawlRepositoryIndex()
 
 const rootDir = new URL('.', import.meta.url).pathname
 const modulePath = resolve(rootDir, 'src', 'generated', 'sriHashes.mjs')
@@ -156,7 +159,7 @@ export default defineConfig({
 	],
 	markdown: {
 		processor: satteri({
-			hastPlugins: [createUrlRewritePlugin(), createMarkdownStructurePlugin()],
+			hastPlugins: [createUrlRewritePlugin(repositoryIndex), createMarkdownStructurePlugin()],
 		}),
 	},
 })

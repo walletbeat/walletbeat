@@ -128,7 +128,7 @@ const collectionNavigationItem =
 		id: page.href,
 		title: page.shortTitle,
 		href: page.href,
-		icon: page.icon,
+		...(page.icon === null ? {} : { icon: page.icon }),
 		children: page.children
 			.filter(child => isShownInNavigation(child, currentHref))
 			.map(collectionNavigationItem(currentHref)),

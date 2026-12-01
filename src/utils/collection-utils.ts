@@ -18,16 +18,16 @@ export type CollectionPage = {
 		| { kind: 'markdown'; entry: CollectionEntry<MarkdownAstroCollectionName> }
 		| { kind: 'directory' }
 		| { kind: 'static' }
-	metadata: { title: string; description?: string }
+	metadata: { title: string; description: string | null }
 	/** Compact title used for the page's navigation entry and directory card. */
 	shortTitle: string
-	icon?: WBIconEmoji
+	icon: WBIconEmoji | null
 	/**
 	 * Opt-in presence in the site navigation. Markdown pages declare
 	 * `isVisibleInNavigation` in frontmatter; statically implemented pages declare
 	 * it in their collection definition.
 	 */
-	isVisibleInNavigation?: boolean
+	isVisibleInNavigation: boolean
 	children: CollectionPage[]
 }
 
@@ -37,19 +37,20 @@ export const buildCollectionPages = (
 ): CollectionPage => {
 	const definition: MarkdownAstroCollection = MARKDOWN_ASTRO_COLLECTIONS[collection]
 	const entriesBySlug = new Map(entries.map(entry => [markdownPageSlug(entry.id), entry]))
+	const staticSlugs = Object.keys(definition.staticPages)
 
 	if (entriesBySlug.size !== entries.length) {
 		throw new Error(`Multiple Markdown entries publish at the same URL in /${collection}`)
 	}
 
-	for (const slug of Object.keys(definition.staticPages ?? {})) {
+	for (const slug of staticSlugs) {
 		if (entriesBySlug.has(slug)) {
 			throw new Error(`Static page /${collection}/${slug}/ also has a Markdown source`)
 		}
 	}
 
 	const slugs = new Set(
-		[...entriesBySlug.keys(), ...Object.keys(definition.staticPages ?? {})].flatMap(slug =>
+		[...entriesBySlug.keys(), ...staticSlugs].flatMap(slug =>
 			slug.split('/').map((_, index, parts) => parts.slice(0, index + 1).join('/')),
 		),
 	)
@@ -60,13 +61,13 @@ export const buildCollectionPages = (
 
 	const childrenOf = (parent: string): CollectionPage[] => {
 		const orderOf = (slug: string) =>
-			entriesBySlug.get(slug)?.data.order ?? definition.staticPages?.[slug]?.order ?? Infinity
+			entriesBySlug.get(slug)?.data.order ?? definition.staticPages[slug]?.order ?? Infinity
 
 		return (childrenByParent.get(parent) ?? [])
 			.sort((a, b) => orderOf(a) - orderOf(b) || a.localeCompare(b))
 			.map(slug => {
 				const entry = entriesBySlug.get(slug) ?? null
-				const staticPage = definition.staticPages?.[slug]
+				const staticPage = definition.staticPages[slug]
 				const segment = slug.slice(slug.lastIndexOf('/') + 1)
 				const title =
 					entry?.data.title ?? segment.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
@@ -78,11 +79,11 @@ export const buildCollectionPages = (
 					source: entry
 						? { kind: 'markdown', entry }
 						: { kind: staticPage ? 'static' : 'directory' },
-					metadata: { title, description: entry?.data.description },
+					metadata: { title, description: entry?.data.description ?? null },
 					shortTitle: entry?.data.shortTitle ?? staticPage?.shortTitle ?? title,
-					icon: entry?.data.icon ?? staticPage?.icon,
+					icon: entry?.data.icon ?? staticPage?.icon ?? null,
 					isVisibleInNavigation:
-						entry?.data.isVisibleInNavigation ?? staticPage?.isVisibleInNavigation,
+						entry?.data.isVisibleInNavigation ?? staticPage?.isVisibleInNavigation ?? false,
 					children: childrenOf(slug),
 				}
 			})
@@ -112,7 +113,7 @@ export const collectionPages = await Promise.all(
  * or has a shown descendant, so subtrees without any such page are pruned.
  */
 export const isShownInNavigation = (page: CollectionPage, currentHref: string): boolean =>
-	page.isVisibleInNavigation === true ||
+	page.isVisibleInNavigation ||
 	currentHref.startsWith(page.href) ||
 	page.children.some(child => isShownInNavigation(child, currentHref))
 

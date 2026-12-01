@@ -7,15 +7,15 @@ import type { WBIconEmoji } from '@/styles/wbicons'
  */
 
 /**
- * Presentation metadata of a statically implemented page that belongs to a
- * collection but has no Markdown source file (e.g. an `.astro` page under
- * `src/pages`). Markdown pages carry this metadata in their frontmatter instead.
+ * Presentation metadata of a page in a collection. Markdown pages carry it in
+ * frontmatter; statically implemented pages carry it in their collection
+ * definition.
  */
-type StaticPagePresentation = {
-	shortTitle?: string
-	icon?: WBIconEmoji
-	order?: number
-	isVisibleInNavigation?: boolean
+export type ContentPagePresentation = {
+	shortTitle: string | null
+	icon: WBIconEmoji | null
+	order: number | null
+	isVisibleInNavigation: boolean
 }
 
 export type MarkdownAstroCollection = {
@@ -26,20 +26,21 @@ export type MarkdownAstroCollection = {
 
 	/** Title and description of the collection's root index page. */
 	indexTitle: string
-	indexDescription?: string
-	icon?: WBIconEmoji
+	indexDescription: string | null
+	icon: WBIconEmoji
 
 	/**
 	 * Statically implemented pages belonging to the collection, keyed by slug.
 	 * `isVisibleInNavigation` opts a page into the site navigation.
 	 */
-	staticPages?: Readonly<Record<string, StaticPagePresentation>>
+	staticPages: Readonly<Record<string, ContentPagePresentation>>
 }
 
 export const MARKDOWN_ASTRO_COLLECTIONS = {
 	about: {
 		repoDir: '/src/content/about',
 		indexTitle: 'About',
+		indexDescription: null,
 		icon: 'ℹ️',
 		staticPages: {
 			faq: {
@@ -55,16 +56,18 @@ export const MARKDOWN_ASTRO_COLLECTIONS = {
 		indexTitle: 'Documentation',
 		indexDescription: 'Walletbeat documentation and guides',
 		icon: '🎓',
+		staticPages: {},
 	},
 	governance: {
 		repoDir: '/governance',
 		indexTitle: 'Governance',
 		indexDescription: 'Walletbeat governance documents and decisions',
 		icon: '📜',
+		staticPages: {},
 	},
 } as const satisfies Record<string, MarkdownAstroCollection>
 
-/** The last component of a nested Markdown entry is its source filename. */
+/** Nested Markdown entries publish at their containing directory; root entries publish at their basename. */
 export const markdownPageSlug = (id: string) => {
 	const separator = id.lastIndexOf('/')
 
@@ -74,7 +77,6 @@ export const markdownPageSlug = (id: string) => {
 interface PathMapping {
 	repoPrefix: `/${string}/`
 	urlPrefix: `/${string}/` | '/'
-	stripFilename: boolean
 	/**
 	 * How the mapped source tree is published:
 	 * - `collection`: Markdown entries become pages, directories with Markdown
@@ -98,12 +100,11 @@ export const URL_REWRITE_MAPPINGS = (
 				({
 					repoPrefix: `${collection.repoDir}/`,
 					urlPrefix: `/${name}/`,
-					stripFilename: true,
 					kind: 'collection',
 				}) as const satisfies PathMapping,
 		),
-		{ repoPrefix: '/public/', urlPrefix: '/', stripFilename: false, kind: 'public' },
-		{ repoPrefix: '/src/pages/', urlPrefix: '/', stripFilename: true, kind: 'pages' },
+		{ repoPrefix: '/public/', urlPrefix: '/', kind: 'public' },
+		{ repoPrefix: '/src/pages/', urlPrefix: '/', kind: 'pages' },
 	] as const satisfies readonly PathMapping[]
 ).toSorted((a, b) => b.repoPrefix.length - a.repoPrefix.length)
 
@@ -114,14 +115,3 @@ export const URL_REWRITE_MAPPINGS = (
  * Extensions are lower-case and include the leading dot (e.g. `.sh`).
  */
 export const NON_SERVED_EXTENSIONS: ReadonlySet<`.${string}`> = new Set(['.sh'])
-
-/**
- * Repo-relative directories whose Markdown documents are immutable records of
- * externally submitted, received or decided material (grant applications,
- * meeting minutes). Their text is never edited to track repository or site
- * changes; links inside them are corrected at generation time instead.
- */
-export const FROZEN_MARKDOWN_DIRS: ReadonlyArray<string> = [
-	'governance/grants',
-	'governance/minutes',
-]

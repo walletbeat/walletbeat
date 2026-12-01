@@ -3,13 +3,14 @@ import * as path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { FROZEN_MARKDOWN_DIRS, MARKDOWN_ASTRO_COLLECTIONS } from '@/constants/rendered-collections'
+import { MARKDOWN_ASTRO_COLLECTIONS } from '@/constants/rendered-collections'
 import { isRepoRelativeLink } from '@/schema/url'
 import { assertStringHasPrefix } from '@/types/utils/text'
 import {
 	CodebaseEntryType,
 	commonExclusions,
 	crawlCodebase,
+	crawlRepositoryIndex,
 	getRepositoryRoot,
 	GitIgnoredFiles,
 	normalizePath,
@@ -30,17 +31,17 @@ const RENDERED_MARKDOWN_DIRS = Object.values(MARKDOWN_ASTRO_COLLECTIONS).map(c =
 )
 
 /**
- * Repo-root-relative directories whose markdown files represent frozen
- * documents (e.g. grant applications, meeting minutes): immutable historical
- * records whose text must never be rewritten. Their links reference paths as
- * they existed when the document was written, so source-level link existence
- * and link-style rules do not apply to them; the resolution of their links is
- * enforced at generation time instead (in-repo GitHub URLs are transformed to
- * their associated site URLs, and every rendered link must terminate at a real
- * page — see tests/postbuild/redirects.test.ts).
+ * Repo-root-relative directories whose markdown files are externally submitted,
+ * received or decided records. Their prose is not rewritten for site grammar
+ * rules, but their links are maintained like every other Markdown file.
  */
-const isFrozenMarkdownFile = (filePath: string): boolean =>
-	FROZEN_MARKDOWN_DIRS.some(dir => filePath.startsWith(dir + '/'))
+const EXTERNAL_RECORD_MARKDOWN_DIRS: ReadonlyArray<string> = [
+	'governance/grants',
+	'governance/minutes',
+]
+
+const isExternalRecordMarkdownFile = (filePath: string): boolean =>
+	EXTERNAL_RECORD_MARKDOWN_DIRS.some(dir => filePath.startsWith(dir + '/'))
 
 /** Whether a repo-root-relative path refers to a rendered markdown file. */
 function isRenderedMarkdownPath(repoPath: string): boolean {
@@ -102,6 +103,7 @@ const GRAMMAR_CHECK_WHITELIST: Set<string> = new Set([
 ])
 
 describe('markdown files', async () => {
+	const repositoryIndex = await crawlRepositoryIndex()
 	const allMarkdownFiles: string[] = []
 
 	await crawlCodebase({
@@ -122,7 +124,7 @@ describe('markdown files', async () => {
 			const absPath = path.join(getRepositoryRoot(), filePath)
 			const content = await fs.readFile(absPath, 'utf-8')
 
-			if (!GRAMMAR_CHECK_WHITELIST.has(filePath) && !isFrozenMarkdownFile(filePath)) {
+			if (!GRAMMAR_CHECK_WHITELIST.has(filePath) && !isExternalRecordMarkdownFile(filePath)) {
 				it('has correct grammar', async () => {
 					await grammarLint(content, { language: 'markdown' })
 				})
@@ -144,13 +146,6 @@ describe('markdown files', async () => {
 						`Link to ${url} (line ${line}) escapes repository root directory`,
 					)
 
-					// Frozen documents are immutable historical records; their links
-					// reference paths as they existed at writing time and are resolved
-					// at generation time instead.
-					if (isFrozenMarkdownFile(filePath)) {
-						continue
-					}
-
 					// Check if file exists directly or as a directory.
 					// It might be a .md, .astro, .html, etc., or a directory.
 					const absResolved = path.join(getRepositoryRoot(), resolvedPath)
@@ -159,12 +154,7 @@ describe('markdown files', async () => {
 					try {
 						const stat = await fs.stat(absResolved)
 
-						if (stat.isFile()) {
-							exists = true
-						} else if (stat.isDirectory()) {
-							// A directory is valid, it may have index files or render as a listing.
-							exists = true
-						}
+						exists = stat.isFile() || stat.isDirectory()
 					} catch {
 						// File doesn't exist
 					}
@@ -180,10 +170,8 @@ describe('markdown files', async () => {
 
 	describe('rendered markdown files link to in-repo rendered markdown via repo-root-relative paths', () => {
 		it('rejects GitHub blob/tree links to rendered markdown files', async () => {
-			const renderedMarkdownFiles = allMarkdownFiles.filter(
-				filePath =>
-					RENDERED_MARKDOWN_DIRS.some(dir => filePath.startsWith(dir + '/')) &&
-					!isFrozenMarkdownFile(filePath),
+			const renderedMarkdownFiles = allMarkdownFiles.filter(filePath =>
+				RENDERED_MARKDOWN_DIRS.some(dir => filePath.startsWith(dir + '/')),
 			)
 
 			const violations: string[] = []
@@ -194,7 +182,7 @@ describe('markdown files', async () => {
 				const links = extractMarkdownLinks(content)
 
 				for (const { url, line } of links) {
-					const githubPath = githubInRepoPath(url)
+					const githubPath = githubInRepoPath(url, repositoryIndex)
 					const repoPath = githubPath?.replace(/^\//, '').split(/[?#]/, 1)[0] ?? null
 
 					if (repoPath !== null && isRenderedMarkdownPath(repoPath)) {

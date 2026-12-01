@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
+import { crawlRepositoryIndex } from '@/utils/codebase'
 import { githubInRepoPath, rewriteUrl } from '@/utils/satteri-url-rewrite-plugin'
 
 const GITHUB = 'https://github.com/walletbeat/walletbeat'
 const GRANT_ROUND = '/governance/grants/2025-02-ethereum-foundation-pectra-proactive-grant-round'
 const DATA_COLLECTION_DIR = '/resources/docs/wallet-testing/data-collection/'
+const repositoryIndex = await crawlRepositoryIndex()
 
 describe('rewriteUrl', () => {
 	it.each([
@@ -37,7 +39,7 @@ describe('rewriteUrl', () => {
 			`${GRANT_ROUND}/proposal/proposal.pdf`,
 		],
 	])('maps %s', (_, url, expected) => {
-		expect(rewriteUrl(url, '/')).toEqual({ url: expected, matched: true })
+		expect(rewriteUrl(url, '/', repositoryIndex)).toEqual({ url: expected, matched: true })
 	})
 
 	it.each([
@@ -89,7 +91,7 @@ describe('rewriteUrl', () => {
 			`${GITHUB}/blob/master/package.json`,
 		],
 	])('links %s to GitHub', (_, url, expected) => {
-		expect(rewriteUrl(url, '/')).toEqual({ url: expected, matched: true })
+		expect(rewriteUrl(url, '/', repositoryIndex)).toEqual({ url: expected, matched: true })
 	})
 
 	it('resolves a relative link against its source directory before classifying it', () => {
@@ -97,6 +99,7 @@ describe('rewriteUrl', () => {
 			rewriteUrl(
 				'../../../../resources/talks/2026-06-eth-berlin/ethereum-day/ethereum-day.pdf',
 				DATA_COLLECTION_DIR,
+				repositoryIndex,
 			),
 		).toEqual({
 			url: `${GITHUB}/blob/master/resources/talks/2026-06-eth-berlin/ethereum-day/ethereum-day.pdf`,
@@ -119,7 +122,7 @@ describe('rewriteUrl', () => {
 		['a git-ignored dependency artifact', '/node_modules/.pnpm/lock.yaml'],
 		['a git-ignored build artifact', '/dist/about/index.html'],
 	])('passes %s through unmatched', (_, url) => {
-		expect(rewriteUrl(url, '/')).toEqual({ url, matched: false })
+		expect(rewriteUrl(url, '/', repositoryIndex)).toEqual({ url, matched: false })
 	})
 })
 
@@ -147,7 +150,7 @@ describe('githubInRepoPath', () => {
 			'/package.json#license',
 		],
 	])('extracts the in-repo path from %s', (_, url, expected) => {
-		expect(githubInRepoPath(url)).toBe(expected)
+		expect(githubInRepoPath(url, repositoryIndex)).toBe(expected)
 	})
 
 	it.each([
@@ -158,6 +161,6 @@ describe('githubInRepoPath', () => {
 			`${GITHUB}/blob/feature/governance/resources/docs/impact/impact.md`,
 		],
 	])('returns null for %s', (_, url) => {
-		expect(githubInRepoPath(url)).toBe(null)
+		expect(githubInRepoPath(url, repositoryIndex)).toBe(null)
 	})
 })
