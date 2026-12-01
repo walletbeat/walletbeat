@@ -53,7 +53,7 @@ Sigstore signs each build and records the signature in a public log that reveals
 
 ---
 
-SLSA grades how well that build process is protected, in three levels, similar to the stages on @l2beat.
+SLSA grades how well that build process is protected, in three levels, similar to the stages on @ethbeat_org.
 
 ---
 
@@ -64,5 +64,3 @@ Polymutex leads Walletbeat, an open source database that grades wallets based on
 https://walletbeat.eth.limo/
 
 ![Software supply chain security is interested in you](./not_interested.jpg)
-
-![Thank you](./thank_you.jpg)
