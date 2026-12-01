@@ -2146,6 +2146,7 @@ The scope of what the bug bounty program covers. To identify: look for a "Scope"
 - `APP_ONLY` = `'APP_ONLY'`: Only the wallet application (browser extension, mobile/desktop app) is in scope. Backend services, firmware, and hardware are excluded.
 - `FIRMWARE_ONLY` = `'FIRMWARE_ONLY'`: Only the device firmware is in scope. The app and hardware are excluded. Typically used for hardware wallets.
 - `HARDWARE_ONLY` = `'HARDWARE_ONLY'`: Only the hardware design is in scope. The app and firmware are excluded. Typically used for hardware wallets with a separate hardware bounty.
+- `SMART_CONTRACTS_ONLY` = `'SMART_CONTRACTS_ONLY'`: Only the smart contracts are in scope. The app and backend services are excluded. Typically used for smart contract wallets whose program covers the account contracts and modules but not the wallet app.
 
 ---
 
