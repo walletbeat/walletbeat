@@ -31,6 +31,8 @@ Give each piece of code only the access it needs. @MetaMask uses LavaMoat for th
 
 For example, the code that touches your private key can be blocked from the internet, and the code that uses the internet can be kept away from your key.
 
+![Sandboxes need policies](./sandbox_policies.jpg)
+
 ---
 
 3. Lock it down.
@@ -39,11 +41,15 @@ Keep track of the exact versions you use. Remove scripts that run during install
 
 None of these is perfect on its own. Together, they help a lot.
 
+![Lock it down](./lock_it_down.jpg)
+
 ---
 
 Teams can also lock things down by proving where their software comes from.
 
 Sigstore signs each build and records the signature in a public log that reveals tampering. When GitHub builds and signs a package, a hacked employee laptop can't fake that signature.
+
+![Sigstore and SLSA](./sigstore_slsa.jpg)
 
 ---
 
@@ -57,4 +63,6 @@ Polymutex leads Walletbeat, an open source database that grades wallets based on
 
 https://walletbeat.eth.limo/
 
-![Polymutex Talk](./polymutex_talk.jpg)
+![Software supply chain security is interested in you](./not_interested.jpg)
+
+![Thank you](./thank_you.jpg)
