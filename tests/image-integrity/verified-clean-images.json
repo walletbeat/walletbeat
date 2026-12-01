@@ -2295,6 +2295,26 @@
 		"hash": "91a29807a9d137dcdc1c45ddf6086de2d9d17d417174661048972c5c6461124a",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/axios_hack.png": {
+		"hash": "f6fd4586e4c506718beca40bb83f89eda179e629a86a89c1909db8840ab02f80",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/lock_it_down.jpg": {
+		"hash": "cc25d7d4bff9b61347392c2891c2f22cf84d63148b058136c87ffe6f9c633de5",
+		"passedTests": ["blockiness", "file-format"]
+	},
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/not_interested.jpg": {
+		"hash": "aee8abad2da72e80f4d6a70e79ea943dbb70ecc7523fcb574a461e8ed1b9fd98",
+		"passedTests": ["blockiness", "file-format"]
+	},
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/sandbox_policies.jpg": {
+		"hash": "54894364a9249f518b8ce4c0ac44d2ca2be78c4359a82332eb9818289772ec8b",
+		"passedTests": ["blockiness", "file-format"]
+	},
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/sigstore_slsa.jpg": {
+		"hash": "a3d3abcf72ba4dddbd5a34cd6f33f9b2e116e625319c7d651fecd0029bf591cf",
+		"passedTests": ["blockiness", "file-format"]
+	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
