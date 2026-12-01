@@ -2311,10 +2311,6 @@
 		"hash": "a3d3abcf72ba4dddbd5a34cd6f33f9b2e116e625319c7d651fecd0029bf591cf",
 		"passedTests": ["blockiness", "file-format"]
 	},
-	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/thank_you.jpg": {
-		"hash": "e61988dfbb5e8314a425c16ad3faa01eb156a93dba43245b8ea6cf163aa2b5ee",
-		"passedTests": ["blockiness", "file-format"]
-	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
