@@ -1,4 +1,5 @@
 import { micromark, parse, postprocess, preprocess } from 'micromark'
+import { remark } from 'remark'
 
 import {
 	ContentType,
@@ -96,13 +97,9 @@ export function extractProse(
 }
 
 /**
- * Extract all markdown-style links from a document.
- * Returns an array of { text, url, line, isImage } objects.
- * Skips links inside code blocks and inline code.
+ * A Markdown link or image destination extracted from a document.
  */
 export interface ExtractedLink {
-	/** The display text of the link (or alt text for images). */
-	text: string
 	/** The URL of the link. */
 	url: string
 	/** The 1-based line number where the link appears. */
@@ -111,100 +108,43 @@ export interface ExtractedLink {
 	isImage: boolean
 }
 
+type MarkdownAstNode = {
+	type: string
+	url?: string
+	children?: MarkdownAstNode[]
+	position?: { start: { line: number } }
+}
+
+const frontmatterRegExp = /^---\n[\s\S]*?\n---\n/
+
+/** Replace frontmatter with whitespace while preserving line numbers. */
+function maskFrontmatter(content: string): string {
+	return content.replace(frontmatterRegExp, match => match.replace(/[^\r\n]/g, ' '))
+}
+
 /**
- * Extract all links from a Markdown document.
- * Skips links inside code blocks (fenced and indented) and inline code.
- * Handles both standard links `[text](url)` and images `![alt](url)`.
+ * Extract Markdown link and image destinations using the Markdown parser.
+ * Reference definitions are included because they own their destinations;
+ * link references without inline destinations are not separate links.
  */
 export function extractMarkdownLinks(content: string): ExtractedLink[] {
 	const links: ExtractedLink[] = []
-	const lines = content.split('\n')
-	let inCodeBlock = false
-	let codeBlockFenceLength = 0
-
-	for (let lineNum = 0; lineNum < lines.length; lineNum++) {
-		const line = lines[lineNum]
-		const lineNum1 = lineNum + 1 // 1-based
-
-		// Track fenced code blocks
-		const trimmedLine = line.trimStart()
-		const backtickMatch = trimmedLine.match(/`+/)
-		const backtickLength = backtickMatch ? backtickMatch[0].length : 0
-
-		// Opening fence: 3+ backticks, optionally followed by a language specifier.
-		// Closing fence: 3+ backticks followed by only whitespace.
-		// Per CommonMark, the info string after opening backticks cannot contain backticks.
-		const hasFenceBackticks = backtickLength >= 3
-		const isOpeningFence = hasFenceBackticks && !inCodeBlock
-		const isClosingFence =
-			hasFenceBackticks &&
-			inCodeBlock &&
-			backtickLength >= codeBlockFenceLength &&
-			trimmedLine.slice(backtickLength).match(/^\s*$/)
-
-		if (isOpeningFence) {
-			inCodeBlock = true
-			codeBlockFenceLength = backtickLength
-			continue
-		}
-
-		if (isClosingFence) {
-			inCodeBlock = false
-			codeBlockFenceLength = 0
-			continue
-		}
-
-		if (inCodeBlock) {
-			continue
-		}
-
-		// Track indented code blocks (4+ spaces)
-		if (/^ {4,}/.test(line) && !line.trim().startsWith('[')) {
-			continue
-		}
-
-		// Remove inline code from the line before searching for links
-		const lineWithoutInlineCode = line.replace(/`[^`]+`/g, match => {
-			// Replace with same-length spaces to preserve positions
-			return ' '.repeat(match.length)
-		})
-
-		// Match standard links and images:
-		// - [text](url) or [text](url "title")
-		// - [text](<url>) for URLs with special chars like parentheses
-		const linkRegex = /(!?)\[([^\]]*)]\((?:<([^>]+)>|([^)\s]+))(?:\s+\S*)?\)/g
-
-		let match: RegExpExecArray | null
-
-		while ((match = linkRegex.exec(lineWithoutInlineCode)) !== null) {
-			const isImage = match[1] === '!'
-			const text = match[2]
-			const url = match[3] ?? match[4] // bracket-style or plain
-
-			links.push({ text, url, line: lineNum1, isImage })
-		}
-
-		// Match reference link definitions: [ref]: url or [ref]: <url>
-		const refRegex = /^\s*\[[^\]]+\]:\s+(<[^>]+>|\S+)/gm
-
-		let refMatch: RegExpExecArray | null
-
-		while ((refMatch = refRegex.exec(lineWithoutInlineCode)) !== null) {
-			let url = refMatch[1]
-
-			// Strip angle brackets from bracket-style URLs
-			if (url.startsWith('<') && url.endsWith('>')) {
-				url = url.slice(1, -1)
-			}
-
+	const visit = (node: MarkdownAstNode): void => {
+		if (
+			(node.type === 'link' || node.type === 'image' || node.type === 'definition') &&
+			node.url !== undefined
+		) {
 			links.push({
-				text: refMatch[0].slice(0, refMatch[0].indexOf(':')),
-				url,
-				line: lineNum1,
-				isImage: false,
+				url: node.url,
+				line: node.position?.start.line ?? 0,
+				isImage: node.type === 'image',
 			})
 		}
+
+		node.children?.forEach(visit)
 	}
+
+	visit(remark().parse(maskFrontmatter(content)))
 
 	return links
 }

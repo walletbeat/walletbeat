@@ -211,7 +211,7 @@ describe('rendered content collections', () => {
 	// frontmatter or static definition sets `isVisibleInNavigation`, or it is the
 	// current page; ancestors of any shown route are shown too.
 	const optedInRoutes = Array.from(pagePresentation)
-		.filter(([, presentation]) => presentation.isVisibleInNavigation === true)
+		.filter(([, presentation]) => presentation.isVisibleInNavigation)
 		.map(([route]) => route)
 	const routesShownAt = (route: string) =>
 		new Set([...COLLECTION_ROOTS, ...[...optedInRoutes, route].flatMap(withAncestors)])

@@ -270,10 +270,9 @@ describe('internal link termination', () => {
 
 		// Guards against a scan that silently degenerated to matching nothing.
 		expect(internalHrefCount).toBeGreaterThan(0)
-		// Frozen documents intentionally link through redirects; a count of zero
-		// means either the scan degenerated or a redirect relied upon by external-record
-		// content was dropped — the missing-document failures above are what
-		// reports the latter, so this only fires when nothing hops at all.
+		// External-record documents intentionally link through redirects. A zero
+		// hop count means either the scan degenerated or redirect-reliant content
+		// was dropped; missing-document failures above report the latter.
 		expect(redirectHopCount).toBeGreaterThan(0)
 		expect(failures).toEqual([])
 	})
