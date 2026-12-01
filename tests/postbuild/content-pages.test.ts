@@ -33,6 +33,19 @@ const directElements = (node: Element, tag: string) =>
 		(child): child is Element => child.type === 'element' && child.tagName === tag,
 	)
 
+const elementsWithParent = (
+	node: HastNode,
+	tag: string,
+	parent: Element | null = null,
+): { node: Element; parent: Element | null }[] => [
+	...(node.type === 'element' && node.tagName === tag ? [{ node, parent }] : []),
+	...(node.type === 'element' || node.type === 'root'
+		? node.children.flatMap(child =>
+				elementsWithParent(child, tag, node.type === 'element' ? node : parent),
+			)
+		: []),
+]
+
 const one = (nodes: Element[], context: string) => {
 	expect(nodes, context).toHaveLength(1)
 
@@ -138,6 +151,35 @@ describe('rendered content collections', () => {
 			expect(pageTitle(main, route), route).toBe(title)
 			expect(text(one(elements(main, 'article'), route)).trim(), route).not.toBe('')
 		}
+	})
+
+	it('marks generated Markdown code blocks and tables with explicit CSS owners', () => {
+		let codeBlockCount = 0
+		let tableCount = 0
+
+		for (const { route } of authored) {
+			const article = one(elements(one(elements(page(route), 'main'), route), 'article'), route)
+
+			for (const { node: pre } of elementsWithParent(article, 'pre')) {
+				expect(directElements(pre, 'code'), route).toHaveLength(1)
+				expect(pre.properties.dataCard, route).toBe('secondary padding-3')
+				expect(pre.properties.dataCodeBlock, route).toBe('')
+				codeBlockCount++
+			}
+
+			for (const { node: table, parent } of elementsWithParent(article, 'table')) {
+				expect(table.properties.dataTable, route).toBe('')
+				expect(parent?.tagName, route).toBe('div')
+				expect(parent?.properties.dataScrollContainer, route).toBe('inline')
+				expect(parent?.properties.tabIndex, route).toBe(0)
+				expect(parent?.properties.role, route).toBe('region')
+				expect(parent?.properties.ariaLabel, route).toBe('Scrollable table')
+				tableCount++
+			}
+		}
+
+		expect(codeBlockCount).toBeGreaterThan(0)
+		expect(tableCount).toBeGreaterThan(0)
 	})
 
 	it('serves each collection asset at its source-relative URL', () => {

@@ -74,6 +74,25 @@ declare global {
 		'data-card'?: string | boolean
 
 		/**
+		 * ## [data-code-block]
+		 *
+		 * Block-level code presentation: horizontal overflow and monospace rhythm. Pair with `[data-card]` when the code block is a card surface.
+		 *
+		 * ### Applied to
+		 * - `<pre>` containing `<code>`
+		 *
+		 * ### Examples
+		 * - Markdown-generated code block surface:
+		 *   ```html
+		 *   <pre data-card="secondary padding-3" data-code-block><code>const answer = 42</code></pre>
+		 *   ```
+		 *
+		 * ### Source
+		 * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-code-block]`
+		 */
+		'data-code-block'?: string | boolean
+
+		/**
 		 * ## [data-collapsible]
 		 *
 		 * Shared disclosure / accordion styling for native `<details>` and optional `[data-collapsible]` wrappers. Disclosure animation and summary chevron apply to `<details>`. `[data-collapsible]` documents the hook and can mark optional wrappers if you add them in markup.
@@ -528,6 +547,28 @@ declare global {
 		'data-pressable-targets'?: string | boolean
 
 		/**
+		 * ## [data-prose]
+		 *
+		 * Long-form prose typography: readable line height and long-word wrapping for narrative copy. Layout width and spacing remain owned by the surrounding column, scroll-item, and list primitives.
+		 *
+		 * ### Applied to
+		 * - Containers of long-form text or rendered Markdown
+		 *
+		 * ### Examples
+		 * - Rendered article body:
+		 *   ```html
+		 *   <article data-column="gap-4" data-prose>
+		 *     <p>First paragraph.</p>
+		 *     <p>Second paragraph.</p>
+		 *   </article>
+		 *   ```
+		 *
+		 * ### Source
+		 * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-prose]`
+		 */
+		'data-prose'?: string | boolean
+
+		/**
 		 * ## [data-row], [data-badge]
 		 * Flex row primitive: alignment, gap, and wrap on `[data-row]`, `[data-badge]`, and `<summary>` without an explicit `[data-column]`. Child `[data-row-item]` tokens are documented on the nested row-item rule below; badge size tokens stay on `[data-badge]`.
 		 *
@@ -536,7 +577,7 @@ declare global {
 		 *
 		 * ### Tokens
 		 * - container: `start`, `center`, `end`
-		 * - cross-axis: `align-start`, `align-center`, `align-end`
+		 * - cross-axis: `align-start`, `align-center`, `align-end`, `align-stretch`
 		 * - gap: `gap-0` … `gap-8`
 		 * - wrap: `wrap`, `wrap-first-last`
 		 *
@@ -889,6 +930,25 @@ declare global {
 		 * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-sticky-container]`
 		 */
 		'data-sticky-container'?: string | boolean
+
+		/**
+		 * ## [data-table]
+		 *
+		 * Tabular data presentation: full-width grid, cell separation, and header emphasis. Horizontal scrolling belongs to an owning `[data-scroll-container]`; `[data-table]` styles the table itself.
+		 *
+		 * ### Applied to
+		 * - `<table>`
+		 *
+		 * ### Examples
+		 * - Scrollable Markdown-generated table:
+		 *   ```html
+		 *   <div data-scroll-container="inline"><table data-table><tr><th>Name</th><td>Value</td></tr></table></div>
+		 *   ```
+		 *
+		 * ### Source
+		 * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-table]`
+		 */
+		'data-table'?: string | boolean
 
 		/**
 		 * ## [data-tag]

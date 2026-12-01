@@ -316,9 +316,13 @@ export const createMarkdownStructurePlugin = () =>
 	defineHastPlugin({
 		name: 'markdown-structure',
 		element: {
-			filter: ['h1', 'table'],
+			filter: ['h1', 'table', 'pre'],
 			visit: (node, ctx) => {
-				if (node.tagName === 'table') {
+				if (node.tagName === 'pre') {
+					ctx.setProperty(node, 'data-card', 'secondary padding-3')
+					ctx.setProperty(node, 'data-code-block', '')
+				} else if (node.tagName === 'table') {
+					ctx.setProperty(node, 'data-table', '')
 					ctx.replaceNode(node, {
 						type: 'element',
 						tagName: 'div',

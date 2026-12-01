@@ -45,6 +45,7 @@ const layoutMetadata = {
 				aria-labelledby='page-title'
 				data-scroll-item='inline-detached padding-match-end'
 				data-column='gap-4'
+				data-prose
 			>
 				<Content />
 			</article>
@@ -52,8 +53,7 @@ const layoutMetadata = {
 			<ul
 				data-scroll-item='inline-detached padding-match-end'
 				data-list='unstyled'
-				data-row='wrap gap-6'
-				style='align-items: stretch;'
+				data-row='wrap align-stretch gap-6'
 			>
 				{page.children.map(({ href, shortTitle, metadata: { description } }) => (
 					<li data-column data-row-item='flexible basis-3'>
@@ -89,8 +89,9 @@ const layoutMetadata = {
 	}
 
 	article {
-		line-height: 1.6;
-		overflow-wrap: anywhere;
+		:global(* + :where(h1, h2, h3, h4, h5, h6):not(:where([data-row], summary) *)) {
+			margin-block-start: 0.5em;
+		}
 
 		:global(:where(img, video)) {
 			max-inline-size: 100%;
