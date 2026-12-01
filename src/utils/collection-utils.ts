@@ -97,7 +97,7 @@ export const buildCollectionPages = (
 		metadata: { title: definition.indexTitle, description: definition.indexDescription },
 		shortTitle: definition.indexTitle,
 		icon: definition.icon,
-		isVisibleInNavigation: true,
+		isVisibleInNavigation: false,
 		children: childrenOf(''),
 	}
 }
