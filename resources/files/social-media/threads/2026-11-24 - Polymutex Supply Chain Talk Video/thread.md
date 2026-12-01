@@ -6,23 +6,14 @@ https://youtu.be/v2r2BrANXo8?si=K_gjJ-NscKooQwu0
 
 ---
 
-In the face of NPM package compromises, such as the Axios hack earlier this year, how should wallets protect against software supply chain attacks and make their build processes more robust?
+In the face of NPM package compromises, such as the Axios hack earlier this year, how should wallets protect against software supply chain attacks and make their build processes more robust? 
+
+
+@polymutex outlines three options: avoid it, contain it, or lock it down 👇
 
 https://socket.dev/blog/axios-npm-package-compromised
 
 ![Axios Hack](./axios_hack.png)
-
----
-
-Your wallet is built from many pieces of code written by other people. It probably depends on a few dozen NPM packages, which depend on thousands more.
-
-If just one of them is tampered with, harmful code can end up inside your wallet.
-
----
-
-So what can wallet teams do about the outside code they use?
-
-@polymutex outlines three options: avoid it, contain it, or lock it down 👇
 
 ---
 
@@ -62,8 +53,8 @@ SLSA grades how well that build process is protected, in three levels, similar t
 
 As @polymutex puts it: you may not be interested in software supply chain security, but software supply chain security is interested in you.
 
----
+Polymutex leads Walletbeat, an open source database that grades wallets based on CROPS values.
 
-@polymutex leads Walletbeat, an open source database that grades wallets based on CROPS values.
+https://walletbeat.eth.limo/
 
 ![Polymutex Talk](./polymutex_talk.jpg)
