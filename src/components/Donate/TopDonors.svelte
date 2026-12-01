@@ -29,7 +29,7 @@
 	const donorRows = $derived(donors.map((donor, index): DonorRow => ({ rank: index + 1, donor })))
 
 	function donorLabel(address: `0x${string}`): string {
-		return snapshot.ensNames[address] ?? `${address.slice(0, 6)}…${address.slice(-4)}`
+		return snapshot.ensNames[address] ?? address
 	}
 
 	function assetBreakdown(amounts: Record<string, bigint>): string {
@@ -100,6 +100,7 @@
 						target="_blank"
 						rel="noopener noreferrer"
 						title={row.donor.sender}
+						class="donor"
 					>
 						{donorLabel(row.donor.sender)}
 					</a>
@@ -146,6 +147,10 @@
 		font-weight: 700;
 		font-variant-numeric: tabular-nums;
 		color: var(--accent);
+	}
+
+	.donor {
+		overflow-wrap: anywhere;
 	}
 
 	.numeric {
