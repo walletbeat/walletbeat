@@ -307,7 +307,10 @@ export function donationPriceAsset(asset: DonationAsset): string | null {
  * USD price of one unit of the donated asset on the donation's date, with
  * `usdPriceDecimals` decimals, as `parsePriceData` reads it from `price-data.tsv`.
  */
-function usdPrice(transfer: DonationTransfer, prices: ReadonlyMap<string, PriceDataRow>): bigint {
+export function donationUsdPrice(
+	transfer: DonationTransfer,
+	prices: ReadonlyMap<string, PriceDataRow>,
+): bigint {
 	const asset = donationPriceAsset(transfer.asset)
 
 	if (asset === null) {
@@ -488,16 +491,19 @@ export function compareDonationTransfers(a: DonationTransfer, b: DonationTransfe
 	return dateCompare(a.date, b.date) || compareScannedTransfers(a, b)
 }
 
+/** Key that identifies one transfer across snapshots. */
+export function transferKey(transfer: ScannedTransfer): string {
+	return `${transfer.chainId}:${transfer.txHash}:${transfer.logIndex}`
+}
+
 /** Add newly scanned transfers to a snapshot, ignoring any already present. */
 export function mergeTransfers(
 	existing: DonationTransfer[],
 	added: DonationTransfer[],
 ): DonationTransfer[] {
-	const key = (transfer: ScannedTransfer) =>
-		`${transfer.chainId}:${transfer.txHash}:${transfer.logIndex}`
-	const seen = new Set(existing.map(key))
+	const seen = new Set(existing.map(transferKey))
 
-	return [...existing, ...added.filter(transfer => !seen.has(key(transfer)))].toSorted(
+	return [...existing, ...added.filter(transfer => !seen.has(transferKey(transfer)))].toSorted(
 		compareDonationTransfers,
 	)
 }
@@ -514,7 +520,7 @@ export interface DonorTotal {
 /** USD value of a donation at the time it was made, with `usdPriceDecimals` decimals. */
 function usdValue(transfer: DonationTransfer, prices: ReadonlyMap<string, PriceDataRow>): bigint {
 	return (
-		(transfer.amount * usdPrice(transfer, prices)) /
+		(transfer.amount * donationUsdPrice(transfer, prices)) /
 		10n ** BigInt(donationAssetInfo[transfer.asset].decimals)
 	)
 }
