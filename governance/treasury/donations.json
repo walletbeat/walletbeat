@@ -10,8 +10,7 @@
 			"sender": "0xc9C8C560BA80e840A71bE2F9409600B6133a119f",
 			"asset": "ETH",
 			"amount": "100000000000000",
-			"date": "2025-09-24",
-			"usdPrice": "416619000000"
+			"date": "2025-09-24"
 		},
 		{
 			"chainId": 1,
@@ -21,8 +20,7 @@
 			"sender": "0xc9C8C560BA80e840A71bE2F9409600B6133a119f",
 			"asset": "ETH",
 			"amount": "900000000000000",
-			"date": "2025-09-24",
-			"usdPrice": "416619000000"
+			"date": "2025-09-24"
 		},
 		{
 			"chainId": 1,
@@ -32,8 +30,7 @@
 			"sender": "0xc9C8C560BA80e840A71bE2F9409600B6133a119f",
 			"asset": "ETH",
 			"amount": "2605342870000000000",
-			"date": "2025-09-24",
-			"usdPrice": "416619000000"
+			"date": "2025-09-24"
 		},
 		{
 			"chainId": 1,
@@ -43,8 +40,7 @@
 			"sender": "0xc9C8C560BA80e840A71bE2F9409600B6133a119f",
 			"asset": "ETH",
 			"amount": "20317751171631829946",
-			"date": "2025-12-20",
-			"usdPrice": "297766000000"
+			"date": "2025-12-20"
 		},
 		{
 			"chainId": 1,
@@ -54,8 +50,7 @@
 			"sender": "0xc9C8C560BA80e840A71bE2F9409600B6133a119f",
 			"asset": "ETH",
 			"amount": "1000000000000000",
-			"date": "2026-03-04",
-			"usdPrice": "198246000000"
+			"date": "2026-03-04"
 		},
 		{
 			"chainId": 1,
@@ -65,8 +60,7 @@
 			"sender": "0xc9C8C560BA80e840A71bE2F9409600B6133a119f",
 			"asset": "ETH",
 			"amount": "16150000000000000000",
-			"date": "2026-03-04",
-			"usdPrice": "198246000000"
+			"date": "2026-03-04"
 		},
 		{
 			"chainId": 1,
@@ -76,8 +70,7 @@
 			"sender": "0xF719aA02D048a591b11A2dF2BEfb311F0B6d035E",
 			"asset": "ETH",
 			"amount": "450000000000000000",
-			"date": "2026-04-21",
-			"usdPrice": "231464000000"
+			"date": "2026-04-21"
 		},
 		{
 			"chainId": 1,
@@ -87,8 +80,7 @@
 			"sender": "0xEefc64D684A2dE1566b9A3368150cC882aA0B683",
 			"asset": "USDC",
 			"amount": "100000000",
-			"date": "2026-04-21",
-			"usdPrice": "100000000"
+			"date": "2026-04-21"
 		},
 		{
 			"chainId": 1,
@@ -98,8 +90,7 @@
 			"sender": "0x9324cb8c93D83a94978353e7c9c42f6D72D9eD96",
 			"asset": "USDC",
 			"amount": "13370000",
-			"date": "2026-04-23",
-			"usdPrice": "100000000"
+			"date": "2026-04-23"
 		},
 		{
 			"chainId": 1,
@@ -109,8 +100,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "800000000000000",
-			"date": "2026-04-24",
-			"usdPrice": "233083000000"
+			"date": "2026-04-24"
 		},
 		{
 			"chainId": 1,
@@ -120,8 +110,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "1000000000000000",
-			"date": "2026-04-24",
-			"usdPrice": "233083000000"
+			"date": "2026-04-24"
 		},
 		{
 			"chainId": 1,
@@ -131,8 +120,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "43190000000000000",
-			"date": "2026-04-25",
-			"usdPrice": "231522000000"
+			"date": "2026-04-25"
 		},
 		{
 			"chainId": 1,
@@ -142,8 +130,7 @@
 			"sender": "0x843a3c4ED93fb1f1335D5d174745551468106715",
 			"asset": "USDC",
 			"amount": "1150000",
-			"date": "2026-04-25",
-			"usdPrice": "100000000"
+			"date": "2026-04-25"
 		},
 		{
 			"chainId": 1,
@@ -153,8 +140,7 @@
 			"sender": "0x0c6C7D131b2Ae973bb3eA40902Bd20A82d04B436",
 			"asset": "ETH",
 			"amount": "200000000000000000",
-			"date": "2026-04-26",
-			"usdPrice": "231915000000"
+			"date": "2026-04-26"
 		},
 		{
 			"chainId": 1,
@@ -164,8 +150,7 @@
 			"sender": "0x9BB1CC59c54313476c9F8a61106ed4D2C4982387",
 			"asset": "USDC",
 			"amount": "17000000",
-			"date": "2026-04-27",
-			"usdPrice": "100000000"
+			"date": "2026-04-27"
 		},
 		{
 			"chainId": 1,
@@ -175,8 +160,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "1500000000000000",
-			"date": "2026-04-27",
-			"usdPrice": "236915000000"
+			"date": "2026-04-27"
 		},
 		{
 			"chainId": 1,
@@ -186,8 +170,7 @@
 			"sender": "0x19d777f42fBcF86fC0d2F4401359BB5371D3eFe0",
 			"asset": "USDC",
 			"amount": "6000000",
-			"date": "2026-04-27",
-			"usdPrice": "100000000"
+			"date": "2026-04-27"
 		},
 		{
 			"chainId": 1,
@@ -197,8 +180,7 @@
 			"sender": "0x65f4424CEa0593c53Fe4E34d55455238BD058a6c",
 			"asset": "USDC",
 			"amount": "1000000",
-			"date": "2026-04-27",
-			"usdPrice": "100000000"
+			"date": "2026-04-27"
 		},
 		{
 			"chainId": 1,
@@ -208,8 +190,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "40000000000000000",
-			"date": "2026-04-27",
-			"usdPrice": "236915000000"
+			"date": "2026-04-27"
 		},
 		{
 			"chainId": 1,
@@ -219,8 +200,7 @@
 			"sender": "0xfE1552DA65FAcAaC5B50b73CEDa4C993e16d4694",
 			"asset": "USDC",
 			"amount": "5000000",
-			"date": "2026-04-28",
-			"usdPrice": "100000000"
+			"date": "2026-04-28"
 		},
 		{
 			"chainId": 1,
@@ -230,8 +210,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "1000000000000000",
-			"date": "2026-04-28",
-			"usdPrice": "230388000000"
+			"date": "2026-04-28"
 		},
 		{
 			"chainId": 1,
@@ -241,8 +220,7 @@
 			"sender": "0xf498E77f5bdb491262E0fEB79C122D136D6ba653",
 			"asset": "USDC",
 			"amount": "9000000",
-			"date": "2026-04-28",
-			"usdPrice": "100000000"
+			"date": "2026-04-28"
 		},
 		{
 			"chainId": 1,
@@ -252,8 +230,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "44000000000000000",
-			"date": "2026-04-28",
-			"usdPrice": "230388000000"
+			"date": "2026-04-28"
 		},
 		{
 			"chainId": 1,
@@ -263,8 +240,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "5000000000000000",
-			"date": "2026-04-29",
-			"usdPrice": "228920000000"
+			"date": "2026-04-29"
 		},
 		{
 			"chainId": 1,
@@ -274,8 +250,7 @@
 			"sender": "0x82eB45562F991329ED2867F43fc60F0Ba52C3Dab",
 			"asset": "USDC",
 			"amount": "5000000",
-			"date": "2026-05-01",
-			"usdPrice": "100000000"
+			"date": "2026-05-01"
 		},
 		{
 			"chainId": 1,
@@ -285,8 +260,7 @@
 			"sender": "0x82eB45562F991329ED2867F43fc60F0Ba52C3Dab",
 			"asset": "USDC",
 			"amount": "5000000",
-			"date": "2026-05-01",
-			"usdPrice": "100000000"
+			"date": "2026-05-01"
 		},
 		{
 			"chainId": 1,
@@ -296,8 +270,7 @@
 			"sender": "0x235E8a393Aa761063231c1cFE9091090F9C58Ea3",
 			"asset": "USDC",
 			"amount": "15000000",
-			"date": "2026-05-04",
-			"usdPrice": "100000000"
+			"date": "2026-05-04"
 		},
 		{
 			"chainId": 1,
@@ -307,8 +280,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "4236600000000000",
-			"date": "2026-05-04",
-			"usdPrice": "232413000000"
+			"date": "2026-05-04"
 		},
 		{
 			"chainId": 1,
@@ -318,8 +290,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "500000000000000",
-			"date": "2026-05-05",
-			"usdPrice": "234617000000"
+			"date": "2026-05-05"
 		},
 		{
 			"chainId": 1,
@@ -329,8 +300,7 @@
 			"sender": "0x2e11E3b40Ca0C4aba93a2Cd7C9046394b8dd7501",
 			"asset": "USDC",
 			"amount": "5000000",
-			"date": "2026-05-05",
-			"usdPrice": "100000000"
+			"date": "2026-05-05"
 		},
 		{
 			"chainId": 1,
@@ -340,8 +310,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "2500000000000000",
-			"date": "2026-05-05",
-			"usdPrice": "234617000000"
+			"date": "2026-05-05"
 		},
 		{
 			"chainId": 1,
@@ -351,8 +320,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "10000000000000000",
-			"date": "2026-05-05",
-			"usdPrice": "234617000000"
+			"date": "2026-05-05"
 		},
 		{
 			"chainId": 1,
@@ -362,8 +330,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "420274018660166",
-			"date": "2026-05-05",
-			"usdPrice": "234617000000"
+			"date": "2026-05-05"
 		},
 		{
 			"chainId": 1,
@@ -373,8 +340,7 @@
 			"sender": "0xD12aBe9DabF01d90171178eF4735ee25918525aD",
 			"asset": "USDC",
 			"amount": "1000000",
-			"date": "2026-05-05",
-			"usdPrice": "100000000"
+			"date": "2026-05-05"
 		},
 		{
 			"chainId": 1,
@@ -384,8 +350,7 @@
 			"sender": "0x746bb7beFD31D9052BB8EbA7D5dD74C9aCf54C6d",
 			"asset": "USDC",
 			"amount": "2000000",
-			"date": "2026-05-06",
-			"usdPrice": "100000000"
+			"date": "2026-05-06"
 		},
 		{
 			"chainId": 1,
@@ -395,8 +360,7 @@
 			"sender": "0x196CaC5AAd7D3CC89577205a15c876e4d412f0F7",
 			"asset": "USDC",
 			"amount": "10000000",
-			"date": "2026-05-07",
-			"usdPrice": "100000000"
+			"date": "2026-05-07"
 		},
 		{
 			"chainId": 1,
@@ -406,8 +370,7 @@
 			"sender": "0xFa23B3eC335028d8990eb23661920ae36D23241D",
 			"asset": "USDC",
 			"amount": "50000000",
-			"date": "2026-05-08",
-			"usdPrice": "100000000"
+			"date": "2026-05-08"
 		},
 		{
 			"chainId": 1,
@@ -417,8 +380,7 @@
 			"sender": "0x4BADCd537B675812787F77075cdc0e1e82f7f8F5",
 			"asset": "USDC",
 			"amount": "15620000",
-			"date": "2026-05-08",
-			"usdPrice": "100000000"
+			"date": "2026-05-08"
 		},
 		{
 			"chainId": 1,
@@ -428,8 +390,7 @@
 			"sender": "0x060B5698587e427b82E16Cd04A3e9C75D6784AA5",
 			"asset": "USDC",
 			"amount": "15000000",
-			"date": "2026-05-09",
-			"usdPrice": "100000000"
+			"date": "2026-05-09"
 		},
 		{
 			"chainId": 1,
@@ -439,8 +400,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "5000000000000000",
-			"date": "2026-05-11",
-			"usdPrice": "236996000000"
+			"date": "2026-05-11"
 		},
 		{
 			"chainId": 1,
@@ -450,8 +410,7 @@
 			"sender": "0xBf4AF32FCE65526B5b4211e5F6AB82ab02265EB5",
 			"asset": "USDC",
 			"amount": "18000000",
-			"date": "2026-05-11",
-			"usdPrice": "100000000"
+			"date": "2026-05-11"
 		},
 		{
 			"chainId": 1,
@@ -461,8 +420,7 @@
 			"sender": "0x66c66063B6eC80D7bABdB74319a19D4f1c93aBba",
 			"asset": "USDC",
 			"amount": "1500000",
-			"date": "2026-05-11",
-			"usdPrice": "100000000"
+			"date": "2026-05-11"
 		},
 		{
 			"chainId": 1,
@@ -472,8 +430,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "10000000000000000",
-			"date": "2026-05-11",
-			"usdPrice": "236996000000"
+			"date": "2026-05-11"
 		},
 		{
 			"chainId": 1,
@@ -483,8 +440,7 @@
 			"sender": "0x57f8df2eccaD38d63875123e64e785e235995fEB",
 			"asset": "USDC",
 			"amount": "30000000",
-			"date": "2026-05-12",
-			"usdPrice": "100000000"
+			"date": "2026-05-12"
 		},
 		{
 			"chainId": 1,
@@ -494,8 +450,7 @@
 			"sender": "0x653146a3202914653580613363c70478Ef5b6501",
 			"asset": "USDC",
 			"amount": "20000000",
-			"date": "2026-05-12",
-			"usdPrice": "100000000"
+			"date": "2026-05-12"
 		},
 		{
 			"chainId": 1,
@@ -505,8 +460,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "500000000000000",
-			"date": "2026-05-12",
-			"usdPrice": "233859000000"
+			"date": "2026-05-12"
 		},
 		{
 			"chainId": 1,
@@ -516,8 +470,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "2550000000000000",
-			"date": "2026-05-13",
-			"usdPrice": "227575000000"
+			"date": "2026-05-13"
 		},
 		{
 			"chainId": 1,
@@ -527,8 +480,7 @@
 			"sender": "0x92347362ACc955A6f3Dc7F9D34945AAaC944FFBF",
 			"asset": "DAI",
 			"amount": "10000000000000000000",
-			"date": "2026-05-13",
-			"usdPrice": "100000000"
+			"date": "2026-05-13"
 		},
 		{
 			"chainId": 1,
@@ -538,8 +490,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "8644536652835409",
-			"date": "2026-05-13",
-			"usdPrice": "227575000000"
+			"date": "2026-05-13"
 		},
 		{
 			"chainId": 1,
@@ -549,8 +500,7 @@
 			"sender": "0x64Ccd150998baBa36985726e7DD83871aD668Fd0",
 			"asset": "USDC",
 			"amount": "1100000",
-			"date": "2026-05-13",
-			"usdPrice": "100000000"
+			"date": "2026-05-13"
 		},
 		{
 			"chainId": 1,
@@ -560,8 +510,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "784130000000000",
-			"date": "2026-05-13",
-			"usdPrice": "227575000000"
+			"date": "2026-05-13"
 		},
 		{
 			"chainId": 1,
@@ -571,8 +520,7 @@
 			"sender": "0xd3948439C7709F44d005B71e4b07b941c87bDEA1",
 			"asset": "USDC",
 			"amount": "4000000",
-			"date": "2026-05-13",
-			"usdPrice": "100000000"
+			"date": "2026-05-13"
 		},
 		{
 			"chainId": 1,
@@ -582,8 +530,7 @@
 			"sender": "0xDD8e9cbeBAed4D7F9ec07F55d1ea9e2181797eFb",
 			"asset": "USDC",
 			"amount": "20000000",
-			"date": "2026-05-13",
-			"usdPrice": "100000000"
+			"date": "2026-05-13"
 		},
 		{
 			"chainId": 1,
@@ -593,8 +540,7 @@
 			"sender": "0xe9cfE9779114B000b98d8D7e919E4a53A6d834Aa",
 			"asset": "USDC",
 			"amount": "8000000",
-			"date": "2026-05-14",
-			"usdPrice": "100000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -604,8 +550,7 @@
 			"sender": "0xF719aA02D048a591b11A2dF2BEfb311F0B6d035E",
 			"asset": "USDC",
 			"amount": "3500000000",
-			"date": "2026-05-14",
-			"usdPrice": "100000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -615,8 +560,7 @@
 			"sender": "0xe1F1Af8B89E93339eCa2dfBE98B6D0dfA5ED8d45",
 			"asset": "USDC",
 			"amount": "1000000",
-			"date": "2026-05-14",
-			"usdPrice": "100000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -626,8 +570,7 @@
 			"sender": "0x5afC8E78cD3Ae467A31ad3431a20C51C2Bb7c5e3",
 			"asset": "USDC",
 			"amount": "10000000",
-			"date": "2026-05-14",
-			"usdPrice": "100000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -637,8 +580,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "2300000000000000",
-			"date": "2026-05-14",
-			"usdPrice": "225848000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -648,8 +590,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "1000000000000000",
-			"date": "2026-05-14",
-			"usdPrice": "225848000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -659,8 +600,7 @@
 			"sender": "0x196CaC5AAd7D3CC89577205a15c876e4d412f0F7",
 			"asset": "USDC",
 			"amount": "10000000",
-			"date": "2026-05-14",
-			"usdPrice": "100000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -670,8 +610,7 @@
 			"sender": "0xB352bB4E2A4f27683435f153A259f1B207218b1b",
 			"asset": "USDC",
 			"amount": "1000000",
-			"date": "2026-05-14",
-			"usdPrice": "100000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -681,8 +620,7 @@
 			"sender": "0x2f51E78ff8aeC6A941C4CEeeb26B4A1f03737c50",
 			"asset": "DAI",
 			"amount": "10000000000000000000",
-			"date": "2026-05-14",
-			"usdPrice": "100000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -692,8 +630,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "4400000000000000",
-			"date": "2026-05-14",
-			"usdPrice": "225848000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -703,8 +640,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "3932000000000000",
-			"date": "2026-05-14",
-			"usdPrice": "225848000000"
+			"date": "2026-05-14"
 		},
 		{
 			"chainId": 1,
@@ -714,8 +650,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "2189391086551009",
-			"date": "2026-05-15",
-			"usdPrice": "228260000000"
+			"date": "2026-05-15"
 		},
 		{
 			"chainId": 1,
@@ -725,8 +660,7 @@
 			"sender": "0x33bdA15a18e09A3a69794c72ba6A9CFbB55B2743",
 			"asset": "USDC",
 			"amount": "200000000",
-			"date": "2026-05-15",
-			"usdPrice": "100000000"
+			"date": "2026-05-15"
 		},
 		{
 			"chainId": 1,
@@ -736,8 +670,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "6000000000000000",
-			"date": "2026-05-15",
-			"usdPrice": "228260000000"
+			"date": "2026-05-15"
 		},
 		{
 			"chainId": 1,
@@ -747,8 +680,7 @@
 			"sender": "0x05a2A0F4B750f56F375097D8036DC6fEd12056f1",
 			"asset": "USDC",
 			"amount": "12500",
-			"date": "2026-05-15",
-			"usdPrice": "100000000"
+			"date": "2026-05-15"
 		},
 		{
 			"chainId": 1,
@@ -758,8 +690,7 @@
 			"sender": "0x799d0Db297Dc1b5D114F3562c1EC30c9F7FDae39",
 			"asset": "USDC",
 			"amount": "609700000",
-			"date": "2026-05-26",
-			"usdPrice": "100000000"
+			"date": "2026-05-26"
 		},
 		{
 			"chainId": 1,
@@ -769,8 +700,7 @@
 			"sender": "0x5256d6d94eD14667fa1661a99F5B142B1e051B8e",
 			"asset": "ETH",
 			"amount": "120400000000000000",
-			"date": "2026-06-01",
-			"usdPrice": "200505000000"
+			"date": "2026-06-01"
 		},
 		{
 			"chainId": 1,
@@ -780,8 +710,7 @@
 			"sender": "0x97b2cb568e0880B99Cd16EFc6edFF5272Aa02676",
 			"asset": "ETH",
 			"amount": "4400000000000000",
-			"date": "2026-06-02",
-			"usdPrice": "200358000000"
+			"date": "2026-06-02"
 		},
 		{
 			"chainId": 1,
@@ -791,8 +720,7 @@
 			"sender": "0x5256d6d94eD14667fa1661a99F5B142B1e051B8e",
 			"asset": "ETH",
 			"amount": "7240200000000000000",
-			"date": "2026-06-05",
-			"usdPrice": "176903000000"
+			"date": "2026-06-05"
 		},
 		{
 			"chainId": 1,
@@ -802,8 +730,7 @@
 			"sender": "0xD5Cf05f24727C83976652E3586c0e26DD39884e9",
 			"asset": "ETH",
 			"amount": "2006729869423860000",
-			"date": "2026-06-05",
-			"usdPrice": "176903000000"
+			"date": "2026-06-05"
 		},
 		{
 			"chainId": 1,
@@ -813,8 +740,7 @@
 			"sender": "0x5E99E923f3D29CAF41C20314116C86f89135adeE",
 			"asset": "USDC",
 			"amount": "10000000",
-			"date": "2026-06-30",
-			"usdPrice": "100000000"
+			"date": "2026-06-30"
 		},
 		{
 			"chainId": 1,
@@ -824,8 +750,7 @@
 			"sender": "0xc363971B8672aFe22Fe63CF4b364F6781E1694e5",
 			"asset": "USDC",
 			"amount": "207",
-			"date": "2026-08-01",
-			"usdPrice": "100000000"
+			"date": "2026-08-01"
 		},
 		{
 			"chainId": 1,
@@ -835,8 +760,7 @@
 			"sender": "0x2183eB88Dbc69aAEAbE50229a1116e2ef9De1dBd",
 			"asset": "USDC",
 			"amount": "100",
-			"date": "2026-08-02",
-			"usdPrice": "100000000"
+			"date": "2026-08-02"
 		},
 		{
 			"chainId": 1,
@@ -846,8 +770,7 @@
 			"sender": "0x9eE457023bB3De16D51A003a247BaEaD7fce313D",
 			"asset": "ETH",
 			"amount": "1000000000000",
-			"date": "2026-11-09",
-			"usdPrice": "212438000000"
+			"date": "2026-11-09"
 		},
 		{
 			"chainId": 1,
@@ -857,8 +780,7 @@
 			"sender": "0x9eE457023bB3De16D51A003a247BaEaD7fce313D",
 			"asset": "ETH",
 			"amount": "9727626459140000000",
-			"date": "2026-11-12",
-			"usdPrice": "205537000000"
+			"date": "2026-11-12"
 		}
 	],
 	"ensNames": {
