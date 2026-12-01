@@ -76,15 +76,15 @@ declare global {
 		/**
 		 * ## [data-code-block]
 		 *
-		 * Block-level code presentation: horizontal overflow and monospace rhythm. Pair with `[data-card]` when the code block is a card surface.
+		 * Block-level code presentation. Uses block layout, normal wrapping, contained overflow with a thin scrollbar, smaller type, and readable line height.
 		 *
 		 * ### Applied to
 		 * - `<pre>` containing `<code>`
 		 *
 		 * ### Examples
-		 * - Markdown-generated code block surface:
+		 * - Code block:
 		 *   ```html
-		 *   <pre data-card="secondary padding-3" data-code-block><code>const answer = 42</code></pre>
+		 *   <pre data-code-block><code>const answer = 42</code></pre>
 		 *   ```
 		 *
 		 * ### Source
@@ -549,7 +549,7 @@ declare global {
 		/**
 		 * ## [data-prose]
 		 *
-		 * Long-form prose typography: readable line height and long-word wrapping for narrative copy. Layout width and spacing remain owned by the surrounding column, scroll-item, and list primitives.
+		 * Long-form prose typography. Sets readable line height and allows long unbroken words to wrap within the container.
 		 *
 		 * ### Applied to
 		 * - Containers of long-form text or rendered Markdown
@@ -557,7 +557,7 @@ declare global {
 		 * ### Examples
 		 * - Rendered article body:
 		 *   ```html
-		 *   <article data-column="gap-4" data-prose>
+		 *   <article data-prose>
 		 *     <p>First paragraph.</p>
 		 *     <p>Second paragraph.</p>
 		 *   </article>
@@ -934,15 +934,15 @@ declare global {
 		/**
 		 * ## [data-table]
 		 *
-		 * Tabular data presentation: full-width grid, cell separation, and header emphasis. Horizontal scrolling belongs to an owning `[data-scroll-container]`; `[data-table]` styles the table itself.
+		 * Tabular data presentation. Uses full inline width, collapsed cell borders, padded cells, emphasized non-wrapping header cells, and normal word wrapping in cell contents. The attribute styles the table only; it does not create a scrolling viewport.
 		 *
 		 * ### Applied to
 		 * - `<table>`
 		 *
 		 * ### Examples
-		 * - Scrollable Markdown-generated table:
+		 * - Table:
 		 *   ```html
-		 *   <div data-scroll-container="inline"><table data-table><tr><th>Name</th><td>Value</td></tr></table></div>
+		 *   <table data-table><tr><th>Name</th><td>Value</td></tr></table>
 		 *   ```
 		 *
 		 * ### Source

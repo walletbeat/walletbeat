@@ -95,7 +95,7 @@
 		},
 		{
 			"name": "data-code-block",
-			"description": "## [data-code-block]\n\nBlock-level code presentation: horizontal overflow and monospace rhythm. Pair with `[data-card]` when the code block is a card surface.\n\n### Applied to\n- `<pre>` containing `<code>`\n\n### Examples\n- Markdown-generated code block surface:\n  ```html\n  <pre data-card=\"secondary padding-3\" data-code-block><code>const answer = 42</code></pre>\n  ```\n\n### Source\n@see [src/styles/css-attributes.css](./css-attributes.css) `[data-code-block]`"
+			"description": "## [data-code-block]\n\nBlock-level code presentation. Uses block layout, normal wrapping, contained overflow with a thin scrollbar, smaller type, and readable line height.\n\n### Applied to\n- `<pre>` containing `<code>`\n\n### Examples\n- Code block:\n  ```html\n  <pre data-code-block><code>const answer = 42</code></pre>\n  ```\n\n### Source\n@see [src/styles/css-attributes.css](./css-attributes.css) `[data-code-block]`"
 		},
 		{
 			"name": "data-collapsible",
@@ -379,7 +379,7 @@
 		},
 		{
 			"name": "data-prose",
-			"description": "## [data-prose]\n\nLong-form prose typography: readable line height and long-word wrapping for narrative copy. Layout width and spacing remain owned by the surrounding column, scroll-item, and list primitives.\n\n### Applied to\n- Containers of long-form text or rendered Markdown\n\n### Examples\n- Rendered article body:\n  ```html\n  <article data-column=\"gap-4\" data-prose>\n    <p>First paragraph.</p>\n    <p>Second paragraph.</p>\n  </article>\n  ```\n\n### Source\n@see [src/styles/css-attributes.css](./css-attributes.css) `[data-prose]`"
+			"description": "## [data-prose]\n\nLong-form prose typography. Sets readable line height and allows long unbroken words to wrap within the container.\n\n### Applied to\n- Containers of long-form text or rendered Markdown\n\n### Examples\n- Rendered article body:\n  ```html\n  <article data-prose>\n    <p>First paragraph.</p>\n    <p>Second paragraph.</p>\n  </article>\n  ```\n\n### Source\n@see [src/styles/css-attributes.css](./css-attributes.css) `[data-prose]`"
 		},
 		{
 			"name": "data-row",
@@ -767,7 +767,7 @@
 		},
 		{
 			"name": "data-table",
-			"description": "## [data-table]\n\nTabular data presentation: full-width grid, cell separation, and header emphasis. Horizontal scrolling belongs to an owning `[data-scroll-container]`; `[data-table]` styles the table itself.\n\n### Applied to\n- `<table>`\n\n### Examples\n- Scrollable Markdown-generated table:\n  ```html\n  <div data-scroll-container=\"inline\"><table data-table><tr><th>Name</th><td>Value</td></tr></table></div>\n  ```\n\n### Source\n@see [src/styles/css-attributes.css](./css-attributes.css) `[data-table]`"
+			"description": "## [data-table]\n\nTabular data presentation. Uses full inline width, collapsed cell borders, padded cells, emphasized non-wrapping header cells, and normal word wrapping in cell contents. The attribute styles the table only; it does not create a scrolling viewport.\n\n### Applied to\n- `<table>`\n\n### Examples\n- Table:\n  ```html\n  <table data-table><tr><th>Name</th><td>Value</td></tr></table>\n  ```\n\n### Source\n@see [src/styles/css-attributes.css](./css-attributes.css) `[data-table]`"
 		},
 		{
 			"name": "data-tag",

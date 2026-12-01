@@ -1214,55 +1214,6 @@ summary:where(:not([data-column])) {
 }
 
 /**
- * Long-form prose typography: readable line height and long-word wrapping for narrative copy. Layout width and spacing remain owned by the surrounding column, scroll-item, and list primitives.
- *
- * ### Applied to
- * - Containers of long-form text or rendered Markdown
- *
- * ### Examples
- * - Rendered article body:
- *   ```html
- *   <article data-column="gap-4" data-prose>
- *     <p>First paragraph.</p>
- *     <p>Second paragraph.</p>
- *   </article>
- *   ```
- *
- * ### Source
- * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-prose]`
- */
-[data-prose] {
-	line-height: 1.6;
-	overflow-wrap: anywhere;
-}
-
-/**
- * Block-level code presentation: horizontal overflow and monospace rhythm. Pair with `[data-card]` when the code block is a card surface.
- *
- * ### Applied to
- * - `<pre>` containing `<code>`
- *
- * ### Examples
- * - Markdown-generated code block surface:
- *   ```html
- *   <pre data-card="secondary padding-3" data-code-block><code>const answer = 42</code></pre>
- *   ```
- *
- * ### Source
- * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-code-block]`
- */
-[data-code-block] {
-	display: block;
-	min-inline-size: 0;
-	max-inline-size: 100%;
-	overflow: auto;
-	overflow-wrap: normal;
-	font-size: 0.875em;
-	line-height: 1.6;
-	scrollbar-width: thin;
-}
-
-/**
  * Compact badge / chip surface with explicit size modifiers. Without a size token, text size is inherited and no badge padding is added.
  *
  * ### Tokens
@@ -1666,6 +1617,91 @@ ol {
 		> * + * {
 			margin-top: var(--listItem-gap);
 		}
+	}
+}
+
+/**
+ * Long-form prose typography. Sets readable line height and allows long unbroken words to wrap within the container.
+ *
+ * ### Applied to
+ * - Containers of long-form text or rendered Markdown
+ *
+ * ### Examples
+ * - Rendered article body:
+ *   ```html
+ *   <article data-prose>
+ *     <p>First paragraph.</p>
+ *     <p>Second paragraph.</p>
+ *   </article>
+ *   ```
+ *
+ * ### Source
+ * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-prose]`
+ */
+[data-prose] {
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+/**
+ * Block-level code presentation. Uses block layout, normal wrapping, contained overflow with a thin scrollbar, smaller type, and readable line height.
+ *
+ * ### Applied to
+ * - `<pre>` containing `<code>`
+ *
+ * ### Examples
+ * - Code block:
+ *   ```html
+ *   <pre data-code-block><code>const answer = 42</code></pre>
+ *   ```
+ *
+ * ### Source
+ * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-code-block]`
+ */
+[data-code-block] {
+	display: block;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	overflow: auto;
+	overflow-wrap: normal;
+	font-size: 0.875em;
+	line-height: 1.6;
+	scrollbar-width: thin;
+}
+
+/**
+ * Tabular data presentation. Uses full inline width, collapsed cell borders, padded cells, emphasized non-wrapping header cells, and normal word wrapping in cell contents. The attribute styles the table only; it does not create a scrolling viewport.
+ *
+ * ### Applied to
+ * - `<table>`
+ *
+ * ### Examples
+ * - Table:
+ *   ```html
+ *   <table data-table><tr><th>Name</th><td>Value</td></tr></table>
+ *   ```
+ *
+ * ### Source
+ * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-table]`
+ */
+[data-table] {
+	inline-size: 100%;
+	border-collapse: collapse;
+	overflow-wrap: normal;
+
+	:where(th, td) {
+		padding: 0.5em 0.75em;
+		border: var(--separator-width) solid var(--border-color);
+		vertical-align: top;
+	}
+
+	:where(th) {
+		background-color: var(--background-secondary);
+		white-space: nowrap;
+	}
+
+	:where(th, td) code {
+		overflow-wrap: normal;
 	}
 }
 
@@ -3899,42 +3935,6 @@ ol {
 	}
 	&[data-scroll-snap~="unless-hovered"]:hover {
 		scroll-snap-type: none;
-	}
-}
-
-/**
- * Tabular data presentation: full-width grid, cell separation, and header emphasis. Horizontal scrolling belongs to an owning `[data-scroll-container]`; `[data-table]` styles the table itself.
- *
- * ### Applied to
- * - `<table>`
- *
- * ### Examples
- * - Scrollable Markdown-generated table:
- *   ```html
- *   <div data-scroll-container="inline"><table data-table><tr><th>Name</th><td>Value</td></tr></table></div>
- *   ```
- *
- * ### Source
- * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-table]`
- */
-[data-table] {
-	inline-size: 100%;
-	border-collapse: collapse;
-	overflow-wrap: normal;
-
-	:where(th, td) {
-		padding: 0.5em 0.75em;
-		border: var(--separator-width) solid var(--border-color);
-		vertical-align: top;
-	}
-
-	:where(th) {
-		background-color: var(--background-secondary);
-		white-space: nowrap;
-	}
-
-	:where(th, td) code {
-		overflow-wrap: normal;
 	}
 }
 
