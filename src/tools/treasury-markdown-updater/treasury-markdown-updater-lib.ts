@@ -3,19 +3,24 @@ import * as path from 'path'
 import { loadConfig, optimize } from 'svgo'
 import { Temporal } from 'temporal-polyfill'
 
+import {
+	assertDonationsSnapshotJson,
+	donationPriceAsset,
+	parseDonationsSnapshot,
+} from '@/lib/donations'
 import { assertCalendarDate, type CalendarDate } from '@/types/date'
 import type { NonEmptyArray } from '@/types/utils/non-empty'
 import { Enum } from '@/utils/enum'
-import { parseTSV } from '@/utils/tsv'
-
 import {
-	fetchPrices,
 	normalizeAsset,
 	parsePriceData,
 	type PriceDataRow,
 	priceKey,
 	serializePriceData,
-} from './crypto-prices-lib'
+} from '@/utils/price-data'
+import { parseTSV } from '@/utils/tsv'
+
+import { fetchPrices } from './crypto-prices-lib'
 
 // --- Treasury Category Enum ---
 
@@ -65,6 +70,7 @@ export const treasuryCategory = new Enum<TreasuryCategory>({
 
 export interface TreasuryMarkdownUpdaterConfig {
 	addressesPath: string
+	donationsPath: string
 	expensesOverTimePath: string
 	expensesBreakdownPath: string
 	operationsPath: string
@@ -571,6 +577,30 @@ function extractAssetPairs(operations: OperationRow[]): Map<string, Set<string>>
 }
 
 /**
+ * The (date, asset) pairs that price-data.tsv must hold: those of `operations`,
+ * and those that value the donations in the snapshot at `donationsPath`.
+ */
+function neededPricePairs(
+	operations: OperationRow[],
+	donationsPath: string,
+): Map<string, Set<string>> {
+	const pairs = extractAssetPairs(operations)
+	const donationsJson: unknown = JSON.parse(readFile(donationsPath))
+
+	assertDonationsSnapshotJson(donationsJson)
+
+	for (const transfer of parseDonationsSnapshot(donationsJson).transfers) {
+		const asset = donationPriceAsset(transfer.asset)
+
+		if (asset !== null) {
+			pairs.set(transfer.date, (pairs.get(transfer.date) ?? new Set()).add(asset))
+		}
+	}
+
+	return pairs
+}
+
+/**
  * Read existing price-data.tsv into a Map keyed by "date|asset".
  * Returns an empty Map if the file doesn't exist.
  */
@@ -581,14 +611,13 @@ function readPriceData(filePath: string): Map<string, PriceDataRow> {
 }
 
 /**
- * Check that price-data.tsv has exactly the entries needed by operations:
+ * Check that price-data.tsv has exactly the `needed` entries:
  * no missing and no extra entries. Throws with details if mismatches exist.
  */
 function checkPriceDataCompleteness(
-	operations: OperationRow[],
+	needed: Map<string, Set<string>>,
 	priceData: Map<string, PriceDataRow>,
 ): void {
-	const needed = extractAssetPairs(operations)
 	const missing: string[] = []
 	const extra: string[] = []
 
@@ -629,16 +658,15 @@ function checkPriceDataCompleteness(
 }
 
 /**
- * Sync price-data.tsv to match operations: add missing entries by fetching from
+ * Sync price-data.tsv to the `needed` entries: add missing entries by fetching from
  * CoinGecko, and remove entries that are no longer needed.
  * Existing entries are preserved as-is (not re-fetched).
  */
 async function populatePriceData(
-	operations: OperationRow[],
+	needed: Map<string, Set<string>>,
 	priceDataPath: string,
 	logger: Logger,
 ): Promise<void> {
-	const needed = extractAssetPairs(operations)
 	const existing = readPriceData(priceDataPath)
 
 	// Collect missing (date, asset) pairs
@@ -1322,13 +1350,14 @@ export async function treasuryMarkdownUpdate(config: TreasuryMarkdownUpdaterConf
 	// Price data validation/population
 	{
 		const existingPrices = readPriceData(config.priceDataPath)
+		const neededPrices = neededPricePairs(operations, config.donationsPath)
 
 		if (config.test) {
 			// Test mode: check that all needed entries exist
-			checkPriceDataCompleteness(operations, existingPrices)
+			checkPriceDataCompleteness(neededPrices, existingPrices)
 		} else {
 			// Write mode: populate any missing entries
-			await populatePriceData(operations, config.priceDataPath, logger)
+			await populatePriceData(neededPrices, config.priceDataPath, logger)
 		}
 	}
 

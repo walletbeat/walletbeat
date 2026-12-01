@@ -14,6 +14,7 @@ import {
 import { assertTransactionId, isChainId } from '@/types/utils/ethereum-types'
 import { isRecord } from '@/types/utils/record'
 import { Enum } from '@/utils/enum'
+import { normalizeAsset, type PriceDataRow, priceKey } from '@/utils/price-data'
 
 /** The Walletbeat treasury: a Safe multisig on Ethereum mainnet. */
 export const treasuryAddress = assertErc55Address('0x52666AD68156B03EAce67678cDCF1d74bC56201D')
@@ -154,12 +155,10 @@ export interface ScannedTransfer {
 	amount: bigint
 }
 
-/** A donation together with when it happened and what it was worth then. */
+/** A donation together with when it happened. */
 export interface DonationTransfer extends ScannedTransfer {
 	/** UTC calendar date of the donation's block. */
 	date: CalendarDate
-	/** USD price of one unit of `asset` at the time of the donation, with `usdPriceDecimals` decimals. */
-	usdPrice: bigint
 }
 
 /** Donations found on-chain up to and including `toBlock`. */
@@ -180,7 +179,6 @@ export interface DonationTransferJson {
 	asset: DonationAsset
 	amount: string
 	date: string
-	usdPrice: string
 }
 
 /** JSON form of a `DonationsSnapshot`, as stored in the snapshot file. */
@@ -202,8 +200,7 @@ function isDonationTransferJson(value: unknown): value is DonationTransferJson {
 		isErc55Address(value.sender) &&
 		donationAssets.is(value.asset) &&
 		isDecimalString(value.amount) &&
-		typeof value.date === 'string' &&
-		isDecimalString(value.usdPrice)
+		typeof value.date === 'string'
 	)
 }
 
@@ -242,7 +239,6 @@ export function parseDonationsSnapshot(json: DonationsSnapshotJson): DonationsSn
 			asset: transfer.asset,
 			amount: BigInt(transfer.amount),
 			date: assertCalendarDate(transfer.date),
-			usdPrice: BigInt(transfer.usdPrice),
 		})),
 		ensNames: json.ensNames,
 	}
@@ -262,7 +258,6 @@ export function serializeDonationsSnapshot(snapshot: DonationsSnapshot): string 
 			asset: transfer.asset,
 			amount: transfer.amount.toString(),
 			date: transfer.date,
-			usdPrice: transfer.usdPrice.toString(),
 		})),
 		ensNames: Object.fromEntries(
 			Object.entries(snapshot.ensNames).sort(([a], [b]) => a.localeCompare(b)),
@@ -286,35 +281,48 @@ export async function confirmedBlockNumber(config: Config): Promise<bigint> {
 	return (await mainnetClient(config).getBlockNumber()) - snapshotConfirmations
 }
 
+/** Date each scanned transfer. `blocks` must hold the metadata of every transfer's block. */
+export function dateTransfers(
+	scanned: ScannedTransfer[],
+	blocks: BlockMetadataMap,
+): DonationTransfer[] {
+	return scanned.map(transfer => ({
+		...transfer,
+		date: blockDate(getBlockMetadata(blocks, transfer.chainId, transfer.blockNumber)),
+	}))
+}
+
 /** USD price of one unit of a stablecoin, with `usdPriceDecimals` decimals. */
 const stablecoinUsdPrice = 10n ** BigInt(usdPriceDecimals)
 
 /**
- * Date and price each scanned transfer. `blocks` must hold the metadata of
- * every transfer's block. Stablecoins count as 1 USD; ETH and WETH use
- * `ethUsdPrice` for the transfer's date.
+ * The asset under which `price-data.tsv` records the price of `asset`, or
+ * `null` for an asset pegged to 1 USD.
  */
-export async function priceTransfers(
-	scanned: ScannedTransfer[],
-	blocks: BlockMetadataMap,
-	ethUsdPrice: (date: CalendarDate) => Promise<bigint>,
-): Promise<DonationTransfer[]> {
-	const priced: DonationTransfer[] = []
+export function donationPriceAsset(asset: DonationAsset): string | null {
+	return asset === DonationAsset.ETH || asset === DonationAsset.WETH ? normalizeAsset(asset) : null
+}
 
-	for (const transfer of scanned) {
-		const date = blockDate(getBlockMetadata(blocks, transfer.chainId, transfer.blockNumber))
+/**
+ * USD price of one unit of the donated asset on the donation's date, with
+ * `usdPriceDecimals` decimals, as `parsePriceData` reads it from `price-data.tsv`.
+ */
+function usdPrice(transfer: DonationTransfer, prices: ReadonlyMap<string, PriceDataRow>): bigint {
+	const asset = donationPriceAsset(transfer.asset)
 
-		priced.push({
-			...transfer,
-			date,
-			usdPrice:
-				transfer.asset === DonationAsset.ETH || transfer.asset === DonationAsset.WETH
-					? await ethUsdPrice(date)
-					: stablecoinUsdPrice,
-		})
+	if (asset === null) {
+		return stablecoinUsdPrice
 	}
 
-	return priced
+	const row = prices.get(priceKey(transfer.date, asset))
+
+	if (row === undefined || row.Denomination !== 'USD') {
+		throw new Error(
+			`No USD price of ${asset} recorded for ${transfer.date} (donation ${transfer.txHash})`,
+		)
+	}
+
+	return Value.from(row.Value, usdPriceDecimals)
 }
 
 /** Resolve the primary ENS name of each address. */
@@ -504,9 +512,9 @@ export interface DonorTotal {
 }
 
 /** USD value of a donation at the time it was made, with `usdPriceDecimals` decimals. */
-function usdValue(transfer: DonationTransfer): bigint {
+function usdValue(transfer: DonationTransfer, prices: ReadonlyMap<string, PriceDataRow>): bigint {
 	return (
-		(transfer.amount * transfer.usdPrice) /
+		(transfer.amount * usdPrice(transfer, prices)) /
 		10n ** BigInt(donationAssetInfo[transfer.asset].decimals)
 	)
 }
@@ -518,6 +526,7 @@ function usdValue(transfer: DonationTransfer): bigint {
 export function rankDonors(
 	transfers: DonationTransfer[],
 	excludedSenders: ReadonlySet<Erc55Address>,
+	prices: ReadonlyMap<string, PriceDataRow>,
 ): DonorTotal[] {
 	const totals = new Map<Erc55Address, DonorTotal>()
 
@@ -534,7 +543,7 @@ export function rankDonors(
 		}
 
 		total.amounts[transfer.asset] += transfer.amount
-		total.usdValue += usdValue(transfer)
+		total.usdValue += usdValue(transfer, prices)
 		total.donationCount += 1
 		totals.set(transfer.sender, total)
 	}

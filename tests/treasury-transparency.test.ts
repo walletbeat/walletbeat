@@ -12,6 +12,7 @@ describe('treasury operations transparency', () => {
 			try {
 				await treasuryMarkdownUpdate({
 					addressesPath: path.join(GOVERNANCE_TREASURY_DIR, 'addresses.tsv'),
+					donationsPath: path.join(GOVERNANCE_TREASURY_DIR, 'donations.json'),
 					expensesOverTimePath: path.join(
 						GOVERNANCE_TREASURY_DIR,
 						'treasury-expenses-over-time.svg',

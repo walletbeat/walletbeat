@@ -7,14 +7,17 @@
 		formatUsd,
 		rankDonors,
 	} from '@/lib/donations'
+	import type { PriceDataRow } from '@/utils/price-data'
 	import type { Erc55Address } from '@/types/utils/ethereum-address'
 	import Table, { type Column, ColumnAlignment, SortDirection } from '@/components/Table.svelte'
 
 	let {
 		snapshot,
+		prices,
 		excludedSenders,
 	}: {
 		snapshot: DonationsSnapshot
+		prices: ReadonlyMap<string, PriceDataRow>
 		excludedSenders: ReadonlySet<Erc55Address>
 	} = $props()
 
@@ -23,7 +26,7 @@
 		donor: DonorTotal
 	}
 
-	const donors = $derived(rankDonors(snapshot.transfers, excludedSenders))
+	const donors = $derived(rankDonors(snapshot.transfers, excludedSenders, prices))
 	const totalRaised = $derived(donors.reduce((sum, donor) => sum + donor.usdValue, 0n))
 	const donationCount = $derived(donors.reduce((sum, donor) => sum + donor.donationCount, 0))
 	const donorRows = $derived(donors.map((donor, index): DonorRow => ({ rank: index + 1, donor })))

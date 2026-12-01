@@ -19,6 +19,7 @@ const args = process.argv.slice(2)
 
 const appConfig: TreasuryMarkdownUpdaterConfig = {
 	addressesPath: path.join(GOVERNANCE_TREASURY_DIR, 'addresses.tsv'),
+	donationsPath: path.join(GOVERNANCE_TREASURY_DIR, 'donations.json'),
 	expensesOverTimePath: path.join(GOVERNANCE_TREASURY_DIR, 'treasury-expenses-over-time.svg'),
 	expensesBreakdownPath: path.join(GOVERNANCE_TREASURY_DIR, 'treasury-expenses-breakdown.svg'),
 	operationsPath: path.join(GOVERNANCE_TREASURY_DIR, 'treasury-operations.tsv'),

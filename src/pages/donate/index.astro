@@ -9,6 +9,7 @@ import DonatePage from '@/components/Donate/DonatePage.svelte'
 
 // Data
 import donationsSnapshot from '../../../governance/treasury/donations.json'
+import priceDataTsv from '../../../governance/treasury/price-data.tsv?raw'
 import addressesTsv from '../../../governance/treasury/addresses.tsv?raw'
 import { parseAddresses } from '@/tools/treasury-markdown-updater/treasury-markdown-updater-lib'
 import { assertDonationsSnapshotJson } from '@/lib/donations'
@@ -43,7 +44,12 @@ const excludedSenders = parseAddresses(addressesTsv)
 		</header>
 
 		<div data-scroll-item='inline-detached'>
-			<DonatePage client:load snapshotJson={donationsSnapshot} excludedSenders={excludedSenders} />
+			<DonatePage
+				client:load
+				snapshotJson={donationsSnapshot}
+				{priceDataTsv}
+				excludedSenders={excludedSenders}
+			/>
 		</div>
 	</main>
 </Layout>

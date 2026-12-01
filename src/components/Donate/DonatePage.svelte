@@ -1,17 +1,25 @@
 <script lang="ts">
 	import { onMount } from 'svelte'
 
-	import { type DonationsSnapshotJson, parseDonationsSnapshot, rankDonors } from '@/lib/donations'
+	import {
+		type DonationsSnapshotJson,
+		parseDonationsSnapshot,
+		rankDonors,
+	} from '@/lib/donations'
+	import { parsePriceData } from '@/utils/price-data'
 	import type { Erc55Address } from '@/types/utils/ethereum-address'
 	import DonateForm from './DonateForm.svelte'
 	import TopDonors from './TopDonors.svelte'
 
 	let {
 		snapshotJson,
+		priceDataTsv,
 		excludedSenders,
 	}: {
 		/** Contents of the donations snapshot file. */
 		snapshotJson: DonationsSnapshotJson
+		/** Contents of the treasury's daily price data file. */
+		priceDataTsv: string
 		/** Addresses that never count as donors. */
 		excludedSenders: Erc55Address[]
 	} = $props()
@@ -30,9 +38,10 @@
 	let activeTab = $state<TabId>('donate')
 
 	const snapshot = $derived(parseDonationsSnapshot(snapshotJson))
+	const prices = $derived(parsePriceData(priceDataTsv))
 	const excluded = $derived(new Set(excludedSenders))
 	const donorCount = $derived(
-		rankDonors(snapshot.transfers, excluded).length,
+		rankDonors(snapshot.transfers, excluded, prices).length,
 	)
 
 	onMount(() => {
@@ -79,7 +88,7 @@
 		{#if activeTab === 'donate'}
 			<DonateForm />
 		{:else}
-			<TopDonors {snapshot} excludedSenders={excluded} />
+			<TopDonors {snapshot} {prices} excludedSenders={excluded} />
 		{/if}
 	</div>
 </section>

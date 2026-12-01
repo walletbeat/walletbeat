@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url'
 import { createConfig, http } from '@wagmi/core'
 import { mainnet } from '@wagmi/core/chains'
 import { cac } from 'cac'
-import { Value } from 'ox'
 
 import {
 	fetchBlockMetadata,
@@ -16,29 +15,21 @@ import {
 import {
 	assertDonationsSnapshotJson,
 	confirmedBlockNumber,
-	DonationAsset,
-	donationAssets,
+	dateTransfers,
 	type DonationsSnapshot,
 	mergeTransfers,
 	parseDonationsSnapshot,
-	priceTransfers,
 	resolveEnsNames,
 	rpcChainId,
 	scanDonations,
 	serializeDonationsSnapshot,
 	treasuryDeployBlock,
-	usdPriceDecimals,
 } from '@/lib/donations'
-import { fetchPrices, parsePriceData } from '@/tools/treasury-markdown-updater/crypto-prices-lib'
-import type { CalendarDate } from '@/types/date'
 import { getErrorMessage } from '@/types/errors'
 import { getRepositoryRoot } from '@/utils/codebase'
 
 /** Path of the snapshot, relative to the repository root. */
 const snapshotPath = 'governance/treasury/donations.json'
-
-/** Daily asset prices recorded for the treasury report, relative to the repository root. */
-const priceDataPath = 'governance/treasury/price-data.tsv'
 
 /** Known block hashes and timestamps, relative to the repository root. */
 const blockDataPath = 'governance/treasury/block-data.tsv'
@@ -105,44 +96,8 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 	)
 	await writeFile(blockDataFullPath, serializeBlockMetadataTsv(blocks))
 
-	log('Pricing donations at the USD price of their day...')
+	const added = dateTransfers(scanned, blocks)
 
-	// Daily prices already on record are reused before asking CoinGecko, whose
-	// free API only serves the last 365 days.
-	const recordedPrices = [
-		...parsePriceData(
-			await readFile(path.join(getRepositoryRoot(), priceDataPath), 'utf-8'),
-		).values(),
-	]
-		.filter(
-			row =>
-				donationAssets.is(row.Asset) &&
-				row.Asset === DonationAsset.ETH &&
-				row.Denomination === 'USD',
-		)
-		.map((row): [CalendarDate, bigint] => [row.Date, Value.from(row.Value, usdPriceDecimals)])
-	const dailyEthPrices = new Map<CalendarDate, bigint>([
-		...recordedPrices,
-		...(previous?.transfers ?? [])
-			.filter(
-				transfer => transfer.asset === DonationAsset.ETH || transfer.asset === DonationAsset.WETH,
-			)
-			.map((transfer): [CalendarDate, bigint] => [transfer.date, transfer.usdPrice]),
-	])
-	const added = await priceTransfers(scanned, blocks, async date => {
-		const known = dailyEthPrices.get(date)
-
-		if (known !== undefined) {
-			return known
-		}
-
-		const [row] = await fetchPrices([[date, DonationAsset.ETH]])
-		const price = Value.from(row.Value, usdPriceDecimals)
-
-		dailyEthPrices.set(date, price)
-
-		return price
-	})
 	const transfers = mergeTransfers(previous?.transfers ?? [], added)
 
 	log(`Found ${added.length} new donation transfers (${transfers.length} in total).`)
@@ -155,7 +110,7 @@ async function updateSnapshot(options: { rpcUrl: string; full: boolean }): Promi
 	}
 
 	await writeFile(fullPath, serializeDonationsSnapshot(snapshot))
-	log(`Wrote ${snapshotPath}.`)
+	log(`Wrote ${snapshotPath}. Run \`pnpm fix\` to record the price of new donation days.`)
 }
 
 /**
