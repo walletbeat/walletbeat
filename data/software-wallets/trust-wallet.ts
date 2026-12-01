@@ -365,6 +365,13 @@ export const trustWallet: SoftwareWallet = {
 							label: 'Trust Wallet guide to hardware and software wallets',
 							url: 'https://trustwallet.com/blog/academy/hardware-wallets-vs-software-wallets-whats-the-real-difference',
 						},
+						{
+							explanation:
+								"The extension's existing wallet screen lists Ledger under hardware wallets.",
+							file: 'public/references/wallets/trust-wallet/screenshots/2026-11-26-trust-wallet-browser-connect-hardware-wallet.png',
+							label:
+								"Screenshot of the Trust Wallet extension's existing wallet screen, provided by a maintainer",
+						},
 					],
 					wallets: {
 						[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
