@@ -16,11 +16,11 @@
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"governance/treasury/treasury-expenses-breakdown.svg": {
-		"hash": "d80f38162f0874d208aeb96891292551d5260c52548e678a2af7df181bce7263",
+		"hash": "67181834924e9ccf1af78221dca66d161e5611a1b9900d80d94f1e68ac6e8db7",
 		"passedTests": ["file-format"]
 	},
 	"governance/treasury/treasury-expenses-over-time.svg": {
-		"hash": "6fa96c544e24d2df0c62901520ddb334f88d40436755e69ecac89af1ec2ff3e1",
+		"hash": "c4814514ad891e1a9e2001001001885b5bde65945b1e273b1950012ab0b34ad8",
 		"passedTests": ["file-format"]
 	},
 	"public/banner--small.png": {
