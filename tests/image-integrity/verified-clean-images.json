@@ -1203,6 +1203,10 @@
 		"hash": "d9b9d2b41c9c0cb94704dfb64b5d9c75f3c33d89dabf33ff3b519ae52387b003",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/safe/screenshots/2026-11-30-safe-browser-swap-approve-exact-amount.png": {
+		"hash": "e1b08bb8f24476c5987598eb4979619d71ec3693cfefe8b3c2de7cdd6a725748",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/trust-wallet/screenshots/2026-11-11-trust-wallet-browser-custom-rpc.png": {
 		"hash": "1fdd584db782f90054ac02aa8cd21a67741425f837a0117b07c24097c1511257",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
