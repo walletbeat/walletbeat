@@ -20,9 +20,13 @@ export const getStaticPaths = () =>
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
 const { page } = Astro.props
 const Content = page.source.kind === 'markdown' ? (await render(page.source.entry)).Content : null
+const layoutMetadata = {
+	title: page.metadata.title,
+	...(page.metadata.description === null ? {} : { description: page.metadata.description }),
+}
 ---
 
-<Layout metadata={page.metadata}>
+<Layout metadata={layoutMetadata}>
 	<Navigation slot='nav' navigationItems={defaultNavigationItems} />
 	<main
 		data-column-item='flexible'
