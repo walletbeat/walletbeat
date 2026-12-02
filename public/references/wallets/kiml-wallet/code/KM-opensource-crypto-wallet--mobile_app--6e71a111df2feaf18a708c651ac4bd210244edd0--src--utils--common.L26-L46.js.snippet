@@ -1,0 +1,56 @@
+{
+	"highlightRanges": [
+		{
+			"first": 26,
+			"last": 46
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const parseJson = value => {"
+			],
+			"startLine": 17
+		},
+		{
+			"lines": [
+				"  } catch (e) {"
+			],
+			"startLine": 20
+		},
+		{
+			"lines": [
+				"    return value;",
+				"  }",
+				"};",
+				"",
+				"export async function generateSHA256ForCoins(coins, isEVMChain) {",
+				"  const coinData = Array.isArray(coins) ? coins : [];",
+				"  if (coinData.length) {",
+				"    let coinNames = [];",
+				"    for (let i = 0; i < coinData.length; i++) {",
+				"      const item = coinData[i];",
+				"      const str = `${",
+				"        isEVMChain(item?.chain_name) ? 'ETH' : item.chain_symbol",
+				"      }:${item.address}`;",
+				"      if (item?.type === 'coin' && !coinNames.includes(str)) {",
+				"        coinNames.push(str);",
+				"      }",
+				"    }",
+				"    return Promise.all(",
+				"      coinNames.map(item =>",
+				"        crypto.createHash('sha256').update(item).digest('hex'),",
+				"      ),",
+				"    );",
+				"  }",
+				"  return [];",
+				"}",
+				"",
+				"export const APP_VERSION = `${getVersion()}_${getBuildNumber()}`;",
+				"",
+				"export function randomNumber(min, max) {"
+			],
+			"startLine": 22
+		}
+	]
+}

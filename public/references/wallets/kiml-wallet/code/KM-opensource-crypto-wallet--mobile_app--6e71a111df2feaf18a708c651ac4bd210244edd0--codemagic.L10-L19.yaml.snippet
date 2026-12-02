@@ -1,0 +1,35 @@
+{
+	"highlightRanges": [
+		{
+			"first": 10,
+			"last": 19
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"workflows:",
+				"  react-native-android:",
+				"    name: React Native Android",
+				"    max_build_duration: 120",
+				"    instance_type: mac_mini_m2",
+				"    environment:",
+				"      android_signing:",
+				"        - keystore: dokwallet_keystore",
+				"          keystore_environment_variable: CM_DOKWALLET_STORE_FILE",
+				"          keystore_password_environment_variable: CM_DOKWALLET_STORE_PASSWORD",
+				"          key_alias_environment_variable: CM_DOKWALLET_KEY_ALIAS",
+				"          key_password_environment_variable: CM_DOKWALLET_KEY_PASSWORD",
+				"        - keystore: kimlwallet_keystore",
+				"          keystore_environment_variable: CM_KIMLWALLET_STORE_FILE",
+				"          keystore_password_environment_variable: CM_KIMLWALLET_STORE_PASSWORD",
+				"          key_alias_environment_variable: CM_KIMLWALLET_KEY_ALIAS",
+				"          key_password_environment_variable: CM_KIMLWALLET_KEY_PASSWORD",
+				"      groups:",
+				"        - google_play_vars # <-- (Includes GCLOUD_SERVICE_ACCOUNT_CREDENTIALS)",
+				"        - common # common env variables"
+			],
+			"startLine": 4
+		}
+	]
+}

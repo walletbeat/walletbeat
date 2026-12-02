@@ -1,0 +1,47 @@
+{
+	"highlightRanges": [
+		{
+			"first": 837,
+			"last": 848
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const EVMChain = (chain_name, _phrase, customRpcUrl) => {"
+			],
+			"startLine": 288
+		},
+		{
+			"lines": [
+				"  const createSendTransaction = async (wallet, tx) => {"
+			],
+			"startLine": 825
+		},
+		{
+			"lines": [
+				"    );",
+				"    const signedRaw = await wallet.signTransaction(populated);",
+				"    const canonicalHash = Transaction.from(signedRaw).hash;",
+				"",
+				"    const broadcastToAll = async rpcUrls => {",
+				"      const allResp = await Promise.allSettled(",
+				"        rpcUrls.map(async rpcUrl => {",
+				"          try {",
+				"            const resp = await createRpcProvider(",
+				"              rpcUrl,",
+				"              true,",
+				"            ).broadcastTransaction(signedRaw);",
+				"            return {resp, error: null};",
+				"          } catch (e) {",
+				"            return {resp: null, error: e};",
+				"          }",
+				"        }),",
+				"      );",
+				"      let response = null;",
+				"      let submitted = false;"
+			],
+			"startLine": 833
+		}
+	]
+}

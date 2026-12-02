@@ -63,6 +63,13 @@ const intentionalPropagationDifferences = new Set([
 		outcomeId: 'bulkRequests',
 		path: 'privacy.dataCollection.NATIVE_SWAP.collected[].ref',
 	}),
+	// Multi-address correlation cites only data collection rows that collect the account
+	// address by default. Some wallets' app connection rows (Sentry) collect no address.
+	propagationDifferenceKey({
+		attributeId: 'multiAddressCorrelation',
+		outcomeId: 'bulkRequests',
+		path: 'privacy.dataCollection.APP_CONNECTION.collected[].ref',
+	}),
 	// Orderflow transparency cites only pre-inclusion recipients, i.e. rows that collect
 	// mempool transactions. Ambire's native swap and USDC send rows do not.
 	propagationDifferenceKey({

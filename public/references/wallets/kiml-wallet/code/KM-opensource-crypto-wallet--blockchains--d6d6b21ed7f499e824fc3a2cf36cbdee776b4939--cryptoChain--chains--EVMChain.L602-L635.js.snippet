@@ -1,0 +1,70 @@
+{
+	"highlightRanges": [
+		{
+			"first": 602,
+			"last": 635
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const EVMChain = (chain_name, _phrase, customRpcUrl) => {"
+			],
+			"startLine": 288
+		},
+		{
+			"lines": [
+				"  const parseTransaction = input => {"
+			],
+			"startLine": 585
+		},
+		{
+			"lines": [
+				"    } catch (e) {",
+				"      console.warn('warning in parse tx', e);",
+				"      return null;",
+				"    }",
+				"  };",
+				"",
+				"  const createRpcProvider = (url, isTransaction) => {",
+				"    const finalUrl =",
+				"      isTransaction && isRpcProxyUrl(url) ? `${url}?isTransaction=true` : url;",
+				"    const fetchRequest = new FetchRequest(finalUrl);",
+				"    fetchRequest.timeout = TIMEOUT;",
+				"    fetchRequest.retryFunc = async () => null;",
+				"    if (isRpcProxyUrl(url)) {",
+				"      fetchRequest.preflightFunc = async request => {",
+				"        const sessionHeaders = await getRpcSessionHeaders(url);",
+				"        Object.entries(sessionHeaders || {}).forEach(([key, value]) =>",
+				"          request.setHeader(key, value),",
+				"        );",
+				"        return request;",
+				"      };",
+				"      // Mint a new token so call failed premium rpc again",
+				"      fetchRequest.processFunc = async (request, response) => {",
+				"        if (response.statusCode !== 401) {",
+				"          return response;",
+				"        }",
+				"        const sentToken = request.getHeader('x-rpc-session');",
+				"        if (await refreshSessionForReplay(sentToken)) {",
+				"          const replay = new Error(",
+				"            'RPC session expired, replaying with a fresh token',",
+				"          );",
+				"          replay.throttle = true;",
+				"          replay.stall = 0;",
+				"          throw replay;",
+				"        }",
+				"        return response;",
+				"      };",
+				"    }",
+				"    return new JsonRpcProvider(fetchRequest, chainId, {staticNetwork: true});",
+				"  };",
+				"",
+				"  const safeGetTransactionData = async txHash => {",
+				"    const isLastIndex = allRpcUrls.length - 1;",
+				"    for (let i = 0; i < allRpcUrls.length; i++) {"
+			],
+			"startLine": 597
+		}
+	]
+}

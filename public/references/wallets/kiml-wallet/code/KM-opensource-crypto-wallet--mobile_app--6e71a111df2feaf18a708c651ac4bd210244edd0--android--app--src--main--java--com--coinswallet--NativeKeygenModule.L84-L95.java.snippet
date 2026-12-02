@@ -1,0 +1,47 @@
+{
+	"highlightRanges": [
+		{
+			"first": 84,
+			"last": 95
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"public class NativeKeygenModule extends ReactContextBaseJavaModule {"
+			],
+			"startLine": 27
+		},
+		{
+			"lines": [
+				"  private String byteArrayToHex(byte[] bytes) {"
+			],
+			"startLine": 73
+		},
+		{
+			"lines": [
+				"    return hex;",
+				"  }",
+				"",
+				"  // ...",
+				"  @ReactMethod",
+				"  public void generateMnemonic(Promise promise) {",
+				"    // Generate a new mnemonic",
+				"    try {",
+				"      HDWallet wallet = new HDWallet(128, \"\");",
+				"      String mnemonic = wallet.mnemonic();",
+				"      promise.resolve(mnemonic);",
+				"    } catch (Exception e) {",
+				"      Log.e(\"coinswallet\", \"in generateMnemonic, exception\" + e.toString());",
+				"      promise.reject(\"E_INVALID_MNEMONIC\", e);",
+				"    }",
+				"  }",
+				"",
+				"  @ReactMethod",
+				"  public void getWallet(String coinName, String mnemonic,Boolean isTestNet, Promise promise) {",
+				"    try {"
+			],
+			"startLine": 80
+		}
+	]
+}

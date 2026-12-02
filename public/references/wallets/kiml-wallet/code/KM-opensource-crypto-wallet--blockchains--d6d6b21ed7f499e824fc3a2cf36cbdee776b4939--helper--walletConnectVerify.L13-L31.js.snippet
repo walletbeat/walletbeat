@@ -1,0 +1,48 @@
+{
+	"highlightRanges": [
+		{
+			"first": 13,
+			"last": 31
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"/*"
+			],
+			"startLine": 1
+		},
+		{
+			"lines": [
+				" *   validation INVALID  -> 'mismatch'  (sent from another domain)",
+				" *   validation VALID    -> 'verified'  (only with an origin to show)",
+				" *   anything else       -> 'unknown'",
+				" */",
+				"export const getWalletConnectVerifyStatus = verifyContext => {",
+				"  const verified = verifyContext?.verified;",
+				"  const origin = typeof verified?.origin === 'string' ? verified.origin : '';",
+				"  if (verified?.isScam === true) {",
+				"    return {status: 'scam', origin};",
+				"  }",
+				"  if (verified?.validation === 'INVALID') {",
+				"    return {status: 'mismatch', origin};",
+				"  }",
+				"  // Without an origin there is no verified domain to show; the dApp's own",
+				"  // metadata URL is only a claim.",
+				"  if (verified?.validation === 'VALID' && origin) {",
+				"    return {status: 'verified', origin};",
+				"  }",
+				"  return {status: 'unknown', origin};",
+				"};",
+				"",
+				"export const isRiskyVerifyStatus = status =>",
+				"  status === 'scam' || status === 'mismatch';",
+				"",
+				"// \"https://app.example.com/path\" -> \"app.example.com\"; returns the input when",
+				"// it is not a URL.",
+				"export const verifyHost = value => {"
+			],
+			"startLine": 9
+		}
+	]
+}

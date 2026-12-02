@@ -1,0 +1,32 @@
+{
+	"highlightRanges": [
+		{
+			"first": 216,
+			"last": 224
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"let supportUserId = '';",
+				"",
+				"// The wallet's persisted masterClientId: stable per install, not tied to any",
+				"// address. Support can look up a user's events once they share it.",
+				"export const setUserContext = masterClientId => {",
+				"  supportUserId = masterClientId ? String(masterClientId) : '';",
+				"  try {",
+				"    // Reaches both events and logs as `user.id`.",
+				"    Sentry.setUser(masterClientId ? {id: String(masterClientId)} : null);",
+				"  } catch (e) {",
+				"    // Never let observability break the app.",
+				"  }",
+				"};",
+				"",
+				"// What the user gives support: the full `user.id`, found in Sentry with",
+				"// `user.id:<id>`. It is a random per-install id the backend only stores, never",
+				"// looks anything up by. Kept here rather than read from the store because the"
+			],
+			"startLine": 212
+		}
+	]
+}

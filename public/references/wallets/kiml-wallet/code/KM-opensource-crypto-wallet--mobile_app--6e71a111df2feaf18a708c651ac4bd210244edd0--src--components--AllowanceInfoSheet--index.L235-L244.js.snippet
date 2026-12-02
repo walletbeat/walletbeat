@@ -1,0 +1,60 @@
+{
+	"highlightRanges": [
+		{
+			"first": 235,
+			"last": 244
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const AllowanceInfoSheet = forwardRef(",
+				"  (",
+				"    {",
+				"      source = 'staking',",
+				"      tokenSymbol,",
+				"      requiredAmount,",
+				"      availableAmount,",
+				"      approveLoading,",
+				"      onContinue,",
+				"      stakingProviderName,",
+				"      amount,",
+				"      chainName,",
+				"      chainSymbol,",
+				"    },",
+				"    ref,",
+				"  ) => {"
+			],
+			"startLine": 64
+		},
+		{
+			"lines": [
+				"    useEffect(() => {"
+			],
+			"startLine": 221
+		},
+		{
+			"lines": [
+				"      return () => clearInterval(interval);",
+				"    }, [isOpen, stakingProviderName, amount, isExchange, fetchEstimationFee]);",
+				"",
+				"    // customizing the ref",
+				"    useImperativeHandle(ref, () => ({",
+				"      present: () => {",
+				"        setIsOpen(true);",
+				"        setSelectedType('manual');",
+				"        setSelectedFeesType('recommended');",
+				"        selectedTypeRef.current = 'manual';",
+				"        selectedFeesTypeRef.current = 'recommended';",
+				"        isPauseCalculateFees.current = false;",
+				"        setHasError(false);",
+				"        bottomSheetRef.current?.present();",
+				"      },",
+				"      close: () => {",
+				"        setIsOpen(false);",
+				"        bottomSheetRef.current?.close();"
+			],
+			"startLine": 231
+		}
+	]
+}

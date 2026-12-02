@@ -1,0 +1,48 @@
+{
+	"highlightRanges": [
+		{
+			"first": 164,
+			"last": 176
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const SendScreen = ({navigation, route}) => {"
+			],
+			"startLine": 74
+		},
+		{
+			"lines": [
+				"  const onRefresh = useCallback(async () => {"
+			],
+			"startLine": 153
+		},
+		{
+			"lines": [
+				"    ).unwrap();",
+				"    setRefreshing(false);",
+				"  }, [dispatch]);",
+				"",
+				"  const onSuccessOfPrivateKey = useCallback(() => {",
+				"    setShowConfirmModal(false);",
+				"    if (isCustomDerivationClicked.current) {",
+				"      navigation.navigate('CustomDerivation');",
+				"    } else if (currentCoin?.privateKey) {",
+				"      Clipboard.setString(currentCoin?.privateKey);",
+				"      triggerHapticFeedbackLight();",
+				"      Toast.show({",
+				"        type: 'successToast',",
+				"        text1: 'Private key copied',",
+				"      });",
+				"    }",
+				"  }, [currentCoin?.privateKey, navigation]);",
+				"",
+				"  const onChangeSelectedAddress = useCallback(",
+				"    async subItem => {",
+				"      await delay(300);"
+			],
+			"startLine": 160
+		}
+	]
+}

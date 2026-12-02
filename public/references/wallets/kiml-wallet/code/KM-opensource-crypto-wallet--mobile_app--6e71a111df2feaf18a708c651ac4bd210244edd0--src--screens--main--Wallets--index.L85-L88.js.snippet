@@ -1,0 +1,33 @@
+{
+	"highlightRanges": [
+		{
+			"first": 85,
+			"last": 88
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const Wallets = ({navigation}) => {"
+			],
+			"startLine": 78
+		},
+		{
+			"lines": [
+				"  const allWallets = useSelector(selectAllWallets);",
+				"  const localCurrency = useSelector(getLocalCurrency);",
+				"  const refreshingWalletClientId = useSelector(selectRefreshingWalletClientId);",
+				"  const walletSheetRef = useRef();",
+				"  const visibleWallets = useMemo(",
+				"    () => allWallets.filter(wallet => !isWalletHiddenAndLocked(wallet)),",
+				"    [allWallets],",
+				"  );",
+				"  const {theme} = useContext(ThemeContext);",
+				"  const styles = myStyles(theme);",
+				"  const dispatch = useDispatch();",
+				"  const {consumePendingHiddenScheduledPayment} = useLocalNotification();"
+			],
+			"startLine": 81
+		}
+	]
+}

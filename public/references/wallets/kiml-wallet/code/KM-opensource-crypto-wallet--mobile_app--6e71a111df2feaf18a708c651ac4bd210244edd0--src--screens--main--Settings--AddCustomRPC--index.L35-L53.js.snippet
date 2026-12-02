@@ -1,0 +1,42 @@
+{
+	"highlightRanges": [
+		{
+			"first": 35,
+			"last": 53
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import {validateRpcUrl} from 'dok-wallet-blockchain-networks/service/rpcService';",
+				"import {showToast} from 'utils/toast';",
+				"import {string, object, array} from 'yup';",
+				"",
+				"const validationSchema = object().shape({",
+				"  networkInput: object().test(",
+				"    'is-selected',",
+				"    'Network is required',",
+				"    function (value) {",
+				"      return !!value?.value;",
+				"    },",
+				"  ),",
+				"  customRpcUrl: string()",
+				"    .required('Custom RPC URL is required')",
+				"    .url('Must be a valid URL'),",
+				"  wallets: array().test(",
+				"    'is-selected',",
+				"    'At least 1 wallet should be selected',",
+				"    function (value) {",
+				"      return value?.some(item => item?.isSelected);",
+				"    },",
+				"  ),",
+				"});",
+				"",
+				"const AddCustomRPC = ({navigation, route}) => {",
+				"  const {theme} = useContext(ThemeContext);",
+				"  const styles = myStyles(theme);"
+			],
+			"startLine": 31
+		}
+	]
+}

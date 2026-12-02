@@ -1,0 +1,48 @@
+{
+	"highlightRanges": [
+		{
+			"first": 206,
+			"last": 230
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"// session are answered, read on the chain they were sent on through the",
+				"// signing wallet's custom RPC when it has one (the send used it too, via",
+				"// getNativeCoin); a recorded batch without a receipt is pending (even when",
+				"// some RPCs failed), never unknown.",
+				"const answerGetCallsStatus = async (topic, request) => {",
+				"  const id = request?.params?.[0];",
+				"  const batch =",
+				"    typeof id === 'string'",
+				"      ? issuedBatches.get(topic)?.get(id.toLowerCase())",
+				"      : undefined;",
+				"  if (!batch) {",
+				"    return unknownBundleIdError();",
+				"  }",
+				"  const caipChainId = batch.chainId;",
+				"  const {chain_name} = config.WALLET_CONNECT_SUPPORTED_CHAIN[caipChainId];",
+				"  const customRpcUrl = selectCustomRpcUrlByChainAndWallet(",
+				"    chain_name,",
+				"    batch.walletClientId,",
+				"  )(store.getState());",
+				"  const {",
+				"    EVMChain,",
+				"  } = require('dok-wallet-blockchain-networks/cryptoChain/chains/EVMChain');",
+				"  const {receipt} = await EVMChain(",
+				"    chain_name,",
+				"    undefined,",
+				"    customRpcUrl,",
+				"  ).getBatchCallsStatus({txHash: id});",
+				"  return {result: buildCallsStatus({id, caipChainId, receipt})};",
+				"};",
+				"",
+				"// Listeners are registered once per WalletKit client. subscribeWalletConnectEvent",
+				"// is called on every pairing and once per restored session; without this guard",
+				"// each call stacked another handler set and a single session_request was"
+			],
+			"startLine": 202
+		}
+	]
+}

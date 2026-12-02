@@ -1,0 +1,32 @@
+{
+	"highlightRanges": [
+		{
+			"first": 366,
+			"last": 367
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const Main = () => {"
+			],
+			"startLine": 116
+		},
+		{
+			"lines": [
+				"  useEffect(() => {",
+				"    const fromDevice = Platform.OS;",
+				"    const country = getCountry();",
+				"    dispatch(setCountry(country));",
+				"    dispatch(fetchSupportedBuyCryptoCurrency({fromDevice, country}));",
+				"    fetchAndCompareRpcUrls();",
+				"    dispatch(fetchCurrencies({checkNewCoins: true, ignoreLimit: true}));",
+				"    setTimeout(() => {",
+				"      dispatch(resetNfts({}));",
+				"    }, 2000);",
+				"    return () => {"
+			],
+			"startLine": 361
+		}
+	]
+}

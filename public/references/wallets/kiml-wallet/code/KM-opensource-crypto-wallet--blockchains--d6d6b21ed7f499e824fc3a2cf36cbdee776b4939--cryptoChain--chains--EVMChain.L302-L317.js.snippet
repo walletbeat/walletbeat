@@ -1,0 +1,46 @@
+{
+	"highlightRanges": [
+		{
+			"first": 302,
+			"last": 317
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const EVMChain = (chain_name, _phrase, customRpcUrl) => {"
+			],
+			"startLine": 288
+		},
+		{
+			"lines": [
+				"  const localErc20ABI =",
+				"    chain_name === 'binance_smart_chain' ? bep20Abi : erc20Abi;",
+				"",
+				"  const extraEstimate = CHAIN_CONFIG[chain_name]?.additional_estimate_gas || 0n;",
+				"",
+				"  async function createAuthorization(wallet, nonce, delegationContractAddress) {",
+				"    const batchContract = BATCH_TRANSACTION_CONTRACT_ADDRESS[chain_name];",
+				"    const isAllowedTarget =",
+				"      delegationContractAddress === ethers.ZeroAddress ||",
+				"      (!!batchContract &&",
+				"        delegationContractAddress?.toLowerCase() ===",
+				"          batchContract.toLowerCase());",
+				"    if (!chainId || !isAllowedTarget) {",
+				"      throw new Error('Refusing to sign this delegation');",
+				"    }",
+				"    return await wallet.authorize({",
+				"      address: delegationContractAddress,",
+				"      nonce,",
+				"      chainId,",
+				"    });",
+				"  }",
+				"",
+				"  // Gas for execute(calls) sent by `from`, estimated without the user signing",
+				"  // anything. A signed authorization sent to the RPC here could be submitted",
+				"  // by anyone once the account's nonce reaches it, delegating the account"
+			],
+			"startLine": 297
+		}
+	]
+}

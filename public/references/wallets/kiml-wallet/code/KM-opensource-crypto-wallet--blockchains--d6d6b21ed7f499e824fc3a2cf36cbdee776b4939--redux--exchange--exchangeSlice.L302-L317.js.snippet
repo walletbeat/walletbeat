@@ -1,0 +1,63 @@
+{
+	"highlightRanges": [
+		{
+			"first": 302,
+			"last": 317
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const calculateExchange = createAsyncThunk("
+			],
+			"startLine": 253
+		},
+		{
+			"lines": [
+				"  async (_, thunkAPI) => {"
+			],
+			"startLine": 255
+		},
+		{
+			"lines": [
+				"    try {"
+			],
+			"startLine": 257
+		},
+		{
+			"lines": [
+				"      if (customOption === 'Custom') {"
+			],
+			"startLine": 273
+		},
+		{
+			"lines": [
+				"        }",
+				"      }",
+				"      assertHederaActivated(selectedFromAsset, selectedToAsset);",
+				"      const payload = {",
+				"        ...buildQuoteBasePayload(selectedFromAsset, selectedToAsset, slippage),",
+				"        // String, not Number: the DEX adapters convert human-decimal strings",
+				"        // to smallest units and a Number can drop into exponent notation.",
+				"        amount: amountFrom?.toString(),",
+				"        // Base payload quotes for the destination wallet; the create must",
+				"        // honour a validated custom address instead.",
+				"        withdrawalAddress:",
+				"          finalCustomAddress || getHederaLedgerAddress(selectedToAsset),",
+				"        validName,",
+				"        refundAddress: getHederaLedgerAddress(selectedFromAsset),",
+				"        extraData,",
+				"        providerName: selectedExchangeChain?.providerName,",
+				"        // Ties the backend history record to this wallet's swap history.",
+				"        walletClientId: selectedFromWallet?.clientId,",
+				"      };",
+				"      const resp = await createExchange(payload);",
+				"      if (resp?.status === 201 || resp?.status === 200) {",
+				"        const data = resp?.data;",
+				"        if (data) {",
+				"          // The provider may echo the amounts back as numbers, or omit them"
+			],
+			"startLine": 298
+		}
+	]
+}

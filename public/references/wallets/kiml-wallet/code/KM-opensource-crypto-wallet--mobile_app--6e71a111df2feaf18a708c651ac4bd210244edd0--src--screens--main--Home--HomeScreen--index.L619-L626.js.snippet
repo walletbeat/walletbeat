@@ -1,0 +1,44 @@
+{
+	"highlightRanges": [
+		{
+			"first": 619,
+			"last": 626
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const HomeScreen = ({navigation, route}) => {"
+			],
+			"startLine": 133
+		},
+		{
+			"lines": [
+				"  return (",
+				"    <>"
+			],
+			"startLine": 442
+		},
+		{
+			"lines": [
+				"      <ModalBatchDelegation",
+				"        notice={isNoticeAddressExposed ? batchDelegationNotice : null}",
+				"        onClose={() => setBatchDelegationNotice(null)}",
+				"      />",
+				"      {!requestedModalVisible && !transactionModalVisible && (",
+				"        <VerifyInfoModal",
+				"          visible={backupModalVisible}",
+				"          onClose={() => {",
+				"            setBackupModalVisible(false);",
+				"            dispatch(setIsAskedBackupModal(currentWallet?.walletName));",
+				"          }}",
+				"        />",
+				"      )}",
+				"    </>",
+				"  );",
+				"};"
+			],
+			"startLine": 615
+		}
+	]
+}

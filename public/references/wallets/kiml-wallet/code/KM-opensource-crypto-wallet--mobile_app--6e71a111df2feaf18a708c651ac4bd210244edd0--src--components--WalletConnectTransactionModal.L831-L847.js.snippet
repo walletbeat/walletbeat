@@ -1,0 +1,68 @@
+{
+	"highlightRanges": [
+		{
+			"first": 831,
+			"last": 847
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const WalletConnectTransactionModal = props => {"
+			],
+			"startLine": 408
+		},
+		{
+			"lines": [
+				"  return (",
+				"    <DokSafeAreaView style={styles.modalStyle}>",
+				"      <View style={styles.mainView}>"
+			],
+			"startLine": 764
+		},
+		{
+			"lines": [
+				"        ) : isWalletConnectTransaction(method) ? (",
+				"          <ScrollView"
+			],
+			"startLine": 779
+		},
+		{
+			"lines": [
+				"            <View style={styles.box}>",
+				"              <TxCalldataView"
+			],
+			"startLine": 824
+		},
+		{
+			"lines": [
+				"                styles={styles}",
+				"                theme={theme}",
+				"              />",
+				"            </View>",
+				"            <View style={styles.box}>",
+				"              {!!finalTransactionFee && (",
+				"                <View style={styles.transferItemView}>",
+				"                  <Text style={styles.transferTitle}>{'Network Fee'}</Text>",
+				"                  <Text",
+				"                    style={",
+				"                      styles.boxBalance",
+				"                    }>{`${finalTransactionFee} ${walletData?.chain_symbol}`}</Text>",
+				"                </View>",
+				"              )}",
+				"              <View style={styles.transferItemView}>",
+				"                <Text style={styles.transferTitle}>{'Max Total'}</Text>",
+				"                <Text style={styles.boxBalance}>{`${",
+				"                  currencySymbol[localCurrency]",
+				"                }${totalValue || 0}`}</Text>",
+				"              </View>",
+				"            </View>",
+				"            {needsAcknowledgement && (",
+				"              <AcknowledgeRow",
+				"                checked={acknowledged}",
+				"                onToggle={() => setAcknowledged(prev => !prev)}"
+			],
+			"startLine": 827
+		}
+	]
+}

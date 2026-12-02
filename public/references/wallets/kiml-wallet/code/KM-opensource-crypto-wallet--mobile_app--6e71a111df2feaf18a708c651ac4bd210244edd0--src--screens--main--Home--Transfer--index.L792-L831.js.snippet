@@ -1,0 +1,69 @@
+{
+	"highlightRanges": [
+		{
+			"first": 792,
+			"last": 831
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const Transfer = ({navigation, route}) => {"
+			],
+			"startLine": 375
+		},
+		{
+			"lines": [
+				"  const fiatEstimateFee = transferData?.fiatEstimateFee || '0';",
+				"  const fiatEstimateFeeBN = new BigNumber(fiatEstimateFee);",
+				"  const totalValue = priceValue.plus(fiatEstimateFeeBN).toFixed(2);",
+				"",
+				"  const renderSendFundUI = () => {",
+				"    return (",
+				"      <View style={styles.formInput}>",
+				"        <Text style={styles.amountTitle}>{`-${transferData?.amount || 0} ${",
+				"          transferData?.currentCoin?.symbol || ''",
+				"        }`}</Text>",
+				"        <Text style={styles.boxBalance}>",
+				"          {currencySymbol[localCurrency] || ''}",
+				"          {priceValue?.toFixed(2) || '0'}",
+				"        </Text>",
+				"        <TransferDetailsBox",
+				"          styles={styles}",
+				"          transferData={transferData}",
+				"          chainName={chainName}>",
+				"          {chainName === 'hedera' && (",
+				"            <>",
+				"              {!!transferData?.currentCoin?.accountId && (",
+				"                <InfoRow",
+				"                  styles={styles}",
+				"                  label={'Account ID'}",
+				"                  value={transferData.currentCoin.accountId}",
+				"                />",
+				"              )}",
+				"              <InfoRow",
+				"                styles={styles}",
+				"                label={'To account ID'}",
+				"                value={",
+				"                  hederaRecipient === undefined",
+				"                    ? 'Resolving…'",
+				"                    : hederaRecipient?.accountId || 'New account'",
+				"                }",
+				"              />",
+				"            </>",
+				"          )}",
+				"        </TransferDetailsBox>",
+				"        <FeeSummaryBox",
+				"          {...feeSummaryProps}",
+				"          maxTotalDisplay={`${currencySymbol[localCurrency]}${totalValue || 0}`}",
+				"        />",
+				"      </View>",
+				"    );",
+				"  };",
+				"",
+				"  const renderSellCryptoUI = () => {"
+			],
+			"startLine": 788
+		}
+	]
+}

@@ -1,0 +1,107 @@
+{
+	"highlightRanges": [
+		{
+			"first": 859,
+			"last": 929
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const Transfer = ({navigation, route}) => {"
+			],
+			"startLine": 375
+		},
+		{
+			"lines": [
+				"  const renderSellCryptoUI = () => {",
+				"    return ("
+			],
+			"startLine": 835
+		},
+		{
+			"lines": [
+				"      </View>",
+				"    );",
+				"  };",
+				"",
+				"  const renderExchangeUI = () => {",
+				"    return (",
+				"      <View style={styles.formInput}>",
+				"        <View style={styles.box}>",
+				"          <InfoRow",
+				"            styles={styles}",
+				"            label={'Asset'}",
+				"            value={`${selectedFromAsset?.name} (${selectedFromAsset?.symbol})`}",
+				"          />",
+				"          <InfoRow",
+				"            styles={styles}",
+				"            label={'From'}",
+				"            value={`${getCustomizePublicAddress(selectedFromAsset?.address)}`}",
+				"          />",
+				"          <InfoRow",
+				"            styles={styles}",
+				"            label={'Chain'}",
+				"            value={`${selectedFromAsset?.chain_display_name}`}",
+				"          />",
+				"          <InfoRow",
+				"            styles={styles}",
+				"            label={'Pay Amount'}",
+				"            value={`${amountFrom} ${selectedFromAsset?.symbol}`}",
+				"          />",
+				"        </View>",
+				"        <View style={styles.iconView}>",
+				"          <ScurvedIcon width={25} height={20} stroke={theme.background} />",
+				"        </View>",
+				"        <View style={[styles.box, {marginTop: 0}]}>",
+				"          <InfoRow",
+				"            styles={styles}",
+				"            label={'Asset'}",
+				"            value={`${selectedToAsset?.name} (${selectedToAsset?.symbol})`}",
+				"          />",
+				"          <InfoRow",
+				"            styles={styles}",
+				"            label={'To'}",
+				"            value={`${getCustomizePublicAddress(exchangeToAddress)}`}",
+				"          />",
+				"          {!!exchangeToName && (",
+				"            <InfoRow styles={styles} label={'DNS'} value={exchangeToName} />",
+				"          )}",
+				"          <InfoRow",
+				"            styles={styles}",
+				"            label={'Chain'}",
+				"            value={`${selectedToAsset?.chain_display_name}`}",
+				"          />",
+				"          <InfoRow",
+				"            styles={styles}",
+				"            label={'Receive Amount'}",
+				"            value={`${amountTo} ${selectedToAsset?.symbol}`}",
+				"          />",
+				"        </View>",
+				"        <FeeSummaryBox",
+				"          {...feeSummaryProps}",
+				"          feeSymbol={selectedFromAsset?.chain_symbol}",
+				"          maxTotalDisplay={`${currencySymbol[localCurrency]}${",
+				"            totalValue || 0",
+				"          }`}>",
+				"          {!!selectedExchangeChain?.providerName && (",
+				"            <InfoRow",
+				"              styles={styles}",
+				"              label={'Exchange Provider'}",
+				"              value={selectedExchangeChain?.providerName}",
+				"              valueStyle={[styles.boxBalance, {textTransform: 'capitalize'}]}",
+				"            />",
+				"          )}",
+				"        </FeeSummaryBox>",
+				"      </View>",
+				"    );",
+				"  };",
+				"",
+				"  const renderSendNFTUI = () => {",
+				"    return (",
+				"      <View style={styles.formInput}>"
+			],
+			"startLine": 855
+		}
+	]
+}

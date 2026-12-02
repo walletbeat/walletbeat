@@ -1,0 +1,80 @@
+{
+	"highlightRanges": [
+		{
+			"first": 38,
+			"last": 92
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const getCommonAffixLengths = (a, b) => {"
+			],
+			"startLine": 16
+		},
+		{
+			"lines": [
+				"  }",
+				"  return {prefixLength, suffixLength};",
+				"};",
+				"",
+				"const isLookalike = (candidate, input) =>",
+				"  candidate !== input &&",
+				"  candidate.slice(0, PREFIX_LENGTH) === input.slice(0, PREFIX_LENGTH) &&",
+				"  candidate.slice(-SUFFIX_LENGTH) === input.slice(-SUFFIX_LENGTH);",
+				"",
+				"/**",
+				" * Detects an address-poisoning lookalike: a previously-trusted address that",
+				" * shares the first 6 and last 6 characters of `inputAddress` but is not the",
+				" * same address.",
+				" *",
+				" * EVM-only for now — returns null for non-EVM chains (their addresses are",
+				" * case-sensitive, so lowercase-normalized matching is unsafe).",
+				" *",
+				" * @returns the matched trusted address (original casing from the source) or null.",
+				" */",
+				"export const findLookalikeAddress = ({",
+				"  inputAddress,",
+				"  chain_name,",
+				"  sentHistory,",
+				"  addressBook,",
+				"}) => {",
+				"  if (!isEVMChain(chain_name) || typeof inputAddress !== 'string') {",
+				"    return null;",
+				"  }",
+				"  const input = inputAddress.trim().toLowerCase();",
+				"  if (input.length < MIN_ADDRESS_LENGTH) {",
+				"    return null;",
+				"  }",
+				"  const groupKey = getAddressGroupKey(chain_name);",
+				"",
+				"  // Previously-sent addresses (already stored lowercased).",
+				"  const sentBucket = Array.isArray(sentHistory?.[groupKey])",
+				"    ? sentHistory[groupKey]",
+				"    : [];",
+				"  for (const candidate of sentBucket) {",
+				"    if (typeof candidate === 'string' && isLookalike(candidate, input)) {",
+				"      return candidate;",
+				"    }",
+				"  }",
+				"",
+				"  // Address Book entries on the same group (i.e. EVM contacts).",
+				"  const book = Array.isArray(addressBook) ? addressBook : [];",
+				"  for (const entry of book) {",
+				"    const entryAddress = entry?.address;",
+				"    if (",
+				"      typeof entryAddress === 'string' &&",
+				"      getAddressGroupKey(entry?.chain_name) === groupKey &&",
+				"      isLookalike(entryAddress.trim().toLowerCase(), input)",
+				"    ) {",
+				"      return entryAddress;",
+				"    }",
+				"  }",
+				"",
+				"  return null;",
+				"};"
+			],
+			"startLine": 34
+		}
+	]
+}

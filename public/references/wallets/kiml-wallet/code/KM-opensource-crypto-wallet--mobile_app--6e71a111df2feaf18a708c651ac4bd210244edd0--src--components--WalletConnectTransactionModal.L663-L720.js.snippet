@@ -1,0 +1,99 @@
+{
+	"highlightRanges": [
+		{
+			"first": 663,
+			"last": 720
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const WalletConnectTransactionModal = props => {"
+			],
+			"startLine": 408
+		},
+		{
+			"lines": [
+				"  const BatchCallsView = () => {"
+			],
+			"startLine": 623
+		},
+		{
+			"lines": [
+				"    return ("
+			],
+			"startLine": 625
+		},
+		{
+			"lines": [
+				"      </View>",
+				"    );",
+				"  };",
+				"",
+				"  const MessageView = () => {",
+				"    const signTypeData = getTransactionRequestData?.signTypeData;",
+				"    const messageData = getMessageData(method, signTypeData);",
+				"    const isStructured =",
+				"      messageData.type === 'json' &&",
+				"      messageData.value !== null &&",
+				"      typeof messageData.value === 'object';",
+				"",
+				"    const onCopyAll = () => {",
+				"      const text = isStructured",
+				"        ? safelyJsonStringify(messageData.value)",
+				"        : stringifyPrimitive(messageData.value);",
+				"      Clipboard.setString(text || '');",
+				"      showToast({type: 'successToast', title: 'Copied to clipboard'});",
+				"    };",
+				"",
+				"    return (",
+				"      <View style={{flex: 1, width: '100%', paddingHorizontal: '5%'}}>",
+				"        {(isSignBlocked || isOpaqueSign) && (",
+				"          <View style={styles.dangerBanner}>",
+				"            <MaterialCommunityIcons",
+				"              name=\"shield-alert-outline\"",
+				"              size={18}",
+				"              color={DANGER}",
+				"            />",
+				"            <Text style={styles.dangerBannerText}>",
+				"              {isSignBlocked",
+				"                ? 'This account needs a quick update before it can sign this kind of request. Switch off batch sending from the Home screen, then try again.'",
+				"                : 'This request asks you to sign an unreadable code, not a message. It could approve something you cannot see here. Only continue if you trust this site and know why it needs this.'}",
+				"            </Text>",
+				"          </View>",
+				"        )}",
+				"        <View style={styles.msgHeaderRow}>",
+				"          <Text style={[styles.chainTitle, {marginLeft: 0, marginTop: 0}]}>",
+				"            {'Message'}",
+				"          </Text>",
+				"          <TouchableOpacity style={styles.msgCopyAllBtn} onPress={onCopyAll}>",
+				"            <IoniconIcon name=\"copy-outline\" size={14} color={theme.gray} />",
+				"            <Text style={styles.msgCopyAllText}>{'Copy'}</Text>",
+				"          </TouchableOpacity>",
+				"        </View>",
+				"        <ScrollView",
+				"          style={styles.scrollView}",
+				"          contentContainerStyle={[",
+				"            styles.contentContainerStyle,",
+				"            {alignItems: 'stretch', padding: 12},",
+				"          ]}>",
+				"          {isStructured ? (",
+				"            <MessageNode",
+				"              value={messageData.value}",
+				"              styles={styles}",
+				"              theme={theme}",
+				"              depth={0}",
+				"            />",
+				"          ) : (",
+				"            <Text style={styles.messageStyle}>",
+				"              {messageData.type === 'text'",
+				"                ? messageData.value",
+				"                : stringifyPrimitive(messageData.value)}",
+				"            </Text>",
+				"          )}",
+				"        </ScrollView>"
+			],
+			"startLine": 659
+		}
+	]
+}

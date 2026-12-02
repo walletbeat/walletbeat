@@ -1,0 +1,103 @@
+{
+	"highlightRanges": [
+		{
+			"first": 2170,
+			"last": 2225
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const EVMChain = (chain_name, _phrase, customRpcUrl) => {"
+			],
+			"startLine": 288
+		},
+		{
+			"lines": [
+				"  return {"
+			],
+			"startLine": 1154
+		},
+		{
+			"lines": [
+				"    }) => {"
+			],
+			"startLine": 2129
+		},
+		{
+			"lines": [
+				"      } catch (e) {"
+			],
+			"startLine": 2161
+		},
+		{
+			"lines": [
+				"        );",
+				"        throw new Error(reason);",
+				"      }",
+				"    },",
+				"    sendBatchTransaction: async ({",
+				"      calls,",
+				"      privateKey,",
+				"      estimateGas,",
+				"      gasFee,",
+				"      feesType,",
+				"      maxPriorityFeePerGas,",
+				"      nonce,",
+				"    }) => {",
+				"      try {",
+				"        const tx = await retryFunc(async evmProvider => {",
+				"          const walletSigner = new ethers.Wallet(privateKey).connect(",
+				"            evmProvider,",
+				"          );",
+				"          const delegatedContract = new ethers.Contract(",
+				"            walletSigner.address,",
+				"            contractABI,",
+				"            walletSigner,",
+				"          );",
+				"",
+				"          // Create authorization with incremented nonce for same-wallet transactions",
+				"          const auth = await createAuthorization(",
+				"            walletSigner,",
+				"            Number(nonce) + 1,",
+				"            BATCH_TRANSACTION_CONTRACT_ADDRESS[chain_name],",
+				"          );",
+				"          const tempOptions = {",
+				"            type: 4,",
+				"            authorizationList: [auth],",
+				"          };",
+				"          let finalEstimateGas = estimateGas;",
+				"          if (typeof finalEstimateGas !== 'bigint') {",
+				"            finalEstimateGas = await delegatedContract[",
+				"              'execute((address,uint256,bytes)[])'",
+				"            ].estimateGas(calls, tempOptions);",
+				"          }",
+				"          let finalGasPrice = gasFee;",
+				"          let finalMaxPriorityFeePerGas = maxPriorityFeePerGas;",
+				"          if (typeof finalGasPrice !== 'bigint') {",
+				"            const gasFeeData = await getEtherGasPrice(feesType, evmProvider);",
+				"            finalGasPrice = gasFeeData?.gasPrice;",
+				"            finalMaxPriorityFeePerGas = gasFeeData?.maxPriorityFeePerGas;",
+				"          }",
+				"",
+				"          const options = {",
+				"            type: 4,",
+				"            gasLimit: finalEstimateGas + extraEstimate,",
+				"            maxFeePerGas: finalGasPrice,",
+				"            maxPriorityFeePerGas: validatePriorityFee(",
+				"              finalMaxPriorityFeePerGas,",
+				"              finalGasPrice,",
+				"            ),",
+				"            nonce,",
+				"            authorizationList: [auth],",
+				"          };",
+				"",
+				"          if (isEip1559NotSupported(chain_name)) {",
+				"            delete options.maxPriorityFeePerGas;",
+				"            delete options.maxFeePerGas;",
+				"            delete options.type;"
+			],
+			"startLine": 2166
+		}
+	]
+}

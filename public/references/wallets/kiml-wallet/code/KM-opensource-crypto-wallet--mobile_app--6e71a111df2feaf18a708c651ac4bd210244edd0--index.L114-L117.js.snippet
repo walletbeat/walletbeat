@@ -1,0 +1,27 @@
+{
+	"highlightRanges": [
+		{
+			"first": 114,
+			"last": 117
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"if (Platform.OS !== 'web' && !('structuredClone' in global)) {",
+				"  global.structuredClone = structuredClone;",
+				"}",
+				"",
+				"// Error reporting + logs. Must run before any app module executes so console",
+				"// capture and the global error handler cover startup. `enabled` inside",
+				"// initSentry decides whether events actually leave the device.",
+				"initSentry();",
+				"",
+				"// Loaded after initSentry() on purpose: a static `import App` is hoisted and",
+				"// would evaluate the whole app module graph before Sentry is installed, so a",
+				"// startup evaluation failure (bad polyfill, throwing top-level code) would"
+			],
+			"startLine": 110
+		}
+	]
+}

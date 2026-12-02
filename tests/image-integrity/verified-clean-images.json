@@ -123,6 +123,10 @@
 		"hash": "ff4320c8f73abbbb63a1f1fb85d1f0e59b84e560245b558622c71641b794bbf6",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/kimlView.svg": {
+		"hash": "52ddbdaa783487742f9e7c7b77c77b4b569492ad36ab6bef8dc28bbe0d35c0e6",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/kudelski-security.svg": {
 		"hash": "afbb34199d5c1208f88e3ad54ffa810320bfa1c876bd56e8327c144abcb801fe",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -273,6 +277,10 @@
 	},
 	"public/images/wallets/keystone.svg": {
 		"hash": "b0fe212c6583010c77210cb5f704190298caa0f313cf792c24a9ea32c58d0712",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/kiml-wallet.svg": {
+		"hash": "52ddbdaa783487742f9e7c7b77c77b4b569492ad36ab6bef8dc28bbe0d35c0e6",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/ledger.svg": {
@@ -637,6 +645,10 @@
 	},
 	"public/references/wallets/gemwallet/screenshots/2026-11-05-gemwallet-usdc-approval.png": {
 		"hash": "6e1a98567ca5a92c93750e07f0a699fcbcbdd1632a0da9b7561b8ce39b2799f0",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/kiml-wallet/screenshots/2026-12-02-kiml-wallet-ios-erc20-transfer-confirmation.png": {
+		"hash": "d455188d75443dfd0ca96bd4eee0d5274425b5270b59c6cafa0393915c7c6e64",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/metamask/screenshots/2026-02-23-transaction_legibility_1.png": {

@@ -1,0 +1,66 @@
+{
+	"highlightRanges": [
+		{
+			"first": 79,
+			"last": 108
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const useSendFundsForm = ({coin, wallet}) => {"
+			],
+			"startLine": 32
+		},
+		{
+			"lines": [
+				"  const resolveRecipient = useCallback(",
+				"    address =>"
+			],
+			"startLine": 68
+		},
+		{
+			"lines": [
+				"      }),",
+				"    [chain_name, wallet?.phrase, customRPC],",
+				"  );",
+				"",
+				"  // Address-poisoning detection on the resolved recipient. If a lookalike is",
+				"  // found, hold the action and expose the warning (proceed runs only after the",
+				"  // user confirms); otherwise proceed immediately.",
+				"  const [poisonWarning, setPoisonWarning] = useState(null);",
+				"  const checkPoisoningThenProceed = useCallback(",
+				"    (resolvedToAddress, proceed) => {",
+				"      const lookalikeAddress = findLookalikeAddress({",
+				"        inputAddress: resolvedToAddress,",
+				"        chain_name,",
+				"        sentHistory: sentAddressHistory,",
+				"        addressBook,",
+				"      });",
+				"      if (lookalikeAddress) {",
+				"        setPoisonWarning({",
+				"          suspiciousAddress: resolvedToAddress,",
+				"          matchedAddress: lookalikeAddress,",
+				"          onConfirm: proceed,",
+				"        });",
+				"        return;",
+				"      }",
+				"      proceed();",
+				"    },",
+				"    [chain_name, sentAddressHistory, addressBook],",
+				"  );",
+				"  const cancelPoisonWarning = useCallback(() => setPoisonWarning(null), []);",
+				"  const confirmPoisonWarning = useCallback(() => {",
+				"    const pending = poisonWarning;",
+				"    setPoisonWarning(null);",
+				"    pending?.onConfirm?.();",
+				"  }, [poisonWarning]);",
+				"",
+				"  // Chain-specific submit rules (polkadot reserve, cardano minimums, ripple",
+				"  // numeric memo). Returns true when the submit must stop; the message has",
+				"  // already been shown as a toast or a field error."
+			],
+			"startLine": 75
+		}
+	]
+}

@@ -1,0 +1,51 @@
+{
+	"highlightRanges": [
+		{
+			"first": 646,
+			"last": 649
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const approveSwapAllowance = createAsyncThunk("
+			],
+			"startLine": 609
+		},
+		{
+			"lines": [
+				"  async (payload, thunkAPI) => {"
+			],
+			"startLine": 611
+		},
+		{
+			"lines": [
+				"    try {"
+			],
+			"startLine": 613
+		},
+		{
+			"lines": [
+				"      const nativeCoin = await getNativeCoinOrThrow("
+			],
+			"startLine": 640
+		},
+		{
+			"lines": [
+				"        selectedFromAsset,",
+				"        selectedFromWallet,",
+				"      );",
+				"",
+				"      const amountInWei =",
+				"        type === 'unlimited'",
+				"          ? ethers.MaxUint256",
+				"          : toAmountInWei(amountFrom, decimals);",
+				"",
+				"      const result = await nativeCoin.approve({",
+				"        spenderAddress: spender,",
+				"        contractAddress: contractAddress,"
+			],
+			"startLine": 642
+		}
+	]
+}

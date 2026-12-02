@@ -1,0 +1,34 @@
+{
+	"highlightRanges": [
+		{
+			"first": 170,
+			"last": 174
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const WalletConnectRequestModal = props => {"
+			],
+			"startLine": 87
+		},
+		{
+			"lines": [
+				"  const canApprove =",
+				"    unsupportedRequiredChains.length === 0 &&",
+				"    missingRequired.length === 0 &&",
+				"    Object.keys(namespaces).length > 0;",
+				"  // A flagged or mismatched domain needs an explicit acknowledgement.",
+				"  const isVerifyRisky = isRiskyVerifyStatus(",
+				"    getWalletConnectVerifyStatus(requestData?.verifyContext).status,",
+				"  );",
+				"  const approveDisabled = !canApprove || (isVerifyRisky && !verifyAcknowledged);",
+				"  let errorText = '';",
+				"  if (unsupportedRequiredChains.length) {",
+				"    errorText = `The dApp requires ${unsupportedRequiredChains.join(",
+				"      ', ',"
+			],
+			"startLine": 166
+		}
+	]
+}

@@ -10,7 +10,9 @@ import { deBank } from '@/data/entities/debank'
 import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
+import { kimlView } from '@/data/entities/kiml-view'
 import { monad } from '@/data/entities/monad'
+import { oneSignal } from '@/data/entities/onesignal'
 import { quicknode } from '@/data/entities/quicknode'
 import { rainbow } from '@/data/entities/rainbow'
 import { rudderstack } from '@/data/entities/rudderstack'
@@ -39,7 +41,9 @@ export const allEntities = {
 	flashbots,
 	github,
 	hyperFoundation,
+	kimlView,
 	monad,
+	oneSignal,
 	quicknode,
 	rainbow,
 	rudderstack,

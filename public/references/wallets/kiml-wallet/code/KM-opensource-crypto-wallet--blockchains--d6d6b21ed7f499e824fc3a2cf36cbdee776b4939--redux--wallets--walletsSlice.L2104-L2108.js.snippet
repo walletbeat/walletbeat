@@ -1,0 +1,54 @@
+{
+	"highlightRanges": [
+		{
+			"first": 2104,
+			"last": 2108
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const sendFunds = createAsyncThunk("
+			],
+			"startLine": 1648
+		},
+		{
+			"lines": [
+				"  async (txData, thunkAPI) => {"
+			],
+			"startLine": 1650
+		},
+		{
+			"lines": [
+				"    try {"
+			],
+			"startLine": 1652
+		},
+		{
+			"lines": [
+				"      if (res) {"
+			],
+			"startLine": 1836
+		},
+		{
+			"lines": [
+				"        if (isDropped) {",
+				"          logger.warn('send.dropped', {",
+				"            ...describeSendForLogs(txData),",
+				"            tx_hash,",
+				"          });",
+				"        } else {",
+				"          logger.info('send.submitted', {",
+				"            ...describeSendForLogs(txData),",
+				"            status,",
+				"            tx_hash,",
+				"          });",
+				"        }",
+				"        return {tx_hash, status};",
+				"      } else {",
+				"        thunkAPI.dispatch(setCurrentTransferSubmitting(false));"
+			],
+			"startLine": 2098
+		}
+	]
+}
