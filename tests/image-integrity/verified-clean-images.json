@@ -139,6 +139,10 @@
 		"hash": "daad34d435e67e6694a11db27ac0a2eb440abe2fc757c40059d586a266ef0fac",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/moreover4u2.svg": {
+		"hash": "12cc79fc36449d772c6be178703a854fe400449fbcede9da66c2399987ec8f7a",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/mtpelerin.svg": {
 		"hash": "82ca026067fb3c643b3c642df8356035d99e6d680d8242c48b5f1b55da22c967",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -229,6 +233,10 @@
 	},
 	"public/images/wallets/default.svg": {
 		"hash": "7b6ccad00c67e358f401b4b28a24e2cc498e630a6d1a23017cd7c8885b0c87ba",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/dok-wallet.svg": {
+		"hash": "12cc79fc36449d772c6be178703a854fe400449fbcede9da66c2399987ec8f7a",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/elytro.svg": {
@@ -509,6 +517,10 @@
 	},
 	"public/references/wallets/coinbase-wallet/screenshots/2026-09-09-coinbase-wallet-swap-review.png": {
 		"hash": "40d99193291802f6c65eb653920847b0e1fdd1a1de355a65750db7560d9809a6",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/dok-wallet/screenshots/2026-11-25-dok-wallet-ios-erc20-transfer-confirmation.png": {
+		"hash": "5a75f0135929f5a65b6807703d04aec480f2d4e2fc6d0c2f23e887a281b6f4c9",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/gemwallet/screenshots/2026-09-04-rpc-configurable.jpg": {

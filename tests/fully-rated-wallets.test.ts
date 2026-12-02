@@ -5,6 +5,7 @@ import { evaluatedAttributes, Rating } from '@/schema/attributes'
 
 const expectedFullyRatedWallets: WalletName[] = [
 	'ambire',
+	'dokWallet',
 	'metamask',
 	'rabby',
 	'rainbow',

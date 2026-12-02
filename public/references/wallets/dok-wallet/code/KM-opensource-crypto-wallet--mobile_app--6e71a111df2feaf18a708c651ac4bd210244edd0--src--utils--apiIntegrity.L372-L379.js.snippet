@@ -1,0 +1,43 @@
+{
+	"highlightRanges": [
+		{
+			"first": 372,
+			"last": 379
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const createIOSIntegrityHeaders = async requestConfig => {"
+			],
+			"startLine": 343
+		},
+		{
+			"lines": [
+				"  } catch (registrationError) {"
+			],
+			"startLine": 363
+		},
+		{
+			"lines": [
+				"    return {};",
+				"  }",
+				"",
+				"  // First attempt: sign the request hash with the hardware key.",
+				"  // Serialized so concurrent requests produce ascending sign counts.",
+				"  try {",
+				"    const assertion = await generateSerializedAssertion(requestHash, keyId);",
+				"    return {",
+				"      [INTEGRITY_HEADERS.appName]: appName,",
+				"      [INTEGRITY_HEADERS.proof]: assertion,",
+				"      [INTEGRITY_HEADERS.keyId]: keyId,",
+				"    };",
+				"  } catch (firstError) {",
+				"    console.warn(",
+				"      '[integrity] iOS assertion failed, re-registering:',",
+				"      describeIntegrityError(firstError),"
+			],
+			"startLine": 368
+		}
+	]
+}

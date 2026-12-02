@@ -1,0 +1,27 @@
+{
+	"highlightRanges": [
+		{
+			"first": 184,
+			"last": 186
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const selectOtherCoins = createSelector(",
+				"  [selectCoinsForCurrentWallet],",
+				"  coins => coins.filter(coin => !coin?.isInWallet),",
+				");",
+				"",
+				"export const selectAllCoins = state => {",
+				"  return selectCoinsForCurrentWallet(state);",
+				"};",
+				"",
+				"export const selectAllCoinsAcrossWallet = createSelector(",
+				"  [selectAllWallets],",
+				"  allWallets => {"
+			],
+			"startLine": 179
+		}
+	]
+}

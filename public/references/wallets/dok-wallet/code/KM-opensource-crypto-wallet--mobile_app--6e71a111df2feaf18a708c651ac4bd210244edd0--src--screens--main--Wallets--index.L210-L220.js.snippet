@@ -1,0 +1,46 @@
+{
+	"highlightRanges": [
+		{
+			"first": 210,
+			"last": 220
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const Wallets = ({navigation}) => {"
+			],
+			"startLine": 78
+		},
+		{
+			"lines": [
+				"  const onPressMove = useCallback("
+			],
+			"startLine": 196
+		},
+		{
+			"lines": [
+				"    },",
+				"    [displayedWallets, commitDisplayedOrder],",
+				"  );",
+				"",
+				"  const attemptRevealByCode = useMemo(",
+				"    () =>",
+				"      debounce(async code => {",
+				"        const result = await findHiddenWalletByCode(store.getState(), code);",
+				"        setMatchedReveal(",
+				"          result?.matched",
+				"            ? {code: normalizeSecretCode(code), walletName: result.walletName}",
+				"            : null,",
+				"        );",
+				"      }, 400),",
+				"    [],",
+				"  );",
+				"",
+				"  const handleSearch = useCallback(",
+				"    query => {"
+			],
+			"startLine": 206
+		}
+	]
+}

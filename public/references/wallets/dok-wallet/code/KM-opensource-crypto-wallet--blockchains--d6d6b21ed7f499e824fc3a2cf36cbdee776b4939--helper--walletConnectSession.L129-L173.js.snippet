@@ -1,0 +1,71 @@
+{
+	"highlightRanges": [
+		{
+			"first": 129,
+			"last": 173
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"/**"
+			],
+			"startLine": 119
+		},
+		{
+			"lines": [
+				" * and falls back to eip155:1 without it. Namespaces with no account are",
+				" * omitted; required chains without an account are returned in",
+				" * `missingRequired` so the caller can reject the proposal.",
+				" */",
+				"export const buildSessionNamespaces = ({",
+				"  requiredNamespaces,",
+				"  optionalNamespaces,",
+				"  sessionChainData = [],",
+				"}) => {",
+				"  const required = normalizeNamespaces(requiredNamespaces || {});",
+				"  const optional = normalizeNamespaces(optionalNamespaces || {});",
+				"  const namespaces = {};",
+				"  const missingRequired = [];",
+				"  const accountFor = chain => {",
+				"    const found = sessionChainData.find(entry => entry.key === chain);",
+				"    return found?.address ? `${chain}:${found.address}` : null;",
+				"  };",
+				"",
+				"  unique([...Object.keys(required), ...Object.keys(optional)]).forEach(",
+				"    namespace => {",
+				"      const requiredChains = required[namespace]?.chains || [];",
+				"      const optionalChains = optional[namespace]?.chains || [];",
+				"      requiredChains.forEach(chain => {",
+				"        if (!accountFor(chain)) {",
+				"          missingRequired.push(chain);",
+				"        }",
+				"      });",
+				"      const accounts = unique(",
+				"        [...requiredChains, ...optionalChains].map(accountFor).filter(Boolean),",
+				"      );",
+				"      if (!accounts.length) {",
+				"        return;",
+				"      }",
+				"      namespaces[namespace] = {",
+				"        chains: unique(accounts.map(chainOfAccount)),",
+				"        accounts,",
+				"        methods: unique([",
+				"          ...(required[namespace]?.methods || []),",
+				"          ...(optional[namespace]?.methods || []),",
+				"        ]),",
+				"        events: unique([",
+				"          ...(required[namespace]?.events || []),",
+				"          ...(optional[namespace]?.events || []),",
+				"        ]),",
+				"      };",
+				"    },",
+				"  );",
+				"",
+				"  return {namespaces, missingRequired};",
+				"};"
+			],
+			"startLine": 125
+		}
+	]
+}

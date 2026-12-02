@@ -1,0 +1,35 @@
+{
+	"highlightRanges": [
+		{
+			"first": 31,
+			"last": 42
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"",
+				"let sessionToken = '';",
+				"let inFlightRequest = null;",
+				"",
+				"const getProxyBaseUrl = () =>",
+				"  config.DOK_WALLET_BASE_URL?.replace(/\\/$/, '') || '';",
+				"",
+				"export const buildRpcProxyUrl = chain_name =>",
+				"  PREMIUM_CHAINS[NETWORK].includes(chain_name)",
+				"    ? buildScanProxyUrl(chain_name)",
+				"    : '';",
+				"",
+				"export const buildScanProxyUrl = name => {",
+				"  const baseUrl = getProxyBaseUrl();",
+				"  return baseUrl ? `${baseUrl}/rpc/${name}` : '';",
+				"};",
+				"",
+				"export const isRpcProxyUrl = url => {",
+				"  const baseUrl = getProxyBaseUrl();",
+				"  return ("
+			],
+			"startLine": 27
+		}
+	]
+}

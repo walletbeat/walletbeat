@@ -1,0 +1,77 @@
+{
+	"highlightRanges": [
+		{
+			"first": 383,
+			"last": 400
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const subscribeWalletConnectEvent = () => {"
+			],
+			"startLine": 241
+		},
+		{
+			"lines": [
+				"  const onSessionRequest = async proposal => {"
+			],
+			"startLine": 295
+		},
+		{
+			"lines": [
+				"    try {"
+			],
+			"startLine": 299
+		},
+		{
+			"lines": [
+				"      } else if (request?.method === 'wallet_switchEthereumChain') {"
+			],
+			"startLine": 373
+		},
+		{
+			"lines": [
+				"        await walletConnect.respondSessionRequest({"
+			],
+			"startLine": 375
+		},
+		{
+			"lines": [
+				"          response: {"
+			],
+			"startLine": 377
+		},
+		{
+			"lines": [
+				"            jsonrpc: '2.0',",
+				"            ...answerSwitchEthereumChain(requestSessionData, request?.params),",
+				"          },",
+				"        });",
+				"      } else if (request?.method === 'wallet_getCapabilities') {",
+				"        const chainIds = request?.params?.[1];",
+				"",
+				"        const capabilities = {};",
+				"        (chainIds || []).forEach(chainId => {",
+				"          // EIP-5792 final: `atomic.status`, not the draft `atomicBatch`.",
+				"          // 'ready' (upgradeable via EIP-7702) never applies here. A chain we",
+				"          // cannot batch on gets no `atomic` key, which the spec reads as \"no",
+				"          // batching\"; 'unsupported' would promise non-atomic batches.",
+				"          capabilities[chainId] = supportsAtomicBatch(chainId)",
+				"            ? {atomic: {status: 'supported'}}",
+				"            : {};",
+				"        });",
+				"",
+				"        await walletConnect.respondSessionRequest({",
+				"          topic,",
+				"          response: {id, jsonrpc: '2.0', result: capabilities},",
+				"        });",
+				"      } else if (request?.method === 'wallet_getCallsStatus') {",
+				"        await walletConnect.respondSessionRequest({",
+				"          topic,",
+				"          response: {"
+			],
+			"startLine": 379
+		}
+	]
+}

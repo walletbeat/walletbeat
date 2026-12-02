@@ -1,0 +1,72 @@
+{
+	"highlightRanges": [
+		{
+			"first": 340,
+			"last": 388
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"// Review section for a single eth_sendTransaction / eth_signTransaction: the",
+				"// risk banner, the decoded approval summary rows, the decoded method +",
+				"// arguments (or selector + calldata when unknown) and the raw calldata, so the",
+				"// user always sees exactly what the signer will sign (KIML-002).",
+				"const TxCalldataView = ({review, styles, theme}) => {",
+				"  if (!review) {",
+				"    return null;",
+				"  }",
+				"  const {tx, risk} = review;",
+				"  const hasData = !!tx?.data && tx.data !== '0x';",
+				"  return (",
+				"    <>",
+				"      {risk.level === 'danger' && (",
+				"        <View style={styles.dangerBanner}>",
+				"          <MaterialCommunityIcons",
+				"            name=\"shield-alert-outline\"",
+				"            size={18}",
+				"            color={DANGER}",
+				"          />",
+				"          <Text style={styles.dangerBannerText}>{risk.reasons.join(' ')}</Text>",
+				"        </View>",
+				"      )}",
+				"      {risk.level === 'warn' && (",
+				"        <View style={styles.calldataWarning}>",
+				"          <IoniconIcon name=\"warning-outline\" size={16} color={theme.warning} />",
+				"          <Text style={styles.calldataWarningText}>",
+				"            {risk.reasons.join(' ')}",
+				"          </Text>",
+				"        </View>",
+				"      )}",
+				"      {risk.rows.map(row => (",
+				"        <MessageValueRow",
+				"          key={row.label}",
+				"          label={row.label}",
+				"          value={row.value}",
+				"          styles={styles}",
+				"          theme={theme}",
+				"        />",
+				"      ))}",
+				"      {review.decoded?.kind === 'decoded' && (",
+				"        <BatchCallDataView call={tx} styles={styles} theme={theme} />",
+				"      )}",
+				"      {hasData && (",
+				"        <MessageValueRow",
+				"          label={review.decoded?.kind === 'decoded' ? 'Raw data' : 'Calldata'}",
+				"          value={tx.data}",
+				"          styles={styles}",
+				"          theme={theme}",
+				"        />",
+				"      )}",
+				"    </>",
+				"  );",
+				"};",
+				"",
+				"const AcknowledgeRow = ({checked, onToggle, styles, theme}) => (",
+				"  <TouchableOpacity",
+				"    style={styles.checkboxRow}"
+			],
+			"startLine": 336
+		}
+	]
+}

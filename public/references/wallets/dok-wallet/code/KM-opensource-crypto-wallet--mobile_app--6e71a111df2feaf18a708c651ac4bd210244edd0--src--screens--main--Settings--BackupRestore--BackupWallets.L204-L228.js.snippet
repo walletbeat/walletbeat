@@ -1,0 +1,66 @@
+{
+	"highlightRanges": [
+		{
+			"first": 204,
+			"last": 228
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const BackupWallets = ({navigation}) => {"
+			],
+			"startLine": 39
+		},
+		{
+			"lines": [
+				"  const handleDriveGuideContinue = async () => {"
+			],
+			"startLine": 175
+		},
+		{
+			"lines": [
+				"    } catch (err) {"
+			],
+			"startLine": 186
+		},
+		{
+			"lines": [
+				"      });",
+				"    }",
+				"  };",
+				"",
+				"  const handleBackupPasswordSuccess = async password => {",
+				"    setShowPasswordModal(false);",
+				"    setIsBackingUp(true);",
+				"",
+				"    try {",
+				"      const selectedWallets = allWallets.filter(w =>",
+				"        selectedWalletIds.includes(w.clientId),",
+				"      );",
+				"",
+				"      const formattedWallets = selectedWallets.map(w => ({",
+				"        ...w,",
+				"        coins: w.coins || [],",
+				"        clientId: w.clientId || '',",
+				"        walletName: w.walletName || '',",
+				"        phrase: w.phrase || '',",
+				"        privateKey: w?.privateKey || '',",
+				"        chain_name: w?.chain_name || w?.coins?.[0]?.chain_name || '',",
+				"      }));",
+				"",
+				"      const backupData = {",
+				"        wallets: formattedWallets,",
+				"        masterClientId: masterClientId || '',",
+				"      };",
+				"",
+				"      await backupWalletsToDrive(backupData, password);",
+				"",
+				"      showToast({",
+				"        type: 'successToast',",
+				"        title: 'Backup Successful',"
+			],
+			"startLine": 200
+		}
+	]
+}

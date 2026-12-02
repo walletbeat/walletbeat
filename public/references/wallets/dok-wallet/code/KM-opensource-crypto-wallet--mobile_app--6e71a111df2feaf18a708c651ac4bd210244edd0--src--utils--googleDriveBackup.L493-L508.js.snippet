@@ -1,0 +1,51 @@
+{
+	"highlightRanges": [
+		{
+			"first": 493,
+			"last": 508
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const backupWalletsToDrive = async (payload, userPassword) => {"
+			],
+			"startLine": 415
+		},
+		{
+			"lines": [
+				"  try {"
+			],
+			"startLine": 422
+		},
+		{
+			"lines": [
+				"    const fileBase64 = Buffer.from(fileContent).toString('base64');",
+				"",
+				"    // 4. Check for existing file ID to delete (clean replacement)",
+				"    // We already likely fetched lists in restoreWalletsFromDrive but let's be safe and simple",
+				"    const filesList = await googleDrive.getFileList('appDataFolder');",
+				"    const files = filesList.files || [];",
+				"    const existingFile = files.find(",
+				"      f => f.name === BACKUP_FILE_NAME && !f.trashed,",
+				"    );",
+				"",
+				"    if (existingFile) {",
+				"      await googleDrive.deleteGDriveFile(existingFile.id);",
+				"    }",
+				"",
+				"    // 5. Upload",
+				"    await googleDrive.moveToGDrive(",
+				"      fileBase64,",
+				"      BACKUP_FILE_NAME,",
+				"      'appDataFolder',",
+				"    );",
+				"    return true;",
+				"  } catch (error) {",
+				"    console.error('Drive Backup Failed:', error);",
+				"    throw error?.json?.error || error;"
+			],
+			"startLine": 489
+		}
+	]
+}

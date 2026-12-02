@@ -1,0 +1,47 @@
+{
+	"highlightRanges": [
+		{
+			"first": 18,
+			"last": 38
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"/**"
+			],
+			"startLine": 4
+		},
+		{
+			"lines": [
+				" *   `validAddress` is the address a name resolved to (null when the input was",
+				" *   already an address or nothing resolved); `resolvedAddress` is what should",
+				" *   actually be sent to, or null when the input is unusable.",
+				" */",
+				"export const resolveRecipientAddress = async ({",
+				"  chain_name,",
+				"  phrase,",
+				"  customRPC,",
+				"  address,",
+				"}) => {",
+				"  const trimmed = typeof address === 'string' ? address.trim() : '';",
+				"  if (!trimmed) {",
+				"    return {isValid: false, validAddress: null, resolvedAddress: null};",
+				"  }",
+				"  const chain = getChain(chain_name, phrase, customRPC);",
+				"  const isValid = !!(await chain?.isValidAddress({address: trimmed}));",
+				"  let validAddress = null;",
+				"  if (!isValid && isNameSupportChain(chain_name)) {",
+				"    validAddress = (await chain?.isValidName?.({name: trimmed})) || null;",
+				"  }",
+				"  return {",
+				"    isValid,",
+				"    validAddress,",
+				"    resolvedAddress: isValid ? trimmed : validAddress,",
+				"  };",
+				"};"
+			],
+			"startLine": 14
+		}
+	]
+}

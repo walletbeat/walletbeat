@@ -11,6 +11,8 @@ import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
 import { monad } from '@/data/entities/monad'
+import { moreover4u2 } from '@/data/entities/moreover4u2'
+import { oneSignal } from '@/data/entities/onesignal'
 import { quicknode } from '@/data/entities/quicknode'
 import { rainbow } from '@/data/entities/rainbow'
 import { rudderstack } from '@/data/entities/rudderstack'
@@ -40,6 +42,8 @@ export const allEntities = {
 	github,
 	hyperFoundation,
 	monad,
+	moreover4u2,
+	oneSignal,
 	quicknode,
 	rainbow,
 	rudderstack,

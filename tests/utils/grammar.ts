@@ -2,6 +2,7 @@ import * as harper from 'harper.js'
 import { binaryInlined } from 'harper.js/binaryInlined'
 import { describe, expect, it } from 'vitest'
 
+import { allEntities } from '@/data/entities'
 import { allWallets } from '@/data/wallets'
 import { gitCommitRefPinRegExp } from '@/schema/url'
 import { getCSpellPatterns, getCSpellWords } from '@/tests/utils/cspell'
@@ -47,10 +48,13 @@ function getVocabulary(): string[] {
 		)
 		// Wallet IDs (URL slugs) are not fully in cspell; add them so Harper accepts them in generated markdown URLs (e.g. .../trezor#maintenance).
 		const walletIds: string[] = Object.values(allWallets).map(wallet => wallet.metadata.id)
+		// Entity names appear in generated prose, and company names are often not dictionary words (e.g. Moreover4u2).
+		const entityNames: string[] = Object.values(allEntities).map(entity => entity.name)
 
 		vocabulary = cSpellWords
 			.concat(walletNames)
 			.concat(walletIds)
+			.concat(entityNames)
 			.reduce<string[]>((prev, cur) => {
 				if (cur.toLowerCase() === cur) {
 					return prev.concat([cur])

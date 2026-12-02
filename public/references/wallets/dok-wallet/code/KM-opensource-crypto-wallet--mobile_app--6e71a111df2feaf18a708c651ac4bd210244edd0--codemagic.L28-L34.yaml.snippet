@@ -1,0 +1,43 @@
+{
+	"highlightRanges": [
+		{
+			"first": 28,
+			"last": 34
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"workflows:",
+				"  react-native-android:"
+			],
+			"startLine": 4
+		},
+		{
+			"lines": [
+				"    environment:"
+			],
+			"startLine": 9
+		},
+		{
+			"lines": [
+				"      vars:",
+				"        PACKAGE_NAME: \"com.coinswallet\" # <-- Put your package name here e.g. com.domain.myapp",
+				"      node: v24",
+				"",
+				"    scripts:",
+				"      - name: Install yarn dependencies",
+				"        script: |",
+				"          npm run git:update",
+				"          rm -f package-lock.json",
+				"          yarn install --frozen-lockfile",
+				"      - name: Setup Google Services",
+				"        script: |",
+				"          bash scripts/setup-google-services.sh",
+				"      - name: Set Android SDK location",
+				"        script: |"
+			],
+			"startLine": 24
+		}
+	]
+}

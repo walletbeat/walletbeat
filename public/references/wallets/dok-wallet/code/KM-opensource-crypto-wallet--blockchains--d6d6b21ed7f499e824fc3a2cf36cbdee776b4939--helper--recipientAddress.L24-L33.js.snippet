@@ -1,0 +1,39 @@
+{
+	"highlightRanges": [
+		{
+			"first": 24,
+			"last": 33
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const resolveRecipientAddress = async ({"
+			],
+			"startLine": 18
+		},
+		{
+			"lines": [
+				"  phrase,",
+				"  customRPC,",
+				"  address,",
+				"}) => {",
+				"  const trimmed = typeof address === 'string' ? address.trim() : '';",
+				"  if (!trimmed) {",
+				"    return {isValid: false, validAddress: null, resolvedAddress: null};",
+				"  }",
+				"  const chain = getChain(chain_name, phrase, customRPC);",
+				"  const isValid = !!(await chain?.isValidAddress({address: trimmed}));",
+				"  let validAddress = null;",
+				"  if (!isValid && isNameSupportChain(chain_name)) {",
+				"    validAddress = (await chain?.isValidName?.({name: trimmed})) || null;",
+				"  }",
+				"  return {",
+				"    isValid,",
+				"    validAddress,",
+				"    resolvedAddress: isValid ? trimmed : validAddress,"
+			],
+			"startLine": 20
+		}
+	]
+}

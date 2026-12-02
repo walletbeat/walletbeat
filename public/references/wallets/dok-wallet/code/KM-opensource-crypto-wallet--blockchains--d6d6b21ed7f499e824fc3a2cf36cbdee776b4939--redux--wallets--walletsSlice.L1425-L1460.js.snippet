@@ -1,0 +1,77 @@
+{
+	"highlightRanges": [
+		{
+			"first": 1425,
+			"last": 1460
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const walletConnect = createAsyncThunk("
+			],
+			"startLine": 1201
+		},
+		{
+			"lines": [
+				"  async (payload, thunkAPI) => {"
+			],
+			"startLine": 1203
+		},
+		{
+			"lines": [
+				"    try {"
+			],
+			"startLine": 1377
+		},
+		{
+			"lines": [
+				"      });",
+				"",
+				"      let tx;",
+				"      let batchConfirmation;",
+				"      if (isBatch) {",
+				"        const calls = canonicalTx.calls.map(call => ({",
+				"          ...call,",
+				"          value: BigInt(call.value),",
+				"        }));",
+				"        const {nonce, gasFee, estimateGas, maxPriorityFeePerGas} =",
+				"          await nativeCoin.chain.getEstimateFeeForBatchTransaction({",
+				"            calls,",
+				"            privateKey,",
+				"            isFetchNonce: true,",
+				"          });",
+				"        if (isWalletConnectRequestExpired(connector, id)) {",
+				"          return rejectAsExpired();",
+				"        }",
+				"        const res = await nativeCoin.chain.sendBatchTransaction({",
+				"          calls,",
+				"          privateKey,",
+				"          nonce,",
+				"          gasFee,",
+				"          estimateGas,",
+				"          maxPriorityFeePerGas,",
+				"        });",
+				"        tx = getHashString(res, chain_name);",
+				"        // Broadcast success isn't transaction success — the batch is one",
+				"        // atomic on-chain call, so wait for it to mine before telling the",
+				"        // dApp it succeeded, otherwise a revert gets reported as a win.",
+				"        batchConfirmation = await nativeCoin.waitForConfirmation({",
+				"          transaction: res,",
+				"          interval: 5000,",
+				"          retries: 15,",
+				"        });",
+				"        if (batchConfirmation?.status === 'failed') {",
+				"          throw new Error('Your batch transaction failed on the network.');",
+				"        }",
+				"      } else {",
+				"        if (typeof executor?.[wcMethod] !== 'function') {",
+				"          throw new Error(`Unsupported WalletConnect method: ${method}`);",
+				"        }",
+				"        if (isWalletConnectRequestExpired(connector, id)) {",
+				"          return rejectAsExpired();"
+			],
+			"startLine": 1421
+		}
+	]
+}

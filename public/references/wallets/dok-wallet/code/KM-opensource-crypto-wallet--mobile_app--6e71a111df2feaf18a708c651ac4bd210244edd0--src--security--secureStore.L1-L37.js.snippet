@@ -1,0 +1,56 @@
+{
+	"highlightRanges": [
+		{
+			"first": 1,
+			"last": 37
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"// Mobile `security/secureStore` adapter on react-native-sensitive-info 6.1.5",
+				"// (Nitro; iOS Keychain / Android Keystore). The shared vault imports this by",
+				"// alias; the web app supplies an IndexedDB file with the same exports. Contract:",
+				"//   capabilities.biometric              -> boolean",
+				"//   get(key, {accessControl?, authenticationPrompt?})    -> Promise<string | null>",
+				"//   set(key, value, {accessControl?, authenticationPrompt?}) -> Promise<void>",
+				"//   remove(key)                          -> Promise<void>   (missing key is not an error)",
+				"//   has(key)                             -> Promise<boolean> (no decrypt, no prompt)",
+				"// Failures surface as SecureStoreError with a platform-neutral `code`.",
+				"//",
+				"// Items live under their own keychain service so they can never collide with",
+				"// the legacy `persist:root2` blob or the App Attest keys under \"myKeychain\".",
+				"import {Platform} from 'react-native';",
+				"import {",
+				"  deleteItem,",
+				"  getItem,",
+				"  hasItem,",
+				"  setItem,",
+				"} from 'react-native-sensitive-info';",
+				"import {",
+				"  isAuthenticationCanceledError,",
+				"  isIntegrityViolationError,",
+				"  isInvalidArgumentError,",
+				"  isKeyInvalidatedError,",
+				"  isNotFoundError,",
+				"} from 'react-native-sensitive-info/errors';",
+				"import FingerprintScanner from 'react-native-fingerprint-scanner';",
+				"import {",
+				"  SECURE_STORE_ERROR_CODES,",
+				"  SecureStoreError,",
+				"} from 'dok-wallet-blockchain-networks/security/errors';",
+				"import {SENTRY_SENSITIVE_VALUE_RE} from 'dok-wallet-blockchain-networks/redux/storage/legacyRootMigration';",
+				"import {clearKeychainIntegrityTag} from 'myWallet/wallet.service';",
+				"import {addBreadcrumb, logger} from 'services/logger';",
+				"",
+				"export const SECURE_STORE_SERVICE =",
+				"  process.env.SECURE_STORE_KEYCHAIN_NAME || 'dok.vault';",
+				"",
+				"// \"This platform can store biometric-bound items.\" Whether a sensor is",
+				"// enrolled right now is a separate, runtime question: isBiometricAvailable().",
+				"export const capabilities = Object.freeze({biometric: true});"
+			],
+			"startLine": 1
+		}
+	]
+}

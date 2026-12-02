@@ -1,0 +1,43 @@
+{
+	"highlightRanges": [
+		{
+			"first": 273,
+			"last": 280
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const subscribeWalletConnectEvent = () => {"
+			],
+			"startLine": 241
+		},
+		{
+			"lines": [
+				"  const onSessionProposal = proposal => {"
+			],
+			"startLine": 264
+		},
+		{
+			"lines": [
+				"    const sessionId = pairingTopic + '';",
+				"    const requiredNamespaces = params?.requiredNamespaces;",
+				"    const optionalNamespaces = params?.optionalNamespaces;",
+				"    const relays = params?.relays;",
+				"    logWalletConnectEvent('info', 'session_proposal', {",
+				"      peerName: proposer?.metadata?.name,",
+				"      peerUrl: proposer?.metadata?.url,",
+				"      requiredNamespaces: Object.keys(requiredNamespaces || {}),",
+				"      optionalNamespaces: Object.keys(optionalNamespaces || {}),",
+				"      verify: verify.status,",
+				"      verifyOrigin: verify.origin,",
+				"    });",
+				"    store.dispatch(setWalletConnectRequestModal(true));",
+				"    store.dispatch(",
+				"      setWalletConnectRequestData({",
+				"        ...proposer.metadata,"
+			],
+			"startLine": 269
+		}
+	]
+}

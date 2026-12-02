@@ -1,0 +1,29 @@
+{
+	"highlightRanges": [
+		{
+			"first": 288,
+			"last": 293
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const DEFAULT_WAIT_MS = 60000;",
+				"// Poll step when a caller passes a non-positive interval.",
+				"const DEFAULT_WAIT_INTERVAL_MS = 5000;",
+				"",
+				"export const EVMChain = (chain_name, _phrase, customRpcUrl) => {",
+				"  const premiumRpcUrl = customRpcUrl ? '' : getPremiumRPCUrl(chain_name);",
+				"  const freeRpcUrls = customRpcUrl ? [] : getFreeRPCUrl(chain_name);",
+				"  let allRpcUrls = customRpcUrl",
+				"    ? [customRpcUrl]",
+				"    : [premiumRpcUrl, ...freeRpcUrls].filter(Boolean);",
+				"  let lastRpcErrorToastAt = 0;",
+				"  const RPC_TOAST_COOLDOWN_MS = 15000;",
+				"  const chainId = CHAIN_ID[chain_name];",
+				"  const localErc20ABI ="
+			],
+			"startLine": 284
+		}
+	]
+}

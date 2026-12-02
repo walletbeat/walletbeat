@@ -1,0 +1,48 @@
+{
+	"highlightRanges": [
+		{
+			"first": 107,
+			"last": 131
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"// Client-side freshness for the per-pair minimums (the backend additionally",
+				"// caches CEX minimums in Redis for an hour).",
+				"const PAIR_MINIMUMS_TTL_MS = 5 * 60 * 1000;",
+				"",
+				"const buildQuoteBasePayload = (",
+				"  selectedFromAsset,",
+				"  selectedToAsset,",
+				"  slippage,",
+				") => ({",
+				"  coinFrom: selectedFromAsset?.symbol,",
+				"  coinTo: selectedToAsset?.symbol,",
+				"  rateType: 'fixed',",
+				"  // Chain names are the only network identifiers sent — symbols are ambiguous",
+				"  // (ethereum/arbitrum/base all use ETH); the backend maps chain_name to each",
+				"  // provider's own network code.",
+				"  fromChainName: selectedFromAsset?.chain_name,",
+				"  toChainName: selectedToAsset?.chain_name,",
+				"  fromContractAddress: selectedFromAsset?.contractAddress,",
+				"  toContractAddress: selectedToAsset?.contractAddress,",
+				"  // Authoritative token decimals — the DEX adapters otherwise depend on a",
+				"  // hardcoded per-address map and refuse to quote unmapped tokens.",
+				"  fromDecimals: selectedFromAsset?.decimal,",
+				"  toDecimals: selectedToAsset?.decimal,",
+				"  // Hedera hands providers its `0.0.N` account id, not the EVM address.",
+				"  fromAddress: getHederaLedgerAddress(selectedFromAsset),",
+				"  // BTC only: every funded derive address, so LI.FI can gather UTXOs across",
+				"  // the HD wallet's change addresses instead of just the primary address.",
+				"  // undefined for every other chain.",
+				"  fromAddresses: collectFromAddresses(selectedFromAsset),",
+				"  // DEX quotes bake the recipient into the calldata; quote for the real",
+				"  // destination wallet so cross-VM routes price (and execute) correctly. A",
+				"  // custom address is only validated at submit — the backend re-quotes there",
+				"  // if the recipient changed."
+			],
+			"startLine": 103
+		}
+	]
+}

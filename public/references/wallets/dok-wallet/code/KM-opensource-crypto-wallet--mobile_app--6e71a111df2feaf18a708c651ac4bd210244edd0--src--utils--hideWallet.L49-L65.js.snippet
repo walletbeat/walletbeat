@@ -1,0 +1,48 @@
+{
+	"highlightRanges": [
+		{
+			"first": 49,
+			"last": 65
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const pbkdf2Async = (passwordBuffer, saltBuffer, iterations, keylen, digest) =>",
+				"  new Promise((resolve, reject) => {",
+				"    crypto.pbkdf2("
+			],
+			"startLine": 31
+		},
+		{
+			"lines": [
+				"      },",
+				"    );",
+				"  });",
+				"",
+				"export const hashSecretCode = async (",
+				"  code,",
+				"  salt,",
+				"  iterations = SECRET_CODE_ITERATIONS,",
+				") => {",
+				"  const normalized = normalizeSecretCode(code);",
+				"  const passwordBuffer = Buffer.from(normalized, 'utf8');",
+				"  const saltBuffer = Buffer.from(salt, 'hex');",
+				"  const derivedKey = await pbkdf2Async(",
+				"    passwordBuffer,",
+				"    saltBuffer,",
+				"    iterations,",
+				"    KEY_LENGTH,",
+				"    DIGEST,",
+				"  );",
+				"  return derivedKey.toString('hex');",
+				"};",
+				"",
+				"export const verifySecretCode = async (",
+				"  code,",
+				"  salt,"
+			],
+			"startLine": 45
+		}
+	]
+}

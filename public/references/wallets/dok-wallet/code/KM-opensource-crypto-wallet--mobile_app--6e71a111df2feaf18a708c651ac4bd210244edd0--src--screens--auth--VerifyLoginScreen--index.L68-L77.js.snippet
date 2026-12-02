@@ -1,0 +1,41 @@
+{
+	"highlightRanges": [
+		{
+			"first": 68,
+			"last": 77
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const VerifyLoginScreen = ({navigation}) => {"
+			],
+			"startLine": 23
+		},
+		{
+			"lines": [
+				"  useEffect(() => {",
+				"    if (!isFinger) {",
+				"      handleFingerprintAuth().then();",
+				"    }",
+				"  }, [isFinger, handleFingerprintAuth]);",
+				"",
+				"  const handleSubmit = async values => {",
+				"    dispatch(loadingOn());",
+				"    Keyboard.dismiss();",
+				"    // Verified by unwrapping the vault key, not by comparing a stored value.",
+				"    const ok = await vault.verifyPassword(values.password).catch(() => false);",
+				"    if (ok) {",
+				"      dispatch(loadingOff());",
+				"      dispatch(fingerprintAuthSuccess(true));",
+				"      navigation.navigate('VerifyCreate', {isHideNextButton: true});",
+				"    } else {",
+				"      setWrong(true);",
+				"      dispatch(loadingOff());",
+				"    }",
+				"  };"
+			],
+			"startLine": 62
+		}
+	]
+}

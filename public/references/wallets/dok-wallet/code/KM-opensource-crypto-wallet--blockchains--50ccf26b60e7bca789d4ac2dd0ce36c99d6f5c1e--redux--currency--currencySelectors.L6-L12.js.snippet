@@ -1,0 +1,30 @@
+{
+	"highlightRanges": [
+		{
+			"first": 6,
+			"last": 12
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import {DEFAULT_COINS} from 'dok-wallet-blockchain-networks/redux/currency/defaultCoins';",
+				"",
+				"export const selectAllCurrencies = state => state.currency.currencies;",
+				"",
+				"export const selectAllActiveCurrencies = createSelector(",
+				"  [selectAllCurrencies],",
+				"  currencies => {",
+				"    const activeCurrencies = currencies?.filter(item => item?.status) ?? [];",
+				"    return activeCurrencies.length ? activeCurrencies : DEFAULT_COINS;",
+				"  },",
+				");",
+				"",
+				"export const selectAllActiveCoins = createSelector(",
+				"  [selectAllCurrencies],",
+				"  currencies =>"
+			],
+			"startLine": 2
+		}
+	]
+}

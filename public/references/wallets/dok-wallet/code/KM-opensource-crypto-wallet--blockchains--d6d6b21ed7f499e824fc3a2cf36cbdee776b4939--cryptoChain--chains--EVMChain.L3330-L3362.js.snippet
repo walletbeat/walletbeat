@@ -1,0 +1,92 @@
+{
+	"highlightRanges": [
+		{
+			"first": 3330,
+			"last": 3362
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const EVMChain = (chain_name, _phrase, customRpcUrl) => {"
+			],
+			"startLine": 288
+		},
+		{
+			"lines": [
+				"  return {"
+			],
+			"startLine": 1154
+		},
+		{
+			"lines": [
+				"    getEstimateFeForAllowanceApprove: async ({",
+				"      existingNonce,",
+				"      from,",
+				"      contractAddress,",
+				"      spenderAddress,",
+				"      amountInWei,",
+				"      feesType,",
+				"      nonce,",
+				"      allowance,",
+				"      needsReset,",
+				"    }) =>",
+				"      retryFunc(async evmProvider => {"
+			],
+			"startLine": 3277
+		},
+		{
+			"lines": [
+				"        return {"
+			],
+			"startLine": 3319
+		},
+		{
+			"lines": [
+				"          fee: needsReset",
+				"            ? new BigNumber(obj.fee).multipliedBy(2).toString()",
+				"            : obj.fee,",
+				"        };",
+				"      }),",
+				"    readAllowance: async ({",
+				"      from,",
+				"      spenderAddress,",
+				"      contractAddress,",
+				"      amountInWei,",
+				"    }) =>",
+				"      retryFunc(async evmProvider => {",
+				"        const tokenContract = new ethers.Contract(",
+				"          contractAddress,",
+				"          erc20Abi,",
+				"          evmProvider,",
+				"        );",
+				"        let allowance;",
+				"        allowance = await tokenContract.allowance(from, spenderAddress);",
+				"        const isApproved = allowance >= amountInWei;",
+				"        const needsReset =",
+				"          !isApproved &&",
+				"          allowance > 0n &&",
+				"          (await needsAllowanceReset({",
+				"            evmProvider,",
+				"            contractAddress,",
+				"            from,",
+				"            spenderAddress: spenderAddress,",
+				"            amountInWei,",
+				"          }));",
+				"        const required = isApproved ? 0n : amountInWei - allowance;",
+				"        return {",
+				"          allowance,",
+				"          isApproved,",
+				"          needsReset,",
+				"          required,",
+				"        };",
+				"      }),",
+				"    swap: async ({",
+				"      swapData,",
+				"      to,",
+				"      from,"
+			],
+			"startLine": 3325
+		}
+	]
+}

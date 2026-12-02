@@ -1,0 +1,55 @@
+{
+	"highlightRanges": [
+		{
+			"first": 385,
+			"last": 398
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const createWallet = createAsyncThunk("
+			],
+			"startLine": 254
+		},
+		{
+			"lines": [
+				"  async (walletData, thunkAPI) => {"
+			],
+			"startLine": 256
+		},
+		{
+			"lines": [
+				"    if (!walletData.replace) {"
+			],
+			"startLine": 365
+		},
+		{
+			"lines": [
+				"      }",
+				"      newStoreWallet.id = `${allWallets.length + 1}`;",
+				"    }",
+				"    walletData.newStoreWallet = newStoreWallet;",
+				"    const masterClientId = getMasterClientId(currentState);",
+				"    logger.info('wallet.created', {",
+				"      op: isFromImportWallet ? 'import' : 'create',",
+				"      with_private_key: isImportWalletWithPrivateKey,",
+				"      coins: Array.isArray(coins) ? coins.length : 0,",
+				"      total_wallets: allWallets.length + 1,",
+				"    });",
+				"    registerUserAPI({",
+				"      coins: walletData.newStoreWallet?.coins,",
+				"      clientId: newStoreWallet?.clientId,",
+				"      masterClientId,",
+				"      is_create_wallet: true,",
+				"      is_imported: isFromImportWallet,",
+				"    });",
+				"    if (isFromImportWallet) {",
+				"      setTimeout(() => {",
+				"        thunkAPI.dispatch(refreshCoins());",
+				"      }, 1000);"
+			],
+			"startLine": 381
+		}
+	]
+}

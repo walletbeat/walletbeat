@@ -12,6 +12,7 @@ import { casberi } from './software-wallets/casberi'
 import { cloaked } from './software-wallets/cloaked'
 import { coinbaseWallet } from './software-wallets/coinbase-wallet'
 import { daimo } from './software-wallets/daimo'
+import { dokWallet } from './software-wallets/dok-wallet'
 import { elytro } from './software-wallets/elytro'
 import { family } from './software-wallets/family'
 import { frame } from './software-wallets/frame'
@@ -78,6 +79,7 @@ export const softwareWallets = {
 	cloaked,
 	coinbaseWallet,
 	daimo,
+	dokWallet,
 	elytro,
 	family,
 	frame,

@@ -1,0 +1,58 @@
+{
+	"highlightRanges": [
+		{
+			"first": 885,
+			"last": 901
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const EVMChain = (chain_name, _phrase, customRpcUrl) => {"
+			],
+			"startLine": 288
+		},
+		{
+			"lines": [
+				"  const createSendTransaction = async (wallet, tx) => {"
+			],
+			"startLine": 825
+		},
+		{
+			"lines": [
+				"    const broadcastToAll = async rpcUrls => {"
+			],
+			"startLine": 837
+		},
+		{
+			"lines": [
+				"      return {response, submitted, maybeSubmitted, nonceTooLow, firstError};",
+				"    };",
+				"",
+				"    let submitted = false;",
+				"    let maybeSubmitted = false;",
+				"    let nonceTooLow = false;",
+				"    let firstError = null;",
+				"",
+				"    // Phase 1: Try premium RPCs first (skipped when customRpcUrl is set)",
+				"    if (!customRpcUrl && premiumRpcUrl) {",
+				"      const premium = await broadcastToAll([premiumRpcUrl]);",
+				"      if (premium.response) {",
+				"        return premium.response;",
+				"      }",
+				"      ({submitted, maybeSubmitted, nonceTooLow, firstError} = premium);",
+				"      // All premium RPCs failed — fall through to free RPCs",
+				"    }",
+				"",
+				"    // Phase 2: Free RPCs (or sole customRpcUrl)",
+				"    const fallbackUrls = customRpcUrl ? [customRpcUrl] : freeRpcUrls;",
+				"    const fallback = await broadcastToAll(fallbackUrls);",
+				"    if (fallback.response) {",
+				"      return fallback.response;",
+				"    }",
+				"    submitted = submitted || fallback.submitted;"
+			],
+			"startLine": 881
+		}
+	]
+}

@@ -1,0 +1,55 @@
+{
+	"highlightRanges": [
+		{
+			"first": 936,
+			"last": 949
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const EVMChain = (chain_name, _phrase, customRpcUrl) => {"
+			],
+			"startLine": 288
+		},
+		{
+			"lines": [
+				"  const createSendTransaction = async (wallet, tx) => {"
+			],
+			"startLine": 825
+		},
+		{
+			"lines": [
+				"    if (firstError) {"
+			],
+			"startLine": 927
+		},
+		{
+			"lines": [
+				"      throw firstError;",
+				"    }",
+				"  };",
+				"",
+				"  const isValidNameEth = async ({name}) =>",
+				"    retryFunc(async evmProvider => {",
+				"      try {",
+				"        return await ethers.resolveAddress(name, evmProvider);",
+				"      } catch (e) {",
+				"        if (",
+				"          e?.message?.includes('UNCONFIGURED_NAME') ||",
+				"          e?.code === 'INVALID_ARGUMENT'",
+				"        ) {",
+				"          return null;",
+				"        }",
+				"        throw e;",
+				"      }",
+				"    }, false);",
+				"",
+				"  const isValidNameBNB = async ({name}) => {",
+				"    try {",
+				"      const resp = await axios.get('https://api.prd.space.id/v1/getAddress', {"
+			],
+			"startLine": 932
+		}
+	]
+}

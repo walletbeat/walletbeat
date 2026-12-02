@@ -1,0 +1,59 @@
+{
+	"highlightRanges": [
+		{
+			"first": 115,
+			"last": 138
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export class Verify extends IVerify {"
+			],
+			"startLine": 29
+		},
+		{
+			"lines": [
+				"  public register: IVerify[\"register\"] = async (params) => {"
+			],
+			"startLine": 66
+		},
+		{
+			"lines": [
+				"    }",
+				"    return \"\";",
+				"  };",
+				"",
+				"  public resolve: IVerify[\"resolve\"] = async (params) => {",
+				"    if (this.isDevEnv) return \"\";",
+				"    const { attestationId, hash, encryptedId } = params;",
+				"    if (attestationId === \"\") {",
+				"      this.logger.debug(\"resolve: attestationId is empty, skipping\");",
+				"      return;",
+				"    }",
+				"",
+				"    if (attestationId) {",
+				"      const decoded = decodeJWT(attestationId) as unknown as { payload: JwkPayload };",
+				"      if (decoded.payload.id !== encryptedId) return;",
+				"      const validation = await this.isValidJwtAttestation(attestationId);",
+				"      if (validation) {",
+				"        if (!validation.isVerified) {",
+				"          this.logger.warn(\"resolve: jwt attestation: origin url not verified\");",
+				"          return;",
+				"        }",
+				"        return validation;",
+				"      }",
+				"    }",
+				"    if (!hash) return;",
+				"    const verifyUrl = this.getVerifyUrl(params?.verifyUrl);",
+				"    return this.fetchAttestation(hash, verifyUrl);",
+				"  };",
+				"",
+				"  get context(): string {",
+				"    return getLoggerContext(this.logger);",
+				"  }"
+			],
+			"startLine": 111
+		}
+	]
+}

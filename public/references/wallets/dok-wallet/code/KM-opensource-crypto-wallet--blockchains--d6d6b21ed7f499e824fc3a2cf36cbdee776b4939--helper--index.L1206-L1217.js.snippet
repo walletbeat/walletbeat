@@ -1,0 +1,41 @@
+{
+	"highlightRanges": [
+		{
+			"first": 1206,
+			"last": 1217
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const mergeUniqueAccounts = (oldAccounts, newAccounts) => {"
+			],
+			"startLine": 1177
+		},
+		{
+			"lines": [
+				"",
+				"  return [...merged, ...toAdd];",
+				"};",
+				"",
+				"export const getWalletTotalBalance = coins => {",
+				"  let total = 0;",
+				"  coins?.forEach(coin => {",
+				"    if (coin?.isInWallet) {",
+				"      const value = isNaN(Number(coin.totalBalanceCourse))",
+				"        ? 0",
+				"        : Number(coin.totalBalanceCourse);",
+				"      total += value;",
+				"    }",
+				"  });",
+				"  return total;",
+				"};",
+				"",
+				"export const getTopTwoCoins = coins => {",
+				"  if (!coins || !Array.isArray(coins)) {",
+				"    return [];"
+			],
+			"startLine": 1202
+		}
+	]
+}

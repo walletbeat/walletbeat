@@ -1,0 +1,35 @@
+{
+	"highlightRanges": [
+		{
+			"first": 116,
+			"last": 120
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"function parseSolanaSignTransaction(txData) {"
+			],
+			"startLine": 87
+		},
+		{
+			"lines": [
+				"  return {",
+				"    sender,",
+				"    data,",
+				"  };",
+				"}",
+				"const getMessageData = (method, message) => {",
+				"  switch (method) {",
+				"    case 'personal_sign':",
+				"    case 'eth_sign':",
+				"      return {type: 'text', value: convertHexToUtf8IfPossible(message)};",
+				"    case 'solana_signMessage':",
+				"      return {type: 'text', value: decodeSolMessage(message)};",
+				"    case 'solana_signTransaction':",
+				"    case 'solana_signAndSendTransaction':"
+			],
+			"startLine": 111
+		}
+	]
+}

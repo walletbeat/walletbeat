@@ -1,0 +1,40 @@
+{
+	"highlightRanges": [
+		{
+			"first": 105,
+			"last": 115
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"@objc(CustomMethods) class CustomMethods: NSObject {"
+			],
+			"startLine": 18
+		},
+		{
+			"lines": [
+				"  @objc public func throwError() throws {",
+				"",
+				"  }",
+				"",
+				"  @objc public func generateMnemonic(",
+				"    _ resolve: RCTPromiseResolveBlock,",
+				"    rejecter reject: RCTPromiseRejectBlock",
+				"  ) -> Void {",
+				"    if let wallet = HDWallet(strength: 128, passphrase: \"\") {",
+				"      let mnemonic = wallet.mnemonic",
+				"      resolve(mnemonic)",
+				"    } else {",
+				"      reject(\"E_INVALID_WALLET\", \"Failed to create HDWallet\", nil)",
+				"    }",
+				"  }",
+				"",
+				"  // react-native-sensitive-info signs each item's metadata (kSecAttrGeneric,",
+				"  // JSON) with an HMAC key it keeps ThisDeviceOnly, so an unprotected item",
+				"  // moved to a new iPhone (Quick Start / encrypted computer backup) fails that"
+			],
+			"startLine": 101
+		}
+	]
+}

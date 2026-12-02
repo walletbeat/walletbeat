@@ -1,0 +1,59 @@
+{
+	"highlightRanges": [
+		{
+			"first": 17,
+			"last": 45
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const addOTC = async payload => {"
+			],
+			"startLine": 8
+		},
+		{
+			"lines": [
+				"  } catch (e) {",
+				"    console.error('Error in add OTP', JSON.stringify(e));",
+				"  }",
+				"};",
+				"",
+				"export const registerUserAPI = async payload => {",
+				"  try {",
+				"    const sshData = await generateSHA256ForCoins(payload.coins, isEVMChain);",
+				"    const finalPayload = {",
+				"      walletIds: sshData,",
+				"      clientId: payload?.clientId || v4(),",
+				"    };",
+				"    if (payload?.masterClientId) {",
+				"      finalPayload.masterClientId = payload?.masterClientId;",
+				"    }",
+				"    const aid = getAIDFromLocalStorage();",
+				"    if (aid) {",
+				"      finalPayload.merchantId = aid;",
+				"    }",
+				"    if (payload?.is_create_wallet) {",
+				"      finalPayload.is_create_wallet = true;",
+				"    }",
+				"    if (payload?.is_imported) {",
+				"      finalPayload.is_imported = true;",
+				"    }",
+				"    if (!isWeb) {",
+				"      finalPayload.is_app = true;",
+				"    }",
+				"    const resp = await DokApi.post('/register', finalPayload);",
+				"    return {status: resp?.status, data: resp?.data};",
+				"  } catch (e) {",
+				"    console.error('Error in register user API', JSON.stringify(e));",
+				"  }",
+				"};",
+				"",
+				"export const fetchCurrenciesAPI = async ({",
+				"  limit,",
+				"  page,"
+			],
+			"startLine": 12
+		}
+	]
+}

@@ -1,0 +1,56 @@
+{
+	"highlightRanges": [
+		{
+			"first": 301,
+			"last": 333
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"// On EIP-1559 chains `fee` is the reserved maximum (gasLimit * maxFeePerGas);",
+				"// what the sender actually pays is `estimatedFee` (gasLimit * (baseFee + tip)).",
+				"// Non-1559 chains pay `fee` in full, so only that single row is shown. The",
+				"// per-gas parameters (max fee, priority fee) are edited in AdvancedFeesSheet.",
+				"const FeeSummaryBox = ({",
+				"  styles,",
+				"  isRefreshing,",
+				"  fee,",
+				"  feeSymbol,",
+				"  maxTotalDisplay,",
+				"  isEip1559,",
+				"  estimatedFee,",
+				"  children,",
+				"}) => {",
+				"  const formatFee = value =>",
+				"    isRefreshing ? 'Refreshing' : `${value || '0'} ${feeSymbol}`;",
+				"  return (",
+				"    <View style={styles.box}>",
+				"      {children}",
+				"      {isEip1559 ? (",
+				"        <>",
+				"          <InfoRow",
+				"            styles={styles}",
+				"            label={'Estimated Fee'}",
+				"            value={formatFee(estimatedFee ?? fee)}",
+				"          />",
+				"          <InfoRow styles={styles} label={'Max Fee'} value={formatFee(fee)} />",
+				"        </>",
+				"      ) : (",
+				"        <InfoRow styles={styles} label={'Network Fee'} value={formatFee(fee)} />",
+				"      )}",
+				"      {maxTotalDisplay != null && (",
+				"        <InfoRow styles={styles} label={'Max Total'} value={maxTotalDisplay} />",
+				"      )}",
+				"    </View>",
+				"  );",
+				"};",
+				"",
+				"const TransferDetailsBox = ({styles, transferData, chainName, children}) => (",
+				"  <View style={styles.box}>",
+				"    <InfoRow"
+			],
+			"startLine": 297
+		}
+	]
+}
