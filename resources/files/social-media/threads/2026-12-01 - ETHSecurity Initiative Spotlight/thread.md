@@ -10,15 +10,11 @@ Our showcase from @thedaofund's livestream with @griffgreen and @jchaskin22:
 
 Walletbeat already has a live transaction legibility rating, with a written methodology and benchmark transactions of varying complexity (from simple token approvals to complex nested Safe multisend batch transactions).
 
-This is a public test page that applies the benchmarks to any wallet: https://beta.walletbeat.eth.limo/test
-
 ---
 
-Our initiative covers clear signing ratings, fixes and ecosystem adoption.
+Walletbeat will rate hardware and software wallets on clear signing support and publish the results on our website. 
 
-We will rate hardware and software wallets on clear signing support and publish the results on our website.
-
-https://walletbeat.eth.limo/
+We'll work with teams to fix the checks they fail and expand clear signing support across the ecosystem.
 
 ---
 
