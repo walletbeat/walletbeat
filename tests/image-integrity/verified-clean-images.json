@@ -431,6 +431,22 @@
 		"hash": "d1479f729062f1cf222d748ffea6a1a98816011aba6dc7c5e3bdf3aae6726cac",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-rage-quit.png": {
+		"hash": "d42ad5294d5beaa0679fe01f643251fc24d715ebf02db2868027994865c88114",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-transfer-privacy-details.png": {
+		"hash": "969e2c688ddb30bc93adcb17cd7732a1a16cb86a92c32ab740f43dcd1e3a07aa",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-usdc-deposit.png": {
+		"hash": "eaf4a55085a710da23f11a4fa7d7c588cf1d92eba7272053a7d87a813917e329",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-send-public-private-toggle.png": {
+		"hash": "a7526f540a97cb625a17c31db5da4b52ce3449bff16be2cb38e49cefe4453eb7",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/bitget/screenshots/2026-09-23-bitget-erc7730-aave-supply.png": {
 		"hash": "1895d6aeb48a07ceae6855ee8ddffe2768150f342201aeea930b6abb5167afa6",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
