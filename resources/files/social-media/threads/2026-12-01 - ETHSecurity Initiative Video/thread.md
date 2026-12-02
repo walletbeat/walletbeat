@@ -1,7 +1,29 @@
-Our ETHSecurity initiative in 100 seconds: clear signing ratings, fixes and ecosystem adoption for hardware and software wallets.
+ETHSecurity Badgers: today is the last day to vote 🗳️
 
-Presented on @thedaofund Round 👇
+Our initiative funds clear signing ratings, fixes and adoption for hardware and software wallets.
 
-[Video attached here]
+Watch the short video from @thedaofund, then cast your vote 👇
+
+[1 minute Video made by TheDAO Fund attached here]
 
 ---
+
+Why it matters: a compromised interface can show a routine transfer while the wallet signs something else. Bybit lost about $1.5B this way.
+
+As of now, none of the 32 wallets listed passes Walletbeat's transaction legibility test.
+
+---
+
+What the initiative delivers:
+
+Clear signing ratings for at least 11 hardware and 16 software wallets
+Fixes released by at least 4 software wallet teams
+Firmware fixes from at least 3 hardware wallet vendors
+
+$10,000 of the $30,000 is tied to adoption.
+
+---
+
+Badge holders, please vote today. Not a badge holder? Share this with one 🌸
+
+https://initiatives.thedao.fund/initiative/clear-signing-ratings-fixes-and-ecosystem-adoption-for-hardw
