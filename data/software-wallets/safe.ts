@@ -174,12 +174,7 @@ export const safe: SoftwareWallet = {
 			delegation: null,
 		},
 		integration: {
-			browser: {
-				ref: refTodo,
-				'1193': null,
-				'2700': null,
-				'6963': null,
-			},
+			browser: 'WEB_BASED_WALLET',
 		},
 		licensing: {
 			type: LicensingType.SINGLE_WALLET_REPO_AND_LICENSE,
