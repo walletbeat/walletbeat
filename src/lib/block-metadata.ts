@@ -1,10 +1,10 @@
-import type { Config } from '@wagmi/core'
+import { getPublicClient } from '@wagmi/core'
 
-import { requirePublicClient } from '@/lib/public-client'
 import { assertCalendarDate, type CalendarDate } from '@/types/date'
 import { compareBigInts, isDecimalString } from '@/types/utils/bigint'
 import { isChainId, isHash32 } from '@/types/utils/ethereum-types'
 import { Enum } from '@/utils/enum'
+import type { MainnetConfig } from '@/utils/helios-rpc'
 import { parseTSV, serializeTSV } from '@/utils/tsv'
 
 /** Facts about one block that do not change once the block is final. */
@@ -87,12 +87,12 @@ export function serializeBlockMetadataTsv(metadata: BlockMetadataMap): string {
  * the RPC endpoint behind `config` only for blocks not already known.
  */
 export async function fetchBlockMetadata(
-	config: Config,
-	chainId: number,
+	config: MainnetConfig,
+	chainId: MainnetConfig['chains'][number]['id'],
 	blockNumbers: Iterable<bigint>,
 	metadata: BlockMetadataMap,
 ): Promise<void> {
-	const client = requirePublicClient(config, chainId)
+	const client = getPublicClient(config, { chainId })
 
 	for (const blockNumber of new Set(blockNumbers)) {
 		const key = blockKey(chainId, blockNumber)

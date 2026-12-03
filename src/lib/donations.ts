@@ -1,9 +1,8 @@
-import type { Config } from '@wagmi/core'
+import { getPublicClient } from '@wagmi/core'
 import { mainnet } from '@wagmi/core/chains'
 import { Value } from 'ox'
 
 import { blockDate, type BlockMetadataMap, getBlockMetadata } from '@/lib/block-metadata'
-import { requirePublicClient } from '@/lib/public-client'
 import { assertCalendarDate, type CalendarDate, dateCompare } from '@/types/date'
 import { compareBigInts, isDecimalString } from '@/types/utils/bigint'
 import {
@@ -14,6 +13,7 @@ import {
 import { assertTransactionId, isChainId } from '@/types/utils/ethereum-types'
 import { isRecord } from '@/types/utils/record'
 import { Enum } from '@/utils/enum'
+import type { MainnetConfig } from '@/utils/helios-rpc'
 import { normalizeAsset, type PriceDataRow, priceKey } from '@/utils/price-data'
 
 /** The Walletbeat treasury: a Safe multisig on Ethereum mainnet. */
@@ -256,13 +256,9 @@ export function serializeDonationsSnapshot(snapshot: DonationsSnapshot): string 
 	return `${JSON.stringify(json, null, '\t')}\n`
 }
 
-function mainnetClient(config: Config) {
-	return requirePublicClient(config, mainnet.id)
-}
-
 /** Latest block that is deep enough to include in a snapshot. */
-export async function confirmedBlockNumber(config: Config): Promise<bigint> {
-	return (await mainnetClient(config).getBlockNumber()) - snapshotConfirmations
+export async function confirmedBlockNumber(config: MainnetConfig): Promise<bigint> {
+	return (await getPublicClient(config).getBlockNumber()) - snapshotConfirmations
 }
 
 /** Date each scanned transfer. `blocks` must hold the metadata of every transfer's block. */
@@ -320,11 +316,11 @@ export function donationUsdPrice(
  * transactions that the Safe executed or that moved tokens out of it.
  */
 async function scanRange(
-	config: Config,
+	config: MainnetConfig,
 	fromBlock: bigint,
 	toBlock: bigint,
 ): Promise<ScannedTransfer[]> {
-	const client = mainnetClient(config)
+	const client = getPublicClient(config)
 	const [safeLogs, inboundLogs, outboundLogs] = await Promise.all([
 		client.getLogs({
 			address: treasuryAddress,
@@ -416,7 +412,7 @@ async function scanRange(
  * `initialChunkSize` blocks, and a chunk that fails is retried in halves.
  */
 export async function scanDonations(
-	config: Config,
+	config: MainnetConfig,
 	fromBlock: bigint,
 	toBlock: bigint,
 	initialChunkSize: bigint,

@@ -1,7 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
-import type { Config } from '@wagmi/core'
 import { cac } from 'cac'
 
 import {
@@ -14,7 +13,11 @@ import { assertDonationsSnapshotJson, parseDonationsSnapshot } from '@/lib/donat
 import { daysSince } from '@/types/date'
 import { getErrorMessage } from '@/types/errors'
 import type { Erc55Address } from '@/types/utils/ethereum-address'
-import { rpcUrlOptionDescription, withVerifiedMainnetRpc } from '@/utils/helios-rpc'
+import {
+	type MainnetConfig,
+	rpcUrlOptionDescription,
+	withVerifiedMainnetRpc,
+} from '@/utils/helios-rpc'
 import { treasuryFilePath, treasuryFiles } from '@/utils/treasury-files'
 
 /** Days after which a record is looked up again when `--max-age` is not given. */
@@ -33,7 +36,7 @@ async function shownAddresses(): Promise<Set<Erc55Address>> {
 	return new Set(parseDonationsSnapshot(json).transfers.map(transfer => transfer.sender))
 }
 
-async function updateAddressRecords(config: Config, maxAgeDays: number): Promise<void> {
+async function updateAddressRecords(config: MainnetConfig, maxAgeDays: number): Promise<void> {
 	const fullPath = treasuryFilePath('addressRecords')
 	const previous = parseAddressRecordsTsv(await readFile(fullPath, 'utf-8'))
 	const addresses = [...(await shownAddresses())].toSorted()

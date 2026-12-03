@@ -1,7 +1,6 @@
 import { access, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
-import type { Config } from '@wagmi/core'
 import { mainnet } from '@wagmi/core/chains'
 import { cac } from 'cac'
 
@@ -22,14 +21,18 @@ import {
 	treasuryDeployBlock,
 } from '@/lib/donations'
 import { getErrorMessage } from '@/types/errors'
-import { rpcUrlOptionDescription, withVerifiedMainnetRpc } from '@/utils/helios-rpc'
+import {
+	type MainnetConfig,
+	rpcUrlOptionDescription,
+	withVerifiedMainnetRpc,
+} from '@/utils/helios-rpc'
 import { treasuryFilePath, treasuryFiles } from '@/utils/treasury-files'
 
 function log(message: string): void {
 	process.stderr.write(`${message}\n`)
 }
 
-async function updateSnapshot(config: Config, options: { full: boolean }): Promise<void> {
+async function updateSnapshot(config: MainnetConfig, options: { full: boolean }): Promise<void> {
 	const fullPath = treasuryFilePath('donations')
 	const previousJson: unknown =
 		options.full ||

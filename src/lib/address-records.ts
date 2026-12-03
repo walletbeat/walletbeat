@@ -1,4 +1,4 @@
-import { type Config, getEnsName } from '@wagmi/core'
+import { getEnsName as getName } from '@wagmi/core'
 import { mainnet } from '@wagmi/core/chains'
 
 import { assertCalendarDate, type CalendarDate, today } from '@/types/date'
@@ -8,6 +8,7 @@ import {
 	isErc55Address,
 } from '@/types/utils/ethereum-address'
 import { Enum } from '@/utils/enum'
+import type { MainnetConfig } from '@/utils/helios-rpc'
 import { parseTSV, serializeTSV } from '@/utils/tsv'
 
 /** Name services that map an address to a primary name. */
@@ -111,7 +112,7 @@ export function serializeAddressRecordsTsv(records: AddressRecords): string {
 
 /** Look up the current record of `address` on Ethereum mainnet. */
 export async function lookUpAddressRecord(
-	config: Config,
+	config: MainnetConfig,
 	address: Erc55Address,
 ): Promise<AddressRecord> {
 	const names = nameServices.fullRecord<string | null>({}, null)
@@ -119,7 +120,7 @@ export async function lookUpAddressRecord(
 	for (const service of nameServices.items) {
 		const { universalResolver } = nameServiceInfo[service]
 
-		names[service] = await getEnsName(config, {
+		names[service] = await getName(config, {
 			chainId: mainnet.id,
 			address,
 			universalResolverAddress: universalResolver ?? undefined,

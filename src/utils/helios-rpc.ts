@@ -1,10 +1,9 @@
 import { spawn } from 'node:child_process'
 import path from 'node:path'
 
-import { type Config, createConfig, http } from '@wagmi/core'
+import { createConfig, getPublicClient, http } from '@wagmi/core'
 import { mainnet } from '@wagmi/core/chains'
 
-import { requirePublicClient } from '@/lib/public-client'
 import { getErrorMessage } from '@/types/errors'
 import { getRepositoryRoot } from '@/utils/codebase'
 
@@ -20,14 +19,21 @@ const heliosRpcEndpointEnv = 'HELIOS_RPC_ENDPOINT'
 /** Script that runs a command behind a Helios light client, relative to the repository root. */
 const heliosWrapPath = 'deploy/helios/helios-wrap.sh'
 
-/** Wagmi config for Ethereum mainnet through `rpcUrl`, after checking that it serves mainnet. */
-async function mainnetConfig(rpcUrl: string): Promise<Config> {
-	const config = createConfig({
+function createMainnetConfig(rpcUrl: string) {
+	return createConfig({
 		chains: [mainnet],
 		transports: { [mainnet.id]: http(rpcUrl, { timeout: 120_000 }) },
 	})
+}
 
-	if ((await requirePublicClient(config, mainnet.id).getChainId()) !== mainnet.id) {
+/** Wagmi config with Ethereum mainnet as its only chain. */
+export type MainnetConfig = ReturnType<typeof createMainnetConfig>
+
+/** Wagmi config for Ethereum mainnet through `rpcUrl`, after checking that it serves mainnet. */
+async function mainnetConfig(rpcUrl: string): Promise<MainnetConfig> {
+	const config = createMainnetConfig(rpcUrl)
+
+	if ((await getPublicClient(config).getChainId()) !== mainnet.id) {
 		throw new Error(`${rpcUrl} is not an Ethereum mainnet RPC endpoint`)
 	}
 
@@ -75,7 +81,7 @@ function runBehindHelios(scriptPath: string, rpcUrl: string): void {
 export async function withVerifiedMainnetRpc(
 	scriptPath: string,
 	rpcUrl: string | undefined,
-	run: (config: Config) => Promise<void>,
+	run: (config: MainnetConfig) => Promise<void>,
 ): Promise<void> {
 	const heliosRpcUrl = process.env[heliosRpcEndpointEnv]
 
