@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
-import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
+import { parseAddressRecordsTsv } from '@/lib/address-records'
 import { blockDate, blockKey, getBlockMetadata, parseBlockMetadataTsv } from '@/lib/block-metadata'
 import {
 	assertDonationsSnapshotJson,
@@ -13,7 +13,6 @@ import {
 	treasuryDeployBlock,
 } from '@/lib/donations'
 import { getErrorMessage } from '@/types/errors'
-import { getRepositoryRoot } from '@/utils/codebase'
 import { parsePriceData } from '@/utils/price-data'
 import { treasuryFilePath } from '@/utils/treasury-files'
 
@@ -56,12 +55,6 @@ describe('donations snapshot', () => {
 			regenerateSnapshot,
 		).toEqual([])
 	})
-
-	it('has an ENS name entry for exactly the senders', () => {
-		const senders = [...new Set(snapshot.transfers.map(transfer => transfer.sender))].toSorted()
-
-		expect(Object.keys(snapshot.ensNames).toSorted(), regenerateSnapshot).toEqual(senders)
-	})
 })
 
 describe('donations snapshot against the treasury data files', () => {
@@ -100,5 +93,14 @@ describe('donations snapshot against the treasury data files', () => {
 		})
 
 		expect(problems, 'Run `pnpm fix` to record missing prices.').toEqual([])
+	})
+
+	it('has a record in address-records.tsv for exactly the senders', () => {
+		const senders = [...new Set(snapshot.transfers.map(transfer => transfer.sender))].toSorted()
+
+		expect(
+			[...addressRecords.keys()].toSorted(),
+			'Run `pnpm collect:address-records` to look up the names of new donors.',
+		).toEqual(senders)
 	})
 })
