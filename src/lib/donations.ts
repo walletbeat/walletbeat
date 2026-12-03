@@ -1,4 +1,4 @@
-import { type Config, getEnsName } from '@wagmi/core'
+import type { Config } from '@wagmi/core'
 import { mainnet } from '@wagmi/core/chains'
 import { Value } from 'ox'
 
@@ -165,8 +165,6 @@ export interface DonationTransfer extends ScannedTransfer {
 export interface DonationsSnapshot {
 	toBlock: bigint
 	transfers: DonationTransfer[]
-	/** Primary ENS name of each sender at `toBlock`, or `null` if it has none. */
-	ensNames: Record<Erc55Address, string | null>
 }
 
 /** JSON form of one `DonationTransfer`, with big integers as decimal strings. */
@@ -186,7 +184,6 @@ export interface DonationsSnapshotJson {
 	treasury: typeof treasuryAddress
 	toBlock: string
 	transfers: DonationTransferJson[]
-	ensNames: Record<Erc55Address, string | null>
 }
 
 function isDonationTransferJson(value: unknown): value is DonationTransferJson {
@@ -211,11 +208,7 @@ export function isDonationsSnapshotJson(json: unknown): json is DonationsSnapsho
 		json.treasury === treasuryAddress &&
 		isDecimalString(json.toBlock) &&
 		Array.isArray(json.transfers) &&
-		json.transfers.every(isDonationTransferJson) &&
-		isRecord(json.ensNames) &&
-		Object.entries(json.ensNames).every(
-			([address, name]) => isErc55Address(address) && (name === null || typeof name === 'string'),
-		)
+		json.transfers.every(isDonationTransferJson)
 	)
 }
 
@@ -240,7 +233,6 @@ export function parseDonationsSnapshot(json: DonationsSnapshotJson): DonationsSn
 			amount: BigInt(transfer.amount),
 			date: assertCalendarDate(transfer.date),
 		})),
-		ensNames: json.ensNames,
 	}
 }
 
@@ -259,9 +251,6 @@ export function serializeDonationsSnapshot(snapshot: DonationsSnapshot): string 
 			amount: transfer.amount.toString(),
 			date: transfer.date,
 		})),
-		ensNames: Object.fromEntries(
-			Object.entries(snapshot.ensNames).sort(([a], [b]) => a.localeCompare(b)),
-		),
 	}
 
 	return `${JSON.stringify(json, null, '\t')}\n`
@@ -269,11 +258,6 @@ export function serializeDonationsSnapshot(snapshot: DonationsSnapshot): string 
 
 function mainnetClient(config: Config) {
 	return requirePublicClient(config, mainnet.id)
-}
-
-/** Ask the RPC endpoint behind `config` which chain it serves. */
-export async function rpcChainId(config: Config): Promise<number> {
-	return await mainnetClient(config).getChainId()
 }
 
 /** Latest block that is deep enough to include in a snapshot. */
@@ -326,20 +310,6 @@ export function donationUsdPrice(
 	}
 
 	return Value.from(row.Value, usdPriceDecimals)
-}
-
-/** Resolve the primary ENS name of each address. */
-export async function resolveEnsNames(
-	config: Config,
-	addresses: Iterable<Erc55Address>,
-): Promise<Record<Erc55Address, string | null>> {
-	const names: Record<Erc55Address, string | null> = {}
-
-	for (const address of addresses) {
-		names[address] = await getEnsName(config, { chainId: mainnet.id, address })
-	}
-
-	return names
 }
 
 /**

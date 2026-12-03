@@ -7,6 +7,7 @@
 		formatUsd,
 		rankDonors,
 	} from '@/lib/donations'
+	import { addressDisplayName, type AddressRecords } from '@/lib/address-records'
 	import type { PriceDataRow } from '@/utils/price-data'
 	import type { Erc55Address } from '@/types/utils/ethereum-address'
 	import Table, { type Column, ColumnAlignment, SortDirection } from '@/components/Table.svelte'
@@ -14,10 +15,12 @@
 	let {
 		snapshot,
 		prices,
+		addressRecords,
 		excludedSenders,
 	}: {
 		snapshot: DonationsSnapshot
 		prices: ReadonlyMap<string, PriceDataRow>
+		addressRecords: AddressRecords
 		excludedSenders: ReadonlySet<Erc55Address>
 	} = $props()
 
@@ -31,8 +34,8 @@
 	const donationCount = $derived(donors.reduce((sum, donor) => sum + donor.donationCount, 0))
 	const donorRows = $derived(donors.map((donor, index): DonorRow => ({ rank: index + 1, donor })))
 
-	function donorLabel(address: `0x${string}`): string {
-		return snapshot.ensNames[address] ?? address
+	function donorLabel(address: Erc55Address): string {
+		return addressDisplayName(addressRecords, address) ?? address
 	}
 
 	function assetBreakdown(amounts: Record<string, bigint>): string {

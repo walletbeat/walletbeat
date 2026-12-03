@@ -10,6 +10,7 @@ import DonatePage from '@/components/Donate/DonatePage.svelte'
 // Data
 import donationsSnapshot from '../../../governance/treasury/donations.json'
 import priceDataTsv from '../../../governance/treasury/price-data.tsv?raw'
+import addressRecordsTsv from '../../../governance/treasury/address-records.tsv?raw'
 import addressesTsv from '../../../governance/treasury/addresses.tsv?raw'
 import { parseAddresses } from '@/tools/treasury-markdown-updater/treasury-markdown-updater-lib'
 import { assertDonationsSnapshotJson } from '@/lib/donations'
@@ -48,6 +49,7 @@ const excludedSenders = parseAddresses(addressesTsv)
 				client:load
 				snapshotJson={donationsSnapshot}
 				{priceDataTsv}
+				{addressRecordsTsv}
 				excludedSenders={excludedSenders}
 			/>
 		</div>

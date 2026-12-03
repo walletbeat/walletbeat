@@ -6,6 +6,7 @@
 		parseDonationsSnapshot,
 		rankDonors,
 	} from '@/lib/donations'
+	import { parseAddressRecordsTsv } from '@/lib/address-records'
 	import { parsePriceData } from '@/utils/price-data'
 	import type { Erc55Address } from '@/types/utils/ethereum-address'
 	import DonateForm from './DonateForm.svelte'
@@ -14,12 +15,15 @@
 	let {
 		snapshotJson,
 		priceDataTsv,
+		addressRecordsTsv,
 		excludedSenders,
 	}: {
 		/** Contents of the donations snapshot file. */
 		snapshotJson: DonationsSnapshotJson
 		/** Contents of the treasury's daily price data file. */
 		priceDataTsv: string
+		/** Contents of the address records file. */
+		addressRecordsTsv: string
 		/** Addresses that never count as donors. */
 		excludedSenders: Erc55Address[]
 	} = $props()
@@ -39,6 +43,7 @@
 
 	const snapshot = $derived(parseDonationsSnapshot(snapshotJson))
 	const prices = $derived(parsePriceData(priceDataTsv))
+	const addressRecords = $derived(parseAddressRecordsTsv(addressRecordsTsv))
 	const excluded = $derived(new Set(excludedSenders))
 	const donorCount = $derived(
 		rankDonors(snapshot.transfers, excluded, prices).length,
@@ -88,7 +93,7 @@
 		{#if activeTab === 'donate'}
 			<DonateForm />
 		{:else}
-			<TopDonors {snapshot} {prices} excludedSenders={excluded} />
+			<TopDonors {snapshot} {prices} {addressRecords} excludedSenders={excluded} />
 		{/if}
 	</div>
 </section>
