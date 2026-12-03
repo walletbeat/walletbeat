@@ -2299,6 +2299,10 @@
 		"hash": "daa887c81a8239f12b18271728519e3f2ceb569fb95a2c737d6f9df1b5afdad3",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-01 - November Ecosystem Update/november_monthly_update.png": {
+		"hash": "8c924b289f713373ecf9119122009aa216cca6436f9c4c75ed11f8838855b82d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/screenshots.png": {
 		"hash": "a6930159df8f5e11fae412edea33c75b390f1aafbd918a97848f2d9f7e1de9f0",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
