@@ -838,7 +838,6 @@
 		"worktree",
 		"worktrees",
 		"X1",
-		"xbow",
 		"xcodeproj",
 		"xcshareddata",
 		"xcworkspace",
@@ -883,6 +882,7 @@
 		"resources/contracts/images/**"
 	],
 	"patterns": [
+		{ "name": "0xbow", "pattern": "/\\b0xbow\\b/gi" },
 		{
 			"name": "1kx",
 			"pattern": "/\\b1kx\\b/g"
@@ -931,6 +931,7 @@
 		}
 	],
 	"ignoreRegExpList": [
+		"0xbow",
 		"1kx",
 		"4everland",
 		"backdoor",
