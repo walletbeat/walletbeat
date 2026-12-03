@@ -30,7 +30,7 @@ Deposit data is the secret needed to withdraw from the pool. Ambire keeps it on 
 
 ### Import and export of deposit data
 
-Users cannot export their deposit data or import it from another wallet. If they lose their device or switch wallets, they may not be able to withdraw their funds.
+Users cannot export their deposit data or import it from another wallet. If they switch wallets, they may not be able to withdraw their funds.
 
 ### Private transfers by default or by explicit choice
 
