@@ -18,7 +18,7 @@ import {
 	userInfoEnums,
 	WalletInfo,
 } from '@/schema/features/privacy/data-collection'
-import { isNotSupported, isSupported } from '@/schema/features/support'
+import { isKnownSupported, isNotSupported } from '@/schema/features/support'
 import { verifiabilityRequiresSourceCodeAccess } from '@/schema/verifiability'
 import type { WalletMetadata } from '@/schema/wallet'
 import { WalletType } from '@/schema/wallet-types'
@@ -256,7 +256,7 @@ function evaluateAnalyticsTelemetry(ctx: EvaluationContext): AnalyticsTelemetryR
 	const crashReportsAnalytics = ctx.features.privacy.analytics.crashReports
 	const evaluations: Array<Evaluation> = []
 
-	if (usageAnalytics !== null && isSupported(usageAnalytics)) {
+	if (isKnownSupported(usageAnalytics)) {
 		if (collectedByDefault(usageAnalytics.policy)) {
 			evaluations.push(
 				withReferences(usageAnalyticsWithoutConsent(ctx, usageAnalytics.entity), usageAnalytics),
@@ -264,7 +264,7 @@ function evaluateAnalyticsTelemetry(ctx: EvaluationContext): AnalyticsTelemetryR
 		}
 	}
 
-	if (crashReportsAnalytics !== null && isSupported(crashReportsAnalytics)) {
+	if (isKnownSupported(crashReportsAnalytics)) {
 		if (collectedByDefault(crashReportsAnalytics.policy)) {
 			evaluations.push(
 				withReferences(
