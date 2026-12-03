@@ -2315,6 +2315,10 @@
 		"hash": "91a29807a9d137dcdc1c45ddf6086de2d9d17d417174661048972c5c6461124a",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-01 - November Ecosystem Update/november_monthly_update.png": {
+		"hash": "8c924b289f713373ecf9119122009aa216cca6436f9c4c75ed11f8838855b82d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
