@@ -802,6 +802,18 @@ export const ambire: SoftwareWallet = {
 							file: 'public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-usdc-deposit.png',
 							label: 'Send screen depositing USDC into the private account',
 						},
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-03-ambire-privacy-pools-send-through-relayer.png',
+							label: 'Send through screen with 0xBow selected as the default relayer',
+						},
+						{
+							label: 'The two relayer options offered for private transfers',
+							url: 'https://github.com/AmbireTech/extension/blob/d88f61391e82c7188278fc0ded43199780d3784f/src/web/modules/privacy-pools/components/PrivacyPoolsBroadcasterBottomSheet/PrivacyPoolsBroadcasterBottomSheet.tsx#L46-L61',
+						},
+						{
+							label: 'Default relayer for private transfers',
+							url: 'https://github.com/AmbireTech/ambire-common/blob/cf34582591db0befa38eed79bbc6365439acd28a/src/consts/privacyPools.ts#L228-L232',
+						},
 					],
 					capabilities: {
 						etherL1Pool: featureSupported,
