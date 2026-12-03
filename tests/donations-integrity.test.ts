@@ -15,18 +15,19 @@ import {
 import { getErrorMessage } from '@/types/errors'
 import { getRepositoryRoot } from '@/utils/codebase'
 import { parsePriceData } from '@/utils/price-data'
+import { treasuryFilePath } from '@/utils/treasury-files'
 
-const treasuryDir = path.join(getRepositoryRoot(), 'governance', 'treasury')
-const snapshotContent = readFileSync(path.join(treasuryDir, 'donations.json'), 'utf-8')
+const snapshotContent = readFileSync(treasuryFilePath('donations'), 'utf-8')
 const snapshotJson: unknown = JSON.parse(snapshotContent)
 
 assertDonationsSnapshotJson(snapshotJson)
 
 const snapshot = parseDonationsSnapshot(snapshotJson)
-const blocks = parseBlockMetadataTsv(
-	readFileSync(path.join(treasuryDir, 'block-data.tsv'), 'utf-8'),
+const blocks = parseBlockMetadataTsv(readFileSync(treasuryFilePath('blockData'), 'utf-8'))
+const prices = parsePriceData(readFileSync(treasuryFilePath('priceData'), 'utf-8'))
+const addressRecords = parseAddressRecordsTsv(
+	readFileSync(treasuryFilePath('addressRecords'), 'utf-8'),
 )
-const prices = parsePriceData(readFileSync(path.join(treasuryDir, 'price-data.tsv'), 'utf-8'))
 
 const regenerateSnapshot = 'Run `pnpm collect:donations` to regenerate the donations snapshot.'
 
