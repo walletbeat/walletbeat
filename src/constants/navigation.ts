@@ -94,6 +94,13 @@ export const navigationTesting = {
 	href: '/test/',
 } as const satisfies NavigationItem
 
+export const navigationDonate = {
+	id: 'donate',
+	icon: 'donation',
+	title: 'Donate',
+	href: '/donate/',
+} as const satisfies NavigationItem
+
 export const navigationFarcasterChannel = {
 	id: 'farcaster-channel',
 	icon: 'ICON_FARCASTER',
@@ -231,4 +238,5 @@ export const defaultNavigationItems = [
 	navigationNews,
 	navigationWalletEips,
 	navigationTesting,
+	navigationDonate,
 ] as const satisfies NavigationItem[]
