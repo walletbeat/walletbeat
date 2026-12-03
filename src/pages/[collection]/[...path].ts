@@ -13,6 +13,7 @@ const CONTENT_TYPES = new Map<string, string>(
 		'.gif': 'image/gif',
 		'.svg': 'image/svg+xml',
 		'.pdf': 'application/pdf',
+		'.json': 'application/json',
 		'.sty': 'text/plain',
 		'.tsv': 'text/tab-separated-values',
 		'.txt': 'text/plain',
