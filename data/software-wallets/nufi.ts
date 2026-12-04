@@ -87,7 +87,12 @@ export const nufi: SoftwareWallet = {
 				erc7828: notSupported,
 				erc7831: notSupported,
 			},
-			nonChainSpecificEnsResolution: notSupported,
+			nameServices: {
+				ens: notSupported,
+				gwei: null,
+				wei: null,
+				xns: null,
+			},
 		},
 		chainAbstraction: null,
 		chainConfigurability: null,

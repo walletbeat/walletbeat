@@ -324,6 +324,7 @@
 		"grotesk",
 		"gstatic",
 		"Gulsian",
+		"gwei",
 		"h3rman",
 		"hackathon",
 		"HackerOne",
@@ -827,6 +828,7 @@
 		"WebHID",
 		"webring",
 		"WebUSB",
+		"wei",
 		"WETH",
 		"whistleblowers",
 		"WiFi",
@@ -844,6 +846,7 @@
 		"xerror",
 		"xlink",
 		"xmattmatt",
+		"XNS",
 		"Yanssie",
 		"Yashwantrao",
 		"YZi",
@@ -884,22 +887,10 @@
 	],
 	"patterns": [
 		{ "name": "0xbow", "pattern": "/\\b0xbow\\b/gi" },
-		{
-			"name": "1kx",
-			"pattern": "/\\b1kx\\b/g"
-		},
-		{
-			"name": "4everland",
-			"pattern": "/\\b4everland\\b/gi"
-		},
-		{
-			"name": "Bitcoin addresses",
-			"pattern": "/\\bbtc:[0-9a-z]+/g"
-		},
-		{
-			"name": "CIDv1",
-			"pattern": "/\\bbafy\\w+/g"
-		},
+		{ "name": "1kx", "pattern": "/\\b1kx\\b/g" },
+		{ "name": "4everland", "pattern": "/\\b4everland\\b/gi" },
+		{ "name": "Bitcoin addresses", "pattern": "/\\bbtc:[0-9a-z]+/g" },
+		{ "name": "CIDv1", "pattern": "/\\bbafy\\w+/g" },
 		{
 			"name": "Chrome extension IDs",
 			"pattern": "/(?:chrome\\.google\\.com\\/webstore\\/[^\\s]*\\/[a-z]{32}\\b|\\b[a-z]{32}\\.manifest\\.json)/g"
