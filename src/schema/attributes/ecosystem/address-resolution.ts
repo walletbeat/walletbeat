@@ -143,6 +143,15 @@ const chainSpecificAddressFormats = `
 	* ${eipMarkdownLinkAndTitle(erc7831)}: \`user.eth:l2chain\`
 `
 
+const nameResolutionUiGuidance = `
+	When {{WALLET_NAME}} resolves a name, it should show which registry
+	resolved the name, for example with a chip next to the name. It should
+	also show the resolved address. {{WALLET_NAME}} should warn the sender
+	about names that recently expired and were re-registered, about
+	lookalike names, and about reverse records that do not match the
+	resolved address.
+`
+
 function evaluateAddressResolution(
 	ctx: EvaluationContext<AddressResolutionMetadata>,
 	addressResolution: AddressResolution<Support<AddressResolutionData> | null>,
@@ -197,12 +206,11 @@ function evaluateAddressResolution(
 			details: mdParagraph(
 				`{{WALLET_NAME}} supports chain-specific human-readable addresses in ${eipShortLabel(erc)} format, such as \`${exampleAddress}\`. ${offchainInfo} For more information on ${eipShortLabel(erc)} addresses, see ${eipMarkdownLinkAndTitle(erc)}.`,
 			),
-			howToImprove:
+			howToImprove: markdown(
 				walletShould === undefined
-					? undefined
-					: mdParagraph(
-							`{{WALLET_NAME}} should use fully-onchain resolution to resolve the address, or should ${walletShould}.`,
-						),
+					? nameResolutionUiGuidance
+					: `{{WALLET_NAME}} should use fully-onchain resolution to resolve the address, or should ${walletShould}.\n\n${nameResolutionUiGuidance}`,
+			),
 		})
 	}
 
@@ -296,7 +304,7 @@ function evaluateAddressResolution(
 
 				It does so using onchain data sources using the same code as when interacting with the chain in general, inheriting its privacy and verifiability properties.
 			`),
-			howToImprove: markdown(chainSpecificAddressFormats),
+			howToImprove: markdown(`${chainSpecificAddressFormats}\n${nameResolutionUiGuidance}`),
 		})
 	}
 
@@ -321,14 +329,11 @@ function evaluateAddressResolution(
 
 			${offchainInfo}
 		`),
-		howToImprove:
+		howToImprove: markdown(
 			walletShould === undefined
-				? markdown(chainSpecificAddressFormats)
-				: markdown(`
-					{{WALLET_NAME}} should use fully-onchain resolution to resolve the address, or should ${walletShould}.
-
-					${chainSpecificAddressFormats}
-				`),
+				? `${chainSpecificAddressFormats}\n${nameResolutionUiGuidance}`
+				: `{{WALLET_NAME}} should use fully-onchain resolution to resolve the address, or should ${walletShould}.\n\n${chainSpecificAddressFormats}\n${nameResolutionUiGuidance}`,
+		),
 	})
 }
 
