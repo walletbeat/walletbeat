@@ -248,6 +248,10 @@
 								role="group"
 								aria-label={`Code: ${url.label}`}
 							><code>{#each snippet.rows as row, rowIndex (rowIndex)}{#if row.type === 'gap'}<span class="row gap"><span class="line-number">...</span><span class="line-content"></span></span>{:else}<span class="row line" class:highlighted={row.highlighted}><span class="line-number">{row.number}</span><span class="line-content">{@html row.html}</span></span>{/if}{/each}</code></pre>
+							<label>
+								<input type="checkbox" />
+								Show full code
+							</label>
 						</figure>
 					{/each}
 
@@ -458,6 +462,14 @@
 			&:focus-visible::-webkit-scrollbar-thumb {
 				background-color: var(--border-color);
 			}
+		}
+
+		input {
+			appearance: auto;
+		}
+
+		&:has(> label > input:checked) pre {
+			max-block-size: none;
 		}
 
 		pre > code {
