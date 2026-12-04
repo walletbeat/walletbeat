@@ -339,9 +339,7 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 	wording: {
 		midSentenceName: 'address resolution',
 	},
-	question: sentence(
-		'Can you send funds to human-readable names instead of hexadecimal addresses?',
-	),
+	question: sentence('Can you send funds to a name instead of a hexadecimal address?'),
 	why: markdown(`
 		Ethereum addresses are hexadecimal strings (\`0x...\`) which are
 		unreadable to humans. Phishing scams and exploits have used this to
@@ -357,8 +355,8 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 		chain.
 
 		Address naming registries like ENS, Gwei Name Service, Wei Name
-		Service, MegaNames, and Hyperliquid Names partially solve this problem
-		by allowing more human-readable names like \`username.eth\` to be
+		Service, and XNS partially solve this problem by allowing more
+		human-readable names like \`username.eth\` or \`vitalik@eth\` to be
 		automatically turned into the hexadecimal address. This is easier to
 		share and to accurately transfer by humans. Additionally, some address
 		format standards improve upon this further by including the destination
@@ -382,8 +380,7 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 		* ENS (\`.eth\`)
 		* Gwei Name Service (\`.gwei\`)
 		* Wei Name Service (\`.wei\`)
-		* MegaNames (\`.mega\`) on MegaETH
-		* Hyperliquid Names (\`.hl\`) on HyperEVM
+		* XNS (\`name@eth\`)
 
 		Each naming service is tracked separately because naming services have
 		different registries, resolution methods, and privacy properties. A
@@ -393,8 +390,8 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 		Walletbeat recognizes the following destination address formats:
 
 		* Plain name service addresses without destination chain information,
-		  such as \`username.eth\`, \`username.gwei\`, \`username.wei\`,
-		  \`username.mega\`, or \`username.hl\`
+		  such as \`username.eth\`, \`username.gwei\`, \`username.wei\`, or
+		  \`vitalik@eth\`
 		* ${eipMarkdownLinkAndTitle(erc7828)}: \`user@l2chain.eth\`
 		* ${eipMarkdownLinkAndTitle(erc7831)}: \`user.eth:l2chain\`
 
@@ -430,9 +427,19 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 		themselves, rather than trust an offchain provider to do so on their
 		behalf.
 
-		Only naming services with meaningful adoption are tracked.
-		Smaller-reach services may be added once there is an agreed inclusion
-		criterion.
+		When a wallet resolves a name, it should show which registry resolved
+		the name, for example with a chip next to the name. It should also show
+		the resolved address. Wallets should warn the sender about names that
+		recently expired and were re-registered, about lookalike names, and
+		about reverse records that do not match the resolved address. These
+		checks help make sure that funds reach the intended recipient.
+
+		A naming service is added to the list when a wallet can integrate it
+		in a way that meets most of Walletbeat's security, privacy, censorship
+		resistance, and transparency expectations, and when people use the
+		service. The list is not capped. The initial list covers naming
+		services on Ethereum L1. Naming services on other chains are reviewed
+		separately.
 	`),
 	ratingScale: {
 		display: 'fail-pass',
@@ -449,8 +456,7 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 							ens: { support: 'SUPPORTED', medium: 'CHAIN_CLIENT' },
 							gwei: notSupported,
 							wei: notSupported,
-							mega: notSupported,
-							hyperliquid: notSupported,
+							xns: notSupported,
 						},
 						chainSpecificAddressing: {
 							erc7828: {
@@ -475,8 +481,7 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 							ens: notSupported,
 							gwei: notSupported,
 							wei: notSupported,
-							mega: notSupported,
-							hyperliquid: notSupported,
+							xns: notSupported,
 						},
 						chainSpecificAddressing: {
 							erc7828: {
@@ -505,8 +510,7 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 							ens: { support: 'SUPPORTED', medium: 'CHAIN_CLIENT' },
 							gwei: { support: 'SUPPORTED', medium: 'CHAIN_CLIENT' },
 							wei: notSupported,
-							mega: notSupported,
-							hyperliquid: notSupported,
+							xns: notSupported,
 						},
 						chainSpecificAddressing: {
 							erc7828: {
@@ -530,8 +534,31 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 							ens: notSupported,
 							gwei: { support: 'SUPPORTED', medium: 'CHAIN_CLIENT' },
 							wei: { support: 'SUPPORTED', medium: 'CHAIN_CLIENT' },
-							mega: notSupported,
-							hyperliquid: notSupported,
+							xns: notSupported,
+						},
+						chainSpecificAddressing: {
+							erc7828: {
+								support: 'NOT_SUPPORTED',
+							},
+							erc7831: {
+								support: 'NOT_SUPPORTED',
+							},
+						},
+					},
+				),
+			),
+			exampleRating(
+				mdSentence(
+					'The wallet resolves ENS and XNS addresses (`username.eth`, `vitalik@eth`) when sending tokens, using onchain data for resolution.',
+				),
+				evaluateAddressResolution(
+					EvaluationContext.forTest(() => addressResolution),
+					{
+						nameServices: {
+							ens: { support: 'SUPPORTED', medium: 'CHAIN_CLIENT' },
+							gwei: notSupported,
+							wei: notSupported,
+							xns: { support: 'SUPPORTED', medium: 'CHAIN_CLIENT' },
 						},
 						chainSpecificAddressing: {
 							erc7828: {
@@ -555,8 +582,7 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 							ens: notSupported,
 							gwei: notSupported,
 							wei: notSupported,
-							mega: notSupported,
-							hyperliquid: notSupported,
+							xns: notSupported,
 						},
 						chainSpecificAddressing: {
 							erc7828: {
@@ -583,8 +609,7 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 							ens: notSupported,
 							gwei: notSupported,
 							wei: notSupported,
-							mega: notSupported,
-							hyperliquid: notSupported,
+							xns: notSupported,
 						},
 						chainSpecificAddressing: {
 							erc7828: {
@@ -613,8 +638,7 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 							ens: { support: 'SUPPORTED', medium: 'CHAIN_CLIENT' },
 							gwei: notSupported,
 							wei: notSupported,
-							mega: notSupported,
-							hyperliquid: notSupported,
+							xns: notSupported,
 						},
 						chainSpecificAddressing: {
 							erc7828: {
@@ -636,8 +660,7 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 							ens: notSupported,
 							gwei: notSupported,
 							wei: notSupported,
-							mega: notSupported,
-							hyperliquid: notSupported,
+							xns: notSupported,
 						},
 						chainSpecificAddressing: {
 							erc7828: {

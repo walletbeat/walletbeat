@@ -28,19 +28,11 @@ export enum NameService {
 	WEI = 'wei',
 
 	/**
-	 * MegaNames (`.mega`) on MegaETH.
-	 * To test: type a known registered name, such as `bread.mega`, in the send
-	 * address field. If it resolves, the wallet supports MegaNames lookups.
+	 * XNS (`name@eth`) on Ethereum.
+	 * To test: type a known registered name, such as `vitalik@eth`, in the send
+	 * address field. If it resolves, the wallet supports XNS lookups.
 	 */
-	MEGA = 'mega',
-
-	/**
-	 * Hyperliquid Names (`.hl`) on HyperEVM.
-	 * To test: type a known registered name, such as `jeff.hl`, in the send
-	 * address field. If it resolves, the wallet supports Hyperliquid Names
-	 * lookups.
-	 */
-	HYPERLIQUID = 'hyperliquid',
+	XNS = 'xns',
 }
 
 /**
@@ -52,8 +44,7 @@ export const trackedNameServices = new Enum<NameService>({
 	[NameService.ENS]: true,
 	[NameService.GWEI]: true,
 	[NameService.WEI]: true,
-	[NameService.MEGA]: true,
-	[NameService.HYPERLIQUID]: true,
+	[NameService.XNS]: true,
 })
 
 /** Human-readable information about a naming service. */
@@ -85,15 +76,10 @@ export const nameServiceInfo: Record<NameService, NameServiceInfo> = {
 		suffix: '.wei',
 		exampleName: 'roll.wei',
 	},
-	[NameService.MEGA]: {
-		displayName: 'MegaNames',
-		suffix: '.mega',
-		exampleName: 'bread.mega',
-	},
-	[NameService.HYPERLIQUID]: {
-		displayName: 'Hyperliquid Names',
-		suffix: '.hl',
-		exampleName: 'jeff.hl',
+	[NameService.XNS]: {
+		displayName: 'XNS',
+		suffix: '@eth',
+		exampleName: 'vitalik@eth',
 	},
 }
 
@@ -104,8 +90,10 @@ export const nameServiceInfo: Record<NameService, NameServiceInfo> = {
  * names from one registry without resolving names from another, and may use
  * a different lookup method for each.
  *
- * Only naming services with meaningful adoption are tracked. Smaller-reach
- * services are considered only when there is a clear inclusion criterion.
+ * A naming service is tracked when wallets can integrate it in a way that
+ * meets most of Walletbeat's security, privacy, censorship resistance and
+ * transparency expectations, and when people use the service. The list is
+ * not capped.
  */
 export type NameServiceSupport<ARS = Support<AddressResolutionData> | null> = Record<
 	NameService,

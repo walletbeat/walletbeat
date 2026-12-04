@@ -132,9 +132,8 @@ export const phantom: SoftwareWallet = {
 			nameServices: {
 				ens: notSupported,
 				gwei: null,
-				hyperliquid: null,
-				mega: null,
 				wei: null,
+				xns: null,
 			},
 		},
 		chainAbstraction: {

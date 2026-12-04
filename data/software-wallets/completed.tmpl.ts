@@ -285,9 +285,8 @@ export const completedTemplate: SoftwareWallet = {
 					medium: 'CHAIN_CLIENT',
 				}),
 				gwei: null,
-				hyperliquid: null,
-				mega: null,
 				wei: null,
+				xns: null,
 			},
 		},
 		chainAbstraction: {

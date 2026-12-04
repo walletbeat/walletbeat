@@ -129,7 +129,7 @@ None of the fields in this type should be marked as possibly `undefined`. If you
 
 A set of features for any software wallet.
 
-None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a named sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
+None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a `NO_*` sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
 
 ```typescript
 type WalletSoftwareFeatures = WalletBaseFeatures & {
@@ -208,7 +208,7 @@ type WalletSoftwareFeatures = WalletBaseFeatures & {
 
 A set of features for any hardware wallet.
 
-None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a named sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
+None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a `NO_*` sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
 
 ```typescript
 type WalletHardwareFeatures = WalletBaseFeatures & {
@@ -242,7 +242,7 @@ type WalletHardwareFeatures = WalletBaseFeatures & {
 
 A set of features for any embedded wallet.
 
-None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a named sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
+None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a `NO_*` sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
 
 ```typescript
 type WalletEmbeddedFeatures = WalletBaseFeatures & {
@@ -649,13 +649,15 @@ type BrowserIntegrationEip = '1193' | '2700' | '6963'
 
 ### Type: `WalletBrowserIntegration`
 
-Browser-level integration of a wallet. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version.
+Browser-level integration of a wallet. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version. Should be set to 'WEB_BASED_WALLET' if the browser version of the wallet is a website rather than a browser extension. Such wallets cannot inject a provider into other web pages, so browser integration standards do not apply to them.
 
 Use the Walletbeat test page to verify support: https://walletbeat.eth.limo/test/ It tests EIP-1193, EIP-2700, and EIP-6963 directly in the browser.
 
 ```typescript
 type WalletBrowserIntegration =
-	'NOT_A_BROWSER_WALLET' | WithRef<Record<BrowserIntegrationEip, Support | null>>
+	| 'NOT_A_BROWSER_WALLET'
+	| 'WEB_BASED_WALLET'
+	| WithRef<Record<BrowserIntegrationEip, Support | null>>
 ```
 
 ---
@@ -664,7 +666,7 @@ type WalletBrowserIntegration =
 
 Level of integration of a wallet within browsers, mobile phones, etc.
 
-- `browser` (`WalletBrowserIntegration`): Browser-level integrations. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version.
+- `browser` (`WalletBrowserIntegration`): Browser-level integrations. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version. Should be set to 'WEB_BASED_WALLET' if the browser version of the wallet is a website rather than a browser extension.
 
   Use the Walletbeat test page to verify support: https://walletbeat.eth.limo/test/ It tests EIP-1193, EIP-2700, and EIP-6963 directly in the browser.
 
@@ -798,8 +800,7 @@ A naming service whose names a wallet may resolve when sending funds.
 - `ENS` = `'ens'`: Ethereum Name Service (`.eth`). To test: type `wallet.ensdao.eth` in the send address field. If it resolves, the wallet supports ENS lookups.
 - `GWEI` = `'gwei'`: Gwei Name Service (`.gwei`), an ENS alternative on Ethereum. To test: type a known registered name, such as `gns.gwei`, in the send address field. If it resolves, the wallet supports Gwei Name Service lookups.
 - `WEI` = `'wei'`: Wei Name Service (`.wei`), an ENS alternative on Ethereum. To test: type a known registered name, such as `roll.wei`, in the send address field. If it resolves, the wallet supports Wei Name Service lookups.
-- `MEGA` = `'mega'`: MegaNames (`.mega`) on MegaETH. To test: type a known registered name, such as `bread.mega`, in the send address field. If it resolves, the wallet supports MegaNames lookups.
-- `HYPERLIQUID` = `'hyperliquid'`: Hyperliquid Names (`.hl`) on HyperEVM. To test: type a known registered name, such as `jeff.hl`, in the send address field. If it resolves, the wallet supports Hyperliquid Names lookups.
+- `XNS` = `'xns'`: XNS (`name@eth`) on Ethereum. To test: type a known registered name, such as `vitalik@eth`, in the send address field. If it resolves, the wallet supports XNS lookups.
 
 ---
 
@@ -819,7 +820,7 @@ Support for resolving names from each tracked naming service.
 
 Each naming service is tracked separately because a wallet may resolve names from one registry without resolving names from another, and may use a different lookup method for each.
 
-Only naming services with meaningful adoption are tracked. Smaller-reach services are considered only when there is a clear inclusion criterion.
+A naming service is tracked when wallets can integrate it in a way that meets most of Walletbeat's security, privacy, censorship resistance and transparency expectations, and when people use the service. The list is not capped.
 
 ```typescript
 type NameServiceSupport<ARS = Support<AddressResolutionData> | null> = Record<NameService, ARS>
@@ -2504,7 +2505,8 @@ Not visible in the UI — identify by inspecting the wallet's smart contract sou
 - `FRESH_CRYPTO_LIB` = `'FRESH_CRYPTO_LIB'`: FreshCryptoLib — a P-256 verification library.
 - `DAIMO_P256_VERIFIER` = `'DAIMO_P256_VERIFIER'`: Daimo's P-256 verifier contract.
 - `OPEN_ZEPPELIN_P256_VERIFIER` = `'OPEN_ZEPPELIN_P256_VERIFIER'`: OpenZeppelin's P-256 verifier.
-- `WEB_AUTHN_SOL` = `'WEB_AUTHN_SOL'`: WebAuthn.sol — a Solidity library for onchain WebAuthn verification.
+- `WEB_AUTHN_SOL` = `'WEB_AUTHN_SOL'`: Base's WebAuthn.sol (https://github.com/base/webauthn-sol) — a Solidity library for onchain WebAuthn verification.
+- `SOLADY_WEB_AUTHN` = `'SOLADY_WEB_AUTHN'`: Solady's WebAuthn.sol (https://github.com/Vectorized/solady/blob/main/src/utils/WebAuthn.sol), which verifies P-256 signatures with Solady's P256.sol.
 - `OTHER` = `'OTHER'`: A verifier library not listed above. Set `libraryUrl` to the repository or documentation URL.
 
 ---
@@ -2905,7 +2907,7 @@ Security-sensitive Browser Extension permission strings declared in the `permiss
 Scope of web origins that can load resources from the extension via `web_accessible_resources`.
 
 - `NONE` = `'NONE'`: `web_accessible_resources` is absent; no extension resource is reachable from any web page. Most secure default.
-- `SPECIFIC_ORIGINS` = `'SPECIFIC_ORIGINS'`: Only a fixed list of named HTTPS origins may load extension resources.
+- `SPECIFIC_ORIGINS` = `'SPECIFIC_ORIGINS'`: Only a fixed list of HTTPS origins may load extension resources.
 - `HTTPS_ONLY` = `'HTTPS_ONLY'`: Any HTTPS origin may load extension resources.
 - `HTTP_AND_HTTPS` = `'HTTP_AND_HTTPS'`: Any HTTP or HTTPS origin may load extension resources.
 - `UNRESTRICTED` = `'UNRESTRICTED'`: Any origin, including non-web schemes, may load extension resources.
@@ -2917,7 +2919,7 @@ Scope of web origins that can load resources from the extension via `web_accessi
 Scope of extension IDs permitted to open a message channel to the wallet via `externally_connectable`. Ordered from least to most permissive.
 
 - `NONE` = `'NONE'`: No `ids` field listed; no other extension may connect.
-- `SPECIFIC` = `'SPECIFIC'`: Only specific, named extension IDs may connect.
+- `SPECIFIC` = `'SPECIFIC'`: Only specific extension IDs may connect.
 - `ANY` = `'ANY'`: Any installed extension may connect (`"ids": ["*"]`).
 
 ---

@@ -92,9 +92,8 @@ export const okx: SoftwareWallet = {
 			nameServices: {
 				ens: null,
 				gwei: null,
-				hyperliquid: null,
-				mega: null,
 				wei: null,
+				xns: null,
 			},
 		},
 		chainAbstraction: {
