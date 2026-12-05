@@ -647,8 +647,8 @@
 		"hash": "6e1a98567ca5a92c93750e07f0a699fcbcbdd1632a0da9b7561b8ce39b2799f0",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
-	"public/references/wallets/kiml-wallet/screenshots/2026-12-02-kiml-wallet-ios-erc20-transfer-confirmation.png": {
-		"hash": "d455188d75443dfd0ca96bd4eee0d5274425b5270b59c6cafa0393915c7c6e64",
+	"public/references/wallets/kiml-wallet/screenshots/2026-12-05-kiml-wallet-ios-erc20-transfer-confirmation.png": {
+		"hash": "d93366da024412660bf394910c91799a18fbf786a67811c8cccabca3ac3432f7",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/metamask/screenshots/2026-02-23-transaction_legibility_1.png": {

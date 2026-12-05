@@ -1031,8 +1031,8 @@ export const kimlWallet: SoftwareWallet = {
 					ref: [
 						{
 							explanation:
-								'The confirmation screen shows the amount, chain, sender, recipient, estimated and max fee, and nonce before the user confirms.',
-							file: 'public/references/wallets/kiml-wallet/screenshots/2026-12-02-kiml-wallet-ios-erc20-transfer-confirmation.png',
+								'The confirmation screen of a USDT transfer on Ethereum mainnet. It shows the amount and its dollar value, the chain, the token, the sender, the recipient, the estimated and maximum fee, the gas price and the nonce before the user confirms.',
+							file: 'public/references/wallets/kiml-wallet/screenshots/2026-12-05-kiml-wallet-ios-erc20-transfer-confirmation.png',
 							label: 'KIML Wallet confirmation screen for an ERC-20 transfer',
 						},
 					],
