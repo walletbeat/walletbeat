@@ -1,0 +1,76 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+     <queries>
+        <!-- Allow querying kimlwallet app -->
+        <package android:name="com.kimlcards" />
+
+        <!-- Allow querying custom scheme -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="kimlcards" />
+        </intent>
+    </queries>
+
+    <application
+      android:name=".MainApplication"
+      android:label="@string/app_name"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher_round"
+      android:allowBackup="false"
+      android:fullBackupContent="@xml/backup_rules"
+      android:dataExtractionRules="@xml/data_extraction_rules"
+      android:theme="@style/BootTheme"
+      android:usesCleartextTraffic="${usesCleartextTraffic}"
+      android:supportsRtl="true"
+      android:largeHeap="true">
+      <activity
+        android:name=".MainActivity"
+        android:label="@string/app_name"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+        android:launchMode="singleTask"
+        android:windowSoftInputMode="adjustResize"
+        android:exported="true">
+          <intent-filter>
+              <action android:name="android.intent.action.MAIN" />
+              <category android:name="android.intent.category.LAUNCHER" />
+          </intent-filter>
+          <intent-filter android:autoVerify="true">
+              <action android:name="android.intent.action.VIEW" />
+              <category android:name="android.intent.category.DEFAULT" />
+              <category android:name="android.intent.category.BROWSABLE" />
+              <data android:scheme="dokwallet" />
+          </intent-filter>
+          <!-- Payment links only. pathPattern must match the WHOLE path (hence the
+               trailing-slash twins) and ignores the query string; ".*" is the only
+               wildcard. Android forms the cross product of every scheme x host x
+               path below, so one filter covers all of them. Everything else under
+               /home/send (transactions, staking, receive-funds) has no screen in
+               the app and must stay in the browser. -->
+          <intent-filter android:autoVerify="true">
+              <action android:name="android.intent.action.VIEW" />
+              <category android:name="android.intent.category.DEFAULT" />
+              <category android:name="android.intent.category.BROWSABLE" />
+              <data android:scheme="https" />
+              <data android:host="dokwallet.app" />
+              <data android:host="www.dokwallet.app" />
+              <data android:host="app.dokwallet.com" />
+              <data android:host="www.app.dokwallet.com" />
+              <data android:pathPattern="/home/send/send-funds" />
+              <data android:pathPattern="/home/send/send-funds/" />
+              <data android:pathPattern="/home/send/.*/send-funds" />
+              <data android:pathPattern="/home/send/.*/send-funds/" />
+              <data android:pathPattern="/wallet/home/send/.*/send-funds" />
+              <data android:pathPattern="/wallet/home/send/.*/send-funds/" />
+              <data android:pathPattern="/wallet/.*/home/send/.*/send-funds" />
+              <data android:pathPattern="/wallet/.*/home/send/.*/send-funds/" />
+          </intent-filter>
+      </activity>
+    </application>
+</manifest>

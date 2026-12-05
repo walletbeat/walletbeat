@@ -26,7 +26,6 @@ import { GuardianPolicyType, GuardianType } from '@/schema/features/security/acc
 import {
 	BasicUnlockMechanism,
 	BasicUnlockMechanismSupport,
-	DuressAction,
 } from '@/schema/features/security/duress-resistance'
 import {
 	KeyGenerationLocation,
@@ -39,8 +38,6 @@ import {
 	UnlimitedApprovalWarningBenchmarkSpenders,
 } from '@/schema/features/security/scam-alerts'
 import {
-	AndroidPermission,
-	IosUsageDescription,
 	KeyStorageMechanism,
 	SecureRngSource,
 } from '@/schema/features/security/security-best-practices'
@@ -76,7 +73,11 @@ import { OrderflowDisclosureLevel } from '@/schema/features/transparency/orderfl
 import { RepositoryChangeControlState } from '@/schema/features/transparency/release-transparency'
 import type { WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { parseMobileManifestJson } from '@/tools/manifest-collector/mobile-manifest-parser'
 import { nonEmptySet } from '@/types/utils/non-empty'
+
+import kimlWalletAndroidParsed from './manifests/kimlWallet/android.parsed.json'
+import kimlWalletIosParsed from './manifests/kimlWallet/ios.parsed.json'
 
 const mobileTransactionDetailsDisplay = {
 	chain: DataDisplayOptions.SHOWN_BY_DEFAULT,
@@ -409,10 +410,19 @@ export const kimlWallet: SoftwareWallet = {
 		coinspectId: null,
 		contributors: [matanKelly],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-02',
+		lastUpdated: '2026-12-05',
 		urls: {
+			androidManifestXml:
+				'https://raw.githubusercontent.com/KM-opensource-crypto-wallet/mobile_app/c9d2d09b757d0284737cb8895208d2aeb1b6e477/android/app/src/main/AndroidManifest.xml',
 			appstore: 'https://apps.apple.com/app/kiml-wallet/id6746929530',
-			playstore: 'https://play.google.com/store/apps/details?id=com.kimlwallet',
+			iosInfoPlist:
+				'https://raw.githubusercontent.com/KM-opensource-crypto-wallet/mobile_app/c9d2d09b757d0284737cb8895208d2aeb1b6e477/ios/kimlwallet/Info.plist',
+			others: [
+				{
+					label: 'Android APK download',
+					url: 'https://kimlwallet.com',
+				},
+			],
 			repositories: [
 				'https://github.com/KM-opensource-crypto-wallet/mobile_app',
 				'https://github.com/KM-opensource-crypto-wallet/web_wallet',
@@ -597,7 +607,25 @@ export const kimlWallet: SoftwareWallet = {
 					explanation:
 						'When the coin list cannot be fetched from the wallet backend, the app uses a built-in list of default coins to create, import, or restore a wallet.',
 					label: 'Built-in coin list',
-					url: 'https://github.com/KM-opensource-crypto-wallet/blockchains/blob/50ccf26b60e7bca789d4ac2dd0ce36c99d6f5c1e/redux/currency/currencySelectors.js#L6-L12',
+					url: 'https://github.com/KM-opensource-crypto-wallet/blockchains/blob/67fc757fe90ec7feeb226f39cd28b1cd1842fa85/redux/currency/currencySelectors.js#L6-L12',
+				},
+				{
+					explanation:
+						'Creating or importing a wallet from a recovery phrase does not wait for the wallet backend. The address registration call runs in the background and its failure is ignored.',
+					label: 'Backend registration does not block',
+					url: 'https://github.com/KM-opensource-crypto-wallet/blockchains/blob/67fc757fe90ec7feeb226f39cd28b1cd1842fa85/redux/wallets/walletsSlice.js#L426-L432',
+				},
+				{
+					explanation:
+						'Importing a single private key needs the wallet backend to look up the coin, so that import fails when only the RPC is reachable. Recovery phrase import does not.',
+					label: 'Private key import needs the backend',
+					url: 'https://github.com/KM-opensource-crypto-wallet/blockchains/blob/67fc757fe90ec7feeb226f39cd28b1cd1842fa85/redux/wallets/walletsSlice.js#L329-L336',
+				},
+				{
+					explanation:
+						'The gas price comes from the block explorer when it is reachable, and from the RPC fee data otherwise.',
+					label: 'Gas price falls back to the RPC',
+					url: 'https://github.com/KM-opensource-crypto-wallet/blockchains/blob/67fc757fe90ec7feeb226f39cd28b1cd1842fa85/cryptoChain/chains/EVMChain.js#L446-L456',
 				},
 			],
 			customChainRpcEndpoint: notSupported,
@@ -637,7 +665,7 @@ export const kimlWallet: SoftwareWallet = {
 				ref: {
 					explanation:
 						'The shared chain, signing, and vault code that the app builds from is licensed under GPL-3.0.',
-					url: 'https://github.com/KM-opensource-crypto-wallet/blockchains/blob/50ccf26b60e7bca789d4ac2dd0ce36c99d6f5c1e/LICENSE#not-line-specific',
+					url: 'https://github.com/KM-opensource-crypto-wallet/blockchains/blob/67fc757fe90ec7feeb226f39cd28b1cd1842fa85/LICENSE#not-line-specific',
 				},
 				license: FOSSLicense.GPL_3_0,
 			},
@@ -823,32 +851,21 @@ export const kimlWallet: SoftwareWallet = {
 							[BasicUnlockMechanism.PATTERN]: notSupported,
 						},
 					},
-					duressMode: supported({
+					duressMode: notSupportedWithRef({
 						ref: [
 							{
 								explanation:
-									'After the password unlock the wallet list leaves out every hidden wallet.',
+									'The app has one wallet password and no second duress PIN or password at the sign in screen. Hidden wallets are only left out of the wallet list after the normal password unlock.',
 								label: 'Wallet list',
 								url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/6e71a111df2feaf18a708c651ac4bd210244edd0/src/screens/main/Wallets/index.js#L85-L88',
 							},
 							{
 								explanation:
-									'A hidden wallet appears only when its separate secret code is typed into the wallet search.',
+									'A hidden wallet appears again when its secret code is typed into the wallet search after sign in.',
 								label: 'Secret code reveal',
 								url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/6e71a111df2feaf18a708c651ac4bd210244edd0/src/screens/main/Wallets/index.js#L210-L220',
 							},
-							{
-								explanation: 'The secret code is never stored as readable text.',
-								label: 'Secret code hashing',
-								url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/6e71a111df2feaf18a708c651ac4bd210244edd0/src/utils/hideWallet.js#L49-L65',
-							},
 						],
-						actions: {
-							[DuressAction.DECOY_WALLET]: true,
-							[DuressAction.ONCHAIN_LOCKDOWN]: false,
-							[DuressAction.SELF_DESTRUCT]: false,
-							[DuressAction.WIPE_AND_FORWARD]: false,
-						},
 					}),
 				},
 			},
@@ -1003,38 +1020,9 @@ export const kimlWallet: SoftwareWallet = {
 							label: 'Vault encryption',
 							url: 'https://github.com/KM-opensource-crypto-wallet/blockchains/blob/d6d6b21ed7f499e824fc3a2cf36cbdee776b4939/security/vaultCore.js#L29-L33',
 						},
-						{
-							explanation: 'Android permissions declared by the app.',
-							label: 'Android permissions',
-							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/6e71a111df2feaf18a708c651ac4bd210244edd0/android/app/src/main/AndroidManifest.xml#L3-L8',
-						},
-						{
-							explanation:
-								'The iOS app declares usage descriptions for the camera, Face ID, and adding photos only.',
-							label: 'iOS usage descriptions',
-							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/cecc2211b1b8e62be7e709e8bb463889ab56b18b/ios/kimlwallet/Info.plist#not-line-specific',
-						},
 					],
 					keyStorageMechanism: KeyStorageMechanism.HARDWARE_SECURITY_MODULE,
-					mobileAppHardening: {
-						android: {
-							usesPermissions: [
-								AndroidPermission.CAMERA,
-								AndroidPermission.INTERNET,
-								AndroidPermission.POST_NOTIFICATIONS,
-								AndroidPermission.USE_BIOMETRIC,
-								AndroidPermission.USE_FINGERPRINT,
-								AndroidPermission.VIBRATE,
-							],
-						},
-						ios: {
-							usageDescriptions: [
-								IosUsageDescription.CAMERA,
-								IosUsageDescription.FACE_ID,
-								IosUsageDescription.PHOTO_LIBRARY_ADD,
-							],
-						},
-					},
+					mobileAppHardening: parseMobileManifestJson(kimlWalletAndroidParsed, kimlWalletIosParsed),
 					secureRng: SecureRngSource.OS_CSPRNG,
 				},
 			},
@@ -1255,7 +1243,7 @@ export const kimlWallet: SoftwareWallet = {
 						ref: {
 							explanation:
 								'The repo has a `CHANGELOG.md` file that lists each merged change by month with its pull request.',
-							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/cecc2211b1b8e62be7e709e8bb463889ab56b18b/CHANGELOG.md#not-line-specific',
+							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/c9d2d09b757d0284737cb8895208d2aeb1b6e477/CHANGELOG.md#not-line-specific',
 						},
 					}),
 				},

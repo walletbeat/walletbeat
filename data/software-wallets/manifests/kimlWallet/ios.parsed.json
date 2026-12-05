@@ -1,0 +1,7 @@
+{
+	"usageDescriptions": [
+		"NSCameraUsageDescription",
+		"NSFaceIDUsageDescription",
+		"NSPhotoLibraryAddUsageDescription"
+	]
+}

@@ -1,0 +1,10 @@
+{
+	"usesPermissions": [
+		"android.permission.INTERNET",
+		"android.permission.VIBRATE",
+		"android.permission.USE_BIOMETRIC",
+		"android.permission.USE_FINGERPRINT",
+		"android.permission.CAMERA",
+		"android.permission.POST_NOTIFICATIONS"
+	]
+}
