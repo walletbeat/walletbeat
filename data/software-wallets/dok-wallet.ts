@@ -1026,8 +1026,8 @@ export const dokWallet: SoftwareWallet = {
 					ref: [
 						{
 							explanation:
-								'The confirmation screen shows the amount, chain, sender, recipient, estimated and max fee, and nonce before the user confirms.',
-							file: 'public/references/wallets/dok-wallet/screenshots/2026-11-25-dok-wallet-ios-erc20-transfer-confirmation.png',
+								'The confirmation screen of a USDT transfer on Ethereum mainnet. It shows the amount and its dollar value, the chain, the token, the sender, the recipient, the estimated and maximum fee, the gas price and the nonce before the user confirms.',
+							file: 'public/references/wallets/dok-wallet/screenshots/2026-12-05-dok-wallet-ios-erc20-transfer-confirmation.png',
 							label: 'DOK Wallet confirmation screen for an ERC-20 transfer',
 						},
 					],

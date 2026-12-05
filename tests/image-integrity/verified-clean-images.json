@@ -519,8 +519,8 @@
 		"hash": "40d99193291802f6c65eb653920847b0e1fdd1a1de355a65750db7560d9809a6",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
-	"public/references/wallets/dok-wallet/screenshots/2026-11-25-dok-wallet-ios-erc20-transfer-confirmation.png": {
-		"hash": "5a75f0135929f5a65b6807703d04aec480f2d4e2fc6d0c2f23e887a281b6f4c9",
+	"public/references/wallets/dok-wallet/screenshots/2026-12-05-dok-wallet-ios-erc20-transfer-confirmation.png": {
+		"hash": "abf24ed20d59e2611404dd9050d202ac2fc940c02fd75e52f7ea43efef333866",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/gemwallet/screenshots/2026-09-04-rpc-configurable.jpg": {
