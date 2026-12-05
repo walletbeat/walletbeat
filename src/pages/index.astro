@@ -1,7 +1,8 @@
 ---
 // Constants
 import { defaultNavigationItems } from '@/constants/navigation'
-import { GITHUB_REPO_URL, githubBlobUrl } from '@/constants/github'
+import { repositoryUrl } from '@/constants'
+import { githubBlobUrl } from '@/constants/github'
 
 // Layouts
 import Layout from '../layouts/Layout.astro'
@@ -28,7 +29,7 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 			</p>
 
 			<nav class='hero-actions' aria-label='Contribute' data-row='start gap-3 wrap'>
-				<a class='hero-action-primary' href={GITHUB_REPO_URL} target='_blank' rel='noreferrer'>
+				<a class='hero-action-primary' href={repositoryUrl} target='_blank' rel='noreferrer'>
 					GitHub repository
 				</a>
 				<a href={githubBlobUrl('/CONTRIBUTING.md')} target='_blank' rel='noreferrer'>
