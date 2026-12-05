@@ -1,0 +1,47 @@
+{
+	"highlightRanges": [
+		{
+			"first": 446,
+			"last": 456
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const EVMChain = (chain_name, _phrase, customRpcUrl) => {"
+			],
+			"startLine": 288
+		},
+		{
+			"lines": [
+				"  function validatePriorityFee(maxPriorityFeePerGas, finalGasPrice) {"
+			],
+			"startLine": 430
+		},
+		{
+			"lines": [
+				"    } catch (e) {",
+				"      console.error('Error in convert to bigint', e);",
+				"      return maxPriorityFeePerGas;",
+				"    }",
+				"  }",
+				"  const getEtherGasPrice = async (feesType, evmProvider) => {",
+				"    let resp;",
+				"    if (!IS_SANDBOX && !FEES_BY_RPC_CHAINS.includes(chain_name)) {",
+				"      resp = await EvmServices?.[chain_name]?.getTransactionFeeData({",
+				"        chain_name,",
+				"      });",
+				"    }",
+				"    const feeData = await evmProvider.getFeeData();",
+				"    let data = resp?.data;",
+				"",
+				"    const gasPrice = data && Number(data) > 0 ? data : feeData?.gasPrice;",
+				"    const gasPriceNumber = validateNumber(gasPrice);",
+				"    if (!gasPriceNumber) {",
+				"      throw new Error('Fee data not available');",
+				"    }"
+			],
+			"startLine": 441
+		}
+	]
+}

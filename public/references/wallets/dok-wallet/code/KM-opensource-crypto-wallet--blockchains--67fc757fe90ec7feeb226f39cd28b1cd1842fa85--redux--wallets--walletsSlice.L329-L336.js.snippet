@@ -1,0 +1,43 @@
+{
+	"highlightRanges": [
+		{
+			"first": 329,
+			"last": 336
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const createWallet = createAsyncThunk("
+			],
+			"startLine": 288
+		},
+		{
+			"lines": [
+				"  async (walletData, thunkAPI) => {"
+			],
+			"startLine": 290
+		},
+		{
+			"lines": [
+				"    }",
+				"    let coins;",
+				"    try {",
+				"      // coins = await createCoins(walletData.phrase);",
+				"      if (walletData?.privateKey && walletData?.chain_name) {",
+				"        const newCoin = await fetchCoinByChainAPI({",
+				"          chain_name: walletData?.chain_name,",
+				"        });",
+				"        if (!newCoin) {",
+				"          console.error('coin not found');",
+				"          return thunkAPI.rejectWithValue('coin not found');",
+				"        }",
+				"        const createdCoin = await createCoin(",
+				"          walletData,",
+				"          {...newCoin, isInWallet: true},",
+				"          currentState,"
+			],
+			"startLine": 325
+		}
+	]
+}
