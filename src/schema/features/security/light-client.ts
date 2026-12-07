@@ -66,7 +66,7 @@ export enum EthereumL1ChainData {
 	/** Native and token balances shown to the user. */
 	balances = 'balances',
 
-	/** Resolution of human-readable names (e.g. ENS) to addresses. */
+	/** Resolution of human-readable names to addresses. */
 	nameResolution = 'nameResolution',
 
 	/** Transaction receipts and the user's transaction history. */
