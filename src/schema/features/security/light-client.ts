@@ -5,7 +5,7 @@ import type { AtLeastOneSupported } from '../support'
  * Known Ethereum L1 light client implementations a wallet may embed.
  * Sometimes visible in the UI, but more reliably identified by checking the
  * wallet's documentation for light client claims, or by searching the source
- * code for imports of helios or similar libraries.
+ * code for imports of helios, colibri, or similar libraries.
  */
 export enum EthereumL1LightClient {
 	/** Helios: a fast, trustless Ethereum light client written in Rust. */
@@ -13,6 +13,9 @@ export enum EthereumL1LightClient {
 
 	/** Helios-Mobi: a mobile-optimized port of Helios. */
 	heliosMobi = 'heliosMobi',
+
+	/** Colibri: a stateless Ethereum light client that verifies proofs on demand. */
+	colibri = 'colibri',
 }
 
 /**
@@ -24,6 +27,8 @@ export function ethereumL1LightClientName(l1LightClient: EthereumL1LightClient):
 			return 'Helios'
 		case EthereumL1LightClient.heliosMobi:
 			return 'Helios-Mobi'
+		case EthereumL1LightClient.colibri:
+			return 'Colibri'
 	}
 }
 
