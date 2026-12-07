@@ -1,0 +1,48 @@
+{
+	"highlightRanges": [
+		{
+			"first": 45,
+			"last": 63
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum PrivateOnEthereum {"
+			],
+			"startLine": 31
+		},
+		{
+			"lines": [
+				"",
+				"    /// Your account's address: the owner of every private account on Ethereum.",
+				"    static var owner: String? { YourAccountKey.address }",
+				"",
+				"    /// Opens root `id`'s private account on Ethereum, owned by your account.",
+				"    /// `reason` asks for the device owner first (what spends without your",
+				"    /// account's own signature: a relayed send); nil reads, or moves money",
+				"    /// with an operation that asks Face ID itself.",
+				"    @discardableResult",
+				"    static func open(_ id: String, reason: String?) async throws -> String {",
+				"        guard PrivateMainnet.on else { throw PrivacyNetwork.Refusal.notServed(network.chainId) }",
+				"        // Any open replaces the engine's account: a warm one is gone.",
+				"        warm = nil",
+				"        guard let owner else { throw Failure.noAccount }",
+				"        if let reason { try await PrivateRootKey.unlock(reason: reason) }",
+				"        guard var root = PrivateRootKey.root(id) else { throw Failure.noRoot }",
+				"        defer { for i in root.indices { root[i] = 0 } }",
+				"        guard let derived = PrivateRoot.derive(root, .poolSeed) else { throw Failure.curve }",
+				"        var seed = Data(derived)",
+				"        defer { seed.resetBytes(in: 0..<seed.count) }",
+				"        _ = try await PrivacyEngine.shared.open(seed: seed, owner: owner, network: network)",
+				"        return owner",
+				"    }",
+				"",
+				"    /// The pool's terms for a token (`Entrypoint.assets` on the share):",
+				"    /// the smallest deposit and 0xBow's vetting fee. Read 2026-10-26: ppETH",
+				"    /// 0.004, ppUSDC 10, no vetting fee on either."
+			],
+			"startLine": 41
+		}
+	]
+}

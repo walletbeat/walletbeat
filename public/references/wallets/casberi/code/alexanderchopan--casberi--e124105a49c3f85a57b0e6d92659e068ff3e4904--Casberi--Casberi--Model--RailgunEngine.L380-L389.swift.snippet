@@ -1,0 +1,33 @@
+{
+	"highlightRanges": [
+		{
+			"first": 380,
+			"last": 389
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"",
+				"// MARK: - The relays' sockets (prd §1721 item 3)",
+				"",
+				"/// Railgun's broadcasters are reached over Waku, which speaks only",
+				"/// WebSocket. The page's `WebSocket` is a stand-in (`socket.js`) that posts",
+				"/// here: Swift opens the socket only to a relay the broadcasters'",
+				"/// `NetworkReach` entry declares, records the host, and hands every frame",
+				"/// back. The page itself can open no socket (its CSP names no host).",
+				"///",
+				"/// **Through Tor (prd §1725).** On the phone every relay socket rides Tor,",
+				"/// on one circuit kept for the broadcasters, so the relays never learn this",
+				"/// phone's address; where Tor does not connect the socket fails and nothing",
+				"/// is sent, never a direct socket instead. The Mac has no Tor (§1495) and",
+				"/// connects directly, as its wallet reads do.",
+				"@MainActor",
+				"private final class RailgunEngineSocket: NSObject, WKScriptMessageHandler, URLSessionWebSocketDelegate {",
+				"    weak var engine: RailgunEngine?",
+				"    private var tasks: [Int: URLSessionWebSocketTask] = [:]"
+			],
+			"startLine": 376
+		}
+	]
+}

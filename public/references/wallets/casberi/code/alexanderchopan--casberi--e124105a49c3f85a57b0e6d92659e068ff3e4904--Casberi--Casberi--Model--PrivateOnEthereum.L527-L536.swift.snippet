@@ -1,0 +1,45 @@
+{
+	"highlightRanges": [
+		{
+			"first": 527,
+			"last": 536
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum PrivateOnEthereum {"
+			],
+			"startLine": 31
+		},
+		{
+			"lines": [
+				"    static func roundUpsRide(units: String) async throws -> Ride {"
+			],
+			"startLine": 496
+		},
+		{
+			"lines": [
+				"        return Ride(calls: all, keep: note,",
+				"                    figure: PrivateMoney.figure(PrivateMoney.decimal(hex: d.underlyingNeeded), decimals: pool.underlyingDecimals, symbol: pool.symbol))",
+				"    }",
+				"",
+				"    // MARK: - Take it back",
+				"",
+				"    /// The ragequit of one note, then the zap turning its shares back into",
+				"    /// the token (and WETH into ETH through the pinned SwapRouter02, finding",
+				"    /// 1), in ONE Face ID operation from your account — the owner, the only",
+				"    /// address the pool lets send it, and the one it pays. Simulated first.",
+				"    /// Returns the hash (nil when only the nonce moved, or not yet seen) and",
+				"    /// what came back; one not yet seen is followed (`PrivatePending`) and",
+				"    /// its note leaves when it lands (finding 2).",
+				"    static func takeBack(_ note: PrivateMoney.Note) async throws -> (hash: String?, figure: String, pending: Bool) {",
+				"        guard let share = note.share, let pool = network.yieldPool(for: share), let root = note.root else { throw Failure.noPool }",
+				"        let (owner, quit) = try await PrivacyEngine.exclusive {",
+				"            let owner = try await open(root, reason: nil)",
+				"            let engine = PrivacyEngine.shared"
+			],
+			"startLine": 523
+		}
+	]
+}
