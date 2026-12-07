@@ -1,0 +1,43 @@
+{
+	"highlightRanges": [
+		{
+			"first": 55,
+			"last": 68
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum YourAccountChain {"
+			],
+			"startLine": 18
+		},
+		{
+			"lines": [
+				"",
+				"    /// A node's answer: the first host that answers wins; a refusal (an",
+				"    /// `error` object) is the answer too, since the next host would refuse it",
+				"    /// the same way.",
+				"    static func rpc(_ net: Network, _ method: String, _ params: [Any], verify: Bool = true) async throws -> Any {",
+				"        // CHAIN VERIFICATION (`ChainVerify`): Ethereum's balance, nonce,",
+				"        // code, storage and calls are proven against the beacon chain by",
+				"        // Helios, which asks the same node (yours, or the public one) for the",
+				"        // proofs. One it could not prove reads from the node below, and the",
+				"        // Nodes page says \"Not verified\". `verify: false` is for the reads an",
+				"        // operation is built from (its nonce, whether the account exists):",
+				"        // Helios answers at its verified head, a block or so behind, which",
+				"        // could build the next send on the last one's nonce, and the",
+				"        // EntryPoint checks both itself, so a lie there fails, never spends.",
+				"        if verify, ChainVerify.verifies(chainId: net.chainId, method: method),",
+				"           let verified = await ChainVerifyStore.read(method, params) {",
+				"            return verified",
+				"        }",
+				"        // YOUR OWN NODE (prd §1517): that network's reads go to it and to",
+				"        // nothing else, directly — falling back to the list would send your",
+				"        // address where you said not to.",
+				"        if let own = OwnNodeStore.settings.address(for: net.chainId) {"
+			],
+			"startLine": 51
+		}
+	]
+}
