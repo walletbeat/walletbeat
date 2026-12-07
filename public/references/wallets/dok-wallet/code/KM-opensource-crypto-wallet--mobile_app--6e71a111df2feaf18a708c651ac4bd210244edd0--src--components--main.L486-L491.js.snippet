@@ -1,0 +1,41 @@
+{
+	"highlightRanges": [
+		{
+			"first": 486,
+			"last": 491
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const Main = () => {"
+			],
+			"startLine": 116
+		},
+		{
+			"lines": [
+				"  useEffect(() => {"
+			],
+			"startLine": 476
+		},
+		{
+			"lines": [
+				"    }",
+				"  }, [pendingScheduledPaymentData]);",
+				"",
+				"  useEffect(() => {",
+				"    setupOneSignal();",
+				"    checkNotifications().then(({status}) => {",
+				"      if (status === RESULTS.GRANTED || status === RESULTS.LIMITED) {",
+				"        initOneSignal();",
+				"      }",
+				"    });",
+				"    addNotificationClickListener(onNotificationClick);",
+				"    return () => {",
+				"      removeNotificationClickListener(onNotificationClick);",
+				"    };"
+			],
+			"startLine": 482
+		}
+	]
+}
