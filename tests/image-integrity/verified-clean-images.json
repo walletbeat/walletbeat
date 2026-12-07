@@ -2308,8 +2308,8 @@
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-11-17 - Matts Talk Video/matt_picture.jpg": {
-		"hash": "e2531dac5689611d8c29492e2cc56a9720420cff664fb76dd6635fe35f4e48b0",
-		"passedTests": ["file-format"]
+		"hash": "3b008e3388a64cb04a55e034c91dc7a4b5e8cd76004aa5f90d6bb360f8002f71",
+		"passedTests": ["blockiness", "file-format"]
 	},
 	"resources/files/social-media/threads/2026-11-17 - Matts Talk Video/scam_alerting.png": {
 		"hash": "286511fd03664df4c814aa7081601d9f7b2c42348261a415588f2cd7c056b9a1",
@@ -2339,12 +2339,12 @@
 		"hash": "91a29807a9d137dcdc1c45ddf6086de2d9d17d417174661048972c5c6461124a",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
-	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/cover.png": {
-		"hash": "daa887c81a8239f12b18271728519e3f2ceb569fb95a2c737d6f9df1b5afdad3",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
 	"resources/files/social-media/threads/2026-12-01 - November Ecosystem Update/november_monthly_update.png": {
 		"hash": "8c924b289f713373ecf9119122009aa216cca6436f9c4c75ed11f8838855b82d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/cover.png": {
+		"hash": "daa887c81a8239f12b18271728519e3f2ceb569fb95a2c737d6f9df1b5afdad3",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/screenshots.png": {
