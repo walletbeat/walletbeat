@@ -1,0 +1,43 @@
+{
+	"highlightRanges": [
+		{
+			"first": 51,
+			"last": 58
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export function useGetAmountToSignApprove(): CurrencyAmount<Currency> | null {"
+			],
+			"startLine": 34
+		},
+		{
+			"lines": [
+				"  const isPartialApprovalSelected ="
+			],
+			"startLine": 45
+		},
+		{
+			"lines": [
+				"    PARTIAL_APPROVAL_SUPPORTED_TRADE_TYPES.includes(tradeType) &&",
+				"    isPartialApprovalSelectedByUser &&",
+				"    isPartialApprovalEnabledInSettings",
+				"",
+				"  return useMemo(() => {",
+				"    if (!partialAmountToSign) return null",
+				"",
+				"    if (!isApprovalNeeded) return CurrencyAmount.fromRawAmount(partialAmountToSign.currency, '0')",
+				"",
+				"    if (isInfiniteApproveDisabled) {",
+				"      return partialAmountToSign",
+				"    }",
+				"",
+				"    if (isDaiLikePermit) {",
+				"      return CurrencyAmount.fromRawAmount(partialAmountToSign.currency, MAX_APPROVE_AMOUNT.toString())",
+				"    }"
+			],
+			"startLine": 47
+		}
+	]
+}
