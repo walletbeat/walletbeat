@@ -4,6 +4,7 @@ import { kimlView } from '@/data/entities/kiml-view'
 import { oneSignal } from '@/data/entities/onesignal'
 import { sentry } from '@/data/entities/sentry'
 import type { SoftwareWallet } from '@/data/software-wallets'
+import { dokBatchExecutorContract } from '@/data/wallet-contracts/dok-batch-executor'
 import type { WalletAnalytics } from '@/schema/features'
 import { AccountType } from '@/schema/features/account-support'
 import type { AddressResolutionData } from '@/schema/features/privacy/address-resolution'
@@ -367,9 +368,15 @@ const oneSignalLaunch: WithRef<DataCollectionByEntity> = {
 	ref: [
 		{
 			explanation:
-				'OneSignal is used only for push notifications. It starts at launch and links the device once notifications are allowed.',
+				'OneSignal sends push notifications and has no other use. Its SDK starts at every launch, so OneSignal receives the IP address of each install.',
 			label: 'Push notification setup',
 			url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/6e71a111df2feaf18a708c651ac4bd210244edd0/src/utils/onesignal.js#L8-L38',
+		},
+		{
+			explanation:
+				'The app links its device ID to OneSignal only after the user allows notifications.',
+			label: 'Device link after notification permission',
+			url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/6e71a111df2feaf18a708c651ac4bd210244edd0/src/components/main.js#L486-L491',
 		},
 	],
 	byEntity: oneSignal,
@@ -462,7 +469,7 @@ export const kimlWallet: SoftwareWallet = {
 							url: 'https://github.com/KM-opensource-crypto-wallet/blockchains/blob/d6d6b21ed7f499e824fc3a2cf36cbdee776b4939/cryptoChain/chains/EVMChain.js#L2170-L2225',
 						},
 					],
-					contract: 'UNKNOWN',
+					contract: dokBatchExecutorContract,
 				}),
 				eoa: supported({
 					ref: [
@@ -805,11 +812,17 @@ export const kimlWallet: SoftwareWallet = {
 							label: 'Upload to Google Drive',
 							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/6e71a111df2feaf18a708c651ac4bd210244edd0/src/utils/googleDriveBackup.js#L493-L508',
 						},
+						{
+							explanation:
+								'The backup is encrypted with AES-256-GCM under a key derived with PBKDF2-SHA256 (100,000 rounds) from the backup password.',
+							label: 'Encryption of the backup',
+							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/c9d2d09b757d0284737cb8895208d2aeb1b6e477/src/utils/googleDriveBackup.js#L272-L337',
+						},
 					],
 					minimumGuardianPolicy: {
 						type: GuardianPolicyType.SECRET_SPLIT_ACROSS_GUARDIANS,
 						descriptionMarkdown:
-							'The wallet encrypts the recovery phrase and private keys with a backup password the user chooses, and stores the result in the Google Drive app folder of the user. Restoring needs the Google account and the backup password.',
+							'The wallet encrypts the recovery phrase and private keys with AES-256-GCM, under a key derived with PBKDF2 from a backup password the user creates for the backup. This password is separate from the wallet password. The result is stored in the Google Drive app folder of the user. Restoring needs the Google account and the backup password.',
 						optionalGuardians: [
 							{
 								type: GuardianType.USER_EXTERNAL_ACCOUNT,
