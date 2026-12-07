@@ -199,6 +199,10 @@
 		"hash": "a9f1d0baaccf6c3ea3216f67da4fac14b69a8193b469185fdc7b9c0b8f7c051e",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/wallets/biowallet.png": {
+		"hash": "118d11b0871d993da645a00c3a36e0e07ca4aa0bd04aff0ca07c2093e2501087",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/images/wallets/bitbox.svg": {
 		"hash": "bcf5c5ba7f095693a1cf402ebbaa31a4855f471979e0997c36d758ffc2a2cf00",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
