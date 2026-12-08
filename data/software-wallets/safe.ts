@@ -415,7 +415,7 @@ export const safe: SoftwareWallet = {
 				{
 					ref: {
 						explanation:
-							'Certora reviewed how the mobile app stores and uses private keys. Safe fixed all critical and high findings. Safe disregarded the medium finding M-01, and the private key import still keeps the key in React state.',
+							'Certora reviewed how the mobile app stores and uses private keys. Safe fixed all critical and high findings. Safe disregarded the medium-severity finding M-01, and the private key import still keeps the key in React state.',
 						label: 'Certora Safe{Mobile} security assessment report',
 						url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/docs/audits/2025.07%20-%20Certora%20Audit.pdf#binary-file',
 					},
