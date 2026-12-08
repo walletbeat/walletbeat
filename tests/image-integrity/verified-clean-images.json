@@ -16,11 +16,11 @@
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"governance/treasury/treasury-expenses-breakdown.svg": {
-		"hash": "d80f38162f0874d208aeb96891292551d5260c52548e678a2af7df181bce7263",
+		"hash": "67181834924e9ccf1af78221dca66d161e5611a1b9900d80d94f1e68ac6e8db7",
 		"passedTests": ["file-format"]
 	},
 	"governance/treasury/treasury-expenses-over-time.svg": {
-		"hash": "6fa96c544e24d2df0c62901520ddb334f88d40436755e69ecac89af1ec2ff3e1",
+		"hash": "c4814514ad891e1a9e2001001001885b5bde65945b1e273b1950012ab0b34ad8",
 		"passedTests": ["file-format"]
 	},
 	"public/banner--small.png": {
@@ -60,7 +60,7 @@
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/entities/casberi.svg": {
-		"hash": "b07bf6e6a8c7ccf3a11517d95870b0d5c55a8520a37afff7ae136bc1ffc35f2c",
+		"hash": "13904f9ccdeaa6e5a295e8c8ab516bdee9ba7a10ccf62faa8f05b96aa0fc9ebd",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/entities/cloakedTechnologies.png": {
@@ -199,10 +199,6 @@
 		"hash": "a9f1d0baaccf6c3ea3216f67da4fac14b69a8193b469185fdc7b9c0b8f7c051e",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
-	"public/images/wallets/coinbase-wallet.svg": {
-		"hash": "d8e9892066e3db9686e8ed63556884306b7068c068e0bf1bf561c272c16e1386",
-		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
-	},
 	"public/images/wallets/bitbox.svg": {
 		"hash": "bcf5c5ba7f095693a1cf402ebbaa31a4855f471979e0997c36d758ffc2a2cf00",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -212,12 +208,16 @@
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/casberi.svg": {
-		"hash": "b07bf6e6a8c7ccf3a11517d95870b0d5c55a8520a37afff7ae136bc1ffc35f2c",
+		"hash": "13904f9ccdeaa6e5a295e8c8ab516bdee9ba7a10ccf62faa8f05b96aa0fc9ebd",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/cloaked.png": {
 		"hash": "fb49af51cc0a44b56aee8fb7b4ea6a547057b8eb0e78b387bc144a6af39382b8",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/images/wallets/coinbase-wallet.svg": {
+		"hash": "108fb550ab810d21684ecd18f0103aa2ccfc2d55d12b6e047ca2542be57c9a28",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/cypherock.svg": {
 		"hash": "01d46eacc61d583a8249e55df6c3a8eeda2fe0cbd62ea05bece39a5b98edecb9",
@@ -431,20 +431,24 @@
 		"hash": "d1479f729062f1cf222d748ffea6a1a98816011aba6dc7c5e3bdf3aae6726cac",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
-	"public/references/wallets/coinbase-wallet/screenshots/2026-06-19-multi-address-add-wallet-sheet.png": {
-		"hash": "4bac1d664f7693867cd725d1a1700d239335913fbf56ed29edc656645ecd883e",
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-rage-quit.png": {
+		"hash": "d42ad5294d5beaa0679fe01f643251fc24d715ebf02db2868027994865c88114",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
-	"public/references/wallets/coinbase-wallet/screenshots/2026-06-19-multi-address-wallet-list.jpg": {
-		"hash": "77bd76042b6a90582a36aad4c8bebdaf67970f1ee5589e4693061a63f64ac061",
-		"passedTests": ["blockiness", "file-format"]
-	},
-	"public/references/wallets/coinbase-wallet/screenshots/2026-09-09-coinbase-wallet-approve-exact-amount-event.png": {
-		"hash": "df4f76173090f7ac8f20b822d94675fdd4e220a8461d616c196f7b49173bf8cf",
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-transfer-privacy-details.png": {
+		"hash": "969e2c688ddb30bc93adcb17cd7732a1a16cb86a92c32ab740f43dcd1e3a07aa",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
-	"public/references/wallets/coinbase-wallet/screenshots/2026-09-09-coinbase-wallet-swap-review.png": {
-		"hash": "40d99193291802f6c65eb653920847b0e1fdd1a1de355a65750db7560d9809a6",
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-usdc-deposit.png": {
+		"hash": "eaf4a55085a710da23f11a4fa7d7c588cf1d92eba7272053a7d87a813917e329",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-send-public-private-toggle.png": {
+		"hash": "a7526f540a97cb625a17c31db5da4b52ce3449bff16be2cb38e49cefe4453eb7",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/ambire/screenshots/2026-12-03-ambire-privacy-pools-send-through-relayer.png": {
+		"hash": "588a5db254b6ecb4e02ba896b90e7436f39cf70a2c8c85bd5f690d5dbed3cc4b",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/bitget/screenshots/2026-09-23-bitget-erc7730-aave-supply.png": {
@@ -489,6 +493,22 @@
 	},
 	"public/references/wallets/casberi/screenshots/2026-11-24-casberi-swap-review.png": {
 		"hash": "274ce69b012a2d04fada6d819777922f9d0a0a2529c93e7f0625572b59cda3e7",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-06-19-multi-address-add-wallet-sheet.png": {
+		"hash": "4bac1d664f7693867cd725d1a1700d239335913fbf56ed29edc656645ecd883e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-06-19-multi-address-wallet-list.jpg": {
+		"hash": "77bd76042b6a90582a36aad4c8bebdaf67970f1ee5589e4693061a63f64ac061",
+		"passedTests": ["blockiness", "file-format"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-09-09-coinbase-wallet-approve-exact-amount-event.png": {
+		"hash": "df4f76173090f7ac8f20b822d94675fdd4e220a8461d616c196f7b49173bf8cf",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-09-09-coinbase-wallet-swap-review.png": {
+		"hash": "40d99193291802f6c65eb653920847b0e1fdd1a1de355a65750db7560d9809a6",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/gemwallet/screenshots/2026-09-04-rpc-configurable.jpg": {
@@ -1269,6 +1289,10 @@
 	},
 	"public/references/wallets/safe/screenshots/2026-11-23-safe-browser-usdc-balance.png": {
 		"hash": "d9b9d2b41c9c0cb94704dfb64b5d9c75f3c33d89dabf33ff3b519ae52387b003",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/safe/screenshots/2026-11-30-safe-browser-swap-approve-exact-amount.png": {
+		"hash": "e1b08bb8f24476c5987598eb4979619d71ec3693cfefe8b3c2de7cdd6a725748",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/trust-wallet/screenshots/2026-11-11-trust-wallet-browser-custom-rpc.png": {
@@ -2345,6 +2369,30 @@
 	},
 	"resources/files/social-media/threads/2026-11-20 - ETHSecurity Badge Holders/our_initiative.png": {
 		"hash": "9ff45bb1520b5ae4c2a39488726918cda4a9f4c17db7bb7e99391b11f4559289",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-11-24 - Darryls Talk Video/astro_framework.png": {
+		"hash": "878a922d8cbbe68b9e6c959a575f56b90568276bde28894b43147fecd0d54005",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-11-24 - Darryls Talk Video/darryl_picture.png": {
+		"hash": "f97bacc77095728cb731a3244c94baf3ffb62b471a2aae7fd88e2a8db5927396",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-11-24 - Darryls Talk Video/walkaway_test.png": {
+		"hash": "91a29807a9d137dcdc1c45ddf6086de2d9d17d417174661048972c5c6461124a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/cover.png": {
+		"hash": "daa887c81a8239f12b18271728519e3f2ceb569fb95a2c737d6f9df1b5afdad3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-01 - November Ecosystem Update/november_monthly_update.png": {
+		"hash": "8c924b289f713373ecf9119122009aa216cca6436f9c4c75ed11f8838855b82d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/screenshots.png": {
+		"hash": "a6930159df8f5e11fae412edea33c75b390f1aafbd918a97848f2d9f7e1de9f0",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {

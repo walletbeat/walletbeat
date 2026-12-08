@@ -32,7 +32,7 @@ Both skills cross-reference each other, so if you land on the wrong one you will
 
 In this walkthrough, we will assume the following:
 
-- You are rating a software wallet that Walletbeat does not have existing data on, named My Little Wallet and developed by Big Wallet Corporation LLC.
+- You are rating a software wallet that Walletbeat does not have existing data on: My Little Wallet, developed by Big Wallet Corporation LLC.
 - My Little Wallet has a browser extension version and a mobile version, but not a desktop version.
 - Your online nickname is Chain Monkey and this is your first time contributing to Walletbeat.
 - You work for Big Wallet Corporation LLC.
@@ -93,7 +93,7 @@ Fields in `/data` must be **written down**. When you add a new property to a wal
 Use these three states:
 
 - **`null`** means "we have not researched this yet."
-- **A named sentinel** (`NO_WEBSITE`, `NO_AFFILIATION`, `NO_LOCK_MECHANISM`, …) **or an empty array** means "we checked; there is none / it does not apply."
+- **A `NO_*` sentinel** (`NO_WEBSITE`, `NO_AFFILIATION`, `NO_LOCK_MECHANISM`, …) **or an empty array** means "we checked; there is none / it does not apply."
 - **A concrete value** means "we know what it is."
 
 This is why searching `/data` for `null` finds incomplete research. Omitted fields are invisible.
@@ -586,6 +586,33 @@ In order to collect this information, you will need to set up your computer and 
 After you have populated this data, you should see attributes that rely on this data (such as the **Address Privacy** and **Multi-Address Privacy**) attributes become populated! _(This data is also used by the **Orderflow Transparency** attribute, but that one needs more feature data still.)_
 
 ![](../images/privacy-rating.png)
+
+#### How to find out how to test a field
+
+- Some type definitions include a "To test:" note with concrete steps. For example, the `features.privacy.addressResolution` fields list the exact strings to type into the send address field.
+- The [feature types reference](/resources/docs/features/features.md) collects the documentation for every feature type on a single page.
+- Some fields need more setup than fits in a type comment. These have their own testing guides:
+  - [Data collection](/resources/docs/wallet-testing/data-collection/data-collection.md) (`features.privacy.dataCollection`), covered in example C above.
+  - [Chain verification](/resources/docs/wallet-testing/chain-verification/chain-verification.md) (`features.security.lightClient`).
+  - [L1 provider independence](/resources/docs/wallet-testing/l1-provider-independence/l1-provider-independence.md).
+- Look at how other wallets fill in the same field, and at the `ref`s they cite.
+
+#### What counts as a source
+
+Every value you enter should be verifiable by someone else. Which kind of source is good enough depends on the feature:
+
+- For features that anyone can observe by using the wallet, such as native swaps, multi-chain support or ENS resolution, the wallet's own documentation is an acceptable `ref`.
+- For claims that a user cannot check from the wallet itself, such as having security audits, using a common cryptographic library, or running a light client, the wallet's own statement is not enough. Link to the evidence: the audit report, the source code, or the dependency declaration.
+
+#### Rating categories do not mirror the `features` layout
+
+The categories on the site (security, privacy, self-sovereignty, transparency, and so on) group **attributes**, while the `features` object groups **data**. An attribute can read data from anywhere in `features`. For example, the **Account unruggability** attribute appears under self-sovereignty, but it reads `features.security.keysHandling` and `features.security.accountRecovery`.
+
+To find which data an attribute needs, open its file under `/src/schema/attributes/` and look at which `features.*` fields it reads. For Account unruggability, that file is `/src/schema/attributes/self-sovereignty/account-unruggability.ts`.
+
+#### Closed-source wallets
+
+If none of the wallet's code is public, set `licensing: fullyClosedSource` (from `/src/schema/features/transparency/license.ts`). Wallets with an open-source core library and a proprietary app use `LicensingType.SEPARATE_CORE_CODE_LICENSE_VS_WALLET_CODE_LICENSE` instead, with a `ref` for each license.
 
 ### **Step 4**: Send a PR to Walletbeat and get it merged
 
