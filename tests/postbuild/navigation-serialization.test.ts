@@ -12,9 +12,11 @@ function navigationIslands(node: HastNode): unknown[] {
 			return [JSON.parse(String(node.properties.props))]
 		}
 	}
+
 	if (node.type === 'root' || node.type === 'element') {
 		return node.children.flatMap(navigationIslands)
 	}
+
 	return []
 }
 
