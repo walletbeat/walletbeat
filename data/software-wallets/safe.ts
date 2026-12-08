@@ -57,7 +57,7 @@ export const safe: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [nconsigny, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-01',
+		lastUpdated: '2026-12-09',
 		urls: {
 			docs: ['https://docs.safe.global/'],
 			repositories: [
@@ -286,7 +286,7 @@ export const safe: SoftwareWallet = {
 				ref: [
 					{
 						explanation:
-							'Safe runs its own bug bounty program by email. It covers smart contract vulnerabilities only, and Safe{Wallet} (web, mobile, and backend) is generally out of scope. The program is closed for an overhaul until December 7th, 2026.',
+							'Safe runs its own bug bounty program by email. It covers smart contract vulnerabilities only, and Safe{Wallet} (web, mobile, and backend) is generally out of scope. Each report needs a bond of 1337 SAFE tokens, which is returned in full after a 30-day lockup.',
 						label: 'Safe bug bounty program',
 						url: 'https://docs.safefoundation.org/security/bug-bounty',
 					},
@@ -297,7 +297,7 @@ export const safe: SoftwareWallet = {
 						url: 'https://github.com/safe-global/safe-docs/blob/b0314fb084a475ac0c990abbd0d38e551fe7687c/docs/intro_bug_bounty.md#L7-L8',
 					},
 				],
-				availability: BugBountyProgramAvailability.INACTIVE,
+				availability: BugBountyProgramAvailability.ACTIVE,
 				coverageBreadth: nonEmptySet(CoverageBreadth.SMART_CONTRACTS_ONLY),
 				dateStarted: '2020-07-20' as const,
 				disclosure: notSupported,
