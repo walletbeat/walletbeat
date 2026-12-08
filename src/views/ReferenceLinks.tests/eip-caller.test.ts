@@ -26,7 +26,9 @@ describe('EIP reference caller composition', () => {
 	it.each([undefined, 'Wallet support'])(
 		'nests Sources under its actual wallet heading with title %s',
 		title => {
-			const { body } = render(EipStatusSupportCards, { props: { cards, title } })
+			const { body } = render(EipStatusSupportCards, {
+				props: { cards, title, imageDimensions: {} },
+			})
 			const document = new DOMParser().parseFromString(`<html>${body}</html>`, 'text/html')
 			const details = Array.from(document.getElementsByTagName('details'))
 
