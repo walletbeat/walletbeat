@@ -154,8 +154,8 @@ importers:
         specifier: ^1.33.0
         version: 1.33.0
       omnipin:
-        specifier: ^4.0.1
-        version: 4.0.1
+        specifier: ^4.0.2
+        version: 4.0.2
       ox:
         specifier: ^0.14.63
         version: 0.14.64(typescript@6.0.3)(zod@4.6.7)
@@ -4583,8 +4583,8 @@ packages:
   ofetch@1.5.1:
     resolution: {integrity: sha512-2W4oUZlVaqAPAil6FUg/difl6YhqhUR7x2eZY4bQCko22UXg3hptq9KLQdqFClV+Wu85UX7hNtdGTngi/1BxcA==}
 
-  omnipin@4.0.1:
-    resolution: {integrity: sha512-hoWtrcVKc4S/YHevFy61WmvJ8HWrqtCdD13UUHCAWI7BmmNHvoKHrvriv6Kha9Lu2QmdJdEHea7zLZXW3Lv+rA==}
+  omnipin@4.0.2:
+    resolution: {integrity: sha512-Cm8hLdP35L6sLI+Ano0ZomWp+OCJlmGYqR5LQ8brs/xN7DSV260Sci7urYnjSYwGiq59BDGSxddaB+bwGQpedw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -10745,7 +10745,7 @@ snapshots:
       node-fetch-native: 1.6.7
       ufo: 1.6.4
 
-  omnipin@4.0.1: {}
+  omnipin@4.0.2: {}
 
   once@1.4.0:
     dependencies:

@@ -154,6 +154,7 @@ jobs:
         env:
           DEPLOY_DIRECTORY: dist
           OMNIPIN_PK: ${{ secrets.WALLETBEAT_ETH_UPDATER_EOA_PRIVATE_KEY }}
+          ENS_GAS_BUFFER: '5000'
   unpin-old-ipfs-pins:
     name: Unpin old IPFS pins
     runs-on: ubuntu-latest
