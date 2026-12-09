@@ -385,12 +385,15 @@ export const addressResolution: Attribute<AddressResolutionMetadata> = {
 		* ENS (\`.eth\`)
 		* Gwei Name Service (\`.gwei\`)
 		* Wei Name Service (\`.wei\`)
-		* XNS (\`name@eth\`)
+		* XNS (\`name@namespace\`)
 
 		Each naming service is tracked separately because naming services have
 		different registries, resolution methods, and privacy properties. A
 		wallet may resolve names from one naming service without resolving names
-		from another.
+		from another. A service with multiple namespaces in a single registry is
+		tracked once, regardless of which namespace a name uses. XNS, for
+		example, supports many namespaces (\`vitalik@eth\` is one name), so it is
+		tracked as a single naming service rather than one entry per namespace.
 
 		Walletbeat recognizes the following destination address formats:
 

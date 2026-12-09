@@ -28,7 +28,10 @@ export enum NameService {
 	WEI = 'wei',
 
 	/**
-	 * XNS (`name@eth`) on Ethereum.
+	 * XNS (`name@namespace`) on Ethereum. XNS is a single on-chain registry
+	 * with many namespaces; `@eth` is only one of them, and anyone can register
+	 * a namespace. A wallet that resolves an XNS name is tracked as supporting
+	 * XNS regardless of which namespace the name uses.
 	 * To test: type a known registered name, such as `vitalik@eth`, in the send
 	 * address field. If it resolves, the wallet supports XNS lookups.
 	 */
@@ -52,7 +55,11 @@ export interface NameServiceInfo {
 	/** Name of the naming service, for display in user-facing content. */
 	displayName: string
 
-	/** Suffix of names registered with the naming service. */
+	/**
+	 * Suffix of names registered with the naming service. For services that
+	 * support multiple namespaces in one registry, this is a format template;
+	 * for example, XNS names use `@<namespace>` rather than only `@eth`.
+	 */
 	suffix: string
 
 	/** A registered name to use when testing support for the naming service. */
@@ -78,7 +85,7 @@ export const nameServiceInfo: Record<NameService, NameServiceInfo> = {
 	},
 	[NameService.XNS]: {
 		displayName: 'XNS',
-		suffix: '@eth',
+		suffix: '@<namespace>',
 		exampleName: 'vitalik@eth',
 	},
 }

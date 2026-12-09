@@ -800,7 +800,7 @@ A naming service whose names a wallet may resolve when sending funds.
 - `ENS` = `'ens'`: Ethereum Name Service (`.eth`). To test: type `wallet.ensdao.eth` in the send address field. If it resolves, the wallet supports ENS lookups.
 - `GWEI` = `'gwei'`: Gwei Name Service (`.gwei`), an ENS alternative on Ethereum. To test: type a known registered name, such as `gns.gwei`, in the send address field. If it resolves, the wallet supports Gwei Name Service lookups.
 - `WEI` = `'wei'`: Wei Name Service (`.wei`), an ENS alternative on Ethereum. To test: type a known registered name, such as `roll.wei`, in the send address field. If it resolves, the wallet supports Wei Name Service lookups.
-- `XNS` = `'xns'`: XNS (`name@eth`) on Ethereum. To test: type a known registered name, such as `vitalik@eth`, in the send address field. If it resolves, the wallet supports XNS lookups.
+- `XNS` = `'xns'`: XNS (`name@namespace`) on Ethereum. XNS is a single on-chain registry with many namespaces; `@eth` is only one of them, and anyone can register a namespace. A wallet that resolves an XNS name is tracked as supporting XNS regardless of which namespace the name uses. To test: type a known registered name, such as `vitalik@eth`, in the send address field. If it resolves, the wallet supports XNS lookups.
 
 ---
 
@@ -809,7 +809,7 @@ A naming service whose names a wallet may resolve when sending funds.
 Human-readable information about a naming service.
 
 - `displayName` (`string`): Name of the naming service, for display in user-facing content.
-- `suffix` (`string`): Suffix of names registered with the naming service.
+- `suffix` (`string`): Suffix of names registered with the naming service. For services that support multiple namespaces in one registry, this is a format template; for example, XNS names use `@<namespace>` rather than only `@eth`.
 - `exampleName` (`string`): A registered name to use when testing support for the naming service.
 
 ---
