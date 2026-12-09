@@ -1,0 +1,59 @@
+{
+	"highlightRanges": [
+		{
+			"first": 153,
+			"last": 175
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export function Login() {"
+			],
+			"startLine": 85
+		},
+		{
+			"lines": [
+				"  return (",
+				"    <PageColumn style={{ width: 'clamp(320px, 100vw, 450px)', marginInline: 'auto' }}>"
+			],
+			"startLine": 143
+		},
+		{
+			"lines": [
+				"      <form",
+				"        id={formId}",
+				"        onSubmit={(event) => {",
+				"          event.preventDefault();",
+				"          const password = new FormData(event.currentTarget).get('password') as string | undefined;",
+				"          if (!password) {",
+				"            return;",
+				"          }",
+				"          if (!user) {",
+				"            throw new Error('Cannot login: user not found');",
+				"          }",
+				"          loginMutation.mutate({ user, password });",
+				"        }}",
+				"        style={{ flexGrow: 1, display: 'flex' }}",
+				"      >",
+				"        <VStack gap={24} style={{ gridTemplateRows: '1fr auto', flexGrow: 1 }}>",
+				"          <VStack gap={24}>",
+				"            <UIText as=\"label\" htmlFor={inputId} kind=\"headline/h1\" style={{ textAlign: 'center' }}>",
+				"              Welcome Back!",
+				"            </UIText>",
+				"            <VStack gap={4}>",
+				"              <Input",
+				"                id={inputId}",
+				"                autoFocus={true}",
+				"                type=\"password\"",
+				"                name=\"password\"",
+				"                placeholder=\"Password\"",
+				"                required={true}",
+				"              />",
+				"              {loginMutation.error ? (",
+				"                <UIText kind=\"caption/regular\" color=\"var(--negative-500)\">"
+			],
+			"startLine": 149
+		}
+	]
+}
