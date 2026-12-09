@@ -83,6 +83,7 @@ import { Variant } from '@/schema/variants'
 import { parseBrowserExtensionManifest } from '@/tools/manifest-collector/browser-ext-manifest-parser'
 import { nonEmptySet } from '@/types/utils/non-empty'
 
+import { zeroXBow } from '../entities/0xbow'
 import { ambireEntity } from '../entities/ambire'
 import { biconomy } from '../entities/biconomy'
 import { citrea } from '../entities/citrea'
@@ -219,7 +220,7 @@ export const ambire: SoftwareWallet = {
 		coinspectId: 'ambire',
 		contributors: [jiojosbg, nconsigny, mattmatt, polymutex, ren2140, minimalsm, superkalo],
 		iconExtension: 'svg',
-		lastUpdated: '2026-11-25',
+		lastUpdated: '2026-12-02',
 		urls: {
 			docs: ['https://help.ambire.com/hc/en-us'],
 			extensions: [
@@ -783,7 +784,55 @@ export const ambire: SoftwareWallet = {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
 				[PrivateTransferTechnology.STEALTH_ADDRESSES]: notSupported,
 				[PrivateTransferTechnology.TORNADO_CASH_NOVA]: notSupported,
-				[PrivateTransferTechnology.PRIVACY_POOLS]: notSupported,
+				[PrivateTransferTechnology.PRIVACY_POOLS]: supported({
+					ref: [
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-02-ambire-send-public-private-toggle.png',
+							label: 'Browser extension send screen with Public and Private transfer options',
+						},
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-rage-quit.png',
+							label: 'Browser extension private ETH balance with Rage quit option',
+						},
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-transfer-privacy-details.png',
+							label: 'Transfer privacy details advising to wait at least a day after depositing',
+						},
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-usdc-deposit.png',
+							label: 'Send screen depositing USDC into the private account',
+						},
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-03-ambire-privacy-pools-send-through-relayer.png',
+							label: 'Send through screen with 0xBow selected as the default relayer',
+						},
+						{
+							label: 'The two relayer options offered for private transfers',
+							url: 'https://github.com/AmbireTech/extension/blob/d88f61391e82c7188278fc0ded43199780d3784f/src/web/modules/privacy-pools/components/PrivacyPoolsBroadcasterBottomSheet/PrivacyPoolsBroadcasterBottomSheet.tsx#L46-L61',
+						},
+						{
+							label: 'Default relayer for private transfers',
+							url: 'https://github.com/AmbireTech/ambire-common/blob/cf34582591db0befa38eed79bbc6365439acd28a/src/consts/privacyPools.ts#L228-L232',
+						},
+					],
+					capabilities: {
+						etherL1Pool: featureSupported,
+						importDeposits: notSupported,
+						ragequit: featureSupported,
+						usdcL1Pool: featureSupported,
+						warnAboutSuccessiveOperations: featureSupported,
+						withdrawalWithoutRelayer: notSupported,
+						withdrawalWithRelayer: supported({
+							customizableRelayer: notSupported,
+							defaultRelayer: zeroXBow,
+							relayerLearnsUserIpAddress: true,
+						}),
+					},
+					depositData: {
+						type: 'LOCAL_ONLY',
+						exportable: notSupported,
+					},
+				}),
 				[PrivateTransferTechnology.RAILGUN]: notSupported,
 			},
 		},

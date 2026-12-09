@@ -649,13 +649,15 @@ type BrowserIntegrationEip = '1193' | '2700' | '6963'
 
 ### Type: `WalletBrowserIntegration`
 
-Browser-level integration of a wallet. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version.
+Browser-level integration of a wallet. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version. Should be set to 'WEB_BASED_WALLET' if the browser version of the wallet is a website rather than a browser extension. Such wallets cannot inject a provider into other web pages, so browser integration standards do not apply to them.
 
 Use the Walletbeat test page to verify support: https://walletbeat.eth.limo/test/ It tests EIP-1193, EIP-2700, and EIP-6963 directly in the browser.
 
 ```typescript
 type WalletBrowserIntegration =
-	'NOT_A_BROWSER_WALLET' | WithRef<Record<BrowserIntegrationEip, Support | null>>
+	| 'NOT_A_BROWSER_WALLET'
+	| 'WEB_BASED_WALLET'
+	| WithRef<Record<BrowserIntegrationEip, Support | null>>
 ```
 
 ---
@@ -664,7 +666,7 @@ type WalletBrowserIntegration =
 
 Level of integration of a wallet within browsers, mobile phones, etc.
 
-- `browser` (`WalletBrowserIntegration`): Browser-level integrations. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version.
+- `browser` (`WalletBrowserIntegration`): Browser-level integrations. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version. Should be set to 'WEB_BASED_WALLET' if the browser version of the wallet is a website rather than a browser extension.
 
   Use the Walletbeat test page to verify support: https://walletbeat.eth.limo/test/ It tests EIP-1193, EIP-2700, and EIP-6963 directly in the browser.
 
@@ -2146,6 +2148,7 @@ The scope of what the bug bounty program covers. To identify: look for a "Scope"
 - `APP_ONLY` = `'APP_ONLY'`: Only the wallet application (browser extension, mobile/desktop app) is in scope. Backend services, firmware, and hardware are excluded.
 - `FIRMWARE_ONLY` = `'FIRMWARE_ONLY'`: Only the device firmware is in scope. The app and hardware are excluded. Typically used for hardware wallets.
 - `HARDWARE_ONLY` = `'HARDWARE_ONLY'`: Only the hardware design is in scope. The app and firmware are excluded. Typically used for hardware wallets with a separate hardware bounty.
+- `SMART_CONTRACTS_ONLY` = `'SMART_CONTRACTS_ONLY'`: Only the smart contracts are in scope. The app and backend services are excluded. Typically used for smart contract wallets whose program covers the account contracts and modules but not the wallet app.
 
 ---
 
