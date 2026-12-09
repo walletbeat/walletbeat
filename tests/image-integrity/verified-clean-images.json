@@ -171,6 +171,10 @@
 		"hash": "4b4f52035d676442baa7a3ed72751238ad6cd307088bcb442e8d46d5e2719074",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/zerion.svg": {
+		"hash": "8117a299080eb4b793d51bb4bd7c5788978d9a812cc788e4186fcb54245c7d62",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/ethereum-logo.svg": {
 		"hash": "7fc0107156fc3764e786f02f32a2879b6d359ed75c1d9108910e56e4d252455e",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -1615,6 +1619,14 @@
 		"hash": "bfef3a1a48a1b122cc53489639df2c275fcca6ec56c245d149f63b8b5bb89ba9",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/zerion/screenshots/2026-12-08-zerion-browser-unlock-password.png": {
+		"hash": "e9169d929080280ce9834a50b05695a1f5b20c401c2af3f8c8f02476f038adc4",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-08-zerion-ios-ledger-nano-x-bluetooth.png": {
+		"hash": "57302d2fdb3e31ddd66a299cfd122972925ce0087e3dcc814c4b676d47906bed",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/robot.png": {
 		"hash": "e79045fb9ca786cffb763c8bedccabc94161f2534418f7826c31f2a3e4210ce7",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -2315,12 +2327,12 @@
 		"hash": "91a29807a9d137dcdc1c45ddf6086de2d9d17d417174661048972c5c6461124a",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
-	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/cover.png": {
-		"hash": "daa887c81a8239f12b18271728519e3f2ceb569fb95a2c737d6f9df1b5afdad3",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
 	"resources/files/social-media/threads/2026-12-01 - November Ecosystem Update/november_monthly_update.png": {
 		"hash": "8c924b289f713373ecf9119122009aa216cca6436f9c4c75ed11f8838855b82d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/cover.png": {
+		"hash": "daa887c81a8239f12b18271728519e3f2ceb569fb95a2c737d6f9df1b5afdad3",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/screenshots.png": {
