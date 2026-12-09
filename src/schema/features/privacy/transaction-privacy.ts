@@ -324,7 +324,7 @@ interface PrivacyPoolsCapabilitiesBase {
 
 	/**
 	 * Does the wallet support ragequitting?
-	 * https://docs.privacypools.com/protocol/ragequit
+	 * https://docs.privacypools.com/sdk/pool-session#ragequit
 	 */
 	ragequit: Support
 

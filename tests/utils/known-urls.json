@@ -6900,11 +6900,6 @@
 		"retrieved": "2026-11-30"
 	},
 	{
-		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/d09c30200d532d36570f4b8c6b886130ebdf7170/.github/actions/yarn/action.yml#L48-L51",
-		"urlHash": "45a80cb9fe47005b63f3acbda1de60aedb997234",
-		"retrieved": "2026-11-30"
-	},
-	{
 		"url": "https://github.com/trustwallet/wallet-core/blob/d40d24a63d92619167903369308bf0e2f7eb3a59/README.md#L3-L5",
 		"urlHash": "b89a88e54fe3463e35c0e0b5463b1d651457fcec",
 		"retrieved": "2026-11-30"
@@ -7250,11 +7245,6 @@
 		"retrieved": "2026-11-30"
 	},
 	{
-		"url": "https://github.com/walletbeat/walletbeat/tree/master/.agents",
-		"urlHash": "86df2427471b07d6d8e0955acc84f277fa16b0ea",
-		"retrieved": "2026-11-30"
-	},
-	{
 		"url": "https://support.token.im/hc/en-us/articles/360003123113-Why-is-it-so-important-to-backup-mnemonic-phrases",
 		"urlHash": "4bb83de5f0e71ceb65dc4969c8f104da2275de1f",
 		"retrieved": "2026-11-30"
@@ -7483,5 +7473,150 @@
 		"url": "https://x.com/TheCapHimself/status/2098191712950567263",
 		"urlHash": "1988c18795b8d4f2b1cd4f27951a52db8947d399",
 		"retrieved": "2026-11-30"
+	},
+	{
+		"url": "https://github.com/AmbireTech/extension/blob/d88f61391e82c7188278fc0ded43199780d3784f/src/web/modules/privacy-pools/components/PrivacyPoolsBroadcasterBottomSheet/PrivacyPoolsBroadcasterBottomSheet.tsx#L46-L61",
+		"urlHash": "225cdce74dd02e231673db892eca199903999822",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/AmbireTech/ambire-common/blob/cf34582591db0befa38eed79bbc6365439acd28a/src/consts/privacyPools.ts#L228-L232",
+		"urlHash": "d48787d11dae0feb384d546dd47f6fe281e26baa",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://docs.safefoundation.org/security/bug-bounty",
+		"urlHash": "edb5014626b476ac78b8875abe0f01e1192256fd",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-docs/blob/b0314fb084a475ac0c990abbd0d38e551fe7687c/docs/intro_bug_bounty.md#L7-L8",
+		"urlHash": "76893569c55a2c65a6204c182004b506e949e699",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/docs/audits/2025.07%20-%20Certora%20Audit.pdf",
+		"urlHash": "4ceef22059f562d2ac6de9e0b4c0a1a1aaec0fb3",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/web/src/features/security/data/securityChecks.ts#L63-L70",
+		"urlHash": "a8a66769b0e70061abe22f82fdab1fb16ea348f2",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/web/src/features/swap/helpers/widgetParams.ts#L49-L61",
+		"urlHash": "dc6fd19cddd462cc487630248eb78e38975e3afc",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/libs/widget-lib/src/types.ts#L463-L470",
+		"urlHash": "407c9b3454fcb4fffabb47a1da91945700477489",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/apps/cowswap-frontend/src/modules/erc20Approve/hooks/useGetAmountToSignApprove.tsx#L51-L58",
+		"urlHash": "d3487fdded4e475a80a3633e93cd9f0ee3f4555c",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/apps/cowswap-frontend/src/modules/tradeFlow/hooks/useSafeBundleFlowContext.ts#L15-L18",
+		"urlHash": "a2cd98e387429ffa54a94ec2d8da27da4ba32b2c",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/apps/cowswap-frontend/src/modules/tradeFlow/services/safeBundleFlow/safeBundleApprovalFlow.ts#L80-L87",
+		"urlHash": "564c0ce62f58040780a65cbb8fe6458f6a6b2865",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/src/features/Assets/components/AssetsHeader/AssetsHeader.tsx#L35-L72",
+		"urlHash": "01b29529194706c11ec855e9bd9f7a8bad652cbe",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/.github/workflows/web-tag-release.yml#L100-L104,L214-L217",
+		"urlHash": "5d1a0121977cebb18b8f13b3be73f5b8f625b0f8",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/attestations",
+		"urlHash": "f1e616ef24afff5422b7faa5a02f65c28af75e4f",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://search.sigstore.dev/?logIndex=3669618074",
+		"urlHash": "3c25971899efdf1ea2b8146cad85e29cc15386eb",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/.github/actions/yarn/action.yml#L65-L68",
+		"urlHash": "57bc2cc378464f8f184fb7c67d1be9c169ac63a5",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/.github/workflows/web-tag-release.yml#L143-L148",
+		"urlHash": "4a6c9aeb33253b36bb1890ed9190e13edda534c3",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/apps/mobile/eas.json#L7-L15,L44-L61",
+		"urlHash": "c4d3e6f7aafc08844cc2cf24c94791ecf49b5203",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/apps/mobile/package.json#L97,L122",
+		"urlHash": "feb37abbaeb7522aafe24b9f67977e18626153f4",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/expo/eas-cli/blob/f4b4f035b04a42618ef0338f84ef621dc5511221/packages/build-tools/src/utils/packageManager.ts#L137-L164",
+		"urlHash": "6c7ea4029d1c7f1d6c66d63cb08af5254a8f640d",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/expo/eas-cli/blob/f4b4f035b04a42618ef0338f84ef621dc5511221/packages/build-tools/src/common/installDependencies.ts#L43-L54",
+		"urlHash": "ce9aec5f93fa706fda8d100d497f221bdb688a2c",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/apps/mobile/app.config.ts#L30-L34",
+		"urlHash": "da56bbed0a1b21aa674847c0b4659a44b3e51ba4",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://play.google.com/store/apps/details?id=global.safe.mobileapp",
+		"urlHash": "db6ffef06e008c524a3dec54510a6fd102a77892",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://www.giveth.io/project/walletbeat",
+		"urlHash": "1c78714fd1272d2179666725e0f80a68beea8091",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://eth.blockscout.com/tx/0xfb9c060c11fdb80ea1cd586b5a6c2187645a4c27188ba3aa587d422592276334",
+		"urlHash": "3687d0d6cf46be8a9b871d4744a9a150b35f4557",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://eth.blockscout.com/tx/0xa78bea06c715ad9687d85b5ef24421247e4d5a1bcb8b5d912d08183c8a3b3f47",
+		"urlHash": "c5c9f05587e4ff9c796c99cc0fd2c97be5a5b64d",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://eth.blockscout.com/tx/0xbf5780ecf53a9b0232dd331ddf2758477d84e444265773ed6e7e2ce38455838b",
+		"urlHash": "8887be04e91fd7335fd88ff94a993293101e3e7a",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://ackee.xyz/",
+		"urlHash": "caf7425a9ac9e9f399b8dd4442fce1dcc414f2e5",
+		"retrieved": "2026-12-09"
+	},
+	{
+		"url": "https://docs.privacypools.com/sdk/pool-session#ragequit",
+		"urlHash": "cd14f8dc84aa95f72ee9db0e3b8b9ec6e84a2b80",
+		"retrieved": "2026-12-09"
 	}
 ]

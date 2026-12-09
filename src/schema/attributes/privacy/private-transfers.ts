@@ -955,7 +955,7 @@ function ratePrivacyPoolsSupport(
 			return {
 				sendingPrivacy: PrivateTransfersPrivacyLevel.NOT_FULLY_IMPLEMENTED,
 				sendingDetails: mdParagraph(`
-					[Ragequitting](https://docs.privacypools.com/protocol/ragequit) is
+					[Ragequitting](https://docs.privacypools.com/sdk/pool-session#ragequit) is
 					not implemented; this means user funds can be held hostage by the
 					operator of the Privacy Pool, thereby making them effectively
 					frozen.
@@ -969,7 +969,7 @@ function ratePrivacyPoolsSupport(
 			sendingDetails: mdParagraph(`
 				The wallet supports sending Ether and ERC-20 into their corresponding
 				Privacy Pool, along with the
-				[ragequitting](https://docs.privacypools.com/protocol/ragequit)
+				[ragequitting](https://docs.privacypools.com/sdk/pool-session#ragequit)
 				functionality to ensure deposited funds can be permissionlessly
 				recovered.
 			`),
