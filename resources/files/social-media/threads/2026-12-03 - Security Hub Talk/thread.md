@@ -16,9 +16,11 @@ All essential. But the list doesn't stop there.
 
 ---
 
-🕵️ Privacy 
+🕵️ Privacy
 
-Imagine a stranger knows your ENS name, your balance, that you just bought a hardware wallet and which hotel you're in.
+Privacy can reduce or magnify security risks. It decides whether you become a target.
+
+Imagine a stranger knows your ENS name, your balance, that you just bought a hardware wallet and which hotel you're in. This might already be happening to us. Wallets may silently know more about you than you think they do.
 
 Weak privacy can open the door to targeted phishing, scams, and even physical attacks.
 
@@ -28,15 +30,17 @@ Weak privacy can open the door to targeted phishing, scams, and even physical at
 
 🔑 Self-sovereignty 
 
-Permissions matter too. Old approvals can outlive your memory of them. Can you see and revoke the permissions you've granted?
+Self-sovereignty means you stay in control of your tokens. A wallet should help you see and revoke the permissions you've granted.
 
-Rough numbers from the Magic Eden exploit: about $5.9M in NFTs exposed across 2,565 owners, with 99.9% of those NFTs tied to approvals granted in 2024.
+Old approvals can outlive your memory of them. Rough numbers from the Magic Eden exploit: about $5.9M in NFTs exposed across 2,565 owners, with 99.9% of those NFTs tied to approvals granted in 2024.
 
 ![Approval Exposure](./approval_exposure.png)
 
 ---
 
 🤝 Ecosystem alignment
+
+Ecosystem alignment means wallets keep up with the security improvements the rest of Ethereum adopts, so users don't get left behind.
 
 Something as simple as address resolution matters.
 
@@ -50,18 +54,24 @@ A readable name like vitalik.eth helps you check who you're really sending to.
 
 🔍 Transparency
 
+Transparency means you don't have to blindly trust your wallet.
+
 Free and open source code lets anyone inspect what a wallet actually does.
 
 As Linus's Law puts it: "Given enough eyeballs, all bugs are shallow."
 
 ---
 
-So, can we really call a wallet secure if it fails in other areas?
+Wallet security is not only about security. We should look at how all these areas work together to protect users.
 
-Walletbeat rates Ethereum wallets on security, privacy, self-sovereignty, transparency, and ecosystem alignment.
+At the end of the day, we're not just securing wallets. We're securing the people who use them.
+
+![Other Areas](./other_areas.png)
+
+---
+
+Walletbeat is a rating system for Ethereum wallets. We evaluate wallets accross privacy, security, transparency, self-sovereignty, and ecosystem alignment.
 
 Check how yours does 👇
 
 https://walletbeat.eth.limo/
-
-![Other Areas](./other_areas.png)
