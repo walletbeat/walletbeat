@@ -40,33 +40,40 @@ if [[ "$COINSPECT_RESULT" == 'clear' ]]; then
 	exit 0
 fi
 
-if [[ "$COINSPECT_RESULT" != 'checks' ]]; then
-	echo "Unknown COINSPECT_RESULT: $COINSPECT_RESULT" >&2
-	exit 1
-fi
-if [[ -z "${COINSPECT_CHECK_OUTPUT:-}" ]] || [[ ! -f "$COINSPECT_CHECK_OUTPUT" ]]; then
-	echo 'Missing COINSPECT_CHECK_OUTPUT' >&2
-	exit 1
-fi
-detail="$(tail -n "$CHECK_TAIL_LINES" "$COINSPECT_CHECK_OUTPUT")"
-
 body_file="$(mktemp)"
 trap 'rm -f "$body_file"' EXIT
-{
-	echo "The Coinspect refresh to upstream commit \`$upstream_commit\` failed the repository checks, so no pull request was opened."
-	echo
-	echo 'A failing `tests/coinspect-integrity.test.ts` usually means a check, report or wallet was added, removed or re-versioned. Add or update the row in `src/schema/coinspect-checks.ts`, run `pnpm coinspect:generate`, and wire or override the wallet data that the test names.'
-	echo
-	echo "Run: $RUN_URL"
-	echo
-	echo '<details><summary>Check output (tail)</summary>'
-	echo
-	echo '```'
-	echo "$detail"
-	echo '```'
-	echo
-	echo '</details>'
-} > "$body_file"
+
+if [[ "$COINSPECT_RESULT" == 'workflow' ]]; then
+	{
+		echo "The Coinspect refresh workflow failed outside the repository checks (upstream commit \`$upstream_commit\`). See the run log."
+		echo
+		echo "Run: $RUN_URL"
+	} >"$body_file"
+elif [[ "$COINSPECT_RESULT" != 'checks' ]]; then
+	echo "Unknown COINSPECT_RESULT: $COINSPECT_RESULT" >&2
+	exit 1
+else
+	if [[ -z "${COINSPECT_CHECK_OUTPUT:-}" ]] || [[ ! -f "$COINSPECT_CHECK_OUTPUT" ]]; then
+		echo 'Missing COINSPECT_CHECK_OUTPUT' >&2
+		exit 1
+	fi
+	detail="$(tail -n "$CHECK_TAIL_LINES" "$COINSPECT_CHECK_OUTPUT")"
+	{
+		echo "The Coinspect refresh to upstream commit \`$upstream_commit\` failed the repository checks, so no pull request was opened."
+		echo
+		echo 'A failing `tests/coinspect-integrity.test.ts` usually means a check, report or wallet was added, removed or re-versioned. Add or update the row in `src/schema/coinspect-checks.ts`, run `pnpm coinspect:generate`, and wire or override the wallet data that the test names.'
+		echo
+		echo "Run: $RUN_URL"
+		echo
+		echo '<details><summary>Check output (tail)</summary>'
+		echo
+		echo '```'
+		echo "$detail"
+		echo '```'
+		echo
+		echo '</details>'
+	} >"$body_file"
+fi
 
 if [[ -n "$existing" ]]; then
 	gh issue edit "$existing" --body-file "$body_file"

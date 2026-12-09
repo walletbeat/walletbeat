@@ -473,7 +473,10 @@ export const coinbaseWallet: SoftwareWallet = {
 							leaksUserIp: true,
 							leaksVisitedUrl: 'FULL_URL',
 						}),
-						'Walletbeat tested version 30.1.0 in 2026-06 and saw the blocklist lookup on every navigation. Coinspect tested version 29.63 in 2025-12.',
+						{
+							'WSR-THRE-003.v1':
+								'Walletbeat tested version 30.1.0 in 2026-06 and saw the blocklist lookup on every navigation. Coinspect tested version 29.63 in 2025-12.',
+						},
 					),
 					sendTransactionWarning: notSupportedWithRef({
 						ref: [...coinbaseWalletCoinspect.refs(Variant.MOBILE, 'WSR-THRE-005.v1')],

@@ -33,7 +33,8 @@ Walletbeat ratings.
   (`refs(variant, checkUID)`).
 - When Android and iOS disagree for the mobile variant, the lower score wins.
 - When researched data disagrees with Coinspect, wrap the researched value in
-  `overrideCoinspect(value, reason)`.
+  `overrideCoinspect(value, { [checkUID]: reason })`. An override that no
+  current finding disagrees with fails the test.
 - `/tests/coinspect-integrity.test.ts` fails when a check has no row, a
   generated file is stale, or wallet data neither agrees with and cites a
   Coinspect finding nor overrides it.

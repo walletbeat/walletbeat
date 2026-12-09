@@ -2,6 +2,7 @@ name: Update Coinspect snapshot
 on:
   workflow_dispatch: {} # On demand; restore a weekly cron once a few manual runs succeed
 permissions:
+  actions: write
   contents: write
   issues: write
   pull-requests: write
@@ -78,11 +79,11 @@ jobs:
           GIT_SSH_SIGNING_KEY_PUBLIC: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBw+NZEg1p71wrjIngH8PZQ1GDeACirHUjposkeYdurM walletbeat-bot@walletbeat.eth'
           GIT_SSH_SIGNING_KEY_PRIVATE: ${{ secrets.WALLETBEAT_BOT_GIT_SSH_SIGNING_KEY_PRIVATE }}
       - name: Report a stuck import
-        if: failure() && steps.checks.outcome == 'failure'
+        if: failure()
         run: ./deploy/coinspect/coinspect-report-failure.sh
         env:
           GH_TOKEN: ${{ github.token }}
-          COINSPECT_RESULT: checks
+          COINSPECT_RESULT: ${{ steps.checks.outcome == 'failure' && 'checks' || 'workflow' }}
           COINSPECT_CHECK_OUTPUT: ${{ runner.temp }}/coinspect-check-output.txt
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       - name: Close the import issue

@@ -3,7 +3,6 @@ import {
 	coinspectChecks,
 	type CoinspectCheckUID,
 	type CoinspectField,
-	isCoinspectNoValue,
 	isMappedCoinspectCheck,
 } from '@/schema/coinspect-checks'
 import { coinspectRef, type CoinspectReport } from '@/schema/data-sources'
@@ -116,7 +115,7 @@ function coinspectFinding(
 	return {
 		checkUID,
 		field: row.field,
-		value: isCoinspectNoValue(value) ? null : value,
+		value,
 		score,
 		refs: [
 			findingRef(first.report, checkUID, first.score),
@@ -125,29 +124,45 @@ function coinspectFinding(
 	}
 }
 
-const overrideReasons = new WeakMap<object, string>()
+/** Reasons for overriding Coinspect, keyed by the check they override. */
+export type CoinspectOverrideReasons = Partial<Record<CoinspectCheckUID, string>>
+
+const overrides = new Map<object, CoinspectOverrideReasons>()
 
 /**
- * Mark a feature value as Walletbeat's own research, chosen over Coinspect
- * evidence that disagrees with it. The reason stays in the data and is not
- * shown on the site.
+ * Mark a feature value as Walletbeat's own research, chosen over the listed
+ * Coinspect checks that disagree with it. Each reason stays in the data and
+ * is not shown on the site.
  */
-export function overrideCoinspect<T extends object>(value: T, reason: string): T {
-	if (reason.trim() === '') {
-		throw new Error('overrideCoinspect needs a reason')
+export function overrideCoinspect<T extends object>(
+	value: T,
+	reasons: CoinspectOverrideReasons,
+): T {
+	const given: Array<string | undefined> = Object.values(reasons)
+
+	if (given.length === 0 || given.some(reason => reason === undefined || reason.trim() === '')) {
+		throw new Error('overrideCoinspect needs a reason for each overridden check')
 	}
 
 	// Copy so that shared constants such as `notSupported` are not marked everywhere.
 	const marked = { ...value }
 
-	overrideReasons.set(marked, reason)
+	overrides.set(marked, reasons)
 
 	return marked
 }
 
-/** The `overrideCoinspect` reason for a feature value, or null if it is not marked. */
-export function coinspectOverrideReason(value: object): string | null {
-	return overrideReasons.get(value) ?? null
+/** The `overrideCoinspect` reason for one check on a feature value, or null if not overridden. */
+export function coinspectOverrideReason(value: object, checkUID: CoinspectCheckUID): string | null {
+	return overrides.get(value)?.[checkUID] ?? null
+}
+
+/**
+ * Every value marked with `overrideCoinspect`. Values are tracked by identity,
+ * so a copy of a marked value is not marked.
+ */
+export function coinspectOverrides(): ReadonlyMap<object, CoinspectOverrideReasons> {
+	return overrides
 }
 
 /** Coinspect reports for one wallet, grouped by Walletbeat variant. */

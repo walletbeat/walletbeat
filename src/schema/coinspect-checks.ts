@@ -4,16 +4,6 @@ import { isSupported } from '@/schema/features/support'
 import { type AtLeastOneTrueVariant, resolveFeature, type Variant } from '@/schema/variants'
 import type { Nullable } from '@/types/utils/nullable'
 
-/** A score that Walletbeat lists but that asserts nothing about the wallet. */
-export const coinspectNoValue = { noValue: true } as const
-
-export type CoinspectNoValue = typeof coinspectNoValue
-
-/** True when a mapped score deliberately asserts nothing. */
-export function isCoinspectNoValue(value: unknown): value is CoinspectNoValue {
-	return value === coinspectNoValue
-}
-
 /** What one variant's feature data says about the fact a Coinspect check tests. */
 export interface CoinspectFieldReading {
 	/**
@@ -97,7 +87,12 @@ export const addressPoisoningDetectionField: CoinspectField = {
  */
 export interface CoinspectMappedCheck {
 	field: CoinspectField
-	scores: Readonly<Record<number, false | CoinspectNoValue>>
+	/**
+	 * Every score the check can give. `null` means the score asserts nothing.
+	 * Listing passing scores too makes a new score fail the mapping test
+	 * instead of silently asserting nothing.
+	 */
+	scores: Readonly<Record<number, false | null>>
 }
 
 /** A check that Walletbeat does not import, with the reason. */
@@ -186,15 +181,15 @@ export const coinspectChecks = {
 	// Superseded by WSR-THRE-002.v2 in checks.json, but every vendored report still uses it.
 	'WSR-THRE-002.v1': {
 		field: addressPoisoningDetectionField,
-		scores: { 0: false, 100: coinspectNoValue },
+		scores: { 0: false, 100: null },
 	},
 	'WSR-THRE-002.v2': {
 		field: addressPoisoningDetectionField,
-		scores: { 0: false, 50: coinspectNoValue, 100: coinspectNoValue },
+		scores: { 0: false, 50: null, 100: null },
 	},
 	'WSR-THRE-003.v1': {
 		field: scamUrlWarningField,
-		scores: { 0: false, 100: coinspectNoValue },
+		scores: { 0: false, 100: null },
 	},
 	'WSR-THRE-004.v1': skip(
 		'The connection dialog discloses balance, history, and signing access. That is three facts. appIsolation does not record connection-dialog copy.',
@@ -202,7 +197,7 @@ export const coinspectChecks = {
 	// A 0 means no warning in at least one of manual entry or dApp-supplied addresses.
 	'WSR-THRE-005.v1': {
 		field: newRecipientWarningField,
-		scores: { 0: false, 100: coinspectNoValue },
+		scores: { 0: false, 100: null },
 	},
 	'WSR-THRE-006.v1': skip(
 		'Shows the full dApp URL in the connection prompt. No feature records URL truncation there.',

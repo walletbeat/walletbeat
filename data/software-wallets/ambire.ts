@@ -979,7 +979,10 @@ export const ambire: SoftwareWallet = {
 						newRecipientWarning: true,
 						userWhitelist: false, // address book is no sufficient in functionality for this flag
 					}),
-					'Coinspect tested a known-malicious address (a Tornado Cash attacker), not a poisoned lookalike. addressPoisoningDetection is about lookalike addresses.',
+					{
+						'WSR-THRE-002.v1':
+							'Coinspect tested a known-malicious address (a Tornado Cash attacker), not a poisoned lookalike. addressPoisoningDetection is about lookalike addresses.',
+					},
 				),
 				unlimitedApprovalWarning: notSupported,
 			},

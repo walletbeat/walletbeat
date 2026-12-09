@@ -1580,7 +1580,10 @@ export const rabby: SoftwareWallet = {
 						leaksUserIp: true,
 						leaksVisitedUrl: 'DOMAIN_ONLY',
 					}),
-					'Rabby flags risky dApps from its own site list. Coinspect counts only warnings on its known-phishing test sites.',
+					{
+						'WSR-THRE-003.v1':
+							'Rabby flags risky dApps from its own site list. Coinspect counts only warnings on its known-phishing test sites.',
+					},
 				),
 				sendTransactionWarning: supported({
 					ref: [

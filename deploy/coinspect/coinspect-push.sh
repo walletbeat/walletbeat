@@ -49,6 +49,10 @@ if [[ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[0].nu
 		--title "Coinspect snapshot update to ${upstream_commit:0:12}" --body-file "$body_file"
 fi
 
+# Events caused by GITHUB_TOKEN, such as opening this pull request, do not
+# start workflows, so start the required checks explicitly.
+gh workflow run check.yaml --ref "$branch"
+
 if [[ "$COINSPECT_VALUES_CHANGED" != 'true' ]]; then
 	gh pr merge "$branch" --auto --squash
 fi

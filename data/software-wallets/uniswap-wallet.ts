@@ -939,7 +939,10 @@ export const uniswapWallet: SoftwareWallet = {
 						leaksUserIp: true,
 						leaksVisitedUrl: 'DOMAIN_ONLY',
 					}),
-					'Walletbeat research shows a scam URL warning. Coinspect saw no warning on its test phishing sites (browser), or saw some of them marked as verified (Android).',
+					{
+						'WSR-THRE-003.v1':
+							'Walletbeat research shows a scam URL warning. Coinspect saw no warning on its test phishing sites (browser), or saw some of them marked as verified (Android).',
+					},
 				),
 				sendTransactionWarning: supported<SendTransactionWarning>({
 					ref: [

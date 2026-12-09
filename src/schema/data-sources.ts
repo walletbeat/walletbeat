@@ -69,6 +69,57 @@ export interface CoinspectReport {
 	}>
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function isCoinspectCheckResultEntry(
+	value: unknown,
+): value is { checkUID: string; result: number } {
+	return isRecord(value) && typeof value.checkUID === 'string' && typeof value.result === 'number'
+}
+
+function isCoinspectCategory(
+	value: unknown,
+): value is CoinspectReport['scores']['categories'][number] {
+	return (
+		isRecord(value) &&
+		typeof value.categoryUID === 'string' &&
+		Array.isArray(value.checkResults) &&
+		value.checkResults.every(isCoinspectCheckResultEntry)
+	)
+}
+
+function isCoinspectResult(value: unknown): value is CoinspectReport['results'][number] {
+	return (
+		isRecord(value) &&
+		typeof value.uid === 'string' &&
+		Array.isArray(value.inputs) &&
+		value.inputs.every(
+			input =>
+				isRecord(input) &&
+				typeof input.type === 'string' &&
+				(typeof input.value === 'string' ||
+					(Array.isArray(input.value) && input.value.every(v => typeof v === 'string'))),
+		)
+	)
+}
+
+/** True when a parsed JSON value has the shape of a Coinspect report. */
+export function isCoinspectReport(value: unknown): value is CoinspectReport {
+	return (
+		isRecord(value) &&
+		['walletUID', 'walletMakerUID', 'wallet', 'platform', 'version', 'date'].every(
+			key => typeof value[key] === 'string',
+		) &&
+		isRecord(value.scores) &&
+		Array.isArray(value.scores.categories) &&
+		value.scores.categories.every(isCoinspectCategory) &&
+		Array.isArray(value.results) &&
+		value.results.every(isCoinspectResult)
+	)
+}
+
 /** A Coinspect check's name and scoring criteria, from `data/coinspect/checks.json`. */
 export interface CoinspectCheck {
 	name: string
@@ -129,28 +180,4 @@ export function coinspectCheckResult(
 		outcome,
 		testerNotes: typeof testerNotes === 'string' && testerNotes.trim() !== '' ? testerNotes : null,
 	}
-}
-
-/**
- * Build a reference to one check's result in a Coinspect report. The label
- * names the check; the explanation states the criterion outcome the score
- * stands for, the evaluated version, and `note` if given.
- */
-export function coinspectCheckRef(
-	report: CoinspectReport,
-	checkUID: string,
-	note?: string,
-): ReturnType<typeof coinspectRef> {
-	const { check, score, outcome } = coinspectCheckResult(report, checkUID)
-
-	return coinspectRef({
-		report,
-		check: check.name,
-		note: [
-			`Coinspect scored ${report.wallet} (${report.platform}, version ${report.version}) ${score}/100 on "${check.name}": ${outcome}`,
-			note,
-		]
-			.filter(part => part !== undefined)
-			.join(' '),
-	})
 }
