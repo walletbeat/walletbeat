@@ -1,0 +1,40 @@
+{
+	"highlightRanges": [
+		{
+			"first": 45,
+			"last": 53
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"}> = async (options, likeSendAction) => {"
+			],
+			"startLine": 11
+		},
+		{
+			"lines": [
+				"  if (hasPrivateKeyInWallet) {",
+				"    result.hasReceiverPrivateKeyInWallet =",
+				"      hasPrivateKeyInWallet === KEYRING_TYPE.SimpleKeyring;",
+				"    result.hasReceiverMnemonicInWallet =",
+				"      hasPrivateKeyInWallet === KEYRING_TYPE.HdKeyring;",
+				"  }",
+				"  queue.add(async () => {",
+				"    const { has_transfer } = await catchTimeoutError(",
+				"      apiProvider.hasTransfer(chainId, sender, sendAction.to),",
+				"      {",
+				"        has_transfer: false,",
+				"      }",
+				"    );",
+				"    result.hasTransfer = has_transfer;",
+				"  });",
+				"  queue.add(async () => {",
+				"    const { desc } = await apiProvider.addrDesc(sendAction.to);",
+				"    if (desc.cex?.id) {",
+				"      result.cex = {"
+			],
+			"startLine": 39
+		}
+	]
+}
