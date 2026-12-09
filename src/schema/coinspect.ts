@@ -18,6 +18,12 @@ const platformVariants: ReadonlyMap<string, Variant> = new Map([
 	['Ios', Variant.MOBILE],
 ])
 
+const platformLabels: ReadonlyMap<string, string> = new Map([
+	['Browser', 'browser extension'],
+	['Android', 'Android'],
+	['Ios', 'iOS'],
+])
+
 /** The Walletbeat variant that a Coinspect report's platform belongs to. */
 export function coinspectPlatformVariant(platform: string): Variant {
 	const variant = platformVariants.get(platform)
@@ -64,11 +70,12 @@ function findingRef(
 	score: number,
 ): FullyQualifiedReference {
 	const date = report.date.slice(0, 'YYYY-MM-DD'.length)
+	const platform = platformLabels.get(report.platform) ?? report.platform
 
 	return coinspectRef({
 		report,
-		check: `${checkUID} (${report.platform})`,
-		note: `Coinspect tested ${report.platform} version ${report.version} on ${date} and scored it ${score} out of 100 on check ${checkUID}.`,
+		check: `${platform} report`,
+		note: `Coinspect tested the ${platform} version ${report.version} on ${date} and scored it ${score} out of 100 on check \`${checkUID}\`.`,
 	})
 }
 

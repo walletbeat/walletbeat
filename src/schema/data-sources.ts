@@ -38,7 +38,7 @@ export function coinspectRef(args: {
 	source: DataSource
 } {
 	const commit = coinspectUpstreamCommit
-	const url = `https://github.com/coinspect/wallet-security-ranking/blob/${commit}/current-reports/${args.report.walletUID}/${args.report.walletUID}.json`
+	const url = `https://github.com/coinspect/wallet-security-ranking/blob/${commit}/current-reports/${args.report.walletUID}/${args.report.walletUID}.json#not-line-specific`
 
 	return {
 		urls: [{ url, label: `Coinspect ${args.check}` }],
