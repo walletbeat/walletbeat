@@ -1,11 +1,10 @@
 Our Clear Signing Ratings initiative made A-Tier in @thedaofund's Ethereum Security round! 🎉
 
-170 applied
-116 were approved
-55 qualified
-Only 19 were chosen
+Out of 170 initiatives that applied, only 19 were chosen, and ours is one of them.
 
 https://x.com/thedaofund/status/2130410307923161322
+
+![A-Tier](./a_tier_results.png)
 
 ---
 
@@ -17,8 +16,8 @@ Walletbeat will rate hardware and software wallets on clear signing support and 
 
 ---
 
-Thank you to every donor who supported us, and to the badge holders who voted for our proposal.
+Thank you to every donor who supported us, and to the badge holders who voted for Clear Signing Ratings.
 
-Extra proud that it resonated with so many voters. 
+So many voters backing our proposal means a lot. 
 
 Now, back to work 🫡
