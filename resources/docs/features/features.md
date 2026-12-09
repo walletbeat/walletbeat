@@ -3398,7 +3398,7 @@ type SoftwareMessageSigningLegibility = Record<MessageSigningDetails, DataDispla
 
 Data Extraction: how can a user independently verify the data shown on a hardware wallet, beyond reading it with their eyes?
 
-IN FLUX: the industry has not yet standardized this. https://ethereum-magicians.org/t/standardizing-wallet-information-so-humans-can-actually-know-what-they-are-signing/24295
+IN FLUX: the industry has not yet standardized this. https://ethereum-magicians.org/t/erc-8213-wallet-signature-and-calldata-digest-display/24295
 
 To identify: initiate a contract call and observe what the hardware wallet offers beyond text display on the screen.
 
@@ -3674,7 +3674,7 @@ type PermissionsManagementSupport = WithRef<PermissionsManagement>
 L2 types considered for transaction submission. Each L2 type has its own force-inclusion mechanism documented below.
 
 - `arbitrum` = `'arbitrum'`: Arbitrum chains (Arbitrum One, Arbitrum Nova, etc.). Force inclusion: users can submit transactions directly to the L1 delayed inbox, bypassing the sequencer after a delay. Reference: https://rollup-fortress.github.io/uncensored-book/research/arbitrum-force-inclusion.html
-- `opStack` = `'opStack'`: OP Stack chains (Optimism, Base, Mode, etc.). Force inclusion: users can deposit transactions directly via the L1 bridge contract, which the sequencer must include. Reference: https://docs.optimism.io/stack/transactions/forced-transaction
+- `opStack` = `'opStack'`: OP Stack chains (Optimism, Base, Mode, etc.). Force inclusion: users can deposit transactions directly via the L1 bridge contract, which the sequencer must include. Reference: https://docs.optimism.io/op-stack/transactions/forced-transaction
 
 ---
 

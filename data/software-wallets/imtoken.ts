@@ -263,7 +263,7 @@ export const imtoken: SoftwareWallet = {
 					ref: {
 						explanation:
 							"Recovery is only by importing the user's own mnemonic, private key or keystore: \"If you lost your mnemonic phrase and you haven't backed it up, it can't be retrieved.\" No cloud, social or vendor-assisted recovery is documented for the mobile app.",
-						url: 'https://support.token.im/hc/en-us/articles/360003123113',
+						url: 'https://support.token.im/hc/en-us/articles/360003123113-Why-is-it-so-important-to-backup-mnemonic-phrases',
 					},
 				}),
 			},
@@ -313,7 +313,7 @@ export const imtoken: SoftwareWallet = {
 					{
 						explanation:
 							'"imToken uses the system-provided secure random source on iOS and Android to generate private keys locally." Private keys "are never transmitted over any network."',
-						url: 'https://support.token.im/hc/en-us/articles/51636016918553',
+						url: 'https://support.token.im/hc/en-us/articles/51636016918553-imToken-Statement-on-Recent-Private-Key-Security-Concerns',
 					},
 					{
 						explanation:

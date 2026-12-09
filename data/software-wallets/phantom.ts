@@ -217,7 +217,7 @@ export const phantom: SoftwareWallet = {
 				{
 					explanation:
 						'Phantom charges a 0.85% fee on most swaps. Users "review the quoted amount you\'ll receive, price impact, and fees" before confirming.',
-					url: 'https://help.phantom.com/hc/en-us/articles/5985106844435-Swap-tokens-in-Phantom',
+					url: 'https://help.phantom.com/articles/5985106844435',
 				},
 			],
 			revenueBreakdownIsPublic: false,

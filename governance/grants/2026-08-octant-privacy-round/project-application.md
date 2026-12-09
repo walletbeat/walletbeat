@@ -185,7 +185,7 @@ Please provide references.
 
 The Ethereum Foundation, through the ESP grant above, and several of our regular technical contributors are also EF members. https://blog.ethereum.org/2025/08/20/trillion-dollar-sec-2
 
-We were presented at EthCC[9], introduced by Hester Bruikman (Ethereum Foundation) https://youtu.be/xMu5IoY9Djc?si=pTpn53XnD3cV6IYB
+We were presented at EthCC[9], introduced by Hester Bruikman (Ethereum Foundation) https://www.youtube.com/watch?v=xMu5IoY9Djc
 
 Web 3 Privacy Now named us in their privacy landscape overview:
 https://docs.fileverse.io/document/vbfFeSm9V5KhggKed3rnWE
@@ -196,12 +196,12 @@ And our data already gets used under the hood by third-party tools like WalletRa
 
 We presented at Devcon Buenos Aires and across Berlin Blockchain Week 2026:
 
-- Web2 lessons for Web3 privacy at Ethereum Privacy Stack (Devconnect 2025): https://youtu.be/dxvwrqGBBZE?si=ihoAW8GucaIh5hcn
-- Nico Consigny (EF) broke down the criteria behind Walletbeat at Devconnect 2025: https://youtu.be/w9QUkdH9n8I?si=RiEWAR8YtvQEyJ7K
-- A State of Privacy in Web3 panel at the Neocypherpunk Summit: https://youtu.be/myRlASvXA_w?si=KAoGuqqkNH9yLE8R
-- A CROPS-in-wallets talk on Ethereum Day: https://youtu.be/2rIVB8WH_-I
-- A Brew workshop teaching attendees to capture wallet network traffic and find privacy leaks: https://youtu.be/w9QUkdH9n8I?si=RiEWAR8YtvQEyJ7K
-- A Dappcon workshop that breaks down what makes an Ethereum wallet “good”, and how standards shape interoperability across the ecosystem: https://youtu.be/zOL73Ll_6N0?si=T6B_RU2ceS76wUlo
+- Web2 lessons for Web3 privacy at Ethereum Privacy Stack (Devconnect 2025): https://www.youtube.com/watch?v=dxvwrqGBBZE
+- Nico Consigny (EF) broke down the criteria behind Walletbeat at Devconnect 2025: https://www.youtube.com/watch?v=w9QUkdH9n8I
+- A State of Privacy in Web3 panel at the Neocypherpunk Summit: https://www.youtube.com/watch?v=myRlASvXA_w
+- A CROPS-in-wallets talk on Ethereum Day: https://www.youtube.com/watch?v=2rIVB8WH_-I
+- A Brew workshop teaching attendees to capture wallet network traffic and find privacy leaks: https://www.youtube.com/watch?v=w9QUkdH9n8I
+- A Dappcon workshop that breaks down what makes an Ethereum wallet “good”, and how standards shape interoperability across the ecosystem: https://www.youtube.com/watch?v=zOL73Ll_6N0
 
 Recordings and slides are public (https://github.com/walletbeat/walletbeat/tree/beta/resources/talks)
 

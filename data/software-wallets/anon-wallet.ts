@@ -31,11 +31,11 @@ export const anonWallet: SoftwareWallet = {
 		urls: {
 			docs: ['https://docs.anon.inc'],
 			extensions: [
-				'https://chromewebstore.google.com/detail/anon-wallet-private-evm-w/gnkbgepgknkbhnnbaihklcfkjhbclajk',
+				'https://chromewebstore.google.com/detail/anon-wallet-private-crypt/gnkbgepgknkbhnnbaihklcfkjhbclajk',
 			],
 			playstore: 'https://play.google.com/store/apps/details?id=com.ahloop.anon',
 			socials: {
-				discord: 'https://discord.gg/jjUvWyYjKA',
+				discord: 'https://discord.com/invite/jjUvWyYjKA',
 				x: 'https://x.com/anondotinc',
 			},
 			websites: ['https://anon.inc'],
@@ -169,7 +169,7 @@ export const anonWallet: SoftwareWallet = {
 							explanation:
 								'The extension source code is not public, so how it stores keys and generates random numbers cannot be checked.',
 							label: 'Anon Wallet on the Chrome Web Store',
-							url: 'https://chromewebstore.google.com/detail/anon-wallet-private-evm-w/gnkbgepgknkbhnnbaihklcfkjhbclajk',
+							url: 'https://chromewebstore.google.com/detail/anon-wallet-private-crypt/gnkbgepgknkbhnnbaihklcfkjhbclajk',
 						},
 					],
 					browserExtensionHardening: parseBrowserExtensionManifest(anonWalletRawExtManifest),

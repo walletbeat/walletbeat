@@ -28,7 +28,7 @@ export const infinex: SoftwareWallet = {
 				'https://chromewebstore.google.com/detail/infinex/ibcnlnjajdjfjdcogphnhombiegpcnbj',
 			],
 			socials: {
-				discord: 'https://discord.gg/infinex',
+				discord: 'https://discord.com/invite/infinex',
 				telegram: 'https://t.me/infinexbroadcast',
 				x: 'https://x.com/infinex',
 			},

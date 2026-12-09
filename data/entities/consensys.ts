@@ -30,8 +30,8 @@ export const consensys: ChainDataProvider &
 	},
 	jurisdiction: 'United States',
 	linkedin: 'https://www.linkedin.com/company/consensys-software-inc',
-	privacyPolicy: 'https://consensys.io/privacy-notice',
+	privacyPolicy: 'https://metamask.com/privacy-notice',
 	repoUrl: 'https://github.com/consensys',
 	twitter: 'https://x.com/consensys',
-	url: 'https://consensys.io/',
+	url: 'https://consensys.com/',
 }

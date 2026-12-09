@@ -40,7 +40,7 @@ export const walletchan: SoftwareWallet = {
 			others: [
 				{
 					label: 'Chrome Web Store',
-					url: 'https://chromewebstore.google.com/detail/walletchan/kofbkhbkfhiollbhjkbebajngppmpbgc',
+					url: 'https://chromewebstore.google.com/detail/walletchan-web3-wallet/kofbkhbkfhiollbhjkbebajngppmpbgc',
 				},
 				{
 					label: 'Firefox Add-ons',

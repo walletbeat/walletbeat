@@ -20,8 +20,9 @@ export const uniswapLabs: CorporateEntity & WalletDeveloper = {
 	icon: { extension: 'svg' },
 	jurisdiction: 'United States',
 	linkedin: 'https://www.linkedin.com/company/uniswaporg/',
-	privacyPolicy: 'https://uniswap.org/privacy-policy',
+	privacyPolicy:
+		'https://support.uniswap.org/hc/en-us/articles/30934457771405-Uniswap-Labs-Privacy-Policy',
 	repoUrl: 'https://github.com/Uniswap',
 	twitter: 'https://x.com/Uniswap',
-	url: 'https://uniswap.org/',
+	url: 'https://app.uniswap.org/',
 }

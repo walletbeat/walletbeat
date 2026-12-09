@@ -1301,7 +1301,7 @@ export const ambire: SoftwareWallet = {
 						{
 							explanation:
 								'Anyone can verify the release attestation with `gh release verify` and each file with `gh release verify-asset`.',
-							url: 'https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases',
+							url: 'https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases',
 						},
 					],
 					publication: 'GITHUB_RELEASE',
