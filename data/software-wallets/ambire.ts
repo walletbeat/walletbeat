@@ -6,6 +6,7 @@ import { polymutex } from '@/data/contributors/polymutex'
 import { ren2140 } from '@/data/contributors/ren2140'
 import { superkalo } from '@/data/contributors/superkalo'
 import type { SoftwareWallet } from '@/data/software-wallets'
+import { overrideCoinspect } from '@/schema/coinspect'
 import type { WalletAnalytics } from '@/schema/features'
 import { AccountType, TransactionGenerationCapability } from '@/schema/features/account-support'
 import type { AddressResolutionData } from '@/schema/features/privacy/address-resolution'
@@ -968,15 +969,18 @@ export const ambire: SoftwareWallet = {
 					leaksUserIp: false,
 					leaksVisitedUrl: 'NO',
 				}),
-				sendTransactionWarning: supported<SendTransactionWarning>({
-					ref: scamAlertsAndSendTxWarningRefs,
-					addressPoisoningDetection: true,
-					leaksRecipient: true,
-					leaksUserAddress: false,
-					leaksUserIp: true,
-					newRecipientWarning: true,
-					userWhitelist: false, // address book is no sufficient in functionality for this flag
-				}),
+				sendTransactionWarning: overrideCoinspect(
+					supported<SendTransactionWarning>({
+						ref: scamAlertsAndSendTxWarningRefs,
+						addressPoisoningDetection: true,
+						leaksRecipient: true,
+						leaksUserAddress: false,
+						leaksUserIp: true,
+						newRecipientWarning: true,
+						userWhitelist: false, // address book is no sufficient in functionality for this flag
+					}),
+					'Coinspect tested a known-malicious address (a Tornado Cash attacker), not a poisoned lookalike. addressPoisoningDetection is about lookalike addresses.',
+				),
 				unlimitedApprovalWarning: notSupported,
 			},
 			securityBestPractices: {
