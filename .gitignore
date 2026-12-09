@@ -8,6 +8,9 @@ src/generated/
 # Cache for Vitest or whatever else
 .cache/
 
+# Vitest JSON test-report output
+.vitest/
+
 # Dependencies
 node_modules
 **/node_modules
@@ -75,3 +78,7 @@ src/tools/wallet-data-collection/agent/backup-tree.bak
 # wallet-data-collection agent repo-local model/auth config (secrets)
 src/tools/wallet-data-collection/agent/models.json
 src/tools/wallet-data-collection/agent/auth.json
+
+# Playwright verification outputs
+test-results/
+playwright-report/

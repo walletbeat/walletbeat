@@ -152,6 +152,8 @@ function getCoverageDescription(breadth: AtLeastOneCoverageBreadth): string {
 					return 'firmware vulnerabilities'
 				case CoverageBreadth.HARDWARE_ONLY:
 					return 'hardware vulnerabilities'
+				case CoverageBreadth.SMART_CONTRACTS_ONLY:
+					return 'smart contract vulnerabilities'
 				default:
 					return ''
 			}
@@ -436,7 +438,7 @@ const sampleSecurityAudit: SecurityAudit = {
 export const securityAuditsAndBounties: Attribute<SecurityAuditsMetadata> = {
 	id: 'securityAuditsAndBounties',
 	icon: 'security_audits',
-	displayName: 'Security Audits & Bounties',
+	displayName: 'Security audits & bounties',
 	wording: {
 		midSentenceName: null,
 		howIsEvaluated: "How are a wallet's security audits and bug bounty program evaluated?",

@@ -1,6 +1,12 @@
 import type { WalletSecurityNews } from '@/types/content/news'
 
+import krakenTrezorVoltageGlitchSeedExtraction from './2020-01-31-kraken-trezor-voltage-glitch-seed-extraction'
+import ledgerECommerceDatabaseBreach from './2020-07-29-ledger-e-commerce-database-breach'
+import demonicMetamaskSeedPhraseOnDisk from './2022-06-15-demonic-metamask-seed-phrase-on-disk'
 import slopeWalletSentrySeedPhraseLeak from './2022-08-11-slope-wallet-sentry-seed-phrase-leak'
+import ledgerConnectKitSupplyChainAttack from './2023-12-14-ledger-connect-kit-supply-chain-attack'
+import trezorSupportPortalBreach from './2024-01-17-trezor-support-portal-breach'
+import safeWalletBybitHack from './2025-02-21-safe-wallet-bybit-hack'
 import browserExtensionV268Incident from './2025-12-25-browser-extension-v268-incident'
 import globalEBreach from './2026-01-06-global-e-breach'
 import bankrbotHack from './2026-05-20-bankrbot-hack'
@@ -15,13 +21,22 @@ import rabbySilentSignatureExtraction from './2026-08-19-rabby-silent-signature-
 import newsletterProviderBreachPhishing from './2026-09-10-newsletter-provider-breach-phishing'
 import payyBridgeExploit from './2026-09-24-payy-bridge-exploit'
 import metamaskInfrastructureSecurityIncident from './2026-09-30-metamask-infrastructure-security-incident'
+import keystoneWebsiteDataBreach from './2026-10-24-keystone-website-data-breach'
+import trezorSkladonDataBreach from './2026-11-16-trezor-skladon-data-breach'
+import fluidkeySecurityIncident from './2026-11-19-fluidkey-security-incident'
 
 /**
  * All news articles about wallet security incidents, sorted by date (newest first)
  * Compiled from individual news files
  */
 export const allWalletSecurityNews: WalletSecurityNews[] = [
+	krakenTrezorVoltageGlitchSeedExtraction,
+	ledgerECommerceDatabaseBreach,
+	demonicMetamaskSeedPhraseOnDisk,
 	slopeWalletSentrySeedPhraseLeak,
+	ledgerConnectKitSupplyChainAttack,
+	trezorSupportPortalBreach,
+	safeWalletBybitHack,
 	browserExtensionV268Incident,
 	globalEBreach,
 	bankrbotHack,
@@ -36,6 +51,9 @@ export const allWalletSecurityNews: WalletSecurityNews[] = [
 	newsletterProviderBreachPhishing,
 	payyBridgeExploit,
 	metamaskInfrastructureSecurityIncident,
+	keystoneWebsiteDataBreach,
+	trezorSkladonDataBreach,
+	fluidkeySecurityIncident,
 ].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 
 /**

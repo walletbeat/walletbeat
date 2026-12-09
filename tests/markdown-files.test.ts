@@ -4,12 +4,15 @@ import * as path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { RENDERED_MARKDOWN_COLLECTIONS } from '@/constants/rendered-collections'
+import { isRepoRelativeLink } from '@/schema/url'
 import { assertStringHasPrefix } from '@/types/utils/text'
 import {
 	CodebaseEntryType,
 	commonExclusions,
 	crawlCodebase,
 	getRepositoryRoot,
+	GitIgnoredFiles,
+	normalizePath,
 } from '@/utils/codebase'
 import { extractMarkdownLinks } from '@/utils/markdown-utils'
 
@@ -30,7 +33,7 @@ const RENDERED_MARKDOWN_DIRS = Object.values(RENDERED_MARKDOWN_COLLECTIONS).map(
  * blob or tree URL. Returns `null` when the URL is not a blob/tree URL for our repo
  * or when no path is present.
  *
- * E.g. `https://github.com/walletbeat/walletbeat/blob/beta/governance/treasury/treasury-transparency.md`
+ * E.g. `https://github.com/walletbeat/walletbeat/blob/master/governance/treasury/treasury-transparency.md`
  * -> `governance/treasury/treasury-transparency.md`
  */
 function repoRelativePathFromGithubUrl(url: string): string | null {
@@ -60,6 +63,28 @@ function isRenderedMarkdownPath(repoPath: string): boolean {
 }
 
 /**
+ * Repo-root-relative directories of standalone written content (threads,
+ * articles, posts) whose assets live next to the markdown that uses them.
+ * Every non-markdown file in a directory of these trees must be linked from a
+ * markdown file in that same directory, so unused assets do not pile up.
+ */
+const COLOCATED_ASSET_DIRS: string[] = ['resources/files/social-media']
+
+/**
+ * Resolve an in-repo link found in a markdown file to a repo-root-relative
+ * path, with query parameters and hash fragments removed. Absolute links are
+ * relative to the repository root; other links are relative to the markdown
+ * file's directory.
+ */
+function resolveMarkdownLink(markdownFilePath: string, url: string): string {
+	const resolvedPath = url.startsWith('/')
+		? normalizePath(url.replace(/^\//, ''))
+		: normalizePath(path.join(path.dirname(markdownFilePath), url))
+
+	return resolvedPath.replace(/^\/?/, '').split(/[?#]/)[0]
+}
+
+/**
  * Markdown files that are allowed to fail grammar checks.
  */
 const GRAMMAR_CHECK_WHITELIST: Set<string> = new Set([
@@ -72,7 +97,7 @@ const GRAMMAR_CHECK_WHITELIST: Set<string> = new Set([
 	'governance/grants/2025-10-gitcoin-grants-privacy-round/project-info.md',
 	'governance/roadmap/2025/2025-roadmap.md',
 	'governance/treasury/treasury-transparency.md',
-	'public/references/wallets/base-app/2026-02-23-questionnaire.md',
+	'public/references/wallets/coinbase-wallet/2026-02-23-questionnaire.md',
 	'public/references/wallets/rainbow/2026-04-22-questionnaire.md',
 	'resources/docs/features/features.md',
 	'resources/files/community-partner-applications/2026-dappcon.md',
@@ -90,12 +115,20 @@ const GRAMMAR_CHECK_WHITELIST: Set<string> = new Set([
 	'resources/files/social-media/threads/2026-01-30 - Okx Wallet/thread.md',
 	'resources/files/social-media/threads/2026-04-22 - Security Best Practices/thread.md',
 	'resources/files/social-media/threads/2026-05-15 - Transaction legibility ERC-8213 ERC-7730/thread.md',
+	'governance/minutes/2025/2025-06-22/2025-06-22.md',
+	'governance/minutes/2025/2025-12-18/2025-12-18.notes.md',
+	'governance/minutes/2026/2026-01-08/2026-01-08.notes.md',
+	'governance/minutes/2026/2026-02-04/2026-02-04.notes.md',
+	'governance/minutes/2026/2026-02-26/2026-02-26-notes.md',
+	'governance/minutes/2026/2026-03-19/2026-03-19-notes.md',
+	'governance/minutes/2026/2026-04-09/2026-04-09-notes.md',
+	'governance/minutes/2026/2026-04-30/2026-04-30.notes.md',
+	'governance/minutes/2026/2026-05-21/2026-05-21.notes.md',
+	'governance/minutes/2026/2026-07-09/2026-07-09.notes.md',
+	'governance/minutes/2026/2026-08-20/2026-08-20.notes.md',
+	'governance/minutes/2026/2026-09-17/2026-09-17.notes.md',
+	'governance/minutes/2026/2026-10-08/2026-10-08.notes.md',
 ])
-
-/**
- * Markdown entries matching this pattern are excluded from grammar checks.
- */
-const GRAMMAR_CHECK_EXCLUDED: RegExp[] = [/^governance\/minutes\/.*/]
 
 describe('markdown files', async () => {
 	const allMarkdownFiles: string[] = []
@@ -118,10 +151,7 @@ describe('markdown files', async () => {
 			const absPath = path.join(getRepositoryRoot(), filePath)
 			const content = await fs.readFile(absPath, 'utf-8')
 
-			if (
-				!GRAMMAR_CHECK_WHITELIST.has(filePath) &&
-				GRAMMAR_CHECK_EXCLUDED.every(r => r.exec(filePath) === null)
-			) {
+			if (!GRAMMAR_CHECK_WHITELIST.has(filePath)) {
 				it('has correct grammar', async () => {
 					await grammarLint(content, { language: 'markdown' })
 				})
@@ -131,35 +161,11 @@ describe('markdown files', async () => {
 				const links = extractMarkdownLinks(content)
 
 				for (const { url, line } of links) {
-					// Skip full links with protocols.
-					if (
-						url.startsWith('data:') ||
-						url.startsWith('https:') ||
-						url.startsWith('http:') ||
-						url.startsWith('mailto:') ||
-						url.startsWith('tel:') ||
-						url.startsWith('#') ||
-						url.startsWith('//')
-					) {
+					if (!isRepoRelativeLink(url)) {
 						continue
 					}
 
-					// For relative/absolute paths, check they point to a valid file.
-					// Resolve relative paths against the source file's directory.
-					const sourceDir = path.dirname(filePath)
-
-					let resolvedPath: string
-
-					if (url.startsWith('/')) {
-						// Absolute path relative to repo root
-						resolvedPath = path.normalize(url.replace(/^\//, '')).replace(/^\/?/, '')
-					} else {
-						// Relative path
-						resolvedPath = path.normalize(path.join(sourceDir, url)).replace(/^\/?/, '')
-					}
-
-					// Normalize to forward slashes
-					resolvedPath = resolvedPath.split(path.sep).join('/')
+					const resolvedPath = resolveMarkdownLink(filePath, url)
 
 					// Check the resolved path doesn't escape the repository root.
 					expect(resolvedPath).toSatisfy(
@@ -167,12 +173,9 @@ describe('markdown files', async () => {
 						`Link to ${url} (line ${line}) escapes repository root directory`,
 					)
 
-					// Check the file exists (it might be a .md, .astro, .html, etc., or a directory).
-					// We strip query params and hash fragments for the file check.
-					const cleanPath = resolvedPath.split(/[?#]/)[0]
-
 					// Check if file exists directly or as a directory.
-					const absResolved = path.join(getRepositoryRoot(), cleanPath)
+					// It might be a .md, .astro, .html, etc., or a directory.
+					const absResolved = path.join(getRepositoryRoot(), resolvedPath)
 					let exists = false
 
 					try {
@@ -225,6 +228,67 @@ describe('markdown files', async () => {
 		})
 	})
 
+	describe('colocated assets are linked from markdown in the same directory', () => {
+		it('found at least one colocated asset directory', () => {
+			expect(
+				COLOCATED_ASSET_DIRS.every(dir =>
+					allMarkdownFiles.some(filePath => filePath.startsWith(`${dir}/`)),
+				),
+			).toBe(true)
+		})
+
+		it('has no unreferenced files', async () => {
+			const isInColocatedAssetDir = (p: string): boolean =>
+				COLOCATED_ASSET_DIRS.some(dir => p.startsWith(`${dir}/`))
+			const linkedFiles = new Set<string>()
+
+			for (const filePath of allMarkdownFiles.filter(isInColocatedAssetDir)) {
+				const content = await fs.readFile(path.join(getRepositoryRoot(), filePath), 'utf-8')
+
+				for (const { url } of extractMarkdownLinks(content)) {
+					if (!isRepoRelativeLink(url)) {
+						continue
+					}
+
+					const resolvedPath = resolveMarkdownLink(filePath, url)
+
+					if (path.dirname(resolvedPath) === path.dirname(filePath)) {
+						linkedFiles.add(resolvedPath)
+					}
+				}
+			}
+
+			const unreferencedFiles: string[] = []
+
+			await crawlCodebase({
+				ignore: [
+					'.git',
+					await GitIgnoredFiles(),
+					p =>
+						!(
+							isInColocatedAssetDir(p) ||
+							COLOCATED_ASSET_DIRS.some(dir => `${dir}/`.startsWith(`${p}/`))
+						),
+				],
+				baseTraversalFn: entry => {
+					if (
+						entry.type === CodebaseEntryType.FILE &&
+						!entry.path.endsWith('.md') &&
+						!linkedFiles.has(entry.path)
+					) {
+						unreferencedFiles.push(entry.path)
+					}
+				},
+			})
+
+			expect(
+				unreferencedFiles.sort(),
+				'These files are not linked from any markdown file in their directory; ' +
+					'delete them or link to them.',
+			).toEqual([])
+		})
+	})
+
 	describe('whitelist only contains files that actually fail', () => {
 		for (const whitelistedPath of GRAMMAR_CHECK_WHITELIST) {
 			describe(
@@ -244,7 +308,7 @@ describe('markdown files', async () => {
 	})
 
 	describe('whitelist never grows', () => {
-		const whitelistExpectedSizePleaseNeverIncreaseThis = 27 // If you ever find yourself wanting to increase this, you are doing something wrong. Fix the grammar problems instead.
+		const whitelistExpectedSizePleaseNeverIncreaseThis = 40 // If you ever find yourself wanting to increase this, you are doing something wrong. Fix the grammar problems instead.
 
 		it('has the expected size', () => {
 			expect(GRAMMAR_CHECK_WHITELIST.size).toBe(whitelistExpectedSizePleaseNeverIncreaseThis)
