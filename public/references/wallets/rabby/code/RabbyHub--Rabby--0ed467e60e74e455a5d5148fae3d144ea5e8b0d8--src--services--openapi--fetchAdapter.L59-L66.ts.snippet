@@ -1,0 +1,31 @@
+{
+	"highlightRanges": [
+		{
+			"first": 59,
+			"last": 66
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"};",
+				"",
+				"export default fetchAdapter;",
+				"",
+				"async function getResponse(",
+				"  request: Request,",
+				"  config: AxiosRequestConfig",
+				"): Promise<FetchResult> {",
+				"  let response: Response;",
+				"  try {",
+				"    response = await fetch(request);",
+				"  } catch (error: any) {",
+				"    if (isAbortError(error)) {",
+				"      return createError('Request aborted', config, 'ERR_CANCELED', request);",
+				"    }",
+				"    return createError('Network Error', config, 'ERR_NETWORK', request);"
+			],
+			"startLine": 55
+		}
+	]
+}

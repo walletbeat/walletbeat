@@ -1593,6 +1593,11 @@ export const rabby: SoftwareWallet = {
 							label: 'Rabby transfer history lookup for the recipient address',
 							url: 'https://github.com/RabbyHub/rabby-action/blob/85af6e5233e63398aff340749d724eb6d69796e5/src/actions/send/fetchData.ts#L45-L53',
 						},
+						{
+							explanation: 'The browser extension makes direct HTTP requests to the Rabby API.',
+							label: 'Rabby browser extension API transport',
+							url: 'https://github.com/RabbyHub/Rabby/blob/0ed467e60e74e455a5d5148fae3d144ea5e8b0d8/src/services/openapi/fetchAdapter.ts#L59-L66',
+						},
 					],
 					addressPoisoningDetection: false,
 					leaksRecipient: true,
