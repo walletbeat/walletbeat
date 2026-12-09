@@ -8,7 +8,7 @@ At the @EFDevcon Security Hub, @0xMattmatt explained why wallet security doesn't
 
 What actually makes a wallet secure?
 
-Audits and bug bounties, scam prevention, chain verification, transaction legibility, hardware wallet support, security best practices and account recovery.
+Audits and bug bounties, scam prevention, chain verification, transaction legibility, hardware wallet support, security best practices, and account recovery.
 
 All essential. But the list doesn't stop there. 
 
@@ -20,7 +20,9 @@ All essential. But the list doesn't stop there.
 
 Privacy can reduce or magnify security risks. It decides whether you become a target.
 
-Imagine a stranger knows your ENS name, your balance, that you just bought a hardware wallet and which hotel you're in. This might already be happening to us. Wallets may silently know more about you than you think they do.
+Imagine a stranger knows your ENS name, your balance, that you just bought a hardware wallet and which hotel you're in.
+
+This may already be happening to you. Wallets can silently know more about you than you think.
 
 Weak privacy can open the door to targeted phishing, scams, and even physical attacks.
 
@@ -62,7 +64,7 @@ As Linus's Law puts it: "Given enough eyeballs, all bugs are shallow."
 
 ---
 
-Wallet security is not only about security. We should look at how all these areas work together to protect users.
+Wallet security is more than security checks. We should look at how all these areas work together to protect users.
 
 At the end of the day, we're not just securing wallets. We're securing the people who use them.
 
