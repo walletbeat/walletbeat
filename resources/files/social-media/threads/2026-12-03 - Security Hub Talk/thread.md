@@ -70,7 +70,7 @@ At the end of the day, we're not just securing wallets. We're securing the peopl
 
 ---
 
-Walletbeat is a rating system for Ethereum wallets. We evaluate wallets accross privacy, security, transparency, self-sovereignty, and ecosystem alignment.
+Walletbeat is a rating system for Ethereum wallets. We evaluate wallets across privacy, security, transparency, self-sovereignty, and ecosystem alignment.
 
 Check how yours does 👇
 
