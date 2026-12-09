@@ -1,0 +1,75 @@
+{
+	"highlightRanges": [
+		{
+			"first": 137,
+			"last": 171
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"class WalletConnectWallet {"
+			],
+			"startLine": 26
+		},
+		{
+			"lines": [
+				"  public async approveSession(",
+				"    proposal: WalletKitTypes.SessionProposal,",
+				"    currentChainId: string,",
+				"    safeAddress: string,",
+				"    sessionProperties?: ProposalTypes.SessionProperties,",
+				"  ) {"
+			],
+			"startLine": 110
+		},
+		{
+			"lines": [
+				"    // Return updated session as it may have changed",
+				"    return this.getActiveSessions().find(({ topic }) => topic === session.topic) ?? session",
+				"  }",
+				"",
+				"  private async updateSession(session: SessionTypes.Struct, chainId: string, safeAddress: string) {",
+				"    assertWeb3Wallet(this.web3Wallet)",
+				"",
+				"    const currentEip155ChainIds = session.namespaces[EIP155]?.chains || []",
+				"    const currentEip155Accounts = session.namespaces[EIP155]?.accounts || []",
+				"",
+				"    const newEip155ChainId = getEip155ChainId(chainId)",
+				"    const newEip155Account = `${newEip155ChainId}:${safeAddress}`",
+				"",
+				"    const isUnsupportedChain = !currentEip155ChainIds.includes(newEip155ChainId)",
+				"    const isNewSessionSafe = !currentEip155Accounts.includes(newEip155Account)",
+				"",
+				"    const shouldUpdateNamespaces = isUnsupportedChain || isNewSessionSafe",
+				"",
+				"    if (shouldUpdateNamespaces) {",
+				"      const namespaces: SessionTypes.Namespaces = {",
+				"        [EIP155]: {",
+				"          ...session.namespaces[EIP155],",
+				"          chains: isUnsupportedChain ? [newEip155ChainId, ...currentEip155ChainIds] : currentEip155ChainIds,",
+				"          accounts: isNewSessionSafe ? [newEip155Account, ...currentEip155Accounts] : currentEip155Accounts,",
+				"        },",
+				"      }",
+				"",
+				"      await this.web3Wallet.updateSession({",
+				"        topic: session.topic,",
+				"        namespaces,",
+				"      })",
+				"    }",
+				"",
+				"    // Switch to the new chain",
+				"    await this.chainChanged(session.topic, chainId)",
+				"",
+				"    // Switch to the new Safe",
+				"    await this.accountsChanged(session.topic, chainId, safeAddress)",
+				"  }",
+				"",
+				"  public async updateSessions(chainId: string, safeAddress: string) {",
+				"    // If updating sessions disconnects multiple due to an unsupported chain,",
+				"    // we need to wait for the previous session to disconnect before the next"
+			],
+			"startLine": 133
+		}
+	]
+}
