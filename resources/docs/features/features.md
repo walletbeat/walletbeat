@@ -129,7 +129,7 @@ None of the fields in this type should be marked as possibly `undefined`. If you
 
 A set of features for any software wallet.
 
-None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a named sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
+None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a `NO_*` sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
 
 ```typescript
 type WalletSoftwareFeatures = WalletBaseFeatures & {
@@ -208,7 +208,7 @@ type WalletSoftwareFeatures = WalletBaseFeatures & {
 
 A set of features for any hardware wallet.
 
-None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a named sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
+None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a `NO_*` sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
 
 ```typescript
 type WalletHardwareFeatures = WalletBaseFeatures & {
@@ -242,7 +242,7 @@ type WalletHardwareFeatures = WalletBaseFeatures & {
 
 A set of features for any embedded wallet.
 
-None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a named sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
+None of the fields in this type should be marked as possibly `undefined`. If you want to add a new field, you need to add it to all existing wallets, even if unrated (i.e. `null`). Use a `NO_*` sentinel or empty array when the answer is known to be "none". See the `/data` encoding rule in `resources/docs/contribute/wallet-data/wallet-data.md`.
 
 ```typescript
 type WalletEmbeddedFeatures = WalletBaseFeatures & {
@@ -649,13 +649,15 @@ type BrowserIntegrationEip = '1193' | '2700' | '6963'
 
 ### Type: `WalletBrowserIntegration`
 
-Browser-level integration of a wallet. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version.
+Browser-level integration of a wallet. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version. Should be set to 'WEB_BASED_WALLET' if the browser version of the wallet is a website rather than a browser extension. Such wallets cannot inject a provider into other web pages, so browser integration standards do not apply to them.
 
 Use the Walletbeat test page to verify support: https://walletbeat.eth.limo/test/ It tests EIP-1193, EIP-2700, and EIP-6963 directly in the browser.
 
 ```typescript
 type WalletBrowserIntegration =
-	'NOT_A_BROWSER_WALLET' | WithRef<Record<BrowserIntegrationEip, Support | null>>
+	| 'NOT_A_BROWSER_WALLET'
+	| 'WEB_BASED_WALLET'
+	| WithRef<Record<BrowserIntegrationEip, Support | null>>
 ```
 
 ---
@@ -664,7 +666,7 @@ type WalletBrowserIntegration =
 
 Level of integration of a wallet within browsers, mobile phones, etc.
 
-- `browser` (`WalletBrowserIntegration`): Browser-level integrations. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version.
+- `browser` (`WalletBrowserIntegration`): Browser-level integrations. Should be set to 'NOT_A_BROWSER_WALLET' if the wallet has no browser version. Should be set to 'WEB_BASED_WALLET' if the browser version of the wallet is a website rather than a browser extension.
 
   Use the Walletbeat test page to verify support: https://walletbeat.eth.limo/test/ It tests EIP-1193, EIP-2700, and EIP-6963 directly in the browser.
 
@@ -2146,6 +2148,7 @@ The scope of what the bug bounty program covers. To identify: look for a "Scope"
 - `APP_ONLY` = `'APP_ONLY'`: Only the wallet application (browser extension, mobile/desktop app) is in scope. Backend services, firmware, and hardware are excluded.
 - `FIRMWARE_ONLY` = `'FIRMWARE_ONLY'`: Only the device firmware is in scope. The app and hardware are excluded. Typically used for hardware wallets.
 - `HARDWARE_ONLY` = `'HARDWARE_ONLY'`: Only the hardware design is in scope. The app and firmware are excluded. Typically used for hardware wallets with a separate hardware bounty.
+- `SMART_CONTRACTS_ONLY` = `'SMART_CONTRACTS_ONLY'`: Only the smart contracts are in scope. The app and backend services are excluded. Typically used for smart contract wallets whose program covers the account contracts and modules but not the wallet app.
 
 ---
 
@@ -2869,7 +2872,7 @@ Security-sensitive Browser Extension permission strings declared in the `permiss
 Scope of web origins that can load resources from the extension via `web_accessible_resources`.
 
 - `NONE` = `'NONE'`: `web_accessible_resources` is absent; no extension resource is reachable from any web page. Most secure default.
-- `SPECIFIC_ORIGINS` = `'SPECIFIC_ORIGINS'`: Only a fixed list of named HTTPS origins may load extension resources.
+- `SPECIFIC_ORIGINS` = `'SPECIFIC_ORIGINS'`: Only a fixed list of HTTPS origins may load extension resources.
 - `HTTPS_ONLY` = `'HTTPS_ONLY'`: Any HTTPS origin may load extension resources.
 - `HTTP_AND_HTTPS` = `'HTTP_AND_HTTPS'`: Any HTTP or HTTPS origin may load extension resources.
 - `UNRESTRICTED` = `'UNRESTRICTED'`: Any origin, including non-web schemes, may load extension resources.
@@ -2881,7 +2884,7 @@ Scope of web origins that can load resources from the extension via `web_accessi
 Scope of extension IDs permitted to open a message channel to the wallet via `externally_connectable`. Ordered from least to most permissive.
 
 - `NONE` = `'NONE'`: No `ids` field listed; no other extension may connect.
-- `SPECIFIC` = `'SPECIFIC'`: Only specific, named extension IDs may connect.
+- `SPECIFIC` = `'SPECIFIC'`: Only specific extension IDs may connect.
 - `ANY` = `'ANY'`: Any installed extension may connect (`"ids": ["*"]`).
 
 ---
