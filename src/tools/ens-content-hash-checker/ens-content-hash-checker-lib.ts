@@ -2,11 +2,7 @@ import { AbiError, AbiFunction, Address, Bytes, Ens, Hex } from 'ox'
 
 import { getErrorMessage, prefixError } from '@/types/errors'
 
-/**
- * The ENS Universal Resolver on Ethereum mainnet. It finds the resolver for a
- * name the same way ENS clients do (including wildcard, composite and ENSv2
- * resolvers) and forwards the record query to it.
- */
+/** Finds the resolver the way ENS clients do, including wildcard, composite and ENSv2 resolvers. */
 const UNIVERSAL_RESOLVER_ADDRESS = Address.from('0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe')
 
 const resolveAbi = AbiFunction.from(
@@ -17,17 +13,14 @@ const contenthashAbi = AbiFunction.from(
 	'function contenthash(bytes32 node) view returns (bytes contenthash)',
 )
 
-/** Universal Resolver errors that mean the name has no content-hash record. */
 const noContentHashErrors = [
 	AbiError.from('error ResolverNotFound(bytes name)'),
 	AbiError.from('error ResolverNotContract(bytes name, address resolver)'),
 	AbiError.from('error UnsupportedResolverProfile(bytes4 selector)'),
 ]
 
-/** Wraps a revert from the resolver itself. */
 const resolverError = AbiError.from('error ResolverError(bytes errorData)')
 
-/** Encode a name in DNS wire format, as the Universal Resolver expects. */
 function dnsEncode(name: string): Hex.Hex {
 	const labels = name.split('.').map(label => {
 		const bytes = Bytes.fromString(label)
@@ -140,7 +133,6 @@ export function contentHashToCid(contentHash: Hex.Hex): string | null {
 /** Matches Omnipin's simulation gas limit; Universal Resolver lookups make nested calls. */
 const ETH_CALL_GAS = '0x1000000'
 
-/** A JSON-RPC error from `eth_call`, with its revert data when the RPC returns any. */
 class EthCallRpcError extends Error {
 	constructor(
 		message: string,
@@ -217,7 +209,6 @@ function hasSelector(data: Hex.Hex, abiError: AbiError.AbiError): boolean {
 	return Hex.size(data) >= 4 && Hex.slice(data, 0, 4) === AbiError.getSelector(abiError)
 }
 
-/** Whether a Universal Resolver revert means that the name has no content-hash. */
 function isNoContentHashRevert(revertData: Hex.Hex): boolean {
 	if (noContentHashErrors.some(abiError => hasSelector(revertData, abiError))) {
 		return true
@@ -233,10 +224,6 @@ function isNoContentHashRevert(revertData: Hex.Hex): boolean {
 	return false
 }
 
-/**
- * Read the ENS content-hash currently set for `domain` through `rpcUrl`.
- * Returns `null` when the name has no IPFS content-hash.
- */
 export async function readEnsContentHashCid(
 	rpcUrl: string,
 	domain: string,
