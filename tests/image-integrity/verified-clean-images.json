@@ -171,6 +171,10 @@
 		"hash": "4b4f52035d676442baa7a3ed72751238ad6cd307088bcb442e8d46d5e2719074",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/zerion.svg": {
+		"hash": "8117a299080eb4b793d51bb4bd7c5788978d9a812cc788e4186fcb54245c7d62",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/ethereum-logo.svg": {
 		"hash": "7fc0107156fc3764e786f02f32a2879b6d359ed75c1d9108910e56e4d252455e",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -1615,6 +1619,14 @@
 		"hash": "bfef3a1a48a1b122cc53489639df2c275fcca6ec56c245d149f63b8b5bb89ba9",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/zerion/screenshots/2026-12-08-zerion-browser-unlock-password.png": {
+		"hash": "e9169d929080280ce9834a50b05695a1f5b20c401c2af3f8c8f02476f038adc4",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-08-zerion-ios-ledger-nano-x-bluetooth.png": {
+		"hash": "57302d2fdb3e31ddd66a299cfd122972925ce0087e3dcc814c4b676d47906bed",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/robot.png": {
 		"hash": "e79045fb9ca786cffb763c8bedccabc94161f2534418f7826c31f2a3e4210ce7",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -2325,6 +2337,30 @@
 	},
 	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/screenshots.png": {
 		"hash": "a6930159df8f5e11fae412edea33c75b390f1aafbd918a97848f2d9f7e1de9f0",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/address_resolution.png": {
+		"hash": "60a1fe9b006d521eea376363e44c2f7410a958b6d1310ca5a5fc64b07e16fe6b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/approval_exposure.png": {
+		"hash": "c952ece6be3c68d14ca1b6420b4f3522dcb8f78971e3b3d8211cc43dfacb9da9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/other_areas.png": {
+		"hash": "f520c6d00638fbec9d16acd521ad0ab80129e8f831a8433927491c9f4ca6f981",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/privacy.png": {
+		"hash": "14df248ac518480591e0ad2fe5103c63905ec301d9bdb5036ea3e419bbc9289d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/security_checks.png": {
+		"hash": "da1137c589f29875a442f30a892b7bfdf80957d5ebf031867f0e50a5a06e97ec",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/talk_picture.png": {
+		"hash": "520cad08f19d1bd24f35907c45cbb8cb846a0e47f9655beaf0e869aea1a5b002",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-12-08 - A Tier Results/a_tier_results.png": {
