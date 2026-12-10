@@ -18,6 +18,15 @@ import {
 	BugBountyProgramAvailability,
 } from '@/schema/features/security/bug-bounty-program'
 import {
+	BasicUnlockMechanism,
+	BasicUnlockMechanismSupport,
+} from '@/schema/features/security/duress-resistance'
+import {
+	HardwareWalletConnection,
+	HardwareWalletType,
+	type SupportedHardwareWallet,
+} from '@/schema/features/security/hardware-wallet-support'
+import {
 	KeyGenerationLocation,
 	MultiPartyKeyReconstruction,
 } from '@/schema/features/security/keys-handling'
@@ -60,7 +69,7 @@ export const coinbaseWallet: SoftwareWallet = {
 		coinspectId: 'coinbase-wallet',
 		contributors: [ren2140, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-11-27',
+		lastUpdated: '2026-12-10',
 		urls: {
 			docs: ['https://docs.base.org/get-started/base'],
 			extensions: [
@@ -226,13 +235,22 @@ export const coinbaseWallet: SoftwareWallet = {
 				ventureCapital: false,
 			},
 		},
-		// A recent Coinbase Wallet update added multi-wallet support: the wallet picker
-		// lists multiple coexisting wallets (e.g. "Wallet 5", "Wallet 6") and an
-		// "Add Wallet" sheet offers both "Create Wallet" (a new multi-chain wallet)
-		// and "Import Wallet" (sign into an existing passkey). Verified in-app
-		// (Coinbase Wallet v29.99.7, 2026-06-19).
 		multiAddress: {
-			[Variant.BROWSER]: null,
+			// Verified in the extension (v3.151.1).
+			[Variant.BROWSER]: supported({
+				ref: [
+					{
+						explanation: 'The extension has multi-address support.',
+						file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-wallet-switcher.png',
+						label: 'Address switcher in the browser extension',
+					},
+					{
+						file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-manage-wallets.png',
+						label: 'Add address option in the browser extension',
+					},
+				],
+			}),
+			// Verified in-app (Coinbase Wallet v29.99.7).
 			[Variant.MOBILE]: supported({
 				ref: [
 					{
@@ -336,28 +354,52 @@ export const coinbaseWallet: SoftwareWallet = {
 				}),
 				upgradePathAvailable: true,
 			}),
-			// Verified in-app (Coinbase Wallet v29.94.123):
-			// - No app-level PIN, password, biometric toggle, or pattern lock.
-			//   Opening the app does not require any authentication.
-			// - Face ID / biometric IS required before signing transactions (this is
-			//   the passkey unlock, not an app-level lock — gated per-action rather
-			//   than at app launch).
-			// - No duress credential, decoy mode, or emergency wipe feature.
-			// Per the schema: "Set to 'NO_LOCK_MECHANISM' if the wallet has no lock
-			// screen at all."
 			duressResistance: {
-				[Variant.BROWSER]: null,
+				// Verified in the extension (v3.151.1).
+				[Variant.BROWSER]: {
+					basicUnlock: {
+						ref: {
+							explanation: 'The extension unlocks with a password.',
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-lock-screen.png',
+							label: 'Browser extension lock screen',
+						},
+						mechanisms: {
+							[BasicUnlockMechanism.PIN]: notSupported,
+							[BasicUnlockMechanism.PASSWORD]: supported({
+								type: BasicUnlockMechanismSupport.REQUIRED,
+							}),
+							[BasicUnlockMechanism.BIOMETRIC]: notSupported,
+							[BasicUnlockMechanism.PATTERN]: notSupported,
+						},
+					},
+					duressMode: notSupported,
+				},
+				// Verified in-app (Coinbase Wallet v29.94.123).
 				[Variant.MOBILE]: {
 					basicUnlock: 'NO_LOCK_MECHANISM',
 					duressMode: notSupported,
 				},
 			},
-			// Coinbase Wallet exposes no UI for adding, pairing, or managing hardware wallet keys
-			// and there are no settings for Ledger, Trezor, or other hardware devices.
-			// There is also nothing in the Coinbase Wallet documentation that indicates support
-			// for hardware wallets.
 			hardwareWalletSupport: {
-				[Variant.BROWSER]: null,
+				// Verified in the extension (v3.151.1).
+				[Variant.BROWSER]: {
+					ref: [
+						{
+							explanation: 'The extension supports Ledger devices.',
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-manage-wallets.png',
+							label: 'Connect Ledger wallet option in the browser extension',
+						},
+						{
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-ledger-connect.png',
+							label: 'Ledger connection steps in the browser extension',
+						},
+					],
+					wallets: {
+						[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.webHID],
+						}),
+					},
+				},
 				[Variant.MOBILE]: {
 					ref: refNotNecessary,
 					wallets: {},
@@ -582,14 +624,15 @@ export const coinbaseWallet: SoftwareWallet = {
 				}),
 			},
 		},
-		// Coinbase Wallet accounts run Coinbase Smart Wallet logic, which exposes
-		// EIP-5792 wallet_sendCalls with atomic batching. Atomicity is a
-		// contract-level property (executeBatch) that holds on every chain the
-		// wallet is deployed to, including Ethereum L1. Confirmed live on
-		// mainnet: a wallet_sendCalls batch was executed as an ERC-4337
-		// UserOperation routed through the account's executeBatch (see refs).
 		walletCall: {
-			[Variant.BROWSER]: null,
+			// Verified in the extension (v3.151.1).
+			[Variant.BROWSER]: notSupportedWithRef({
+				ref: {
+					explanation: "The extension doesn't accept EIP-5792 batch requests.",
+					file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-eip5792-test.png',
+					label: 'Walletbeat EIP-5792 test results for the browser extension',
+				},
+			}),
 			[Variant.MOBILE]: supported({
 				ref: [
 					{

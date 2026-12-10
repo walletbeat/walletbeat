@@ -515,6 +515,26 @@
 		"hash": "40d99193291802f6c65eb653920847b0e1fdd1a1de355a65750db7560d9809a6",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-ledger-connect.png": {
+		"hash": "e5b7033d56ea6da02c5f37daf039c0208158fc170a98092462147b33fc1fe2b5",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-lock-screen.png": {
+		"hash": "8379aab4d81481b0cc88a6b1aeb4779109fc4b9114112bde7babbb2315a70a37",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-manage-wallets.png": {
+		"hash": "de20344c588e40d2ff1d8577b74f2646ac809619c5089ea356b9ba0ef0404b2d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-wallet-switcher.png": {
+		"hash": "915fa8b4e8cf234f3b1bd15ec6288632db0af3047ecc5903fdc8d8c8109b4e3e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-eip5792-test.png": {
+		"hash": "0897c874ccfd02a31714f006e417f98084b2c75ad700e25c3ef7e62a5abe29fb",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/gemwallet/screenshots/2026-09-04-rpc-configurable.jpg": {
 		"hash": "445435961148f77b094496ac18b00113079dac75557f8155948f4b90851b1ecc",
 		"passedTests": ["blockiness", "file-format"]
