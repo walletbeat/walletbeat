@@ -92,6 +92,10 @@ How can a team show others how careful it is? With SLSA, a system with three lev
 
 As polymutex puts it, you may not be interested in software supply chain security, but software supply chain security is interested in you.
 
+Why? Wallets are one of the highest-stakes pieces of software in crypto. Yet your wallet relies on code its team didn't write. 
+
+If one piece of it is compromised, your funds can be at risk.
+
 ![Software supply chain security is interested in you](./not_interested.jpg)
 
 ---
