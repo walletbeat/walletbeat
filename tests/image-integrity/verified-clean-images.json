@@ -16,11 +16,11 @@
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"governance/treasury/treasury-expenses-breakdown.svg": {
-		"hash": "d80f38162f0874d208aeb96891292551d5260c52548e678a2af7df181bce7263",
+		"hash": "67181834924e9ccf1af78221dca66d161e5611a1b9900d80d94f1e68ac6e8db7",
 		"passedTests": ["file-format"]
 	},
 	"governance/treasury/treasury-expenses-over-time.svg": {
-		"hash": "6fa96c544e24d2df0c62901520ddb334f88d40436755e69ecac89af1ec2ff3e1",
+		"hash": "c4814514ad891e1a9e2001001001885b5bde65945b1e273b1950012ab0b34ad8",
 		"passedTests": ["file-format"]
 	},
 	"public/banner--small.png": {
@@ -60,7 +60,7 @@
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/entities/casberi.svg": {
-		"hash": "b07bf6e6a8c7ccf3a11517d95870b0d5c55a8520a37afff7ae136bc1ffc35f2c",
+		"hash": "13904f9ccdeaa6e5a295e8c8ab516bdee9ba7a10ccf62faa8f05b96aa0fc9ebd",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/entities/cloakedTechnologies.png": {
@@ -171,6 +171,10 @@
 		"hash": "4b4f52035d676442baa7a3ed72751238ad6cd307088bcb442e8d46d5e2719074",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/zerion.svg": {
+		"hash": "8117a299080eb4b793d51bb4bd7c5788978d9a812cc788e4186fcb54245c7d62",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/ethereum-logo.svg": {
 		"hash": "7fc0107156fc3764e786f02f32a2879b6d359ed75c1d9108910e56e4d252455e",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -208,7 +212,7 @@
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/casberi.svg": {
-		"hash": "b07bf6e6a8c7ccf3a11517d95870b0d5c55a8520a37afff7ae136bc1ffc35f2c",
+		"hash": "13904f9ccdeaa6e5a295e8c8ab516bdee9ba7a10ccf62faa8f05b96aa0fc9ebd",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/cloaked.png": {
@@ -429,6 +433,26 @@
 	},
 	"public/references/wallets/ambire/screenshots/2026-11-25-ambire-erc8213-eip712-digest.png": {
 		"hash": "d1479f729062f1cf222d748ffea6a1a98816011aba6dc7c5e3bdf3aae6726cac",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-rage-quit.png": {
+		"hash": "d42ad5294d5beaa0679fe01f643251fc24d715ebf02db2868027994865c88114",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-transfer-privacy-details.png": {
+		"hash": "969e2c688ddb30bc93adcb17cd7732a1a16cb86a92c32ab740f43dcd1e3a07aa",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-usdc-deposit.png": {
+		"hash": "eaf4a55085a710da23f11a4fa7d7c588cf1d92eba7272053a7d87a813917e329",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/ambire/screenshots/2026-12-02-ambire-send-public-private-toggle.png": {
+		"hash": "a7526f540a97cb625a17c31db5da4b52ce3449bff16be2cb38e49cefe4453eb7",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/ambire/screenshots/2026-12-03-ambire-privacy-pools-send-through-relayer.png": {
+		"hash": "588a5db254b6ecb4e02ba896b90e7436f39cf70a2c8c85bd5f690d5dbed3cc4b",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/bitget/screenshots/2026-09-23-bitget-erc7730-aave-supply.png": {
@@ -1203,6 +1227,10 @@
 		"hash": "d9b9d2b41c9c0cb94704dfb64b5d9c75f3c33d89dabf33ff3b519ae52387b003",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/safe/screenshots/2026-11-30-safe-browser-swap-approve-exact-amount.png": {
+		"hash": "e1b08bb8f24476c5987598eb4979619d71ec3693cfefe8b3c2de7cdd6a725748",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/trust-wallet/screenshots/2026-11-11-trust-wallet-browser-custom-rpc.png": {
 		"hash": "1fdd584db782f90054ac02aa8cd21a67741425f837a0117b07c24097c1511257",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -1589,6 +1617,14 @@
 	},
 	"public/references/wallets/zerion/screenshots/2026-10-05-zerion-browser-erc7831-unresolved.png": {
 		"hash": "bfef3a1a48a1b122cc53489639df2c275fcca6ec56c245d149f63b8b5bb89ba9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-08-zerion-browser-unlock-password.png": {
+		"hash": "e9169d929080280ce9834a50b05695a1f5b20c401c2af3f8c8f02476f038adc4",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-08-zerion-ios-ledger-nano-x-bluetooth.png": {
+		"hash": "57302d2fdb3e31ddd66a299cfd122972925ce0087e3dcc814c4b676d47906bed",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/robot.png": {
@@ -2291,10 +2327,6 @@
 		"hash": "91a29807a9d137dcdc1c45ddf6086de2d9d17d417174661048972c5c6461124a",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
-	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/axios_hack.png": {
-		"hash": "f6fd4586e4c506718beca40bb83f89eda179e629a86a89c1909db8840ab02f80",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
 	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/lock_it_down.jpg": {
 		"hash": "cc25d7d4bff9b61347392c2891c2f22cf84d63148b058136c87ffe6f9c633de5",
 		"passedTests": ["blockiness", "file-format"]
@@ -2310,6 +2342,18 @@
 	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/sigstore_slsa.jpg": {
 		"hash": "a3d3abcf72ba4dddbd5a34cd6f33f9b2e116e625319c7d651fecd0029bf591cf",
 		"passedTests": ["blockiness", "file-format"]
+	},
+	"resources/files/social-media/threads/2026-12-01 - November Ecosystem Update/november_monthly_update.png": {
+		"hash": "8c924b289f713373ecf9119122009aa216cca6436f9c4c75ed11f8838855b82d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/cover.png": {
+		"hash": "daa887c81a8239f12b18271728519e3f2ceb569fb95a2c737d6f9df1b5afdad3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/screenshots.png": {
+		"hash": "a6930159df8f5e11fae412edea33c75b390f1aafbd918a97848f2d9f7e1de9f0",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
