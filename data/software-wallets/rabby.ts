@@ -1598,6 +1598,18 @@ export const rabby: SoftwareWallet = {
 							label: 'Rabby browser extension API transport',
 							url: 'https://github.com/RabbyHub/Rabby/blob/0ed467e60e74e455a5d5148fae3d144ea5e8b0d8/src/services/openapi/fetchAdapter.ts#L59-L66',
 						},
+						{
+							explanation:
+								'When you enter a recipient on the browser extension send screen, Rabby asks its API whether each of your addresses has transferred to the recipient before. Each request includes one of your addresses and the recipient address.',
+							label: 'Rabby browser extension send screen transfer history lookup',
+							url: 'https://github.com/RabbyHub/Rabby/blob/0ed467e60e74e455a5d5148fae3d144ea5e8b0d8/src/ui/hooks/useAddressRisk.ts#L350-L379',
+						},
+						{
+							explanation:
+								'When you enter a recipient on the mobile send screen, Rabby asks its API whether your address has transferred to the recipient before. If no sender is selected, it asks for each of your top 10 accounts.',
+							label: 'Rabby mobile send screen transfer history lookup',
+							url: 'https://github.com/RabbyHub/rabby-mobile/blob/03375a7daf6d0974dbc661b6e63925fe51024827/apps/mobile/src/components/SendLike/risk.ts#L204-L237',
+						},
 					],
 					addressPoisoningDetection: false,
 					leaksRecipient: true,
