@@ -1,35 +1,52 @@
-Software supply chain directly impacts wallets' security, and therefore user funds' security. A compromised dependency in a wallet means a compromised wallet, which means compromised users.
+Your wallet is built partly with code written by other people. If some of that code is tampered with, your funds can be at risk.
 
-In this @EFDevcon lightning talk, @polymutex breaks down how wallets should defend against software supply chain attacks 👇
+In this @EFDevcon lightning talk, @polymutex explains what wallet teams can do about it 👇
 
 https://youtu.be/v2r2BrANXo8?si=K_gjJ-NscKooQwu0
 
 ---
 
-In the face of NPM package compromises, such as the Axios hack earlier this year, how should wallets protect against software supply chain attacks and make their build processes more robust? 
+Wallets often rely on a few dozen ready-made pieces of code, called NPM packages. Those rely on thousands of others.
 
+This is the software supply chain. Every link in it is another organization you depend on, with its own security risks.
 
-@polymutex outlines three options: avoid it, contain it, or lock it down 👇
+---
 
-https://socket.dev/blog/axios-npm-package-compromised
+This has happened before. Tampered packages have made their way into crypto software, and people have lost funds.
 
-![Axios Hack](./axios_hack.png)
+@polymutex also points out that Binance traced the first step of the recent hack to a software supply chain attack.
+
+---
+
+So what can a wallet team do?
+
+@polymutex gives three options for each piece of outside code:
+
+1. Avoid it
+2. Contain it
+3. Lock it down
 
 ---
 
 1. Avoid it.
 
-The safest piece of outside code is the one you never add. Teams can write the simple things themselves.
+When it's possible, this is the better choice. Simple things can be written by the team itself.
 
-Some things, like cryptography, are still better left to existing libraries.
+It doesn't always make sense. Teams shouldn't write their own cryptography, and some basic building blocks are hard to remove.
 
 ---
 
 2. Contain it.
 
-Give each piece of code only the access it needs. @MetaMask uses LavaMoat for this.
+If you can't avoid a piece of code, limit what it can reach.
 
-For example, the code that touches your private key can be blocked from the internet, and the code that uses the internet can be kept away from your key.
+@polymutex highlights LavaMoat, a technology that controls what each outside package has access to.
+
+---
+
+For example, the code that handles your private key can be blocked from the internet. And the code that connects to the internet can be blocked from your key.
+
+It isn't an on/off switch. Someone has to set the rules and keep them up to date.
 
 ![Sandboxes need policies](./sandbox_policies.jpg)
 
@@ -37,30 +54,50 @@ For example, the code that touches your private key can be blocked from the inte
 
 3. Lock it down.
 
-Keep track of the exact versions you use. Remove scripts that run during installation. Wait before using a brand new release, so automated scanners can spot problems.
+A few habits help:
 
-None of these is perfect on its own. Together, they help a lot.
+• Block scripts that run during installation
+• Pin the exact packages you use, so they can't be swapped
+• Wait before using a brand new release, so scanners have time to catch problems
+
+None is perfect. Together, they add up.
 
 ![Lock it down](./lock_it_down.jpg)
 
 ---
 
-Teams can also lock things down by proving where their software comes from.
+Locking it down also means checking where code comes from.
 
-Sigstore signs each build and records the signature in a public log that reveals tampering. When GitHub builds and signs a package, a hacked employee laptop can't fake that signature.
+With Sigstore, GitHub can build a package and sign it, like a seal of origin. Each signature goes into a public log designed so that tampering shows.
 
 ![Sigstore and SLSA](./sigstore_slsa.jpg)
 
 ---
 
-SLSA grades how well that build process is protected, in three levels, similar to the stages on @ethbeat_org.
+Since only GitHub's system can sign, a hacked employee laptop can't produce that seal.
+
+It also helps against packages altered on the registry they're downloaded from.
+
+It does rely on centralized services, but @polymutex says it's the best we have right now.
 
 ---
 
-As @polymutex puts it: you may not be interested in software supply chain security, but software supply chain security is interested in you.
+How can a team show others how careful it is? With SLSA, a system with three levels, similar to the stages on @ethbeat_org:
 
-Polymutex leads Walletbeat, an open source database that grades wallets based on CROPS values.
+1. The build process is documented and signed
+2. It runs on trusted servers, not controlled by staff
+3. Each build is isolated, so one can't affect another
 
-https://walletbeat.eth.limo/
+---
+
+As polymutex puts it, you may not be interested in software supply chain security, but software supply chain security is interested in you.
 
 ![Software supply chain security is interested in you](./not_interested.jpg)
+
+---
+
+@polymutex leads Walletbeat, an open source database that grades wallets based on CROPS values. 
+
+One thing we look at is how seriously they take software supply chain security 👇
+
+https://walletbeat.eth.limo/
