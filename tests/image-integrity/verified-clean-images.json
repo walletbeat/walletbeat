@@ -2355,6 +2355,30 @@
 		"hash": "a6930159df8f5e11fae412edea33c75b390f1aafbd918a97848f2d9f7e1de9f0",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/address_resolution.png": {
+		"hash": "60a1fe9b006d521eea376363e44c2f7410a958b6d1310ca5a5fc64b07e16fe6b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/approval_exposure.png": {
+		"hash": "c952ece6be3c68d14ca1b6420b4f3522dcb8f78971e3b3d8211cc43dfacb9da9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/other_areas.png": {
+		"hash": "f520c6d00638fbec9d16acd521ad0ab80129e8f831a8433927491c9f4ca6f981",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/privacy.png": {
+		"hash": "14df248ac518480591e0ad2fe5103c63905ec301d9bdb5036ea3e419bbc9289d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/security_checks.png": {
+		"hash": "da1137c589f29875a442f30a892b7bfdf80957d5ebf031867f0e50a5a06e97ec",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/talk_picture.png": {
+		"hash": "520cad08f19d1bd24f35907c45cbb8cb846a0e47f9655beaf0e869aea1a5b002",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
