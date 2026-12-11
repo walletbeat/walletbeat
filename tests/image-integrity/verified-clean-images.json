@@ -535,6 +535,50 @@
 		"hash": "0897c874ccfd02a31714f006e417f98084b2c75ad700e25c3ef7e62a5abe29fb",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-ens-lookup-capture.png": {
+		"hash": "5ef385b468af0fcb6f804c1d61284f22f4e7f5740bbf4b5a0780a520496db029",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-ens-recipient.png": {
+		"hash": "ac538dfef66557eda5444711bba796b8951936e14cfed54d5c957af66533bd72",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-erc1155-revoke.png": {
+		"hash": "2dce2cd13d66a1e7ba4026f1a417fe442f44cf39cd553d5c061a754f8750557e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-erc7828-unresolved.png": {
+		"hash": "7641125171d1030cb7b3afe0847b103197fc64aeff5635532ae0d3a25b6a4dfe",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-erc7831-unresolved.png": {
+		"hash": "7edd71d8c8e649e49cb9da584f0f7c55e303395cf19f6fb32dbefb28ed30ff15",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-ethereum-rpc-localhost.png": {
+		"hash": "87f4cf7dacc018bfe4a881d850522531c83388bf6548e953628386c083e437ad",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-networks.png": {
+		"hash": "68a76f30425f4452a55080617e7695193258614e52a89e0f031a45d1bcf64544",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-nft-allowances.png": {
+		"hash": "e0f36ef747d8d3fd3ac3b55cd6edbcc35ab54d7f50db5ed6536c10d7f5d104c8",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-self-hosted-broadcast-capture.png": {
+		"hash": "0e0a2c7091fd1375fcffcbb5d0fb7284669141a14f0023adeaf2c899980c220e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-swap-review.png": {
+		"hash": "5b82dc4a9092e07ec026ff4f6feae09a277bcd4ac55deb0e2e9d45a2c9ebc3d1",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-token-allowances.png": {
+		"hash": "cf9179561ed53842a2f4a33057261cd01520e703893aea0b613a815ae38f3e8b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/gemwallet/screenshots/2026-09-04-rpc-configurable.jpg": {
 		"hash": "445435961148f77b094496ac18b00113079dac75557f8155948f4b90851b1ecc",
 		"passedTests": ["blockiness", "file-format"]

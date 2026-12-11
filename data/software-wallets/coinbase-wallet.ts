@@ -69,7 +69,7 @@ export const coinbaseWallet: SoftwareWallet = {
 		coinspectId: 'coinbase-wallet',
 		contributors: [ren2140, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-10',
+		lastUpdated: '2026-12-11',
 		urls: {
 			docs: ['https://docs.base.org/get-started/base'],
 			extensions: [
@@ -134,7 +134,43 @@ export const coinbaseWallet: SoftwareWallet = {
 			safe: notSupported,
 		},
 		addressResolution: {
-			[Variant.BROWSER]: null,
+			// Verified in the extension (v3.151.1).
+			[Variant.BROWSER]: {
+				ref: [
+					{
+						explanation:
+							"The extension supports sending funds to ENS names using Coinbase's servers.",
+						file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-ens-recipient.png',
+						label: 'Browser extension sending to an ENS name',
+					},
+					{
+						file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-ens-lookup-capture.png',
+						label:
+							"Network capture of the browser extension looking up an ENS name through Coinbase's servers",
+					},
+				],
+				chainSpecificAddressing: {
+					erc7828: notSupportedWithRef({
+						ref: {
+							explanation: "The extension doesn't support ERC-7828 names.",
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-erc7828-unresolved.png',
+							label: 'Browser extension fails to resolve an ERC-7828 name',
+						},
+					}),
+					erc7831: notSupportedWithRef({
+						ref: {
+							explanation: "The extension doesn't support ERC-7831 names.",
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-erc7831-unresolved.png',
+							label: 'Browser extension fails to resolve an ERC-7831 name',
+						},
+					}),
+				},
+				nonChainSpecificEnsResolution: supported<AddressResolutionData>({
+					medium: 'OFFCHAIN',
+					offchainDataVerifiability: 'NOT_VERIFIABLE',
+					offchainProviderConnection: 'DIRECT_CONNECTION',
+				}),
+			},
 			[Variant.MOBILE]: {
 				ref: refTodo,
 				// Confirmed in-app (Coinbase Wallet v29.94.123): neither ERC-7828
@@ -535,15 +571,42 @@ export const coinbaseWallet: SoftwareWallet = {
 			transactionLegibility: null,
 		},
 		selfSovereignty: {
-			// Coinbase Wallet exposes in-app ERC-20 token approval management via a "Token
-			// Approvals" screen (verified in-app, Coinbase Wallet v29.94.123). Users can
-			// inspect and revoke individual approvals directly in the wallet UI,
-			// across multiple chains. The screen
-			// covers traditional ERC-20 token.approve() allowances and Permit2-style
-			// allowances. NFT (ERC-721 / ERC-1155) approvals are NOT surfaced in this
-			// view.
 			permissionsManagement: {
-				[Variant.BROWSER]: null,
+				// Verified in the extension (v3.151.1).
+				[Variant.BROWSER]: {
+					ref: [
+						{
+							explanation: 'The extension supports limited approvals.',
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-swap-review.png',
+							label: 'Browser extension swap review for 1 USDC to ETH',
+						},
+						{
+							label: 'Approval of exactly 1 USDC sent by the browser extension for that swap',
+							url: 'https://basescan.org/tx/0xb3ec095f4bb92b08dcb85463e8689581b23f44400f520e8d7961f172787840d1',
+						},
+						{
+							explanation: 'The extension supports revoking token and NFT allowances.',
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-token-allowances.png',
+							label: 'Token allowances screen in the browser extension',
+						},
+						{
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-nft-allowances.png',
+							label:
+								'NFT allowances in the browser extension, for an ERC-721 and an ERC-1155 collection',
+						},
+						{
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-erc1155-revoke.png',
+							label: 'Browser extension revoking the ERC-1155 allowance',
+						},
+					],
+					approvalsManagement: supported({
+						erc1155Approvals: SpendingApprovalsControl.CAN_INSPECT_AND_REVOKE,
+						erc20Approvals: SpendingApprovalsControl.CAN_INSPECT_AND_REVOKE,
+						erc721Approvals: SpendingApprovalsControl.CAN_INSPECT_AND_REVOKE,
+					}),
+					builtInSwapApprovals: BuiltInSwapDefaultApprovalBehavior.MINIMAL_AMOUNT,
+				},
+				// Verified in-app (Coinbase Wallet v29.94.123).
 				[Variant.MOBILE]: {
 					ref: [
 						{
@@ -570,15 +633,42 @@ export const coinbaseWallet: SoftwareWallet = {
 					builtInSwapApprovals: BuiltInSwapDefaultApprovalBehavior.MINIMAL_AMOUNT,
 				},
 			},
-			// Coinbase Wallet mobile is closed-source. It does not ship its own
-			// Ethereum P2P (devp2p) stack, transactions
-			// are broadcast via Coinbase's RPC infrastructure. Users cannot configure
-			// a custom RPC endpoint (chainConfigurability: notSupported above), so
-			// there is no path to self-broadcast via a self-hosted node either.
-			// For L2s: Base + Optimism (OP Stack) and Arbitrum are supported. No in-app force-inclusion UI for any L2, users
-			// would need to interact with L1 bridge contracts directly.
 			transactionSubmission: {
-				[Variant.BROWSER]: null,
+				// Verified in the extension (v3.151.1).
+				[Variant.BROWSER]: {
+					l1: {
+						ref: [
+							{
+								explanation:
+									'The extension sends transactions through custom RPCs, including your own Ethereum node.',
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-ethereum-rpc-localhost.png',
+								label: 'Browser extension Ethereum network set to a self-hosted node',
+							},
+							{
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-self-hosted-broadcast-capture.png',
+								label: 'Browser extension broadcasting a transaction through a self-hosted node',
+							},
+							{
+								label: 'Transaction broadcast through the self-hosted node',
+								url: 'https://etherscan.io/tx/0xc79ca258f7621d5455fddea34c1648faee87464113636120a6f973be17b22fe1',
+							},
+						],
+						selfBroadcastViaDirectGossip: notSupported,
+						selfBroadcastViaSelfHostedNode: featureSupported,
+					},
+					l2: {
+						[TransactionSubmissionL2Type.arbitrum]:
+							TransactionSubmissionL2Support.SUPPORTED_BUT_NO_FORCE_INCLUSION,
+						[TransactionSubmissionL2Type.opStack]:
+							TransactionSubmissionL2Support.SUPPORTED_BUT_NO_FORCE_INCLUSION,
+						ref: {
+							explanation:
+								'The extension supports Arbitrum and Base but does not support force inclusion on L1.',
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-networks.png',
+							label: 'Networks in the browser extension',
+						},
+					},
+				},
 				[Variant.MOBILE]: {
 					l1: {
 						ref: {
