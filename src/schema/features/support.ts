@@ -77,6 +77,13 @@ export function isSupported<T extends object>(support: Support<T>): support is S
 	return support.support === 'SUPPORTED'
 }
 
+/** Type predicate for `Supported<T>` that treats `null` (unknown) as not supported. */
+export function isKnownSupported<T extends object>(
+	support: Support<T> | null,
+): support is Supported<T> {
+	return support !== null && isSupported(support)
+}
+
 /** Type predicate for `NotSupported`. */
 export function isNotSupported<T extends object = object>(x: Support<T>): x is NotSupported {
 	return Object.hasOwn(x, 'support') && x.support === 'NOT_SUPPORTED'
