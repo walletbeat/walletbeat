@@ -1,8 +1,10 @@
 Your wallet is built partly with code written by other people. If some of that code is tampered with, your funds can be at risk.
 
-In this @EFDevcon lightning talk, @polymutex explains what wallet teams can do about it 👇
+In the @EFDevcon lightning talk “Wallets and software supply chain security”, @polymutex explains what wallet teams can do about it 👇
 
 https://youtu.be/v2r2BrANXo8?si=K_gjJ-NscKooQwu0
+
+![polymutex presenting the talk at Devcon](./polymutex_talk.jpg)
 
 ---
 

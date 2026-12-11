@@ -2335,6 +2335,10 @@
 		"hash": "aee8abad2da72e80f4d6a70e79ea943dbb70ecc7523fcb574a461e8ed1b9fd98",
 		"passedTests": ["blockiness", "file-format"]
 	},
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/polymutex_talk.jpg": {
+		"hash": "df20edcd1a72db671c3c0d2f3731e6f4af2e1ae356b19e708b026d89850dd626",
+		"passedTests": ["blockiness", "file-format"]
+	},
 	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/sandbox_policies.jpg": {
 		"hash": "54894364a9249f518b8ce4c0ac44d2ca2be78c4359a82332eb9818289772ec8b",
 		"passedTests": ["blockiness", "file-format"]
