@@ -2363,6 +2363,42 @@
 		"hash": "520cad08f19d1bd24f35907c45cbb8cb846a0e47f9655beaf0e869aea1a5b002",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-10 - Transaction Legibility Tier List/ambire-legibility.png": {
+		"hash": "49df13739941cdfbe6647cac391cec989d69a8dd2a48d2dae27405c6a52e7bcf",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-10 - Transaction Legibility Tier List/gemwallet-legibility.png": {
+		"hash": "57bbdbde92d4e734268fd4d4b216d3463bef888d7001c2708821090239099ec8",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-10 - Transaction Legibility Tier List/legibility-tier-list.png": {
+		"hash": "f19409f05eb1221f1071eb7b8a705b043a4d447125e6aa20242d4146c94f9d37",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-10 - Transaction Legibility Tier List/metamask-legibility.png": {
+		"hash": "a3db8d3f4d2b7a86b6f2fafeda10356096980f143cdcc613fce88cfb87d07eec",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-10 - Transaction Legibility Tier List/rabby-legibility.png": {
+		"hash": "afa48946064326e6c33f938fbb443a74050d3d5d52d8e7e3d9af56222a5abf95",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-10 - Transaction Legibility Tier List/rainbow-legibility.png": {
+		"hash": "0d409b0f3e08658d313205aba3cabf95453d829cac68ad4cba826e86c5e84649",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-10 - Transaction Legibility Tier List/uniswap-wallet-legibility.png": {
+		"hash": "66fce460a4c5e5aa8074325329d9a60eb721c393a96280e7990d7c16f6156b36",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-10 - Transaction Legibility Tier List/walletchan-legibility.png": {
+		"hash": "7b48454350a92928b4c50b941cbb76beb431eac891e3ea1aa1b50b8b4af8dba3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-10 - Transaction Legibility Tier List/zerion-legibility.png": {
+		"hash": "1ef3ba860dba3a8b167a1463a2056ed5716fae016739dd636a2ba0d40f1e1001",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
