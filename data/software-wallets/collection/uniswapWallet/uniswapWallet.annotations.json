@@ -77,6 +77,77 @@
 			],
 			"path": "/rpc/1",
 			"method": "eth_chainId"
+		},
+		{
+			"domain": "entry-gateway.backend-prod.api.uniswap.org",
+			"purposes": [
+				"CHAIN_DATA_LOOKUP"
+			],
+			"path": "/data.v1.DataApiService/GetPortfolio"
+		},
+		{
+			"domain": "entry-gateway.backend-prod.api.uniswap.org",
+			"purposes": [
+				"CHAIN_DATA_LOOKUP"
+			],
+			"path": "/data.v1.DataApiService/GetWalletBalances"
+		},
+		{
+			"domain": "entry-gateway.backend-prod.api.uniswap.org",
+			"purposes": [
+				"CHAIN_DATA_LOOKUP"
+			],
+			"path": "/data.v1.DataApiService/GetWalletsBalances"
+		},
+		{
+			"domain": "entry-gateway.backend-prod.api.uniswap.org",
+			"purposes": [
+				"TOKEN_PRICE_LOOKUP"
+			],
+			"path": "/data.v2.DataApiService/ConvertFiat"
+		},
+		{
+			"domain": "entry-gateway.backend-prod.api.uniswap.org",
+			"purposes": [
+				"TOKEN_PRICE_LOOKUP"
+			],
+			"path": "/data.v1.DataApiService/GetTokenPrices"
+		},
+		{
+			"domain": "entry-gateway.backend-prod.api.uniswap.org",
+			"purposes": [
+				"CHAIN_DATA_LOOKUP"
+			],
+			"path": "/data.v2.DataApiService/ListEarnPositions"
+		},
+		{
+			"domain": "entry-gateway.backend-prod.api.uniswap.org",
+			"purposes": [
+				"ASSET_METADATA"
+			],
+			"path": "/data.v2.DataApiService/ListEarnVaults"
+		},
+		{
+			"domain": "entry-gateway.backend-prod.api.uniswap.org",
+			"purposes": [
+				"ASSET_METADATA"
+			],
+			"path": "/data.v1.DataApiService/ListRwas"
+		},
+		{
+			"domain": "entry-gateway.backend-prod.api.uniswap.org",
+			"purposes": [
+				"ASSET_METADATA"
+			],
+			"path": "/data.v2.DataApiService/GetToken"
+		},
+		{
+			"domain": "entry-gateway.backend-prod.api.uniswap.org",
+			"purposes": [
+				"CHAIN_DATA_LOOKUP",
+				"ASSET_METADATA"
+			],
+			"path": "/data.v2.DataApiService/GetWalletNfts"
 		}
 	],
 	"benignStrings": []

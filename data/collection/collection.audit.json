@@ -2909,9 +2909,1063 @@
 			"rationale": "Inspected this MAKE_TRANSACTION request and response: exact eth_chainId with params [] and id 1 at this URL, returning chain ID 0x1. This is read-only Ethereum mainnet chain identification supporting CHAIN_DATA_LOOKUP, not transaction broadcast or simulation. Existing data classifications are preserved. Collection policy remains unset pending human consent/settings verification."
 		},
 		{
-			"type": "close-mutation",
 			"unixMillis": 1792877417068,
-			"tip": "6d716e1999361f933c249df641e457a3c07025a5b69a79bc66844f3cfc07bdcb"
+			"tip": "6d716e1999361f933c249df641e457a3c07025a5b69a79bc66844f3cfc07bdcb",
+			"type": "close-mutation"
+		},
+		{
+			"unixMillis": 1796948103637,
+			"tip": "11b4e8b852e17c67ff0c1b4b378103b39d16e7dda7eec42cc1a0a45d145d24ed",
+			"type": "open-mutation",
+			"command": "pnpm wallet-data-collection:agent --id=uniswapWallet --variant=BROWSER explain-request --domain=entry-gateway.backend-prod.api.uniswap.org --path=/data.v1.DataApiService/GetPortfolio --purposes=CHAIN_DATA_LOOKUP",
+			"impacted": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000018828
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019206
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019430
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019486
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019531
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087678
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087921
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088021
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088207
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000001879
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004174
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004276
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004475
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004533
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000019703
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000048559
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000048562
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000009467
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000021604
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000021627
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000038652
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000038655
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000010800
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000018939
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000018940
+				}
+			]
+		},
+		{
+			"unixMillis": 1796948132716,
+			"tip": "d1c18c4736228219ef1d6b1b62d0f41b1218b91561b541be4f1cf6daff73dbb3",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000018828
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019206
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019430
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019486
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019531
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087678
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087921
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088021
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088207
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000001879
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004174
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004276
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004475
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004533
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000019703
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000048559
+				}
+			],
+			"rationale": "Exact GetPortfolio path only: wallet addresses and chain IDs select read-only portfolio holdings and aggregate balances, including empty portfolios; CHAIN_DATA_LOOKUP follows ListTransactions. No policy or sent-data classifications changed."
+		},
+		{
+			"unixMillis": 1796948143443,
+			"tip": "35f3173fed512b5aeb87d2fa1413e5ae23dc53e60a8ffdb340ee2fdc5bb424ed",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000048562
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000009467
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000021604
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000021627
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000038652
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000038655
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000010800
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000018939
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000018940
+				}
+			],
+			"rationale": "Exact GetPortfolio path only: requests select wallet holdings by address and chain IDs; portfolio responses provide token amounts and aggregate balances. Read-only CHAIN_DATA_LOOKUP, consistent with ListTransactions; no policy or sent-data changes."
+		},
+		{
+			"unixMillis": 1796948143616,
+			"tip": "02f65e10113d20d5a4fa41f0daba05cfe95c50150f82ba45575794c5954e159f",
+			"type": "close-mutation"
+		},
+		{
+			"unixMillis": 1796948186298,
+			"tip": "8ea2ede7d23e48657f8653a2438f813f2112281a6591cf4319b26a21dfb6c459",
+			"type": "open-mutation",
+			"command": "pnpm wallet-data-collection:agent --id=uniswapWallet --variant=BROWSER explain-request --domain=entry-gateway.backend-prod.api.uniswap.org --path=/data.v1.DataApiService/GetWalletBalances --purposes=CHAIN_DATA_LOOKUP",
+			"impacted": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000018830
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019434
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087679
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088166
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004175
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004496
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000050162
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000004927
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000002973
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000020123
+				}
+			]
+		},
+		{
+			"unixMillis": 1796948204273,
+			"tip": "d5fb53b7a582cbfb77e650cc527fe6a4d68b17807eddfc70d1a8536c04a59711",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000018830
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019434
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087679
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088166
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004175
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004496
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000050162
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000004927
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000002973
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000020123
+				}
+			],
+			"rationale": "Each exact GetWalletBalances request selects an account and chains; responses contain total, tokens, pools and earn balances. This is read-only CHAIN_DATA_LOOKUP, including zero balances; no other endpoints or policy/data tags changed."
+		},
+		{
+			"unixMillis": 1796948204441,
+			"tip": "dac2fa557c18d4fbaa4bb534eac5be4af23cf6606f67ed654c207d09cb899f81",
+			"type": "close-mutation"
+		},
+		{
+			"unixMillis": 1796948224490,
+			"tip": "4821440935568629832a2b54ce8a472aa72447548b59e7ef0d21e0b18f04a008",
+			"type": "open-mutation",
+			"command": "pnpm wallet-data-collection:agent --id=uniswapWallet --variant=BROWSER explain-request --domain=entry-gateway.backend-prod.api.uniswap.org --path=/data.v1.DataApiService/GetWalletsBalances --purposes=CHAIN_DATA_LOOKUP",
+			"impacted": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000018824
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019340
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000063976
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087675
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088019
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000003137
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000003941
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000003945
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000021603
+				}
+			]
+		},
+		{
+			"unixMillis": 1796948240082,
+			"tip": "3a18541fa28e5b712f3a65a11239affc9b10a377c40d4c2a73abca9c96adaca6",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000018824
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019340
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000063976
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087675
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088019
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000003137
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000003941
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000003945
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000021603
+				}
+			],
+			"rationale": "Exact GetWalletsBalances requests batch one or multiple wallet accounts and chain IDs; responses contain per-account total, token, pool and earn balances. All are read-only CHAIN_DATA_LOOKUP, including empty accounts. No other endpoint, policy or sent-data classification changed."
+		},
+		{
+			"unixMillis": 1796948240239,
+			"tip": "994ca0af2575c5359373481038db7dcf901d56783b64d0acb693260b60565820",
+			"type": "close-mutation"
+		},
+		{
+			"unixMillis": 1796948259582,
+			"tip": "17fbd7c78706426d7dc94c67a61a4ba74987c29e675109f47641ed211834a61b",
+			"type": "open-mutation",
+			"command": "pnpm wallet-data-collection:agent --id=uniswapWallet --variant=BROWSER explain-request --domain=entry-gateway.backend-prod.api.uniswap.org --path=/data.v2.DataApiService/ConvertFiat --purposes=TOKEN_PRICE_LOOKUP",
+			"impacted": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019213
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000019179
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088003
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000007272
+				}
+			]
+		},
+		{
+			"unixMillis": 1796948275467,
+			"tip": "71f0e5c178eae0c427f6d8568e64f46f5f3da61fd238876ff49ae541e0c9773d",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019213
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000019179
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088003
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000007272
+				}
+			],
+			"rationale": "Exact ConvertFiat requests convert 1 USD to USD and return convertedAmount. User explicitly approved TOKEN_PRICE_LOOKUP for this fiat exchange-rate/valuation lookup despite no token price being returned. No transaction is submitted and no other endpoint or policy/data tags changed."
+		},
+		{
+			"unixMillis": 1796948275637,
+			"tip": "a6162f2e23bcfdcaf3b019fa9bce3ac61ff132312c463dd9c44825fde763878d",
+			"type": "close-mutation"
+		},
+		{
+			"unixMillis": 1796948295711,
+			"tip": "ea43781ac0b1454e7d1f67b412be5d760ddeb82448817fcfd89e910e1d8f8064",
+			"type": "open-mutation",
+			"command": "pnpm wallet-data-collection:agent --id=uniswapWallet --variant=BROWSER explain-request --domain=entry-gateway.backend-prod.api.uniswap.org --path=/data.v1.DataApiService/GetTokenPrices --purposes=TOKEN_PRICE_LOOKUP",
+			"impacted": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000020153
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000004939
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000004513
+				}
+			]
+		},
+		{
+			"unixMillis": 1796948309760,
+			"tip": "f5d479ae9d7b739262afb90272bc8158154f36bfe902c5ff7f2a89b5fce700cb",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000020153
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000004939
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000004513
+				}
+			],
+			"rationale": "All three exact GetTokenPrices requests select native ETH on chain 1 and return tokenPrices with priceUsd and updatedAt. TOKEN_PRICE_LOOKUP precisely describes these responses; no other endpoint or policy/data tag changed."
+		},
+		{
+			"unixMillis": 1796948309920,
+			"tip": "c83750ddcb9628947ef55a41c64edeef5531d749716226a08f366ad675438079",
+			"type": "close-mutation"
+		},
+		{
+			"unixMillis": 1796948328751,
+			"tip": "be047ea33883e65863b47a222aca2b36ec4871a71b3a5a7a38b2ba20976f5673",
+			"type": "open-mutation",
+			"command": "pnpm wallet-data-collection:agent --id=uniswapWallet --variant=BROWSER explain-request --domain=entry-gateway.backend-prod.api.uniswap.org --path=/data.v2.DataApiService/ListEarnPositions --purposes=CHAIN_DATA_LOOKUP",
+			"impacted": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019136
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087917
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004271
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000021605
+				}
+			]
+		},
+		{
+			"unixMillis": 1796948341787,
+			"tip": "7fd658b1fdb3c12574b29b6a4494ecb9f8fc9e87889f73ff7bf1d94de25f85bc",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019136
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087917
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004271
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000021605
+				}
+			],
+			"rationale": "Exact ListEarnPositions requests select walletAddress and chainIds to read account-specific earn/vault positions. Captured response bodies are empty, so no populated position data is claimed; the account-position lookup is CHAIN_DATA_LOOKUP, not a deposit or broadcast. No other endpoint or policy/data tag changed."
+		},
+		{
+			"unixMillis": 1796948341951,
+			"tip": "7bf33ef512aa16281ff138daa7b1e0835139a16be249f1ae291aa40f7226a304",
+			"type": "close-mutation"
+		},
+		{
+			"unixMillis": 1796949767429,
+			"tip": "297ca9d37e6c881f0281b9a9c210b440d4d225bd5e0b6276998164955d5a291e",
+			"type": "open-mutation",
+			"command": "pnpm wallet-data-collection:agent --id=uniswapWallet --variant=BROWSER --type=SOFTWARE explain-request --domain=entry-gateway.backend-prod.api.uniswap.org --path=/data.v2.DataApiService/ListEarnVaults --purposes=ASSET_METADATA",
+			"impacted": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019066
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087682
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000004386
+				}
+			]
+		},
+		{
+			"unixMillis": 1796949797422,
+			"tip": "f5f18ed7cfad99ea707ad806c85efe5aa13a82565e9b03cb85344ae38981cf37",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 3000019066
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000087682
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000004386
+				}
+			],
+			"rationale": "Each request body is {\"chainIds\":[1]}, with no owner address. Captured response prefixes contain a vaults catalog, including Uniswap USDT (uniUSDT), underlyingToken name/symbol/decimals, vault status, sharePrice and netApy, not user positions. This supports the user-decided ASSET_METADATA purpose; policy remains unspecified."
+		},
+		{
+			"unixMillis": 1796949797587,
+			"tip": "e9cc2f82a64d116c77351d17b9e6b99b9dfe6a35092ceedba82490b55cf58d3c",
+			"type": "close-mutation"
+		},
+		{
+			"unixMillis": 1796949817251,
+			"tip": "11a48c6df34ea792c66b71273154fd543a6a4cf74af3778c5a273f2dfdc280b1",
+			"type": "open-mutation",
+			"command": "pnpm wallet-data-collection:agent --id=uniswapWallet --variant=BROWSER --type=SOFTWARE explain-request --domain=entry-gateway.backend-prod.api.uniswap.org --path=/data.v1.DataApiService/ListRwas --purposes=ASSET_METADATA",
+			"impacted": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000009464
+				}
+			]
+		},
+		{
+			"unixMillis": 1796949840363,
+			"tip": "faaeeb1c0d6146b4010d7262f4e451f52e32b8f747e1b13d5133d0b57685a797",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000009464
+				}
+			],
+			"rationale": "Request selects chainIds and includeCommodities:true, without an owner address. Decoded captured response prefix contains rwas entries such as American Airlines Group (AAL), logoUrl, Ondo issuerTokens contract addresses, AALON issuer metadata and RWA_CATEGORY_STOCKS. This is a real-world-asset catalog supporting the user-decided ASSET_METADATA purpose. Policy unspecified."
+		},
+		{
+			"unixMillis": 1796949840531,
+			"tip": "f9cdbd8c6e3d4245e4e08ea5a3dde5da64e80b909aa7ce53a01579f50a5e99f6",
+			"type": "close-mutation"
+		},
+		{
+			"unixMillis": 1796949859171,
+			"tip": "e860553a262b6e390f3514e1f21e60e6b2c796a32b7d7c2646987af913efddd7",
+			"type": "open-mutation",
+			"command": "pnpm wallet-data-collection:agent --id=uniswapWallet --variant=BROWSER --type=SOFTWARE explain-request --domain=entry-gateway.backend-prod.api.uniswap.org --path=/data.v2.DataApiService/GetToken --purposes=ASSET_METADATA",
+			"impacted": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088553
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088557
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088692
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004802
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004805
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004808
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000013465
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000044297
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000045112
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000049711
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000004443
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000017727
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000021939
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000022936
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000035290
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000002749
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000010488
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000010833
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000010834
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000011755
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000004385
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000019798
+				}
+			]
+		},
+		{
+			"unixMillis": 1796949876425,
+			"tip": "4f3a47ff5bffa5357b1514a98077e6abab97c9455c1732443151a02b4b0636b2",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088553
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088557
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 4000088692
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004802
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004805
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000004808
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000013465
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000044297
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000004443
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000017727
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000021939
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000022936
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000002749
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000010488
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000010833
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000010834
+				}
+			],
+			"rationale": "Inspected request bodies select chainId 1 or 42161 and token address: Ethereum native zero-address sentinel, Ethereum USDC a0b869..., USDT dac17f..., or Arbitrum USDC af88d0..., rather than an owner address. Decoded captured response prefixes return the corresponding token object with name (Ethereum/USD Coin/Tether USD), symbol (ETH/USDC/USDT), decimals (18/6), type, price and project metadata. Thus these are token metadata lookups, supporting user-decided ASSET_METADATA with policy unspecified."
+		},
+		{
+			"unixMillis": 1796949885361,
+			"tip": "2bc1a928b39865d49f1a156e8d7b56c16bfd36a2a74f3c5107845db7ea90e205",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000004385
+				}
+			],
+			"rationale": "Request has chainId:1 and USDC contract address 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48. Decoded captured response prefix returns token name USD Coin, symbol USDC, decimals 6, ERC20 type, price and project description. Supports user-decided ASSET_METADATA; policy unspecified."
+		},
+		{
+			"unixMillis": 1796949896900,
+			"tip": "1a6dba8e0ddea37d3b8f601fcddd98e965f9c93a875ac09632671add51906148",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000045112
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000049711
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 6000035290
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 7000011755
+				},
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 9000019798
+				}
+			],
+			"rationale": "Each request selects chainId:1 and address 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee (native-token sentinel), not an owner. Each captured response is HTTP 404 with code not_found and message NotFound: Token not found. These are failed token metadata lookups, not evidence of a different purpose, so user-decided ASSET_METADATA still applies. Policy unspecified."
+		},
+		{
+			"unixMillis": 1796949897070,
+			"tip": "7d93a59f84516cfb901c3216d8453b83a30b0ad36bfcb800ee348772a3363e4c",
+			"type": "close-mutation"
+		},
+		{
+			"unixMillis": 1796949916467,
+			"tip": "492d14fbb7de265b312a93a275ca242aaf02ea88b94dc86d783a0567f2ba4e93",
+			"type": "open-mutation",
+			"command": "pnpm wallet-data-collection:agent --id=uniswapWallet --variant=BROWSER --type=SOFTWARE explain-request --domain=entry-gateway.backend-prod.api.uniswap.org --path=/data.v2.DataApiService/GetWalletNfts --purposes=CHAIN_DATA_LOOKUP,ASSET_METADATA",
+			"impacted": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000016188
+				}
+			]
+		},
+		{
+			"unixMillis": 1796949930363,
+			"tip": "60945427451884ddbdef8b7770948a930124f15d9dcfff3cf8079981efcaa864",
+			"type": "justify",
+			"justified": [
+				{
+					"walletId": "uniswapWallet",
+					"walletVariant": "BROWSER",
+					"sessionTime": 5000016188
+				}
+			],
+			"rationale": "Request is keyed by ownerAddress 0x41C36c21b31C67e1c645CeE831dd5E4BfBF0cbC9 with chainIds, includeSpam:true and pagination, supporting CHAIN_DATA_LOOKUP for owner holdings. Decoded captured response prefix contains nfts with chainId, contractAddress, tokenId, collectionName/isSpam and Walletbeat Testing ERC721 with description A test ERC721 token used solely for testing and image URL. This also supports ASSET_METADATA for NFT metadata, as decided by the user. Policy unspecified."
+		},
+		{
+			"type": "close-mutation",
+			"unixMillis": 1796949930530,
+			"tip": "d49489b6f9e34d401ad551d94897f2b099dbe2f8c0087a12af9218c19beebed6"
 		}
 	]
 }
