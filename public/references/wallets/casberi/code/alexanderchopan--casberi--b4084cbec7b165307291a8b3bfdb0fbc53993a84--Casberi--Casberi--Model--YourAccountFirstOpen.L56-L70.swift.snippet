@@ -1,0 +1,56 @@
+{
+	"highlightRanges": [
+		{
+			"first": 56,
+			"last": 70
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum YourAccountFirstOpen {"
+			],
+			"startLine": 19
+		},
+		{
+			"lines": [
+				"    static func makeIfFresh() -> String? {"
+			],
+			"startLine": 39
+		},
+		{
+			"lines": [
+				"        do {"
+			],
+			"startLine": 50
+		},
+		{
+			"lines": [
+				"            // Followed in the Wallet from the start, as a made account is.",
+				"            WalletStore.shared.add(made, label: WalletStore.yourAccountName)",
+				"            UserDefaults.standard.set(true, forKey: pendingKey(made))",
+				"            UserDefaults.standard.set(true, forKey: madeKey(made))",
+				"            // **BACKED UP WITHOUT ASKING (prd §2027, user: \"is there a way to",
+				"            // make the backup to keychain happen automatically w/o them",
+				"            // choosing\").** The recovery key is free and asks nothing of the",
+				"            // person, so an account made for them is made recoverable; the",
+				"            // walk's recovery page is skipped for it. A Keychain that",
+				"            // refuses leaves the page and the nudge to ask, as before.",
+				"            // **ROUND-UPS START ON, AT $1 (prd §2027, user: \"we can make",
+				"            // roundups be automatic\").** The walk's last page says so and",
+				"            // where to turn it off; nothing moves until the first send.",
+				"            if !RoundUps.setting.on { RoundUps.setting = RoundUps.Setting(on: true).simple }",
+				"            if (try? YourAccountRecovery.make(for: made)) != nil {",
+				"                var choice = YourAccountSetup.choice(for: made) ?? YourAccountSetup.Choice()",
+				"                choice.recovery = true",
+				"                YourAccountSetup.save(choice, for: made)",
+				"            }",
+				"            #if DEBUG",
+				"            NSLog(\"yourAccountFirstOpen| made %@\", AddressTail.short(made))",
+				"            #endif",
+				"            return made"
+			],
+			"startLine": 52
+		}
+	]
+}
