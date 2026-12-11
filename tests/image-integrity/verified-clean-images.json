@@ -2327,17 +2327,33 @@
 		"hash": "91a29807a9d137dcdc1c45ddf6086de2d9d17d417174661048972c5c6461124a",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/avoid_it.png": {
+		"hash": "2f59a3607ce2840c0ed750e8ff09dea829caa315e9b380ed13dadbccfd6971f6",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/contain_it.png": {
+		"hash": "f727f9e9aa4c544c0db75c60f3ebbdcbe70f918041e37d935217e00f8b1ace6d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/lock_it_down.jpg": {
 		"hash": "cc25d7d4bff9b61347392c2891c2f22cf84d63148b058136c87ffe6f9c633de5",
 		"passedTests": ["blockiness", "file-format"]
+	},
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/need_a_dep.png": {
+		"hash": "2860e35de98a2e4634a06c89c0ce110cdb379c1289e3da2d0d747c8209ef15d9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/not_interested.jpg": {
 		"hash": "aee8abad2da72e80f4d6a70e79ea943dbb70ecc7523fcb574a461e8ed1b9fd98",
 		"passedTests": ["blockiness", "file-format"]
 	},
-	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/polymutex_talk.jpg": {
-		"hash": "df20edcd1a72db671c3c0d2f3731e6f4af2e1ae356b19e708b026d89850dd626",
-		"passedTests": ["blockiness", "file-format"]
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/npm_install_risk.png": {
+		"hash": "32700ac7b9cebae2628291bebe75767c65bcb97da52404d509ab1f5cac42c529",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/release_process.png": {
+		"hash": "215624a9ec23779967fa009f4ed1641ccc61c9fd861f137802af94791234a682",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-11-24 - Polymutex Supply Chain Talk Video/sandbox_policies.jpg": {
 		"hash": "54894364a9249f518b8ce4c0ac44d2ca2be78c4359a82332eb9818289772ec8b",

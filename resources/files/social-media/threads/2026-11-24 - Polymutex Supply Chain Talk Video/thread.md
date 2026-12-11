@@ -2,15 +2,17 @@ Your wallet is built partly with code written by other people. If some of that c
 
 In the @EFDevcon lightning talk “Wallets and software supply chain security”, @polymutex explains what wallet teams can do about it 👇
 
-https://youtu.be/v2r2BrANXo8?si=K_gjJ-NscKooQwu0
+https://youtu.be/v2r2BrANXo8
 
-![polymutex presenting the talk at Devcon](./polymutex_talk.jpg)
+![polymutex presenting the talk at Devcon](./not_interested.jpg)
 
 ---
 
 Wallets often rely on a few dozen ready-made pieces of code, called NPM packages. Those rely on thousands of others.
 
 This is the software supply chain. Every link in it is another organization you depend on, with its own security risks.
+
+![Every npm install adds risk to the chain](./npm_install_risk.png)
 
 ---
 
@@ -28,6 +30,8 @@ So what can a wallet team do?
 2. Contain it
 3. Lock it down
 
+![Need a dependency? Avoid it, contain it, or lock it down](./need_a_dep.png)
+
 ---
 
 1. Avoid it.
@@ -36,6 +40,8 @@ When it's possible, this is the better choice. Simple things can be written by t
 
 It doesn't always make sense. Teams shouldn't write their own cryptography, and some basic building blocks are hard to remove.
 
+![Avoid it](./avoid_it.png)
+
 ---
 
 2. Contain it.
@@ -43,6 +49,8 @@ It doesn't always make sense. Teams shouldn't write their own cryptography, and 
 If you can't avoid a piece of code, limit what it can reach.
 
 @polymutex highlights LavaMoat, a technology that controls what each outside package has access to.
+
+![Contain it](./contain_it.png)
 
 ---
 
@@ -92,7 +100,7 @@ How can a team show others how careful it is? With SLSA, a system with three lev
 
 ---
 
-As polymutex puts it, you may not be interested in software supply chain security, but software supply chain security is interested in you.
+As polymutex puts it, you may not be interested in software supply chain security, but software supply chain exploits are interested in you.
 
 Why? Wallets are one of the highest-stakes pieces of software in crypto. Yet your wallet relies on code its team didn't write. 
 
@@ -102,8 +110,10 @@ If one piece of it is compromised, your funds can be at risk.
 
 ---
 
-@polymutex leads Walletbeat, an open source database that grades wallets based on CROPS values. 
+@polymutex works on Walletbeat, an open source database that grades wallets based on CROPS values. 
 
 One thing we look at is how seriously they take software supply chain security 👇
+
+![MetaMask's Release process attribute on Walletbeat, with the evaluation criteria expanded](./release_process.png)
 
 https://walletbeat.eth.limo/
