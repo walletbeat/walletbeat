@@ -751,6 +751,14 @@
 		"hash": "e73bf46b7bbc9d2964e33a619dc57ddbfabe3cfc1fa43a30c61648dacb821105",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/metamask/screenshots/2026-12-11-metamask-advanced-details-off.png": {
+		"hash": "e63f677192b37e1b7dae51e0d73af310b97e4773f891b7a41d5c039cb25d1d04",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/metamask/screenshots/2026-12-11-metamask-advanced-details-on.png": {
+		"hash": "3351fcc0e8e977a476f870106ed4a52500ebae26ebf26894f89e7e75af84e0cc",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/nufi/screenshots/2026-10-16-nufi-aave-supply.png": {
 		"hash": "f8212bdf61fd6d0a7d1fb1b73eab2c65aaa2af3f70e5feb7e020c6358d27c6cb",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
