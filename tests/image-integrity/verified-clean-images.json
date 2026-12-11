@@ -2363,6 +2363,10 @@
 		"hash": "520cad08f19d1bd24f35907c45cbb8cb846a0e47f9655beaf0e869aea1a5b002",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-08 - A Tier Results/a_tier_results.png": {
+		"hash": "9c5096448065c0edc4d33dbec2fe3d9d85d9ee9f94b6c8e6af83a4227e572bca",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
