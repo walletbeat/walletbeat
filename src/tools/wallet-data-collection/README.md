@@ -245,6 +245,8 @@ pnpm wallet-data-collection agent 'Classify network traffic for metamask browser
 ```
 
 After the initial instruction runs, the harness keeps reading further prompts from the terminal until you quit with `/quit`.
+
+Each session is saved as a JSONL transcript in pi's default session directory for the agent's working directory (`~/.pi/agent/sessions/<encoded-cwd>/`). The transcript includes captured traffic data such as cookies and wallet addresses, so do not share it publicly.
 The harness is instructed to make _some_ forward progress only, not to complete classification. Classifying an entire wallet's worth of data usually runs past the context window of even frontier models as of 2026. Encouraging models to complete this task as a whole makes them take shortcuts by doing aggressive bulk-matching of requests. Therefore, you should not push them to classify entire swaths of requests at once. Be ready instead to run many separate sessions that each make some forward progress.
 
 ## Workflow

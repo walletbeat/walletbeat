@@ -116,7 +116,7 @@ const { session } = await createAgentSession({
 	customTools: [bashTool, readTool],
 	resourceLoader,
 	settingsManager,
-	sessionManager: SessionManager.inMemory(agentDir),
+	sessionManager: SessionManager.create(agentDir),
 })
 
 // Detect whether a model is configured and authenticated before running any prompt.
