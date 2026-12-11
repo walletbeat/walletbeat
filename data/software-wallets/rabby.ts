@@ -173,7 +173,7 @@ export const rabby: SoftwareWallet = {
 		coinspectId: 'rabby-wallet',
 		contributors: [polymutex, nconsigny, mattmatt, ren2140, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-10-08',
+		lastUpdated: '2026-12-09',
 		urls: {
 			androidManifestXml:
 				'https://raw.githubusercontent.com/RabbyHub/rabby-mobile/develop/apps/mobile/android/app/src/main/AndroidManifest.xml',
@@ -1587,12 +1587,35 @@ export const rabby: SoftwareWallet = {
 							label: 'Rabby Security engine rule for sending to whitelisted addresses',
 							url: 'https://github.com/RabbyHub/rabby-security-engine/blob/5f6acd1a90eb0230176fadc7d0ae373cf8c21a73/src/rules/send.ts#L113-L132',
 						},
+						{
+							explanation:
+								'To decide whether to show the unknown address warning, Rabby asks its API whether the sender has transferred to the recipient before. The request includes both addresses.',
+							label: 'Rabby transfer history lookup for the recipient address',
+							url: 'https://github.com/RabbyHub/rabby-action/blob/85af6e5233e63398aff340749d724eb6d69796e5/src/actions/send/fetchData.ts#L45-L53',
+						},
+						{
+							explanation: 'The browser extension makes direct HTTP requests to the Rabby API.',
+							label: 'Rabby browser extension API transport',
+							url: 'https://github.com/RabbyHub/Rabby/blob/0ed467e60e74e455a5d5148fae3d144ea5e8b0d8/src/services/openapi/fetchAdapter.ts#L59-L66',
+						},
+						{
+							explanation:
+								'When you enter a recipient on the browser extension send screen, Rabby asks its API whether each of your addresses has transferred to the recipient before. Each request includes one of your addresses and the recipient address.',
+							label: 'Rabby browser extension send screen transfer history lookup',
+							url: 'https://github.com/RabbyHub/Rabby/blob/0ed467e60e74e455a5d5148fae3d144ea5e8b0d8/src/ui/hooks/useAddressRisk.ts#L350-L379',
+						},
+						{
+							explanation:
+								'When you enter a recipient on the mobile send screen, Rabby asks its API whether your address has transferred to the recipient before. If no sender is selected, it asks for each of your top 10 accounts.',
+							label: 'Rabby mobile send screen transfer history lookup',
+							url: 'https://github.com/RabbyHub/rabby-mobile/blob/03375a7daf6d0974dbc661b6e63925fe51024827/apps/mobile/src/components/SendLike/risk.ts#L204-L237',
+						},
 					],
 					addressPoisoningDetection: false,
-					leaksRecipient: false,
-					leaksUserAddress: false,
-					leaksUserIp: false,
-					newRecipientWarning: false,
+					leaksRecipient: true,
+					leaksUserAddress: true,
+					leaksUserIp: true,
+					newRecipientWarning: true,
 					userWhitelist: true,
 				}),
 				unlimitedApprovalWarning: notSupported,
