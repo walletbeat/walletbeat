@@ -1,8 +1,10 @@
 import { mattmatt } from '@/data/contributors/0xmattmatt'
 import { jiojosbg } from '@/data/contributors/jiojosbg'
+import { minimalsm } from '@/data/contributors/minimalsm'
 import { nconsigny } from '@/data/contributors/nconsigny'
 import { polymutex } from '@/data/contributors/polymutex'
 import { ren2140 } from '@/data/contributors/ren2140'
+import { superkalo } from '@/data/contributors/superkalo'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import type { WalletAnalytics } from '@/schema/features'
 import { AccountType, TransactionGenerationCapability } from '@/schema/features/account-support'
@@ -71,14 +73,17 @@ import {
 } from '@/schema/features/support'
 import {
 	FeeDisplayLevel,
+	FeeType,
 	WalletServiceFeeDisplayUnit,
 } from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
+import { type ArtifactSigningDetails } from '@/schema/features/transparency/release-transparency'
 import { type References, refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 import { parseBrowserExtensionManifest } from '@/tools/manifest-collector/browser-ext-manifest-parser'
 import { nonEmptySet } from '@/types/utils/non-empty'
 
+import { zeroXBow } from '../entities/0xbow'
 import { ambireEntity } from '../entities/ambire'
 import { biconomy } from '../entities/biconomy'
 import { citrea } from '../entities/citrea'
@@ -95,7 +100,7 @@ import ambireRawExtManifest from './manifests/ambire/ehgjhhccekdedpbkifaojjaefeo
 
 const v2Audits: SecurityAudit[] = [
 	{
-		ref: 'https://github.com/AmbireTech/ambire-common/blob/4be3dfec816cdd11039c1d260943a1a98affdc92/audits/Pashov-Ambire-third-security-review.md',
+		ref: 'https://github.com/AmbireTech/ambire-common/blob/4be3dfec816cdd11039c1d260943a1a98affdc92/audits/Pashov-Ambire-third-security-review.md#not-line-specific',
 		auditDate: '2024-01-26',
 		auditor: pashov,
 		codeSnapshot: {
@@ -107,7 +112,7 @@ const v2Audits: SecurityAudit[] = [
 		variantsScope: { [Variant.BROWSER]: true },
 	},
 	{
-		ref: 'https://github.com/AmbireTech/ambire-common/blob/2bf3233cd22c28eca7f87a6ef997325936ca3214/audits/Ambire-EIP-7702-Update-Hunter-Security-Audit-Report-0.1.pdf',
+		ref: 'https://github.com/AmbireTech/ambire-common/blob/2bf3233cd22c28eca7f87a6ef997325936ca3214/audits/Ambire-EIP-7702-Update-Hunter-Security-Audit-Report-0.1.pdf#binary-file',
 		auditDate: '2025-02-20',
 		auditor: hunterSecurity,
 		codeSnapshot: {
@@ -192,7 +197,7 @@ const scamAlertsAndSendTxWarningRefs: WithRef<{}>['ref'] = [
 		urls: [
 			{
 				label: 'Implementation',
-				url: 'https://github.com/AmbireTech/ambire-common/blob/2216ea165a56b01ccb76ab2895fa1295577af10e/src/controllers/phishing/phishing.ts',
+				url: 'https://github.com/AmbireTech/ambire-common/blob/2216ea165a56b01ccb76ab2895fa1295577af10e/src/controllers/phishing/phishing.ts#not-line-specific',
 			},
 		],
 	},
@@ -213,9 +218,9 @@ export const ambire: SoftwareWallet = {
 		displayName: 'Ambire',
 		tableName: 'Ambire',
 		coinspectId: 'ambire',
-		contributors: [jiojosbg, nconsigny, mattmatt, polymutex, ren2140],
+		contributors: [jiojosbg, nconsigny, mattmatt, polymutex, ren2140, minimalsm, superkalo],
 		iconExtension: 'svg',
-		lastUpdated: '2026-07-22',
+		lastUpdated: '2026-12-02',
 		urls: {
 			docs: ['https://help.ambire.com/hc/en-us'],
 			extensions: [
@@ -288,7 +293,7 @@ export const ambire: SoftwareWallet = {
 			rawErc4337: supported({
 				ref: {
 					explanation: 'Ambire supports ERC-4337 smart contract wallets',
-					url: 'https://github.com/AmbireTech/ambire-common/blob/4cce586884a8224a8ea2a696150207ad37680dc9/contracts/AmbireAccount.sol',
+					url: 'https://github.com/AmbireTech/ambire-common/blob/4cce586884a8224a8ea2a696150207ad37680dc9/contracts/AmbireAccount.sol#not-line-specific',
 				},
 				contract: ambireAccountContract,
 				controllingSharesInSelfCustodyByDefault: 'YES',
@@ -354,10 +359,19 @@ export const ambire: SoftwareWallet = {
 					},
 					feesLargerThan1bps: {
 						ref: [],
-						afterSingleAction: FeeDisplayLevel.COMPREHENSIVE,
-						byDefault: FeeDisplayLevel.COMPREHENSIVE,
-						fullySponsored: false,
-						walletServiceFeeDisplayUnits: nonEmptySet(WalletServiceFeeDisplayUnit.PERCENTAGE),
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: true,
+							[FeeType.WALLET_FEE]: true,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(WalletServiceFeeDisplayUnit.PERCENTAGE),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(WalletServiceFeeDisplayUnit.PERCENTAGE),
+						},
 					},
 					risksExplained: 'NOT_IN_UI',
 				}),
@@ -397,9 +411,9 @@ export const ambire: SoftwareWallet = {
 					explanation: "Ambire executes generic RPC requests to get user's balance and ENS.",
 					label: 'List of RPCs Ambire uses for default chains',
 					url: [
-						'https://github.com/AmbireTech/ambire-common/blob/22678d08810b6f28fa55886c4214d3bc54260d1f/src/consts/networks.ts',
-						'https://github.com/AmbireTech/ambire-common/blob/e3a749a1cb2e4bf098b18e547b363a1931a81d29/src/services/ensDomains/ensDomains.ts',
-						'https://github.com/AmbireTech/ambire-common/blob/362e2dc1e2e769d23f5de1717b66ff295c8e91bc/src/libs/portfolio/getOnchainBalances.ts',
+						'https://github.com/AmbireTech/ambire-common/blob/22678d08810b6f28fa55886c4214d3bc54260d1f/src/consts/networks.ts#not-line-specific',
+						'https://github.com/AmbireTech/ambire-common/blob/e3a749a1cb2e4bf098b18e547b363a1931a81d29/src/services/ensDomains/ensDomains.ts#not-line-specific',
+						'https://github.com/AmbireTech/ambire-common/blob/362e2dc1e2e769d23f5de1717b66ff295c8e91bc/src/libs/portfolio/getOnchainBalances.ts#not-line-specific',
 					],
 				},
 				{
@@ -441,7 +455,7 @@ export const ambire: SoftwareWallet = {
 		integration: {
 			browser: {
 				ref: {
-					url: 'https://github.com/AmbireTech/extension/blob/104b0a29114a2133c19dcb833c7425de096fbb92/src/web/extension-services/background/background.ts',
+					url: 'https://github.com/AmbireTech/extension/blob/104b0a29114a2133c19dcb833c7425de096fbb92/src/web/extension-services/background/background.ts#not-line-specific',
 				},
 				'1193': featureSupported,
 				'2700': featureSupported,
@@ -451,7 +465,7 @@ export const ambire: SoftwareWallet = {
 		licensing: {
 			type: LicensingType.SINGLE_WALLET_REPO_AND_LICENSE,
 			walletAppLicense: {
-				ref: 'https://github.com/AmbireTech/extension/blob/82c86aa342b85ece2afbe3689a5b52be9c6e1ff9/LICENSE',
+				ref: 'https://github.com/AmbireTech/extension/blob/82c86aa342b85ece2afbe3689a5b52be9c6e1ff9/LICENSE#not-line-specific',
 				license: FOSSLicense.GPL_3_0,
 			},
 		},
@@ -506,17 +520,17 @@ export const ambire: SoftwareWallet = {
 						{
 							explanation:
 								'Ambire integrates Sentry for anonymous crash/error reporting in the web extension context.',
-							url: 'https://github.com/AmbireTech/extension/blob/5942801f127d41d25170ef079e94aa64eb606210/src/common/config/analytics/CrashAnalytics.web.ts',
+							url: 'https://github.com/AmbireTech/extension/blob/5942801f127d41d25170ef079e94aa64eb606210/src/common/config/analytics/CrashAnalytics.web.ts#not-line-specific',
 						},
 						{
 							explanation:
 								'Sentry is initialized in the background service worker, and events are only sent when crash analytics are enabled.',
-							url: 'https://github.com/AmbireTech/extension/blob/104b0a29114a2133c19dcb833c7425de096fbb92/src/web/extension-services/background/background.ts',
+							url: 'https://github.com/AmbireTech/extension/blob/104b0a29114a2133c19dcb833c7425de096fbb92/src/web/extension-services/background/background.ts#not-line-specific',
 						},
 						{
 							explanation:
 								'Ambire provides a user toggle for enabling/disabling crash analytics in settings.',
-							url: 'https://github.com/AmbireTech/extension/blob/b4e45b584754694555d433a52e8aab8f4e0ac539/src/common/modules/settings/components/General/CrashAnalyticsControlOption/CrashAnalyticsControlOption.tsx',
+							url: 'https://github.com/AmbireTech/extension/blob/b4e45b584754694555d433a52e8aab8f4e0ac539/src/common/modules/settings/components/General/CrashAnalyticsControlOption/CrashAnalyticsControlOption.tsx#not-line-specific',
 						},
 					],
 					entity: sentry,
@@ -770,7 +784,55 @@ export const ambire: SoftwareWallet = {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
 				[PrivateTransferTechnology.STEALTH_ADDRESSES]: notSupported,
 				[PrivateTransferTechnology.TORNADO_CASH_NOVA]: notSupported,
-				[PrivateTransferTechnology.PRIVACY_POOLS]: notSupported,
+				[PrivateTransferTechnology.PRIVACY_POOLS]: supported({
+					ref: [
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-02-ambire-send-public-private-toggle.png',
+							label: 'Browser extension send screen with Public and Private transfer options',
+						},
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-rage-quit.png',
+							label: 'Browser extension private ETH balance with Rage quit option',
+						},
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-transfer-privacy-details.png',
+							label: 'Transfer privacy details advising to wait at least a day after depositing',
+						},
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-02-ambire-privacy-pools-usdc-deposit.png',
+							label: 'Send screen depositing USDC into the private account',
+						},
+						{
+							file: 'public/references/wallets/ambire/screenshots/2026-12-03-ambire-privacy-pools-send-through-relayer.png',
+							label: 'Send through screen with 0xBow selected as the default relayer',
+						},
+						{
+							label: 'The two relayer options offered for private transfers',
+							url: 'https://github.com/AmbireTech/extension/blob/d88f61391e82c7188278fc0ded43199780d3784f/src/web/modules/privacy-pools/components/PrivacyPoolsBroadcasterBottomSheet/PrivacyPoolsBroadcasterBottomSheet.tsx#L46-L61',
+						},
+						{
+							label: 'Default relayer for private transfers',
+							url: 'https://github.com/AmbireTech/ambire-common/blob/cf34582591db0befa38eed79bbc6365439acd28a/src/consts/privacyPools.ts#L228-L232',
+						},
+					],
+					capabilities: {
+						etherL1Pool: featureSupported,
+						importDeposits: notSupported,
+						ragequit: featureSupported,
+						usdcL1Pool: featureSupported,
+						warnAboutSuccessiveOperations: featureSupported,
+						withdrawalWithoutRelayer: notSupported,
+						withdrawalWithRelayer: supported({
+							customizableRelayer: notSupported,
+							defaultRelayer: zeroXBow,
+							relayerLearnsUserIpAddress: true,
+						}),
+					},
+					depositData: {
+						type: 'LOCAL_ONLY',
+						exportable: notSupported,
+					},
+				}),
 				[PrivateTransferTechnology.RAILGUN]: notSupported,
 			},
 		},
@@ -821,7 +883,7 @@ export const ambire: SoftwareWallet = {
 					{
 						explanation:
 							'Ambire additionally supports the Keystone and Keycard hardware wallets via QR-code signing through its "Connect QR wallet" flow. The wallet\'s QR hardware-wallet registry lists Keystone and Keycard.',
-						url: 'https://github.com/AmbireTech/extension/blob/2a5bfb52fc07d6ab23a30aed001cade45dde6824/src/common/modules/hardware-wallets/qr/wallets/index.ts',
+						url: 'https://github.com/AmbireTech/extension/blob/2a5bfb52fc07d6ab23a30aed001cade45dde6824/src/common/modules/hardware-wallets/qr/wallets/index.ts#not-line-specific',
 					},
 					{
 						file: 'public/references/wallets/ambire/screenshots/2026-07-22-ambire-qr-hardware-wallets.png',
@@ -898,7 +960,7 @@ export const ambire: SoftwareWallet = {
 						urls: [
 							{
 								label: 'Implementation',
-								url: 'https://github.com/AmbireTech/ambire-common/blob/2216ea165a56b01ccb76ab2895fa1295577af10e/src/controllers/phishing/phishing.ts',
+								url: 'https://github.com/AmbireTech/ambire-common/blob/2216ea165a56b01ccb76ab2895fa1295577af10e/src/controllers/phishing/phishing.ts#not-line-specific',
 							},
 						],
 					},
@@ -996,18 +1058,31 @@ export const ambire: SoftwareWallet = {
 					},
 				}),
 				erc8213: supported({
-					ref: refTodo,
+					ref: [
+						{
+							explanation:
+								'Ambire shows the domain hash, message hash and EIP-712 digest for typed data signature requests, each with a copy button.',
+							file: 'public/references/wallets/ambire/screenshots/2026-11-25-ambire-erc8213-eip712-digest.png',
+							label: 'Ambire signature request showing ERC-8213 hashes and EIP-712 digest',
+						},
+						{
+							explanation:
+								'Ambire shows the ERC-8213 calldata digest above the decoded transaction data, with a copy button.',
+							file: 'public/references/wallets/ambire/screenshots/2026-11-25-ambire-erc8213-calldata-digest.png',
+							label: 'Ambire transaction builder showing the ERC-8213 calldata digest',
+						},
+					],
 					calldataDisplay: {
 						[CallDataDisplay.RAW_HEX]: DataDisplayOptions.SHOWN_BY_DEFAULT,
 						[CallDataDisplay.COPY_HEX_TO_CLIPBOARD]: DataDisplayOptions.NOT_IN_UI,
 						[CallDataDisplay.FORMATTED]: DataDisplayOptions.SHOWN_BY_DEFAULT,
-						[CallDataDisplay.CALLDATA_DIGEST]: DataDisplayOptions.NOT_IN_UI,
+						[CallDataDisplay.CALLDATA_DIGEST]: DataDisplayOptions.SHOWN_OPTIONALLY,
 					},
 					messageSigningLegibility: {
 						[MessageSigningDetails.EIP712_STRUCT]: DataDisplayOptions.SHOWN_BY_DEFAULT,
-						[MessageSigningDetails.DOMAIN_HASH]: DataDisplayOptions.NOT_IN_UI,
-						[MessageSigningDetails.MESSAGE_HASH]: DataDisplayOptions.NOT_IN_UI,
-						[MessageSigningDetails.EIP712_DIGEST]: DataDisplayOptions.NOT_IN_UI,
+						[MessageSigningDetails.DOMAIN_HASH]: DataDisplayOptions.SHOWN_OPTIONALLY,
+						[MessageSigningDetails.MESSAGE_HASH]: DataDisplayOptions.SHOWN_OPTIONALLY,
+						[MessageSigningDetails.EIP712_DIGEST]: DataDisplayOptions.SHOWN_OPTIONALLY,
 					},
 				}),
 				transactionDetailsDisplay: {
@@ -1054,7 +1129,7 @@ export const ambire: SoftwareWallet = {
 						failure: 'DETECTED' as const,
 					},
 					[SimulationBenchmarkTransactions.NONDETERMINISTIC_TRANSACTION]: {
-						nondeterminism: 'STATIC_SINGLE_OUTCOME' as const,
+						nondeterminism: 'RESIMULATES_NO_WARNING' as const,
 					},
 				}),
 			},
@@ -1121,7 +1196,7 @@ export const ambire: SoftwareWallet = {
 						},
 						{
 							explanation:
-								"Arbitrum and OP Stack transactions only go to the network's sequencer; the app has no way to submit them via Ethereum.",
+								"Arbitrum and OP Stack transactions only go to the network's sequencer. The app has no way to submit them via Ethereum.",
 							url: [
 								{
 									label: "Browser extension sends the signed transaction through the network's RPC",
@@ -1139,51 +1214,153 @@ export const ambire: SoftwareWallet = {
 			operationFees: {
 				builtInErc20Swap: supported({
 					ref: [],
-					afterSingleAction: FeeDisplayLevel.COMPREHENSIVE,
-					byDefault: FeeDisplayLevel.COMPREHENSIVE,
-					fullySponsored: false,
-					walletServiceFeeDisplayUnits: nonEmptySet(WalletServiceFeeDisplayUnit.PERCENTAGE),
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: true,
+							[FeeType.WALLET_FEE]: true,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(WalletServiceFeeDisplayUnit.PERCENTAGE),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(WalletServiceFeeDisplayUnit.PERCENTAGE),
+						},
+					},
 				}),
 				erc20L1Transfer: supported({
 					ref: [],
-					afterSingleAction: FeeDisplayLevel.COMPREHENSIVE,
-					byDefault: FeeDisplayLevel.COMPREHENSIVE,
-					fullySponsored: false,
-					walletServiceFeeDisplayUnits: 'NOT_APPLICABLE' as const,
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: false,
+							[FeeType.WALLET_FEE]: false,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: null,
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: null,
+						},
+					},
 				}),
 				ethL1Transfer: supported({
 					ref: [],
-					afterSingleAction: FeeDisplayLevel.COMPREHENSIVE,
-					byDefault: FeeDisplayLevel.COMPREHENSIVE,
-					fullySponsored: false,
-					walletServiceFeeDisplayUnits: 'NOT_APPLICABLE' as const,
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: false,
+							[FeeType.WALLET_FEE]: false,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: null,
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: null,
+						},
+					},
 				}),
 				uniswapUSDCToEtherSwap: supported({
 					ref: [],
-					afterSingleAction: FeeDisplayLevel.COMPREHENSIVE,
-					byDefault: FeeDisplayLevel.COMPREHENSIVE,
-					fullySponsored: false,
-					walletServiceFeeDisplayUnits: 'NOT_APPLICABLE' as const,
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: true,
+							[FeeType.WALLET_FEE]: false,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: null,
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: null,
+						},
+					},
 				}),
 			},
 			orderflowPractices: null,
 			releaseTransparency: {
-				artifactSigning: notSupported,
-				dependencyAgeGate: null,
+				artifactSigning: supported<ArtifactSigningDetails>({
+					ref: [
+						{
+							explanation:
+								'Release files and a `SHA256SUMS` checksum list are published as an immutable GitHub release. GitHub signs a release attestation that covers the release tag and the digest of each file.',
+							url: 'https://github.com/AmbireTech/extension/blob/903426c773b390a29d1f454310ffc03f5f6f4b2e/.github/workflows/publish-public-release.yml#L146-L153',
+						},
+						{
+							explanation: 'The build writes the `SHA256SUMS` checksum list for the release files.',
+							url: 'https://github.com/AmbireTech/extension/blob/903426c773b390a29d1f454310ffc03f5f6f4b2e/.github/workflows/build-extensions.yml#L359-L364',
+						},
+						{
+							explanation:
+								'Anyone can verify the release attestation with `gh release verify` and each file with `gh release verify-asset`.',
+							url: 'https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases',
+						},
+					],
+					publication: 'GITHUB_RELEASE',
+					signer: 'BUILD_INFRA_IDENTITY',
+				}),
+				dependencyAgeGate: supported({
+					ref: [
+						{
+							explanation:
+								'CI checks every pull request and push to the main and release branches for new dependency versions.',
+							url: 'https://github.com/AmbireTech/extension/blob/903426c773b390a29d1f454310ffc03f5f6f4b2e/.github/workflows/dependency-age-gate.yml#L39-L46',
+						},
+						{
+							explanation:
+								'The check fails when a new dependency version in `yarn.lock` was published to npm less than 14 days ago.',
+							url: 'https://github.com/AmbireTech/extension/blob/903426c773b390a29d1f454310ffc03f5f6f4b2e/check-dep-age.js#L140-L165',
+						},
+					],
+					minimumAgeDays: 14,
+				}),
 				dependencyLocking: supported({
 					ref: [
 						{
 							explanation:
 								'The `setup:ci` script enforces lockfile sync with `yarn install --frozen-lockfile`.',
-							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/package.json',
+							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/package.json#not-line-specific',
 						},
 						{
 							explanation: 'CI workflows execute `yarn setup:ci` before builds.',
-							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/.github/workflows/build-extensions.yml',
+							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/.github/workflows/build-extensions.yml#not-line-specific',
 						},
 					],
 				}),
-				dependencySandboxing: null,
+				dependencySandboxing: supported({
+					ref: [
+						{
+							explanation:
+								'The production extension runs each code library in a LavaMoat sandbox. A library can only reach what its policy allows.',
+							label: 'LavaMoat setup in the extension build',
+							url: 'https://github.com/AmbireTech/extension/blob/ce1c5b032b2cbceac8139d00cc908ed5db49dcaf/webpack/extension.js#L146-L169',
+						},
+						{
+							explanation: 'The policy lists what each library is allowed to use.',
+							label: 'LavaMoat policy',
+							url: 'https://github.com/AmbireTech/extension/blob/ce1c5b032b2cbceac8139d00cc908ed5db49dcaf/lavamoat/webpack/policy.json#L1-L36',
+						},
+						{
+							explanation:
+								'LavaMoat is on for production builds for Chrome and Safari. The Firefox build runs without it.',
+							label: 'Builds that use LavaMoat',
+							url: 'https://github.com/AmbireTech/extension/blob/ce1c5b032b2cbceac8139d00cc908ed5db49dcaf/webpack/shared.js#L70',
+						},
+						{
+							explanation: 'The scripts that the extension adds to web pages run without LavaMoat.',
+							label: 'Scripts that run without LavaMoat',
+							url: 'https://github.com/AmbireTech/extension/blob/ce1c5b032b2cbceac8139d00cc908ed5db49dcaf/webpack/extension.js#L19-L35',
+						},
+					],
+				}),
 				dependencyVulnerabilityScanning: notSupported /* we have it but it is not public */,
 				hasPublicChangelog: supported({
 					ref: 'https://github.com/AmbireTech/extension/releases',
@@ -1193,22 +1370,22 @@ export const ambire: SoftwareWallet = {
 						{
 							explanation:
 								'The release build workflow updates git submodules during build execution, requiring network access rather than using a fully pre-fetched offline input set.',
-							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/.github/workflows/build-extensions.yml',
+							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/.github/workflows/build-extensions.yml#not-line-specific',
 						},
 						{
 							explanation:
 								'Android build workflow runs `yarn setup:ci` during build, so JavaScript dependencies are resolved/fetched at build time.',
-							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/.github/workflows/_build-android.yml',
+							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/.github/workflows/_build-android.yml#not-line-specific',
 						},
 						{
 							explanation:
 								'iOS build workflow runs `bundle exec pod install`, which performs dependency resolution/fetching during the build job.',
-							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/.github/workflows/_build-ios.yml',
+							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/.github/workflows/_build-ios.yml#not-line-specific',
 						},
 						{
 							explanation:
 								'Gecko ARM64 release build pulls base images and installs Alpine packages (`apk add`) at runtime, indicating non-hermetic networked build inputs.',
-							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/.github/workflows/build-extension-gecko.yml',
+							url: 'https://github.com/AmbireTech/extension/blob/19c22dbba374dc12730f1f40e3fce33e71ad2f90/.github/workflows/build-extension-gecko.yml#not-line-specific',
 						},
 					],
 				}),

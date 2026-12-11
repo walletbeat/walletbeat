@@ -165,7 +165,7 @@ A backup can get lost or stop working without you noticing. Periodic check-ups c
 
 It also doesn't run two recommended recovery drills: periodic private key and guardian account check-ups. 
 
-![Recovery Phrase Reminder](./recovery_phrase_reminder.jpg)
+![Recovery Phrase Reminder](./recovery_phrase_reminder.png)
 
 ---
 

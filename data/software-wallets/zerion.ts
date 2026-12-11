@@ -2,6 +2,7 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import { lucemans } from '@/data/contributors/lucemans'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import { ren2140 } from '@/data/contributors/ren2140'
+import { zebastieneth } from '@/data/contributors/zebastieneth'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { AccountType } from '@/schema/features/account-support'
 import type { AddressResolutionData } from '@/schema/features/privacy/address-resolution'
@@ -61,6 +62,7 @@ import {
 } from '@/schema/features/support'
 import {
 	FeeDisplayLevel,
+	FeeType,
 	WalletServiceFeeDisplayUnit,
 } from '@/schema/features/transparency/fee-display'
 import {
@@ -82,9 +84,9 @@ export const zerion: SoftwareWallet = {
 		displayName: 'Zerion',
 		tableName: 'Zerion',
 		coinspectId: 'zerion',
-		contributors: [lucemans, mattmatt, ren2140, minimalsm],
+		contributors: [lucemans, mattmatt, ren2140, minimalsm, zebastieneth],
 		iconExtension: 'svg',
-		lastUpdated: '2026-10-08',
+		lastUpdated: '2026-12-09',
 		urls: {
 			docs: ['https://developers.zerion.io/'],
 			extensions: [
@@ -256,10 +258,19 @@ export const zerion: SoftwareWallet = {
 							file: 'public/references/wallets/zerion/screenshots/2026-08-19-zerion-comprehensive-swap-view.png',
 							label: 'Zerion Dashboard, comprehensive swap view',
 						},
-						afterSingleAction: FeeDisplayLevel.COMPREHENSIVE,
-						byDefault: FeeDisplayLevel.AGGREGATED,
-						fullySponsored: false,
-						walletServiceFeeDisplayUnits: nonEmptySet(WalletServiceFeeDisplayUnit.PERCENTAGE),
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: true,
+							[FeeType.WALLET_FEE]: true,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(WalletServiceFeeDisplayUnit.PERCENTAGE),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.AGGREGATED,
+							units: null,
+						},
 					},
 					risksExplained: 'NOT_IN_UI',
 				}),
@@ -375,7 +386,7 @@ export const zerion: SoftwareWallet = {
 						explanation:
 							"The browser extension's core and app code are open source under the GPL-3.0 license.",
 						label: 'Zerion extension LICENSE',
-						url: 'https://github.com/zeriontech/zerion-wallet-extension/blob/500e694184a101189a1de3a05cb0f516c42f567c/LICENSE',
+						url: 'https://github.com/zeriontech/zerion-wallet-extension/blob/500e694184a101189a1de3a05cb0f516c42f567c/LICENSE#not-line-specific',
 					},
 					license: FOSSLicense.GPL_3_0,
 				},
@@ -386,11 +397,11 @@ export const zerion: SoftwareWallet = {
 						url: [
 							{
 								label: 'Zerion Wallet Core for iOS',
-								url: 'https://github.com/zeriontech/wallet-core-ios/blob/f841ea553163b5682730b035b0938aef48aeaacc/LICENSE',
+								url: 'https://github.com/zeriontech/wallet-core-ios/blob/f841ea553163b5682730b035b0938aef48aeaacc/LICENSE#not-line-specific',
 							},
 							{
 								label: 'Zerion Wallet Core for Android',
-								url: 'https://github.com/zeriontech/wallet-core-android/blob/644f50534bfa5fa8a133a260b3fca42546bdcd2b/LICENSE',
+								url: 'https://github.com/zeriontech/wallet-core-android/blob/644f50534bfa5fa8a133a260b3fca42546bdcd2b/LICENSE#not-line-specific',
 							},
 						],
 					},
@@ -403,7 +414,7 @@ export const zerion: SoftwareWallet = {
 						explanation:
 							"The browser extension's core and app code are open source under the GPL-3.0 license.",
 						label: 'Zerion extension LICENSE',
-						url: 'https://github.com/zeriontech/zerion-wallet-extension/blob/500e694184a101189a1de3a05cb0f516c42f567c/LICENSE',
+						url: 'https://github.com/zeriontech/zerion-wallet-extension/blob/500e694184a101189a1de3a05cb0f516c42f567c/LICENSE#not-line-specific',
 					},
 					license: FOSSLicense.GPL_3_0,
 				},
@@ -487,7 +498,15 @@ export const zerion: SoftwareWallet = {
 				ventureCapital: true, // $22.5M across seed, Series A and Series B
 			},
 		},
-		multiAddress: null,
+		multiAddress: supported({
+			ref: [
+				{
+					explanation:
+						'Both the browser extension and the mobile app can add wallets: new addresses from the current recovery phrase (the same wallet group) or a new one, imported wallets, Ledger devices and watch-only addresses.',
+					url: 'https://help.zerion.io/en/articles/8653430-add-an-additional-wallet-to-zerion',
+				},
+			],
+		}),
 		privacy: {
 			analytics: {
 				crashReports: null,
@@ -656,10 +675,35 @@ export const zerion: SoftwareWallet = {
 					maximum: 25000,
 					minimum: 1000,
 				}),
-				upgradePathAvailable: false,
+				upgradePathAvailable: true,
 			}),
 			duressResistance: {
-				[Variant.BROWSER]: null,
+				[Variant.BROWSER]: {
+					basicUnlock: {
+						ref: [
+							{
+								explanation: 'The browser extension asks for a password to unlock.',
+								file: 'public/references/wallets/zerion/screenshots/2026-12-08-zerion-browser-unlock-password.png',
+								label: 'Zerion browser extension unlock screen',
+								lastRetrieved: '2026-12-08',
+							},
+							{
+								explanation: 'The unlock form sends the entered password to the login request.',
+								label: 'Browser extension unlock form',
+								url: 'https://github.com/zeriontech/zerion-wallet-extension/blob/f6d7b5bd0326fb641e5d4a0f8609e1c2346a5910/src/ui/pages/Login/Login.tsx#L153-L175',
+							},
+						],
+						mechanisms: {
+							[BasicUnlockMechanism.PIN]: notSupported,
+							[BasicUnlockMechanism.PASSWORD]: supported({
+								type: BasicUnlockMechanismSupport.REQUIRED,
+							}),
+							[BasicUnlockMechanism.BIOMETRIC]: notSupported,
+							[BasicUnlockMechanism.PATTERN]: notSupported,
+						},
+					},
+					duressMode: notSupported,
+				},
 				[Variant.MOBILE]: {
 					basicUnlock: {
 						ref: [
@@ -689,26 +733,58 @@ export const zerion: SoftwareWallet = {
 				},
 			},
 			hardwareWalletSupport: {
-				ref: [
-					{
-						explanation:
-							'Ledger has direct support in Zerion. Other hardware wallets (Trezor, Keystone, GridPlus, etc.) work via WalletConnect or external apps—with an extra hop.',
-						url: ['https://www.ledger.com/zerion'],
+				[Variant.BROWSER]: {
+					ref: [
+						{
+							explanation:
+								'Ledger has direct support in Zerion. Other hardware wallets (Trezor, Keystone, GridPlus, etc.) work via WalletConnect or external apps, with an extra hop.',
+							url: ['https://www.ledger.com/zerion'],
+						},
+					],
+					wallets: {
+						[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.webUSB],
+						}),
+						[HardwareWalletType.TREZOR]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
+						[HardwareWalletType.KEYSTONE]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
+						[HardwareWalletType.GRIDPLUS]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
 					},
-				],
-				wallets: {
-					[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
-						connectionTypes: [HardwareWalletConnection.webUSB],
-					}),
-					[HardwareWalletType.TREZOR]: supported<SupportedHardwareWallet>({
-						connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
-					}),
-					[HardwareWalletType.KEYSTONE]: supported<SupportedHardwareWallet>({
-						connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
-					}),
-					[HardwareWalletType.GRIDPLUS]: supported<SupportedHardwareWallet>({
-						connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
-					}),
+				},
+				[Variant.MOBILE]: {
+					ref: [
+						{
+							explanation:
+								'Ledger has direct support in Zerion. Other hardware wallets (Trezor, Keystone, GridPlus, etc.) work via WalletConnect or external apps, with an extra hop.',
+							url: ['https://www.ledger.com/zerion'],
+						},
+						{
+							explanation:
+								'The mobile app connects to a Ledger device over Bluetooth. The connection screen asks the user to enable Bluetooth on the device.',
+							file: 'public/references/wallets/zerion/screenshots/2026-12-08-zerion-ios-ledger-nano-x-bluetooth.png',
+							label: 'Zerion iOS Connect Ledger screen',
+							lastRetrieved: '2026-12-08',
+						},
+					],
+					wallets: {
+						[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.bluetooth],
+						}),
+						[HardwareWalletType.TREZOR]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
+						[HardwareWalletType.KEYSTONE]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
+						[HardwareWalletType.GRIDPLUS]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
+					},
 				},
 			},
 			keysHandling: {
@@ -841,13 +917,13 @@ export const zerion: SoftwareWallet = {
 						},
 						{
 							explanation:
-								'Zerion does not decode the Aave supply nested within a Safe{Wallet} transaction; it only shows an execute call to the Safe address.',
+								'Zerion does not decode the Aave supply nested within a Safe{Wallet} transaction. It only shows an execute call to the Safe address.',
 							file: 'public/references/wallets/zerion/screenshots/2026-09-23-zerion-erc7730-safe-aave-supply.png',
 							label: 'Zerion execute confirmation for a Safe{Wallet} Aave supply',
 						},
 						{
 							explanation:
-								'Zerion does not decode the inner calls of a Safe{Wallet} MultiSend batching a USDC approval and Aave supply; it only shows an execute call to the Safe address.',
+								'Zerion does not decode the inner calls of a Safe{Wallet} MultiSend batching a USDC approval and Aave supply. It only shows an execute call to the Safe address.',
 							file: 'public/references/wallets/zerion/screenshots/2026-09-23-zerion-erc7730-safe-batch-approve-supply.png',
 							label: 'Zerion execute confirmation for a Safe{Wallet} batched approve and supply',
 						},
@@ -994,7 +1070,7 @@ export const zerion: SoftwareWallet = {
 							},
 							{
 								explanation:
-									"Arbitrum and OP Stack transactions only go to the network's sequencer; the app has no way to submit them via Ethereum.",
+									"Arbitrum and OP Stack transactions only go to the network's sequencer. The app has no way to submit them via Ethereum.",
 								url: [
 									{
 										label:
@@ -1022,7 +1098,7 @@ export const zerion: SoftwareWallet = {
 					l2: {
 						ref: {
 							explanation:
-								"Arbitrum and OP Stack transactions only go to the network's sequencer; the app has no way to submit them via Ethereum.",
+								"Arbitrum and OP Stack transactions only go to the network's sequencer. The app has no way to submit them via Ethereum.",
 							file: 'public/references/wallets/zerion/screenshots/2026-10-01-zerion-mobile-network-list.png',
 							label: 'Zerion iOS Networks page listing Base, Optimism and Arbitrum',
 							lastRetrieved: '2026-10-01',
@@ -1044,7 +1120,7 @@ export const zerion: SoftwareWallet = {
 						{
 							explanation:
 								'A committed `package-lock.json` pins every dependency to an exact resolved version with an integrity hash.',
-							url: 'https://github.com/zeriontech/zerion-wallet-extension/blob/76c2f4384d345fe6790121055b1afb603a02d1ae/package-lock.json',
+							url: 'https://github.com/zeriontech/zerion-wallet-extension/blob/76c2f4384d345fe6790121055b1afb603a02d1ae/package-lock.json#not-line-specific',
 						},
 					],
 				}),
@@ -1054,7 +1130,7 @@ export const zerion: SoftwareWallet = {
 							{
 								explanation:
 									'The extension has no LavaMoat or SES dependency in its build, and the shipped v1.45.2 extension contains no LavaMoat or SES runtime.',
-								url: 'https://github.com/zeriontech/zerion-wallet-extension/blob/dc9be458cd0e08be170058ba256bd4144e362f0a/package.json',
+								url: 'https://github.com/zeriontech/zerion-wallet-extension/blob/dc9be458cd0e08be170058ba256bd4144e362f0a/package.json#not-line-specific',
 							},
 						],
 					}),
@@ -1081,16 +1157,23 @@ export const zerion: SoftwareWallet = {
 							url: 'https://api.github.com/repos/zeriontech/zerion-wallet-extension/rulesets/12153885',
 						},
 						{
-							explanation: 'The repository has one ruleset and it targets branches, not tags.',
-							label: 'Repository ruleset list',
-							url: 'https://api.github.com/repos/zeriontech/zerion-wallet-extension/rulesets',
+							explanation:
+								'A tag ruleset blocks updating and deleting release tags matching `v*.*.*`.',
+							label: 'protect-release-tags ruleset',
+							url: 'https://api.github.com/repos/zeriontech/zerion-wallet-extension/rulesets/28414258',
+						},
+						{
+							explanation:
+								'A second tag ruleset blocks creating, updating and deleting tags across all tag names.',
+							label: 'hive-protect-tags ruleset',
+							url: 'https://api.github.com/repos/zeriontech/zerion-wallet-extension/rulesets/24997733',
 						},
 					],
 					branchDeletionBlocked: RepositoryChangeControlState.VERIFIABLY_PRESENT,
 					forcePushBlocked: RepositoryChangeControlState.VERIFIABLY_PRESENT,
 					requiredChecks: RepositoryChangeControlState.VERIFIABLY_ABSENT,
 					requiredReview: RepositoryChangeControlState.VERIFIABLY_ABSENT,
-					tagsImmutable: RepositoryChangeControlState.VERIFIABLY_ABSENT,
+					tagsImmutable: RepositoryChangeControlState.VERIFIABLY_PRESENT,
 				},
 				reproducibleBuilds: null,
 			},

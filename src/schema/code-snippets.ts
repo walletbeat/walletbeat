@@ -1,14 +1,25 @@
-import { fullCommitHashRegExp, lineFragmentRegExp } from './url'
+import { bytesToHex, keccak256 } from '@/types/utils/bytes'
+import type { NonEmptyArray } from '@/types/utils/non-empty'
+
+import {
+	formatLineRanges,
+	fullCommitHashRegExp,
+	type LineRange,
+	lineRangesProblem,
+	parseLineFragment,
+} from './url'
 
 /**
  * The source location of a locally stored code snippet: a file in a GitHub
- * repository pinned to a specific commit, plus an inclusive 1-based line range.
+ * repository pinned to a specific commit, plus one or more line ranges.
  *
  * Snippets are stored as flat files under
  * `public/references/wallets/<wallet-id>/code/`, named
- * `<org>--<repo>--<commit>--<path with '/' as '--'>.L<first>[-L<last>].<ext>.snippet`
- * (the source file's extension is kept right before `.snippet` so the language
- * remains identifiable when rendered).
+ * `<org>--<repo>--<commit>--<path with '/' as '--'>.<line ranges>.<ext>.snippet`,
+ * where `<line ranges>` is the URL's line anchor (e.g. `L12-L34` or
+ * `L53,L340-L353`). The source file's extension is kept right before
+ * `.snippet` so the language remains identifiable when rendered. Names longer
+ * than `maxSnippetFileNameLength` are shortened (see `snippetFileName`).
  */
 export interface CodeSnippetSource {
 	org: string
@@ -17,10 +28,16 @@ export interface CodeSnippetSource {
 	commit: string
 	/** Repository-relative file path, using forward slashes, percent-decoded. */
 	path: string
-	/** 1-based first line of the snippet, inclusive. */
-	firstLine: number
-	/** 1-based last line of the snippet, inclusive. */
-	lastLine: number
+	/** Referenced line ranges, valid per `lineRangesProblem`. */
+	ranges: NonEmptyArray<LineRange>
+}
+
+/** Whether two lists of line ranges are identical. */
+export function lineRangesEqual(a: LineRange[], b: LineRange[]): boolean {
+	return (
+		a.length === b.length &&
+		a.every((range, i) => range.first === b[i].first && range.last === b[i].last)
+	)
 }
 
 /** A contiguous run of source lines stored in a `.snippet` file. */
@@ -31,16 +48,15 @@ export interface StoredSnippetSegment {
 }
 
 /**
- * The JSON content of a `.snippet` file: the referenced range
- * (`highlightFirstLine`-`highlightLastLine`, matching a `CodeSnippetSource`'s
- * `firstLine`/`lastLine`) plus the surrounding-context and scope-header
- * segments built around it. Segments are ordered by `startLine` and are never
- * adjacent or overlapping (adjacent runs are merged into one segment), so a
- * gap between two segments always means source lines were omitted there.
+ * The JSON content of a `.snippet` file: the referenced ranges
+ * (`highlightRanges`, matching the `CodeSnippetSource` line ranges) plus the
+ * surrounding-context and scope-header segments built around them. Segments
+ * are ordered by `startLine` and are never adjacent or overlapping (adjacent
+ * runs are merged into one segment), so a gap between two segments always
+ * means source lines were omitted there.
  */
 export interface StoredSnippetContent {
-	highlightFirstLine: number
-	highlightLastLine: number
+	highlightRanges: NonEmptyArray<LineRange>
 	segments: StoredSnippetSegment[]
 }
 
@@ -71,15 +87,6 @@ export function isSnippetRow(row: unknown): row is SnippetRow {
 		'highlighted' in row &&
 		typeof row.highlighted === 'boolean'
 	)
-}
-
-/** The `L123` / `L123-L456` filename and URL-fragment suffix for a snippet. */
-function snippetLineSuffix(source: CodeSnippetSource): string {
-	if (source.firstLine === source.lastLine) {
-		return `L${source.firstLine}`
-	}
-
-	return `L${source.firstLine}-L${source.lastLine}`
 }
 
 export type NotASnippetUrl = 'NOT_GITHUB_URL' | 'NOT_BLOB_URL' | 'NO_LINE_ANCHOR'
@@ -138,28 +145,23 @@ export function parseGitHubBlobUrl(url: string): CodeSnippetSource | NotASnippet
 		throw new Error(`GitHub blob URL is pinned to "${ref}", not a 40-character commit hash: ${url}`)
 	}
 
-	const lineMatch = lineFragmentRegExp.exec(parsed.hash.replace(/^#/, ''))
+	const ranges = parseLineFragment(parsed.hash.replace(/^#/, ''))
 
-	if (lineMatch?.groups === undefined) {
+	if (ranges === null) {
 		return 'NO_LINE_ANCHOR'
 	}
 
-	const firstLine = parseInt(lineMatch.groups.first, 10)
-	const lastLine =
-		lineMatch.groups.last === undefined ? firstLine : parseInt(lineMatch.groups.last, 10)
+	const problem = lineRangesProblem(ranges)
 
-	if (firstLine < 1 || lastLine < firstLine) {
-		throw new Error(
-			`GitHub blob URL has an invalid line range (L${firstLine}-L${lastLine}): ${url}`,
-		)
+	if (problem !== null) {
+		throw new Error(`GitHub blob URL has ${problem}: ${url}`)
 	}
 
 	return {
 		commit: ref,
-		firstLine,
-		lastLine,
 		org,
 		path: pathSegments.join('/'),
+		ranges,
 		repo,
 	}
 }
@@ -190,7 +192,7 @@ export function describeNotASnippetUrl(reason: NotASnippetUrl): string {
 		case 'NOT_BLOB_URL':
 			return 'not a /blob/ URL'
 		case 'NO_LINE_ANCHOR':
-			return 'missing a line anchor (#L<first>[-L<last>])'
+			return 'missing a line anchor (#L<first>[-L<last>][,L<first>[-L<last>]...])'
 		default:
 			throw new Error(`Unhandled NotASnippetUrl: ${String(reason)}`)
 	}
@@ -202,7 +204,7 @@ export function describeNotASnippetUrl(reason: NotASnippetUrl): string {
  * anchors, so this may differ textually from the URL a source was parsed from.
  */
 export function gitHubBlobUrl(source: CodeSnippetSource): string {
-	return `https://github.com/${source.org}/${source.repo}/blob/${source.commit}/${source.path}#${snippetLineSuffix(source)}`
+	return `https://github.com/${source.org}/${source.repo}/blob/${source.commit}/${source.path}#${formatLineRanges(source.ranges)}`
 }
 
 /** The raw.githubusercontent.com URL serving the full file a snippet is cut from. */
@@ -221,12 +223,27 @@ export function walletCodeSnippetsDir(walletId: string): string {
 }
 
 /**
+ * Longest allowed snippet filename. Windows limits full paths to 260
+ * characters, and the snippet directory plus the checkout location also count
+ * toward that limit.
+ */
+export const maxSnippetFileNameLength = 140
+
+/** Number of hex digits of the digest that keeps shortened snippet filenames unique. */
+const snippetFileNameDigestLength = 16
+
+/**
  * Flat snippet filename for a source:
  * `<org>--<repo>--<commit>--<path with '/' as '--'>.L<first>[-L<last>].<ext>.snippet`.
  * The source file's extension is moved after the line range so it sits right
  * before `.snippet`, keeping the language identifiable from the filename when
- * the snippet is rendered. This mapping is forward-only: snippet files are
- * always looked up by computing the name from a URL, never parsed back.
+ * the snippet is rendered.
+ *
+ * When that name is longer than `maxSnippetFileNameLength`, the part before
+ * the line ranges is cut short and followed by `--` and a digest of the full
+ * name, so the name stays unique and keeps its line ranges and extension.
+ * This mapping is forward-only: snippet files are always looked up by
+ * computing the name from a URL, never parsed back.
  */
 export function snippetFileName(source: CodeSnippetSource): string {
 	const lastSlash = source.path.lastIndexOf('/')
@@ -236,8 +253,25 @@ export function snippetFileName(source: CodeSnippetSource): string {
 	const stem = lastDot <= 0 ? fileName : fileName.slice(0, lastDot)
 	const extension = lastDot <= 0 ? '' : fileName.slice(lastDot)
 	const flattenedPath = `${directory}${stem}`.replaceAll('/', '--')
+	const head = `${source.org}--${source.repo}--${source.commit}--${flattenedPath}`
+	const tail = `.${formatLineRanges(source.ranges)}${extension}.snippet`
+	const fullName = `${head}${tail}`
 
-	return `${source.org}--${source.repo}--${source.commit}--${flattenedPath}.${snippetLineSuffix(source)}${extension}.snippet`
+	if (fullName.length <= maxSnippetFileNameLength) {
+		return fullName
+	}
+
+	const digest = bytesToHex(keccak256(new TextEncoder().encode(fullName))).slice(
+		0,
+		snippetFileNameDigestLength,
+	)
+	const shortenedHeadLength = maxSnippetFileNameLength - tail.length - '--'.length - digest.length
+
+	if (shortenedHeadLength <= 0) {
+		throw new Error(`Snippet line ranges or extension are too long for a filename: ${fullName}`)
+	}
+
+	return `${head.slice(0, shortenedHeadLength)}--${digest}${tail}`
 }
 
 /** Repository-relative path of the stored snippet file for a source. */
