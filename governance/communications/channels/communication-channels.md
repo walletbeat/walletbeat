@@ -80,6 +80,12 @@ _Keep list sorted by chronological "Established" date._
   - **Established**: 2026-10
   - **Fibonacci-approximate number of participants**: 5
   - **Medium**: Telegram
+- **Walletbeat ↔ Zerion 2**:
+  - **Walletbeat contributors**: 0xMattmatt, polymutex, ren2140
+  - **Wallet development teams represented**: Zerion
+  - **Established**: 2026-11
+  - **Fibonacci-approximate number of participants**: 6
+  - **Medium**: Telegram
 
 ## Conference panels
 
