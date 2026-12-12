@@ -53,3 +53,13 @@ export function assertTransactionId(s: string): `0x${string}` {
 	// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- Safe because we just checked
 	return s as `0x${string}`
 }
+
+/** Whether `value` is a valid EIP-155 chain ID. */
+export function isChainId(value: unknown): value is number {
+	return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
+}
+
+/** Whether `value` is a 32-byte hash in lowercase hex with a 0x prefix, as RPC endpoints return it. */
+export function isHash32(value: unknown): value is `0x${string}` {
+	return typeof value === 'string' && /^0x[0-9a-f]{64}$/.test(value)
+}

@@ -28,6 +28,9 @@ export enum FOSSLicense {
 	/** GNU General Public License v3.0 — strong copyleft; derivative works must also be licensed under GPL-3.0. */
 	GPL_3_0 = 'GPL-3.0',
 
+	/** GNU Affero General Public License v3.0 — strong copyleft like GPL-3.0; users who interact with a modified version over a network must also be offered its source code. */
+	AGPL_3_0 = 'AGPL-3.0',
+
 	/** BSD 3-Clause License — permissive; requires attribution and prohibits use of the project name in endorsements. */
 	BSD_3_CLAUSE = 'BSD-3-Clause',
 
@@ -116,6 +119,7 @@ export enum SourceNotAvailableLicense {
 export const fossLicense = new Enum<FOSSLicense>({
 	[FOSSLicense.APACHE_2_0]: true,
 	[FOSSLicense.GPL_3_0]: true,
+	[FOSSLicense.AGPL_3_0]: true,
 	[FOSSLicense.BSD_3_CLAUSE]: true,
 	[FOSSLicense.MIT]: true,
 	[FOSSLicense.MIT_WITH_CLAUSE]: true,
@@ -305,6 +309,8 @@ export function licenseName(license: License): string {
 			return 'BUSL 1.1'
 		case FOSSLicense.GPL_3_0:
 			return 'GPL 3.0'
+		case FOSSLicense.AGPL_3_0:
+			return 'AGPL 3.0'
 		case FOSSLicense.BSD_3_CLAUSE:
 			return 'BSD 3-Clause'
 		case FOSSLicense.MIT:

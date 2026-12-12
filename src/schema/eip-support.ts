@@ -70,7 +70,7 @@ function browserIntegrationEipSupport(
 ): EipSupport {
 	const browser = features.integration.browser
 
-	if (browser === 'NOT_A_BROWSER_WALLET') {
+	if (browser === 'NOT_A_BROWSER_WALLET' || browser === 'WEB_BASED_WALLET') {
 		return 'NOT_APPLICABLE'
 	}
 
