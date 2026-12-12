@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Types/constants
 	import type { EthereumL1LightClient, EthereumL1LightClientCoverage } from '@/schema/features/security/light-client'
-	import { ChainDataVerification, ethereumL1ChainDataName, ethereumL1ChainDataWith, ethereumL1LightClientName, ethereumL1LightClientUrl } from '@/schema/features/security/light-client'
+	import { ChainDataVerification, chainDataVerificationLabel, ethereumL1ChainDataName, ethereumL1ChainDataWith, ethereumL1LightClientName, ethereumL1LightClientUrl } from '@/schema/features/security/light-client'
 	import type { FullyQualifiedReference } from '@/schema/reference'
 	import type { WalletMetadata } from '@/schema/wallet'
 	import { ContentType } from '@/types/content'
@@ -28,16 +28,16 @@
 		coverage ? commaListFormat(ethereumL1ChainDataWith(coverage, verification).map(ethereumL1ChainDataName)) : ''
 	)
 
-	const coverageLabels: Array<[ChainDataVerification, string]> = [
-		[ChainDataVerification.VERIFIED_BY_DEFAULT, 'Verified by default'],
-		[ChainDataVerification.NOT_VERIFIED_BY_DEFAULT, 'Verified only after the user turns it on'],
-		[ChainDataVerification.NEVER_VERIFIED, 'Not verified, so it relies on the RPC provider'],
+	const displayedVerifications = [
+		ChainDataVerification.VERIFIED_BY_DEFAULT,
+		ChainDataVerification.NOT_VERIFIED_BY_DEFAULT,
+		ChainDataVerification.NEVER_VERIFIED,
 	]
 
-	const coverageLines = $derived(coverageLabels.flatMap(([verification, label]) => {
+	const coverageLines = $derived(displayedVerifications.flatMap(verification => {
 		const names = dataNames(verification)
 
-		return names === '' ? [] : [`- **${label}**: ${names}.`]
+		return names === '' ? [] : [`- **${chainDataVerificationLabel(verification)}**: ${names}.`]
 	}))
 
 

@@ -129,6 +129,22 @@ export enum ChainDataVerification {
 }
 
 /**
+ * Human-friendly label for a chain data verification status.
+ */
+export function chainDataVerificationLabel(verification: ChainDataVerification): string {
+	switch (verification) {
+		case ChainDataVerification.NOT_READ_FROM_CHAIN:
+			return 'Not read from the chain'
+		case ChainDataVerification.NEVER_VERIFIED:
+			return 'Not verified, so it relies on the RPC provider'
+		case ChainDataVerification.NOT_VERIFIED_BY_DEFAULT:
+			return 'Verified only after the user turns it on'
+		case ChainDataVerification.VERIFIED_BY_DEFAULT:
+			return 'Verified by default'
+	}
+}
+
+/**
  * Which kinds of chain data a light client verifies.
  */
 export type EthereumL1LightClientCoverage = Record<EthereumL1ChainData, ChainDataVerification>

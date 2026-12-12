@@ -219,7 +219,7 @@ export const chainVerification: Attribute = {
 			),
 		),
 		partial: exampleRating(
-			mdParagraph(
+			paragraph(
 				'The wallet verifies some of the Ethereum L1 chain data it reads by default, but not all of it.',
 			),
 			partialChainVerification(
