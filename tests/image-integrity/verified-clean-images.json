@@ -2319,6 +2319,30 @@
 		"hash": "b318cd25bbae02ab63d6ba3192c8bfca613d85e0507a52e5572e4a73b511c27c",
 		"passedTests": ["blockiness", "file-format"]
 	},
+	"resources/files/social-media/threads/2026-11-17 - Matts Talk Video/clear_signing_example.png": {
+		"hash": "bdc3135d5c7666cf6fbeb5ce1c0713ed7ef3a2cec97f54495519649a5ae58bda",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-11-17 - Matts Talk Video/easier_transaction_verification.png": {
+		"hash": "74f3347a0e7085eef8db27845adfc5901709bb4fa634cd54a3421dd81a3e051a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-11-17 - Matts Talk Video/matt_picture.jpg": {
+		"hash": "3b008e3388a64cb04a55e034c91dc7a4b5e8cd76004aa5f90d6bb360f8002f71",
+		"passedTests": ["blockiness", "file-format"]
+	},
+	"resources/files/social-media/threads/2026-11-17 - Matts Talk Video/scam_alerting.png": {
+		"hash": "286511fd03664df4c814aa7081601d9f7b2c42348261a415588f2cd7c056b9a1",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-11-17 - Matts Talk Video/transaction_assertions.png": {
+		"hash": "3283d077c4d68712cb5279d89dd92bcfc40d4e2618b132b5275b85912753ae2e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-11-17 - Matts Talk Video/transaction_simulation.png": {
+		"hash": "cd42f3dc8aab9cc9e4dfdf5f30d2d7d39e9c1e568fa4fd30e31cbe835270e962",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/social-media/threads/2026-11-20 - ETHSecurity Badge Holders/our_initiative.png": {
 		"hash": "9ff45bb1520b5ae4c2a39488726918cda4a9f4c17db7bb7e99391b11f4559289",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
