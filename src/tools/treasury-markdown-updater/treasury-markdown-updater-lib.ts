@@ -1,12 +1,26 @@
 import * as fs from 'fs'
 import * as path from 'path'
 import { loadConfig, optimize } from 'svgo'
+import { Temporal } from 'temporal-polyfill'
 
+import {
+	assertDonationsSnapshotJson,
+	donationPriceAsset,
+	parseDonationsSnapshot,
+} from '@/lib/donations'
 import { assertCalendarDate, type CalendarDate } from '@/types/date'
 import type { NonEmptyArray } from '@/types/utils/non-empty'
 import { Enum } from '@/utils/enum'
+import {
+	normalizeAsset,
+	parsePriceData,
+	type PriceDataRow,
+	priceKey,
+	serializePriceData,
+} from '@/utils/price-data'
+import { parseTSV } from '@/utils/tsv'
 
-import { fetchPrices, normalizeAsset, type PriceDataRow, priceKey } from './crypto-prices-lib'
+import { fetchPrices } from './crypto-prices-lib'
 
 // --- Treasury Category Enum ---
 
@@ -56,6 +70,7 @@ export const treasuryCategory = new Enum<TreasuryCategory>({
 
 export interface TreasuryMarkdownUpdaterConfig {
 	addressesPath: string
+	donationsPath: string
 	expensesOverTimePath: string
 	expensesBreakdownPath: string
 	operationsPath: string
@@ -65,20 +80,39 @@ export interface TreasuryMarkdownUpdaterConfig {
 	test: boolean
 }
 
-interface AddressRow {
-	Address: string
-	Name: string
-	Control: string
-	Description: string
+const addressColumns = new Enum<'Address' | 'Name' | 'Control' | 'Description'>({
+	Address: true,
+	Name: true,
+	Control: true,
+	Description: true,
+})
+
+/** One row of `governance/treasury/addresses.tsv`. */
+export type AddressRow = Record<(typeof addressColumns.items)[number], string>
+
+/** Parse the contents of `governance/treasury/addresses.tsv`. */
+export function parseAddresses(content: string): AddressRow[] {
+	return parseTSV(content, addressColumns)
 }
 
-interface OperationRow {
+const operationColumns = new Enum<'Date' | 'From' | 'To' | 'Amount' | 'Purpose' | 'ID'>({
+	Date: true,
+	From: true,
+	To: true,
+	Amount: true,
+	Purpose: true,
+	ID: true,
+})
+
+type OperationRow = Record<(typeof operationColumns.items)[number], string> & {
 	Date: CalendarDate
-	From: string
-	To: string
-	Amount: string
-	Purpose: string
-	ID: string
+}
+
+function parseOperations(content: string): OperationRow[] {
+	return parseTSV(content, operationColumns).map(row => ({
+		...row,
+		Date: assertCalendarDate(row.Date),
+	}))
 }
 
 interface Logger {
@@ -93,36 +127,6 @@ interface Logger {
  */
 function readFile(filePath: string): string {
 	return fs.readFileSync(filePath, 'utf-8')
-}
-
-/**
- * Parses a TSV string into an array of objects.
- * Uses strict typing avoiding 'any'.
- */
-function parseTSV<T>(content: string): T[] {
-	const lines = content.trim().split('\n')
-
-	if (lines.length < 2) {
-		return []
-	} // Header + Data required
-
-	const headers = lines[0].split('\t').map(h => h.trim())
-	const result: T[] = []
-
-	for (let i = 1; i < lines.length; i++) {
-		const currentLine = lines[i].split('\t')
-		const rowData: Record<string, string> = {}
-
-		headers.forEach((header, index) => {
-			rowData[header] = currentLine[index] ? currentLine[index].trim() : ''
-		})
-
-		// Cast to unknown first to satisfy compiler when casting to generic T
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- We assume all lines conform to the schema.
-		result.push(rowData as unknown as T)
-	}
-
-	return result
 }
 
 /**
@@ -573,79 +577,47 @@ function extractAssetPairs(operations: OperationRow[]): Map<string, Set<string>>
 }
 
 /**
+ * The (date, asset) pairs that price-data.tsv must hold: those of `operations`,
+ * and those that value the donations in the snapshot at `donationsPath`.
+ */
+function neededPricePairs(
+	operations: OperationRow[],
+	donationsPath: string,
+): Map<string, Set<string>> {
+	const pairs = extractAssetPairs(operations)
+	const donationsJson: unknown = JSON.parse(readFile(donationsPath))
+
+	assertDonationsSnapshotJson(donationsJson)
+
+	for (const transfer of parseDonationsSnapshot(donationsJson).transfers) {
+		const asset = donationPriceAsset(transfer.asset)
+
+		if (asset !== null) {
+			pairs.set(transfer.date, (pairs.get(transfer.date) ?? new Set()).add(asset))
+		}
+	}
+
+	return pairs
+}
+
+/**
  * Read existing price-data.tsv into a Map keyed by "date|asset".
- * Returns an empty Map if the file doesn't exist or has only a header.
+ * Returns an empty Map if the file doesn't exist.
  */
 function readPriceData(filePath: string): Map<string, PriceDataRow> {
-	const existing = new Map<string, PriceDataRow>()
-
-	if (!fs.existsSync(filePath)) {
-		return existing
-	}
-
-	const content = fs.readFileSync(filePath, 'utf-8').trim()
-	const lines = content.split('\n')
-
-	if (lines.length <= 1) {
-		return existing
-	}
-
-	const headers = lines[0].split('\t').map(h => h.trim())
-
-	for (let i = 1; i < lines.length; i++) {
-		const cols = lines[i].split('\t')
-		const row: Record<string, string> = {}
-
-		headers.forEach((h, idx) => {
-			row[h] = cols[idx]?.trim() ?? ''
-		})
-
-		const priceRow = {
-			Date: assertCalendarDate(row['Date']),
-			Asset: row['Asset'],
-			Value: row['Value'],
-			Denomination: row['Denomination'],
-		}
-
-		existing.set(priceKey(priceRow.Date, priceRow.Asset), priceRow)
-	}
-
-	return existing
+	return fs.existsSync(filePath)
+		? parsePriceData(readFile(filePath))
+		: new Map<string, PriceDataRow>()
 }
 
 /**
- * Write price-data.tsv with a header and sorted entries.
- */
-function writePriceData(filePath: string, entries: PriceDataRow[]): void {
-	// Sort by date ascending, then asset ascending
-	const sorted = [...entries].sort((a, b) => {
-		const dateCmp = a.Date.localeCompare(b.Date)
-
-		if (dateCmp !== 0) {
-			return dateCmp
-		}
-
-		return a.Asset.localeCompare(b.Asset)
-	})
-
-	const lines = ['Date\tAsset\tValue\tDenomination']
-
-	for (const row of sorted) {
-		lines.push(`${row.Date}\t${row.Asset}\t${row.Value}\t${row.Denomination}`)
-	}
-
-	fs.writeFileSync(filePath, lines.join('\n') + '\n')
-}
-
-/**
- * Check that price-data.tsv has exactly the entries needed by operations:
+ * Check that price-data.tsv has exactly the `needed` entries:
  * no missing and no extra entries. Throws with details if mismatches exist.
  */
 function checkPriceDataCompleteness(
-	operations: OperationRow[],
+	needed: Map<string, Set<string>>,
 	priceData: Map<string, PriceDataRow>,
 ): void {
-	const needed = extractAssetPairs(operations)
 	const missing: string[] = []
 	const extra: string[] = []
 
@@ -686,16 +658,15 @@ function checkPriceDataCompleteness(
 }
 
 /**
- * Sync price-data.tsv to match operations: add missing entries by fetching from
+ * Sync price-data.tsv to the `needed` entries: add missing entries by fetching from
  * CoinGecko, and remove entries that are no longer needed.
  * Existing entries are preserved as-is (not re-fetched).
  */
 async function populatePriceData(
-	operations: OperationRow[],
+	needed: Map<string, Set<string>>,
 	priceDataPath: string,
 	logger: Logger,
 ): Promise<void> {
-	const needed = extractAssetPairs(operations)
 	const existing = readPriceData(priceDataPath)
 
 	// Collect missing (date, asset) pairs
@@ -752,7 +723,7 @@ async function populatePriceData(
 		messages.push(`removed ${extra.length} unused`)
 	}
 
-	writePriceData(priceDataPath, [...existing.values()])
+	fs.writeFileSync(priceDataPath, serializePriceData(existing.values()))
 	logger.info(`Price data synced: ${messages.join(', ')}.`)
 }
 
@@ -818,47 +789,20 @@ function formatUsd(value: number, showCurrency = false): string {
 /**
  * Collect all YYYY-MM months between two dates (inclusive).
  */
-function collectMonths(fromDate: string, toDate: string): string[] {
-	const [fromYear, fromMonth] = fromDate.substring(0, 7).split('-').map(Number)
-	const [toYear, toMonth] = toDate.substring(0, 7).split('-').map(Number)
-
+function collectMonths(fromDate: CalendarDate, toDate: CalendarDate): string[] {
+	const fromMonth = Temporal.PlainYearMonth.from(fromDate)
+	const toMonth = Temporal.PlainYearMonth.from(toDate)
 	const months: string[] = []
-	let y = fromYear
-	let m = fromMonth
 
-	while (y < toYear || (y === toYear && m <= toMonth)) {
-		months.push(`${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}`)
-		m++
-
-		if (m > 12) {
-			m = 1
-			y++
-		}
+	for (
+		let month = fromMonth;
+		Temporal.PlainYearMonth.compare(month, toMonth) <= 0;
+		month = month.add({ months: 1 })
+	) {
+		months.push(month.toString())
 	}
 
 	return months
-}
-
-/** Converts a YYYY-MM-DD date string to an integer day count (UTC). */
-function dateToDayCount(dateStr: CalendarDate): number {
-	const [year, month, day] = dateStr.split('-').map(Number)
-
-	return Date.UTC(year, month - 1, day) / 86_400_000
-}
-
-/** Converts an integer day count back to a YYYY-MM-DD date string (UTC). */
-function dayCountToDate(dayCount: number): CalendarDate {
-	const date = new Date(dayCount * 86_400_000)
-	const year = date.getUTCFullYear()
-	const month = String(date.getUTCMonth() + 1).padStart(2, '0')
-	const day = String(date.getUTCDate()).padStart(2, '0')
-
-	return assertCalendarDate(`${year}-${month}-${day}`)
-}
-
-/** Returns the number of days in a spread-back window (months count as 30 days). */
-function spreadTotalDays(spreadBack: SpreadBack): number {
-	return spreadBack.unit === 'mo' ? spreadBack.value * 30 : spreadBack.value
 }
 
 /**
@@ -866,31 +810,28 @@ function spreadTotalDays(spreadBack: SpreadBack): number {
  *
  * A payment on date D with a spread-back window of `totalDays` days is treated
  * as earned uniformly over the `totalDays` days immediately preceding D
- * (exclusive of D). Returns a Map of year-month → USD amount.
+ * (exclusive of D). Each month in the spread-back window counts as 30 days.
  */
 function spreadPaymentByMonth(
 	date: CalendarDate,
 	usdTotal: number,
-	totalDays: number,
-): Map<string, number> {
-	const endDay = dateToDayCount(date)
-	const startDay = endDay - totalDays
-	const daysPerMonth = new Map<string, number>()
-
-	for (let day = startDay; day < endDay; day++) {
-		const month = dayCountToDate(day).substring(0, 7)
-
-		daysPerMonth.set(month, (daysPerMonth.get(month) ?? 0) + 1)
-	}
-
+	spreadBack: SpreadBack,
+): [string, number][] {
+	const totalDays = spreadBack.unit === 'mo' ? spreadBack.value * 30 : spreadBack.value
+	const end = Temporal.PlainDate.from(date)
 	const dailyUsd = usdTotal / totalDays
-	const byMonth = new Map<string, number>()
+	const contributions: [string, number][] = []
 
-	for (const [month, days] of daysPerMonth) {
-		byMonth.set(month, days * dailyUsd)
+	for (let start = end.subtract({ days: totalDays }); Temporal.PlainDate.compare(start, end) < 0;) {
+		const month = start.toPlainYearMonth()
+		const nextMonth = month.add({ months: 1 }).toPlainDate({ day: 1 })
+		const stop = Temporal.PlainDate.compare(nextMonth, end) < 0 ? nextMonth : end
+
+		contributions.push([month.toString(), start.until(stop).days * dailyUsd])
+		start = stop
 	}
 
-	return byMonth
+	return contributions
 }
 
 interface ExpenseChartSegment {
@@ -915,7 +856,7 @@ export async function generateExpensesOverTimeChart(
 	outputPath: string,
 ): Promise<string> {
 	const operationsRaw = readFile(operationsPath)
-	const operations = parseTSV<OperationRow>(operationsRaw)
+	const operations = parseOperations(operationsRaw)
 
 	const priceData = readPriceData(priceDataPath)
 
@@ -948,7 +889,7 @@ export async function generateExpensesOverTimeChart(
 			// Spread-back payments are earned uniformly over a prior window instead
 			// of appearing as a single spike in the month they were paid.
 			const contributions: [string, number][] = spreadBack
-				? [...spreadPaymentByMonth(op.Date, usdTotal, spreadTotalDays(spreadBack))]
+				? spreadPaymentByMonth(op.Date, usdTotal, spreadBack)
 				: [[op.Date.substring(0, 7), usdTotal]]
 
 			for (const [yearMonth, usd] of contributions) {
@@ -1168,7 +1109,7 @@ function aggregateExpensesByCategory(
 			}
 
 			const normalized = normalizeAsset(asset)
-			const priceKeyStr = priceKey(assertCalendarDate(op.Date), normalized)
+			const priceKeyStr = priceKey(op.Date, normalized)
 			const priceRow = priceData.get(priceKeyStr)
 
 			if (!priceRow) {
@@ -1204,7 +1145,7 @@ export async function generateExpensesBreakdownChart(
 	outputPath: string,
 ): Promise<string> {
 	const operationsRaw = readFile(operationsPath)
-	const operations = parseTSV<OperationRow>(operationsRaw)
+	const operations = parseOperations(operationsRaw)
 	const priceData = readPriceData(priceDataPath)
 
 	// Aggregate expenses by category across all time
@@ -1403,19 +1344,20 @@ export async function treasuryMarkdownUpdate(config: TreasuryMarkdownUpdaterConf
 	// Read and parse source data
 	const addressesRaw = readFile(config.addressesPath)
 	const operationsRaw = readFile(config.operationsPath)
-	const addresses = parseTSV<AddressRow>(addressesRaw)
-	const operations = parseTSV<OperationRow>(operationsRaw)
+	const addresses = parseAddresses(addressesRaw)
+	const operations = parseOperations(operationsRaw)
 
 	// Price data validation/population
 	{
 		const existingPrices = readPriceData(config.priceDataPath)
+		const neededPrices = neededPricePairs(operations, config.donationsPath)
 
 		if (config.test) {
 			// Test mode: check that all needed entries exist
-			checkPriceDataCompleteness(operations, existingPrices)
+			checkPriceDataCompleteness(neededPrices, existingPrices)
 		} else {
 			// Write mode: populate any missing entries
-			await populatePriceData(operations, config.priceDataPath, logger)
+			await populatePriceData(neededPrices, config.priceDataPath, logger)
 		}
 	}
 

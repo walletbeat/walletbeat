@@ -1,3 +1,4 @@
+import { bytesToHex, keccak256 } from '@/types/utils/bytes'
 import type { NonEmptyArray } from '@/types/utils/non-empty'
 
 import {
@@ -17,7 +18,8 @@ import {
  * `<org>--<repo>--<commit>--<path with '/' as '--'>.<line ranges>.<ext>.snippet`,
  * where `<line ranges>` is the URL's line anchor (e.g. `L12-L34` or
  * `L53,L340-L353`). The source file's extension is kept right before
- * `.snippet` so the language remains identifiable when rendered.
+ * `.snippet` so the language remains identifiable when rendered. Names longer
+ * than `maxSnippetFileNameLength` are shortened (see `snippetFileName`).
  */
 export interface CodeSnippetSource {
 	org: string
@@ -221,12 +223,27 @@ export function walletCodeSnippetsDir(walletId: string): string {
 }
 
 /**
+ * Longest allowed snippet filename. Windows limits full paths to 260
+ * characters, and the snippet directory plus the checkout location also count
+ * toward that limit.
+ */
+export const maxSnippetFileNameLength = 140
+
+/** Number of hex digits of the digest that keeps shortened snippet filenames unique. */
+const snippetFileNameDigestLength = 16
+
+/**
  * Flat snippet filename for a source:
  * `<org>--<repo>--<commit>--<path with '/' as '--'>.L<first>[-L<last>].<ext>.snippet`.
  * The source file's extension is moved after the line range so it sits right
  * before `.snippet`, keeping the language identifiable from the filename when
- * the snippet is rendered. This mapping is forward-only: snippet files are
- * always looked up by computing the name from a URL, never parsed back.
+ * the snippet is rendered.
+ *
+ * When that name is longer than `maxSnippetFileNameLength`, the part before
+ * the line ranges is cut short and followed by `--` and a digest of the full
+ * name, so the name stays unique and keeps its line ranges and extension.
+ * This mapping is forward-only: snippet files are always looked up by
+ * computing the name from a URL, never parsed back.
  */
 export function snippetFileName(source: CodeSnippetSource): string {
 	const lastSlash = source.path.lastIndexOf('/')
@@ -236,8 +253,25 @@ export function snippetFileName(source: CodeSnippetSource): string {
 	const stem = lastDot <= 0 ? fileName : fileName.slice(0, lastDot)
 	const extension = lastDot <= 0 ? '' : fileName.slice(lastDot)
 	const flattenedPath = `${directory}${stem}`.replaceAll('/', '--')
+	const head = `${source.org}--${source.repo}--${source.commit}--${flattenedPath}`
+	const tail = `.${formatLineRanges(source.ranges)}${extension}.snippet`
+	const fullName = `${head}${tail}`
 
-	return `${source.org}--${source.repo}--${source.commit}--${flattenedPath}.${formatLineRanges(source.ranges)}${extension}.snippet`
+	if (fullName.length <= maxSnippetFileNameLength) {
+		return fullName
+	}
+
+	const digest = bytesToHex(keccak256(new TextEncoder().encode(fullName))).slice(
+		0,
+		snippetFileNameDigestLength,
+	)
+	const shortenedHeadLength = maxSnippetFileNameLength - tail.length - '--'.length - digest.length
+
+	if (shortenedHeadLength <= 0) {
+		throw new Error(`Snippet line ranges or extension are too long for a filename: ${fullName}`)
+	}
+
+	return `${head.slice(0, shortenedHeadLength)}--${digest}${tail}`
 }
 
 /** Repository-relative path of the stored snippet file for a source. */

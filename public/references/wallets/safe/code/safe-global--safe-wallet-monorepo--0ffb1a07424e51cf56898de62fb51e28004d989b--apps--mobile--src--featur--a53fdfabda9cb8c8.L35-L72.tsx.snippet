@@ -1,0 +1,64 @@
+{
+	"highlightRanges": [
+		{
+			"first": 35,
+			"last": 72
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"}: AssetsHeaderProps) {",
+				"  return (",
+				"    <StyledAssetsHeader>",
+				"      <ReadOnlyContainer marginTop={-8} marginBottom=\"$2\" />",
+				"",
+				"      <BalanceContainer />",
+				"",
+				"      <XStack marginTop=\"$2\" justifyContent=\"center\" gap=\"$2\">",
+				"        <Pressable onPress={onReceivePress} testID=\"receive-button\">",
+				"          <View",
+				"            flexDirection=\"row\"",
+				"            alignItems=\"center\"",
+				"            justifyContent=\"center\"",
+				"            gap=\"$1\"",
+				"            backgroundColor=\"$backgroundSecondary\"",
+				"            borderRadius={8}",
+				"            paddingVertical=\"$3\"",
+				"            width={115}",
+				"          >",
+				"            <SafeFontIcon name=\"qr-code\" size={18} color=\"$color\" />",
+				"            <Text fontSize=\"$4\" fontWeight={700} color=\"$color\">",
+				"              Receive",
+				"            </Text>",
+				"          </View>",
+				"        </Pressable>",
+				"        {showSendButton && (",
+				"          <Pressable onPress={onSendPress} testID=\"send-button\">",
+				"            <View",
+				"              flexDirection=\"row\"",
+				"              alignItems=\"center\"",
+				"              justifyContent=\"center\"",
+				"              gap=\"$1\"",
+				"              backgroundColor=\"$backgroundSecondary\"",
+				"              borderRadius={8}",
+				"              paddingVertical=\"$3\"",
+				"              width={115}",
+				"            >",
+				"              <SafeFontIcon name=\"transaction-outgoing\" size={18} color=\"$color\" />",
+				"              <Text fontSize=\"$4\" fontWeight={700} color=\"$color\">",
+				"                Send",
+				"              </Text>",
+				"            </View>",
+				"          </Pressable>",
+				"        )}",
+				"      </XStack>",
+				"",
+				"      <View marginBottom=\"$4\" marginTop=\"$10\">",
+				"        {amount > 0 && (",
+				"          <PendingTransactions"
+			],
+			"startLine": 28
+		}
+	]
+}

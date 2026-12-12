@@ -126,6 +126,10 @@ export const browserIntegration: Attribute<BrowserIntegrationMetadata> = {
 		* ${eipMarkdownLinkAndTitle(eip6963)}
 
 		For multi-platform wallets, only the web browser version is assessed.
+
+		Web-based wallets, which run as a website rather than as a browser
+		extension, are exempt. Such wallets cannot inject a provider into other
+		web pages, so these standards do not apply to them.
 	`),
 	ratingScale: {
 		display: 'pass-fail',
@@ -175,7 +179,17 @@ export const browserIntegration: Attribute<BrowserIntegrationMetadata> = {
 		if (ctx.features.type !== WalletType.SOFTWARE || ctx.features.variant !== Variant.BROWSER) {
 			return exempt(
 				ctx,
-				sentence('Only browser-based wallets are rated on their browser integration support.'),
+				sentence('Only browser extension wallets are rated on their browser integration support.'),
+				{},
+			)
+		}
+
+		if (ctx.features.integration.browser === 'WEB_BASED_WALLET') {
+			return exempt(
+				ctx,
+				sentence(
+					'{{WALLET_NAME}} is a web-based wallet, not a browser extension, so it cannot inject a provider into other web pages.',
+				),
 				{},
 			)
 		}
