@@ -1,0 +1,27 @@
+{
+	"highlightRanges": [
+		{
+			"first": 3,
+			"last": 8
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import Foundation",
+				"",
+				"/// **HOLDINGS IS ONE LIST (prd §2046, user, 2026-12-03: \"i really like the one",
+				"/// list\"; \"if you click private you should see by place and same w/",
+				"/// public\").** All is every token once; Private and Public are their places,",
+				"/// each with its tokens. The page opens on All.",
+				"enum HoldingsLens: String, CaseIterable, Identifiable {",
+				"    case all, privately = \"private\", publicly = \"public\"",
+				"    var id: String { rawValue }",
+				"    var label: String {",
+				"        switch self {",
+				"        case .all: String(localized: \"All\")"
+			],
+			"startLine": 1
+		}
+	]
+}

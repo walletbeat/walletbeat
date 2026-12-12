@@ -1,0 +1,57 @@
+{
+	"highlightRanges": [
+		{
+			"first": 41,
+			"last": 62
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum YourAccountOp {"
+			],
+			"startLine": 14
+		},
+		{
+			"lines": [
+				"    struct Network: Equatable, Identifiable, Sendable {"
+			],
+			"startLine": 18
+		},
+		{
+			"lines": [
+				"        var pimlicoGas: String? = nil",
+				"        var id: Int { chainId }",
+				"    }",
+				"",
+				"    static let base = Network(",
+				"        name: \"Base\", chainId: 8453,",
+				"        rpcs: [\"https://mainnet.base.org\", \"https://base-rpc.publicnode.com\"],",
+				"        bundlers: [\"https://public.pimlico.io/v2/8453/rpc\", \"https://api.candide.dev/public/v3/8453\"],",
+				"        dollar: \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\", isTest: false,",
+				"        usdcGas: \"0x6C973eBe80dCD8660841D4356bf15c32460271C9\")",
+				"    static let ethereum = Network(",
+				"        name: \"Ethereum\", chainId: 1,",
+				"        rpcs: [\"https://rpc.mevblocker.io\", \"https://ethereum-rpc.publicnode.com\"],",
+				"        bundlers: [\"https://public.pimlico.io/v2/1/rpc\", \"https://api.candide.dev/public/v3/1\"],",
+				"        dollar: \"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\", isTest: false,",
+				"        pimlicoGas: \"0x777777777777AeC03fd955926DbF81597e66834C\")",
+				"    /// Robinhood Chain, back with every feature (prd §1454, amending",
+				"    /// §1449): every contract the account and its spend limit use is there,",
+				"    /// Safe's adapter published at its own address (§1447 item 18); Pimlico's",
+				"    /// public bundler serves it, Candide's does not.",
+				"    static let robinhood = Network(",
+				"        name: \"Robinhood\", chainId: 4663, // one word in every sentence (prd §1479 item 4)",
+				"        rpcs: [\"https://rpc.mainnet.chain.robinhood.com\", \"https://robinhood-rpc.publicnode.com\"],",
+				"        bundlers: [\"https://public.pimlico.io/v2/4663/rpc\"],",
+				"        dollar: \"0x5fc5360d0400a0fd4f2af552add042d716f1d168\", dollarSymbol: \"USDG\", isTest: false)",
+				"    /// The network behind one of this app's own chain names (\"base-mainnet\",",
+				"    /// the approvals' and receipts' spelling), when the account can act there.",
+				"    static func network(appName: String) -> Network? {",
+				"        switch appName {",
+				"        case \"base-mainnet\": base"
+			],
+			"startLine": 37
+		}
+	]
+}

@@ -1,0 +1,50 @@
+{
+	"highlightRanges": [
+		{
+			"first": 5,
+			"last": 31
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import Foundation",
+				"import UIKit",
+				"import WebKit",
+				"",
+				"/// THE RAILGUN ENGINE ON THE PHONE (prd §1713; built 2026-11-07).",
+				"///",
+				"/// Railgun's open wallet SDK (`@railgun-community/wallet` 11.3.0 over engine",
+				"/// 9.9.1, MIT) with ethers and snarkjs, bundled into one module script",
+				"/// (`Resources/railgun-engine.js`, built reproducibly by",
+				"/// `tools/railgun-engine`), running in a hidden `WKWebView` — the Privacy",
+				"/// Pools engine's pattern (`PrivacyEngine`), because WebKit has WebAssembly,",
+				"/// workers and a JIT and a bare `JSContext` has none of them usably.",
+				"///",
+				"/// **Three doors, all Swift's.**",
+				"/// - The page, its script and the SDK's two wasm files come from the app",
+				"///   over `casberi-railgun://`.",
+				"/// - Every network request the SDK makes is handed to Swift (`railgunNet`)",
+				"///   by the page's `fetch`; the page's Content-Security-Policy allows no other",
+				"///   host. Swift sends it only to a host the engine's `NetworkReach` entry",
+				"///   declares, through `IngestSupport`'s one funnel, so there is a receipt",
+				"///   for each. The indexer and the screening node are asked about the whole",
+				"///   pool, never about this wallet, so nothing here names you.",
+				"/// - Every line the page says arrives on `railgunLog`.",
+				"///",
+				"/// **What it does today:** open the 0zk wallet, build the pool's two trees",
+				"/// from the current-tree checkpoint and check every root (`sync`), read the",
+				"/// balances by token with what is spendable, prepare a shield or an",
+				"/// unshield for your account to send, and hand a private send to a Railgun",
+				"/// broadcaster (`broadcastSend`, prd §1721). Ethereum only.",
+				"/// The pool's trees are kept between launches in the engine's own IndexedDB",
+				"/// store (§1713 item 9); see `start()`.",
+				"@MainActor",
+				"final class RailgunEngine: NSObject {",
+				"",
+				"    static let shared = RailgunEngine()"
+			],
+			"startLine": 1
+		}
+	]
+}

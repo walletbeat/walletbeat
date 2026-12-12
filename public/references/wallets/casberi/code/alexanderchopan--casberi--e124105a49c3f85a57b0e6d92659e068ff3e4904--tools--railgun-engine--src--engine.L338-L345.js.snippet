@@ -1,0 +1,43 @@
+{
+	"highlightRanges": [
+		{
+			"first": 338,
+			"last": 345
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const refusedBroadcasters = (() => {"
+			],
+			"startLine": 320
+		},
+		{
+			"lines": [
+				"  set.add = (address) => {"
+			],
+			"startLine": 327
+		},
+		{
+			"lines": [
+				"    return set;",
+				"  };",
+				"  return set;",
+				"})();",
+				"function pickBroadcaster(feeToken, relayAdapt) {",
+				"  const best = WakuBroadcasterClient.findBestBroadcaster(CHAIN, feeToken, relayAdapt);",
+				"  if (best && !refusedBroadcasters.has(best.railgunAddress)) return best;",
+				"  const open = (WakuBroadcasterClient.findBroadcastersForToken(CHAIN, feeToken, relayAdapt) ?? [])",
+				"    .filter((b) => !refusedBroadcasters.has(b.railgunAddress) && (!b.tokenFee.expiration || Number(b.tokenFee.expiration) > Date.now()));",
+				"  open.sort((a, b) => (BigInt(a.tokenFee.feePerUnitGas) < BigInt(b.tokenFee.feePerUnitGas) ? -1 : 1));",
+				"  return open[0];",
+				"}",
+				"",
+				"// A broadcaster that answers with an error refused the transaction before",
+				"// sending it (Waku's client wraps its words as the cause), so nothing went",
+				"// out and its own words say why (measured 2026-11-18: a private swap read"
+			],
+			"startLine": 334
+		}
+	]
+}
