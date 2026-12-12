@@ -280,9 +280,14 @@ export const completedTemplate: SoftwareWallet = {
 					medium: 'CHAIN_CLIENT',
 				}),
 			},
-			nonChainSpecificEnsResolution: supported<AddressResolutionData>({
-				medium: 'CHAIN_CLIENT',
-			}),
+			nameServices: {
+				ens: supported<AddressResolutionData>({
+					medium: 'CHAIN_CLIENT',
+				}),
+				gwei: null,
+				wei: null,
+				xns: null,
+			},
 		},
 		chainAbstraction: {
 			bridging: {
