@@ -152,6 +152,8 @@ function getCoverageDescription(breadth: AtLeastOneCoverageBreadth): string {
 					return 'firmware vulnerabilities'
 				case CoverageBreadth.HARDWARE_ONLY:
 					return 'hardware vulnerabilities'
+				case CoverageBreadth.SMART_CONTRACTS_ONLY:
+					return 'smart contract vulnerabilities'
 				default:
 					return ''
 			}

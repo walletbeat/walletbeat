@@ -1,0 +1,45 @@
+{
+	"highlightRanges": [
+		{
+			"first": 46,
+			"last": 61
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"type BroadcasterOption = {"
+			],
+			"startLine": 37
+		},
+		{
+			"lines": [
+				"  anonymity: { text: string; appearance: 'successText' | 'warningText' }",
+				"  fee: string",
+				"}",
+				"",
+				"const BROADCASTER_OPTIONS: BroadcasterOption[] = [",
+				"  {",
+				"    id: '0xbow',",
+				"    name: '0xBow',",
+				"    Icon: OxBowIcon,",
+				"    anonymity: { text: 'Mature anonymity', appearance: 'successText' },",
+				"    fee: '0.1% + network fee'",
+				"  },",
+				"  {",
+				"    id: 'kohaku',",
+				"    name: 'Kohaku',",
+				"    Icon: KohakuIcon,",
+				"    anonymity: { text: 'Growing anonymity', appearance: 'warningText' },",
+				"    fee: 'Network fee only'",
+				"  }",
+				"]",
+				"",
+				"/** A card per option, like the account rows: it highlights on hover and the selected one stands out. */",
+				"const BroadcasterRowComponent = ({",
+				"  option,"
+			],
+			"startLine": 42
+		}
+	]
+}

@@ -1,0 +1,27 @@
+{
+	"highlightRanges": [
+		{
+			"first": 15,
+			"last": 18
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import { useNeedsApproval } from 'common/hooks/useNeedsApproval'",
+				"",
+				"import { SafeBundleFlowContext } from '../types/TradeFlowContext'",
+				"",
+				"export function useSafeBundleFlowContext(): SafeBundleFlowContext | null {",
+				"  const spender = useTradeSpenderAddress()",
+				"",
+				"  const amountToApprove = useGetAmountToSignApprove()",
+				"  const sendBatchTransactions = useSendBatchTransactions()",
+				"  const wrappedNativeContract = useWethContractData()",
+				"",
+				"  // todo check for safe wallet"
+			],
+			"startLine": 11
+		}
+	]
+}
