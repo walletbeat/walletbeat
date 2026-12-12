@@ -59,7 +59,7 @@ export function ethereumL1LightClientUrl(l1LightClient: EthereumL1LightClient): 
 }
 
 /**
- * Kinds of Ethereum L1 chain data a wallet reads and may verify with a light
+ * Kinds of Ethereum L1 chain data a wallet uses and may verify with a light
  * client.
  */
 export enum EthereumL1ChainData {
@@ -115,7 +115,13 @@ export function ethereumL1ChainDataName(chainData: EthereumL1ChainData): string 
  * Whether a light client verifies a given kind of chain data.
  */
 export enum ChainDataVerification {
-	/** The wallet does not read this data from the chain, e.g. it gets quotes from an offchain API. */
+	/** The wallet has no feature that uses this data, e.g. it cannot resolve names. */
+	FEATURE_NOT_IMPLEMENTED = 'FEATURE_NOT_IMPLEMENTED',
+
+	/**
+	 * The wallet uses this data but gets it from an offchain source, e.g. quotes
+	 * from an offchain API, so the light client cannot verify it.
+	 */
 	NOT_READ_FROM_CHAIN = 'NOT_READ_FROM_CHAIN',
 
 	/** The light client never verifies this data. */
@@ -128,13 +134,24 @@ export enum ChainDataVerification {
 	VERIFIED_BY_DEFAULT = 'VERIFIED_BY_DEFAULT',
 }
 
+/** All chain data verification statuses, strongest verification first. */
+export const chainDataVerification = new Enum<ChainDataVerification>({
+	[ChainDataVerification.VERIFIED_BY_DEFAULT]: true,
+	[ChainDataVerification.NOT_VERIFIED_BY_DEFAULT]: true,
+	[ChainDataVerification.NEVER_VERIFIED]: true,
+	[ChainDataVerification.NOT_READ_FROM_CHAIN]: true,
+	[ChainDataVerification.FEATURE_NOT_IMPLEMENTED]: true,
+})
+
 /**
  * Human-friendly label for a chain data verification status.
  */
 export function chainDataVerificationLabel(verification: ChainDataVerification): string {
 	switch (verification) {
+		case ChainDataVerification.FEATURE_NOT_IMPLEMENTED:
+			return 'Not applicable, because the wallet does not have this feature'
 		case ChainDataVerification.NOT_READ_FROM_CHAIN:
-			return 'Not read from the chain'
+			return 'Not read from the chain, so it relies on an offchain provider'
 		case ChainDataVerification.NEVER_VERIFIED:
 			return 'Not verified, so it relies on the RPC provider'
 		case ChainDataVerification.NOT_VERIFIED_BY_DEFAULT:
@@ -164,14 +181,20 @@ function combinedChainDataVerification(
 ): ChainDataVerification {
 	const verifications = coverages.map(coverage => coverage[chainData])
 
-	if (verifications.every(v => v === ChainDataVerification.NOT_READ_FROM_CHAIN)) {
-		return ChainDataVerification.NOT_READ_FROM_CHAIN
-	}
+	// These describe the wallet, not the light client, so all light clients must agree.
+	const walletWideStatuses = [
+		ChainDataVerification.FEATURE_NOT_IMPLEMENTED,
+		ChainDataVerification.NOT_READ_FROM_CHAIN,
+	]
 
-	if (verifications.includes(ChainDataVerification.NOT_READ_FROM_CHAIN)) {
-		throw new Error(
-			`Light clients disagree on whether the wallet reads ${chainData} from the chain`,
-		)
+	for (const status of walletWideStatuses) {
+		if (verifications.every(verification => verification === status)) {
+			return status
+		}
+
+		if (verifications.includes(status)) {
+			throw new Error(`Light clients disagree on whether ${chainData} is ${status}`)
+		}
 	}
 
 	const strongestFirst = [

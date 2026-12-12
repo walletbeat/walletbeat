@@ -39,14 +39,14 @@ function chainDataNames(chainData: EthereumL1ChainData[], and?: string): string 
 	return commaListFormat(chainData.map(ethereumL1ChainDataName), and)
 }
 
-/** Chain data the wallet reads from the chain, but does not verify by default. */
+/** Chain data the wallet uses, but does not verify by default. */
 function chainDataNotVerifiedByDefault(
 	coverage: EthereumL1LightClientCoverage,
 ): EthereumL1ChainData[] {
 	return ethereumL1ChainData.items.filter(
 		chainData =>
 			coverage[chainData] !== ChainDataVerification.VERIFIED_BY_DEFAULT &&
-			coverage[chainData] !== ChainDataVerification.NOT_READ_FROM_CHAIN,
+			coverage[chainData] !== ChainDataVerification.FEATURE_NOT_IMPLEMENTED,
 	)
 }
 
@@ -78,6 +78,10 @@ function partialChainVerification(
 		ChainDataVerification.VERIFIED_BY_DEFAULT,
 	)
 	const notVerifiedByDefault = chainDataNotVerifiedByDefault(coverage)
+	const notReadFromChain = ethereumL1ChainDataWith(
+		coverage,
+		ChainDataVerification.NOT_READ_FROM_CHAIN,
+	)
 
 	return ctx.build({
 		outcome: {
@@ -90,7 +94,11 @@ function partialChainVerification(
 		},
 		details: chainVerificationDetailsContent({ lightClients, coverage }),
 		howToImprove: mdParagraph(
-			`{{WALLET_NAME}} should also verify ${chainDataNames(notVerifiedByDefault)} with its light client by default.`,
+			`{{WALLET_NAME}} should also verify ${chainDataNames(notVerifiedByDefault)} with its light client by default.${
+				notReadFromChain.length === 0
+					? ''
+					: ` This requires reading ${chainDataNames(notReadFromChain)} from the chain instead of from an offchain provider.`
+			}`,
 		),
 	})
 }
@@ -111,7 +119,7 @@ function noDefaultChainVerification(
 		},
 		details: chainVerificationDetailsContent({ lightClients, coverage }),
 		howToImprove: mdParagraph(
-			'{{WALLET_NAME}} should verify the chain data it reads with its light client by default, without the user having to turn it on.',
+			'{{WALLET_NAME}} should verify the chain data it uses with its light client by default, without the user having to turn it on.',
 		),
 	})
 }
@@ -188,11 +196,14 @@ export const chainVerification: Attribute = {
 		The chain data considered is: balances, name resolution,
 		transaction receipts and history, the chain state used to simulate
 		transactions before signing, token and NFT metadata, and price, swap,
-		and bridge quotes. Data that the wallet does not read from the chain
-		(e.g. quotes from an offchain API) is not considered.
+		and bridge quotes. Data that the wallet gets from an offchain source
+		(e.g. quotes from an offchain API) counts as not verified, because
+		users must trust that source. Data is only left out if the wallet does
+		not have the feature that needs it. For example, a wallet that cannot
+		resolve names does not need to verify name resolution.
 
 		A wallet passes if its light client verifies all the chain data it
-		reads by default. A wallet receives a partial rating if its light
+		uses by default. A wallet receives a partial rating if its light
 		client verifies some, but not all, of that data by default.
 		Verification that only works after the user turns it on does not
 		count, because few users change default settings.
@@ -210,7 +221,7 @@ export const chainVerification: Attribute = {
 		exhaustive: true,
 		pass: exampleRating(
 			mdParagraph(
-				'The wallet verifies all the Ethereum L1 chain data it reads by default, using a [light client](https://ethereum.org/en/developers/docs/nodes-and-clients/light-clients/).',
+				'The wallet verifies all the Ethereum L1 chain data it uses by default, using a [light client](https://ethereum.org/en/developers/docs/nodes-and-clients/light-clients/).',
 			),
 			fullChainVerification(
 				EvaluationContext.forTest(() => chainVerification),
@@ -220,7 +231,7 @@ export const chainVerification: Attribute = {
 		),
 		partial: exampleRating(
 			paragraph(
-				'The wallet verifies some of the Ethereum L1 chain data it reads by default, but not all of it.',
+				'The wallet verifies some of the Ethereum L1 chain data it uses by default, but not all of it.',
 			),
 			partialChainVerification(
 				EvaluationContext.forTest(() => chainVerification),

@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Types/constants
 	import type { EthereumL1LightClient, EthereumL1LightClientCoverage } from '@/schema/features/security/light-client'
-	import { ChainDataVerification, chainDataVerificationLabel, ethereumL1ChainDataName, ethereumL1ChainDataWith, ethereumL1LightClientName, ethereumL1LightClientUrl } from '@/schema/features/security/light-client'
+	import { type ChainDataVerification, chainDataVerification, chainDataVerificationLabel, ethereumL1ChainDataName, ethereumL1ChainDataWith, ethereumL1LightClientName, ethereumL1LightClientUrl } from '@/schema/features/security/light-client'
 	import type { FullyQualifiedReference } from '@/schema/reference'
 	import type { WalletMetadata } from '@/schema/wallet'
 	import { ContentType } from '@/types/content'
@@ -28,13 +28,7 @@
 		coverage ? commaListFormat(ethereumL1ChainDataWith(coverage, verification).map(ethereumL1ChainDataName)) : ''
 	)
 
-	const displayedVerifications = [
-		ChainDataVerification.VERIFIED_BY_DEFAULT,
-		ChainDataVerification.NOT_VERIFIED_BY_DEFAULT,
-		ChainDataVerification.NEVER_VERIFIED,
-	]
-
-	const coverageLines = $derived(displayedVerifications.flatMap(verification => {
+	const coverageLines = $derived(chainDataVerification.items.flatMap(verification => {
 		const names = dataNames(verification)
 
 		return names === '' ? [] : [`- **${chainDataVerificationLabel(verification)}**: ${names}.`]

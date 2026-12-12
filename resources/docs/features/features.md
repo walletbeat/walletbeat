@@ -2451,7 +2451,7 @@ Known Ethereum L1 light client implementations a wallet may embed. Sometimes vis
 
 ### Enum: `EthereumL1ChainData`
 
-Kinds of Ethereum L1 chain data a wallet reads and may verify with a light client.
+Kinds of Ethereum L1 chain data a wallet uses and may verify with a light client.
 
 - `balances` = `'balances'`: Native and token balances shown to the user.
 - `nameResolution` = `'nameResolution'`: Resolution of human-readable names to addresses.
@@ -2466,7 +2466,8 @@ Kinds of Ethereum L1 chain data a wallet reads and may verify with a light clien
 
 Whether a light client verifies a given kind of chain data.
 
-- `NOT_READ_FROM_CHAIN` = `'NOT_READ_FROM_CHAIN'`: The wallet does not read this data from the chain, e.g. it gets quotes from an offchain API.
+- `FEATURE_NOT_IMPLEMENTED` = `'FEATURE_NOT_IMPLEMENTED'`: The wallet has no feature that uses this data, e.g. it cannot resolve names.
+- `NOT_READ_FROM_CHAIN` = `'NOT_READ_FROM_CHAIN'`: The wallet uses this data but gets it from an offchain source, e.g. quotes from an offchain API, so the light client cannot verify it.
 - `NEVER_VERIFIED` = `'NEVER_VERIFIED'`: The light client never verifies this data.
 - `NOT_VERIFIED_BY_DEFAULT` = `'NOT_VERIFIED_BY_DEFAULT'`: The light client verifies this data only after the user opts in, e.g. by toggling a setting.
 - `VERIFIED_BY_DEFAULT` = `'VERIFIED_BY_DEFAULT'`: The light client verifies this data without any user action.
