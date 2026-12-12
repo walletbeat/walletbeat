@@ -2441,17 +2441,56 @@ Keys handling data is not visible in the wallet UI — it must be determined fro
 
 ### Enum: `EthereumL1LightClient`
 
-Known Ethereum L1 light client implementations a wallet may embed. Sometimes visible in the UI, but more reliably identified by checking the wallet's documentation for light client claims, or by searching the source code for imports of helios or similar libraries.
+Known Ethereum L1 light client implementations a wallet may embed. Sometimes visible in the UI, but more reliably identified by checking the wallet's documentation for light client claims, or by searching the source code for imports of helios, colibri, or similar libraries.
 
 - `helios` = `'helios'`: Helios: a fast, trustless Ethereum light client written in Rust.
 - `heliosMobi` = `'heliosMobi'`: Helios-Mobi: a mobile-optimized port of Helios.
+- `colibri` = `'colibri'`: Colibri: a stateless Ethereum light client that verifies proofs on demand.
+
+---
+
+### Enum: `EthereumL1ChainData`
+
+Kinds of Ethereum L1 chain data a wallet uses and may verify with a light client.
+
+- `balances` = `'balances'`: Native and token balances shown to the user.
+- `nameResolution` = `'nameResolution'`: Resolution of human-readable names to addresses.
+- `transactionHistory` = `'transactionHistory'`: Transaction receipts and the user's transaction history.
+- `transactionSimulation` = `'transactionSimulation'`: The chain state used to simulate transactions before signing.
+- `tokenMetadata` = `'tokenMetadata'`: Token and NFT metadata, such as names, symbols, decimals, and images.
+- `quotes` = `'quotes'`: Prices, swap quotes, and bridge quotes.
+
+---
+
+### Enum: `ChainDataVerification`
+
+Whether a light client verifies a given kind of chain data.
+
+- `FEATURE_NOT_IMPLEMENTED` = `'FEATURE_NOT_IMPLEMENTED'`: The wallet has no feature that uses this data, e.g. it cannot resolve names.
+- `NOT_READ_FROM_CHAIN` = `'NOT_READ_FROM_CHAIN'`: The wallet uses this data but gets it from an offchain source, e.g. quotes from an offchain API, so the light client cannot verify it.
+- `NEVER_VERIFIED` = `'NEVER_VERIFIED'`: The light client never verifies this data.
+- `NOT_VERIFIED_BY_DEFAULT` = `'NOT_VERIFIED_BY_DEFAULT'`: The light client verifies this data only after the user opts in, e.g. by toggling a setting.
+- `VERIFIED_BY_DEFAULT` = `'VERIFIED_BY_DEFAULT'`: The light client verifies this data without any user action.
+
+---
+
+### Type: `EthereumL1LightClientCoverage`
+
+Which kinds of chain data a light client verifies.
+
+```typescript
+type EthereumL1LightClientCoverage = Record<EthereumL1ChainData, ChainDataVerification>
+```
 
 ---
 
 ### Type: `EthereumL1LightClientSupport`
 
 ```typescript
-type EthereumL1LightClientSupport = AtLeastOneSupported<EthereumL1LightClient>
+type EthereumL1LightClientSupport = AtLeastOneSupported<
+	EthereumL1LightClient,
+	EthereumL1LightClientCoverage
+>
 ```
 
 ---
