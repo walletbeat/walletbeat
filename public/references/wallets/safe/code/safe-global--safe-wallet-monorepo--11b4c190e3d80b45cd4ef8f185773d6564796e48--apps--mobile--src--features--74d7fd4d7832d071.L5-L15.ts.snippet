@@ -1,0 +1,34 @@
+{
+	"highlightRanges": [
+		{
+			"first": 5,
+			"last": 15
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import { EIP155 } from '@safe-global/utils/features/walletconnect/constants'",
+				"",
+				"// Intentionally excludes the read-only methods: those are proxied opportunistically, and a strict",
+				"// dApp that gates on the namespace can fall back to its own RPC (mirrors web's safe-wallet-provider).",
+				"export const WALLET_SUPPORTED_METHODS = [",
+				"  'eth_accounts',",
+				"  'eth_chainId',",
+				"  'net_version',",
+				"  'eth_sendTransaction',",
+				"  'wallet_sendCalls',",
+				"  'wallet_switchEthereumChain',",
+				"  'wallet_getCapabilities',",
+				"  'wallet_getCallsStatus',",
+				"  'wallet_showCallsStatus',",
+				"] as const",
+				"",
+				"export type SupportedMethod = (typeof WALLET_SUPPORTED_METHODS)[number]",
+				"",
+				"// Proxied to the chain RPC. Params aren't range-validated (e.g. eth_getLogs block range); the"
+			],
+			"startLine": 1
+		}
+	]
+}

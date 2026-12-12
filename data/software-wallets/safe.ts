@@ -5,6 +5,10 @@ import { certora } from '@/data/entities/certora'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { AccountType, TransactionGenerationCapability } from '@/schema/features/account-support'
 import type { AddressResolutionData } from '@/schema/features/privacy/address-resolution'
+import {
+	ExposedAccountsBehavior,
+	type ExposedAccountSet,
+} from '@/schema/features/privacy/app-isolation'
 import { PrivateTransferTechnology } from '@/schema/features/privacy/transaction-privacy'
 import { WalletProfile } from '@/schema/features/profile'
 import {
@@ -263,7 +267,135 @@ export const safe: SoftwareWallet = {
 				crashReports: null,
 				usage: null,
 			},
-			appIsolation: null,
+			appIsolation: {
+				[Variant.BROWSER]: {
+					createInAppConnectionFlow: notSupportedWithRef({
+						ref: {
+							explanation:
+								'The connection request from app.uniswap.org shows the app and its domain, with a Reject button and an Approve button. There is no way to choose a Safe account or to create a new one.',
+							file: 'public/references/wallets/safe/screenshots/2026-12-09-safe-app-isolation-browser-connect-request.png',
+							label: 'Safe web app WalletConnect request from Uniswap',
+							lastRetrieved: '2026-12-09',
+						},
+					}),
+					erc7846WalletConnect: notSupportedWithRef({
+						ref: {
+							explanation:
+								'`wallet_connect` is not in the list of methods that Safe offers over WalletConnect. Safe does not handle it, and sends it on to the network node like every other method that it does not handle.',
+							urls: [
+								{
+									label: 'Methods offered over WalletConnect',
+									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/features/walletconnect/public/constants.ts#L3-L31',
+								},
+								{
+									label: 'Requests that Safe does not handle',
+									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/services/safe-wallet-provider/index.ts#L211-L213',
+								},
+							],
+						},
+					}),
+					ethAccounts: supported<WithRef<ExposedAccountSet>>({
+						ref: [
+							{
+								explanation:
+									'A new WalletConnect session holds only the address of the Safe account that is open, so `eth_accounts` gives the app only that address.',
+								label: 'WalletConnect session accounts',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/features/walletconnect/services/WalletConnectWallet.ts#L84-L108',
+							},
+							{
+								explanation:
+									'A Safe App gets the address of the open Safe account when it loads, with no connection request.',
+								label: 'Safe account data given to Safe Apps',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/components/safe-apps/AppFrame/useGetSafeInfo.ts#L19-L35',
+							},
+							{
+								explanation:
+									'When the user opens another Safe account, Safe adds its address to every connected WalletConnect session and tells each app to use it, without asking the user. The session data that each app receives keeps all of these addresses.',
+								urls: [
+									{
+										label: 'Sessions follow the open Safe account',
+										url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/features/walletconnect/components/WalletConnectContext/index.tsx#L109-L114',
+									},
+									{
+										label: 'Session update',
+										url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/features/walletconnect/services/WalletConnectWallet.ts#L137-L171',
+									},
+								],
+							},
+						],
+						defaultBehavior: ExposedAccountsBehavior.ACTIVE_ACCOUNT_ONLY,
+					}),
+					useAppSpecificLastConnectedAddresses: notSupportedWithRef({
+						ref: [
+							{
+								explanation:
+									'Uniswap was approved before. When its new connection request arrived, Safe approved it with no action from the user, so the Approve button shows a spinner.',
+								file: 'public/references/wallets/safe/screenshots/2026-12-09-safe-app-isolation-browser-connect-request.png',
+								label: 'Safe web app approving a known app on its own',
+								lastRetrieved: '2026-12-09',
+							},
+							{
+								explanation:
+									'After the user approves an app, Safe saves its domain for that network. Later connection requests from the same domain can be approved with no prompt. They get the Safe account that is open at that time, not the one that the app used before.',
+								label: 'Automatic approval of known apps',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/features/walletconnect/components/WalletConnectContext/index.tsx#L242-L294',
+							},
+						],
+					}),
+				},
+				[Variant.MOBILE]: {
+					createInAppConnectionFlow: notSupportedWithRef({
+						ref: {
+							explanation:
+								'The connection request from app.uniswap.org shows the app name, its domain, and its verification status. Its only action is a Connect button. There is no way to choose a Safe account or to create a new one.',
+							file: 'public/references/wallets/safe/screenshots/2026-12-09-safe-app-isolation-mobile-connect-sheet.png',
+							label: 'Safe mobile app connection request from Uniswap',
+							lastRetrieved: '2026-12-09',
+						},
+					}),
+					erc7846WalletConnect: notSupportedWithRef({
+						ref: {
+							explanation:
+								'`wallet_connect` is not in the list of methods that the mobile app offers over WalletConnect. The app refuses every method that it does not handle.',
+							urls: [
+								{
+									label: 'Methods offered over WalletConnect',
+									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/mobile/src/features/WalletConnect/Wallet/services/constants.ts#L5-L15',
+								},
+								{
+									label: 'Refusal of other methods',
+									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/mobile/src/features/WalletConnect/Wallet/services/methodRouter.ts#L245-L246',
+								},
+							],
+						},
+					}),
+					ethAccounts: supported<WithRef<ExposedAccountSet>>({
+						ref: [
+							{
+								explanation:
+									'Approving a connection puts only the address of the active Safe account in the session, so `eth_accounts` gives the app only that address.',
+								label: 'Connection approval',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/mobile/src/features/WalletConnect/Wallet/hooks/useApproveProposal.ts#L36-L55',
+							},
+							{
+								explanation:
+									'When the user switches to another Safe account, the mobile app gives that account to every connected app in place of the old one, without asking the user.',
+								label: 'Sessions follow the active Safe account',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/mobile/src/features/WalletConnect/Wallet/hooks/useActiveSafeBinding.ts#L14-L71',
+							},
+						],
+						defaultBehavior: ExposedAccountsBehavior.ACTIVE_ACCOUNT_ONLY,
+					}),
+					useAppSpecificLastConnectedAddresses: notSupportedWithRef({
+						ref: {
+							explanation:
+								'Each connection uses the Safe account that is active when the user taps Connect, not the one that the app used before.',
+							label: 'Connection approval',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/mobile/src/features/WalletConnect/Wallet/hooks/useApproveProposal.ts#L36-L55',
+						},
+					}),
+				},
+			},
 			dataCollection: null,
 			privacyPolicy: 'https://safe.global/privacy',
 			transactionPrivacy: {

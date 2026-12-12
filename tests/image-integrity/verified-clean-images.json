@@ -1239,6 +1239,14 @@
 		"hash": "e1b08bb8f24476c5987598eb4979619d71ec3693cfefe8b3c2de7cdd6a725748",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/safe/screenshots/2026-12-09-safe-app-isolation-browser-connect-request.png": {
+		"hash": "6c132e87740a12e95e3efe9dff8ba593694a9221276f4ea1c0bc4ec3e5a9182d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/safe/screenshots/2026-12-09-safe-app-isolation-mobile-connect-sheet.png": {
+		"hash": "75428f96f825f5c2ac68a97fe18d34013e4295e40c15fcd931fe3e9daa9bc196",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/trust-wallet/screenshots/2026-11-11-trust-wallet-browser-custom-rpc.png": {
 		"hash": "1fdd584db782f90054ac02aa8cd21a67741425f837a0117b07c24097c1511257",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
