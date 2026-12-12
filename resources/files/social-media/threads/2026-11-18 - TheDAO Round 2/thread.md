@@ -6,11 +6,11 @@ We'll work with teams to fix the checks they fail
 
 Explore and support: https://initiatives.thedao.fund/initiative/clear-signing-ratings-fixes-and-ecosystem-adoption-for-hardw
 
-![Grant Page](./grant_page.jpg)
+![Grant Page](./grant_page.png)
 
 ---
 
-The initiative is now 25% funded!
+The initiative is now 35% funded!
 
 Help us bring it to 100% and expand clear signing support across the ecosystem.
 
