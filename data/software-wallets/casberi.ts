@@ -32,6 +32,30 @@ import { nonEmptySet } from '@/types/utils/non-empty'
 const source =
 	'https://github.com/alexanderchopan/casberi/blob/b7789bb29e48277dffd6f4871ce7d61c42b8a9dd'
 
+const torSource =
+	'https://github.com/alexanderchopan/casberi/blob/7a772ab6e34df4a8180a10724f50ef8c1af47714'
+
+const screeningThroughTor = [
+	{
+		explanation:
+			'The GoPlus and Blockscout hosts used for these checks are declared as reached through Tor, on a circuit of their own.',
+		label: 'Screening hosts declared through Tor',
+		url: `${torSource}/Casberi/Casberi/Model/NetworkReach.swift#L707-L717`,
+	},
+	{
+		explanation:
+			'Every request to a host declared through Tor is sent through Tor on iOS. Only hosts listed for a direct fallback are ever read around Tor, and these hosts are not listed.',
+		label: 'Routing of each request',
+		url: `${torSource}/Casberi/Casberi/Model/TorRoute.swift#L61-L74`,
+	},
+	{
+		explanation:
+			'The single request path: a request routed through Tor goes through Tor. When Tor does not answer, the check is skipped rather than sent directly.',
+		label: 'Request sent through Tor without a direct fallback',
+		url: `${torSource}/Casberi/Casberi/Model/IngestSupport.swift#L641-L672`,
+	},
+]
+
 export const casberi: SoftwareWallet = {
 	metadata: {
 		id: 'casberi',
@@ -147,6 +171,7 @@ export const casberi: SoftwareWallet = {
 							label: 'Contract age lookup',
 							url: `${source}/Casberi/Casberi/Model/MoveChecks.swift#L134-L160`,
 						},
+						...screeningThroughTor,
 					],
 					contractRegistry: false,
 					leaksContractAddress: true,
@@ -170,6 +195,7 @@ export const casberi: SoftwareWallet = {
 							label: 'Recipient screening requests',
 							url: `${source}/Casberi/Casberi/Model/MoveChecks.swift#L73-L132`,
 						},
+						...screeningThroughTor,
 					],
 					addressPoisoningDetection: true,
 					leaksRecipient: true,
@@ -194,7 +220,7 @@ export const casberi: SoftwareWallet = {
 					ref: [
 						{
 							explanation:
-								'A Sign-In with Ethereum message is parsed by its grammar and summarized. The wallet warns when the message names a site other than the page that asked.',
+								'A Sign-In with Ethereum message is parsed by its grammar and summarized. The wallet warns when the message is for a site other than the page that asked.',
 							label: 'Sign-In with Ethereum parsing',
 							url: `${source}/Casberi/Casberi/Model/SafeStatement.swift#L68-L152`,
 						},
