@@ -1,8 +1,14 @@
 import { alexanderchopan } from '@/data/contributors/alexanderchopan'
 import type { SoftwareWallet } from '@/data/software-wallets'
+import type { AddressResolutionData } from '@/schema/features/privacy/address-resolution'
 import { WalletProfile } from '@/schema/features/profile'
+import { EthereumL1LightClient } from '@/schema/features/security/light-client'
+import {
+	type ChainConfigurability,
+	RpcEndpointConfiguration,
+} from '@/schema/features/self-sovereignty/chain-configurability'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
-import { notSupported, supported } from '@/schema/features/support'
+import { featureSupported, notSupported, supported } from '@/schema/features/support'
 import {
 	FeeDisplayLevel,
 	FeeType,
@@ -10,12 +16,15 @@ import {
 	WalletServiceFeeDisplayUnit,
 } from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
-import { refTodo } from '@/schema/reference'
+import { refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 import { nonEmptySet } from '@/types/utils/non-empty'
 
 const source =
 	'https://github.com/alexanderchopan/casberi/blob/b7789bb29e48277dffd6f4871ce7d61c42b8a9dd'
+
+const chainSource =
+	'https://github.com/alexanderchopan/casberi/blob/ec3dfac6d640ac07fa89528be55e8f625394a196'
 
 export const casberi: SoftwareWallet = {
 	metadata: {
@@ -25,7 +34,7 @@ export const casberi: SoftwareWallet = {
 		coinspectId: null,
 		contributors: [alexanderchopan],
 		iconExtension: 'svg',
-		lastUpdated: '2026-11-18',
+		lastUpdated: '2026-12-06',
 		urls: {
 			docs: ['https://casberi.app/docs.html'],
 			repositories: ['https://github.com/alexanderchopan/casberi'],
@@ -38,15 +47,69 @@ export const casberi: SoftwareWallet = {
 	features: {
 		accountSupport: null,
 		addressResolution: {
-			ref: refTodo,
+			ref: [
+				{
+					explanation:
+						'A typed ENS name is resolved onchain through the ENS Universal Resolver with `eth_call`, on the same Ethereum nodes the account reads. Only a name whose resolver answers with `OffchainLookup` (a gateway name, such as a name on Base) is looked up through web3.bio.',
+					label: 'ENS resolution onchain first',
+					url: `${chainSource}/Casberi/Casberi/Model/ENS.swift#L49-L73`,
+				},
+				{
+					explanation:
+						'The To field reads ERC-7828 (`alice.eth@base`, `0x…@eip155:1#checksum`) and ERC-7831 (`alice.eth:base`) addresses. The network is taken from the address, a checksum that does not match is refused, and so is a network Casberi does not send on.',
+					label: 'Chain-specific addresses in Send',
+					url: `${chainSource}/Casberi/Casberi/Model/ChainAddress.swift#not-line-specific`,
+				},
+				{
+					explanation:
+						'A name written with a network other than Ethereum reads the address it set for that network (ENSIP-11), else its default EVM address (ENSIP-19), and never its Ethereum address. A name with neither is refused.',
+					label: 'Chain-specific ENS records',
+					url: `${chainSource}/Casberi/Casberi/Model/ENS.swift#L75-L101`,
+				},
+			],
 			chainSpecificAddressing: {
-				erc7828: null,
-				erc7831: null,
+				erc7828: supported<AddressResolutionData>({
+					medium: 'CHAIN_CLIENT',
+				}),
+				erc7831: supported<AddressResolutionData>({
+					medium: 'CHAIN_CLIENT',
+				}),
 			},
-			nonChainSpecificEnsResolution: null,
+			nonChainSpecificEnsResolution: supported<AddressResolutionData>({
+				medium: 'CHAIN_CLIENT',
+			}),
 		},
 		chainAbstraction: null,
-		chainConfigurability: null,
+		chainConfigurability: supported<WithRef<ChainConfigurability>>({
+			ref: [
+				{
+					explanation:
+						'The Nodes page takes one RPC address per network for Ethereum, Base and Robinhood Chain. The address must answer `eth_chainId` for that network. A node that is set is used directly and alone, with no fallback. The page is reached after the account exists.',
+					label: 'Own node per network',
+					url: `${chainSource}/Casberi/Casberi/Model/OwnNode.swift#L3-L16`,
+				},
+				{
+					explanation:
+						'User operations are always sent to public ERC-4337 bundlers, also when an own node is set.',
+					label: 'Default RPC nodes and bundlers per network',
+					url: `${chainSource}/Casberi/Casberi/Model/YourAccountOp.swift#L23-L85`,
+				},
+			],
+			customChainRpcEndpoint: notSupported,
+			l1: supported({
+				rpcEndpointConfiguration: RpcEndpointConfiguration.YES_AFTER_OTHER_REQUESTS,
+				withNoConnectivityExceptL1RPCEndpoint: {
+					accountCreation: featureSupported,
+					accountImport: notSupported,
+					erc20BalanceLookup: featureSupported,
+					erc20TokenSend: notSupported,
+					etherBalanceLookup: featureSupported,
+				},
+			}),
+			nonL1: supported({
+				rpcEndpointConfiguration: RpcEndpointConfiguration.YES_AFTER_OTHER_REQUESTS,
+			}),
+		}),
 		ecosystem: {
 			delegation: null,
 		},
@@ -122,7 +185,22 @@ export const casberi: SoftwareWallet = {
 			hardwareWalletSupport: null,
 			keysHandling: null,
 			lightClient: {
-				ethereumL1: null,
+				ethereumL1: supported({
+					ref: [
+						{
+							explanation:
+								"Helios runs in the app and proves the account's Ethereum reads (balance, nonce, code, storage and `eth_call`, such as the Safe's owners and threshold) against the beacon chain before they are used. It asks the user's own node for proofs when one is set, otherwise a public node through Tor. A read that cannot be proven falls back to the node, and the Nodes page says 'Not verified'. Base and Robinhood Chain are not verified.",
+							label: 'Chain verification with Helios',
+							url: `${chainSource}/Casberi/Casberi/Model/ChainVerify.swift#L3-L45`,
+						},
+						{
+							explanation: 'Every Ethereum read of the account goes through Helios first.',
+							label: 'Reads proven before the node is asked',
+							url: `${chainSource}/Casberi/Casberi/Model/YourAccountChain.swift#L55-L68`,
+						},
+					],
+					[EthereumL1LightClient.helios]: featureSupported,
+				}),
 			},
 			passkeyVerification: null,
 			publicSecurityAudits: [],

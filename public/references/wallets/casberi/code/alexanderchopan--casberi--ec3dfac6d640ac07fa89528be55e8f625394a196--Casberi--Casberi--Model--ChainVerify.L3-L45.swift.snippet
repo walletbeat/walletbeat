@@ -1,0 +1,64 @@
+{
+	"highlightRanges": [
+		{
+			"first": 3,
+			"last": 45
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import Foundation",
+				"",
+				"/// **CHAIN VERIFICATION (Walletbeat Stage 2, \"Chain verification\").** Your",
+				"/// account's Ethereum reads (balance, nonce, code, storage, `eth_call`: the",
+				"/// Safe's owners, threshold and nonce) are checked against the beacon chain",
+				"/// before they are used, by Helios (a16z's light client, `Vendor/HeliosKit`)",
+				"/// running in the app: the beacon chain's sync committee signs each new head,",
+				"/// and every answer the node gives is proven against that head's state root.",
+				"/// A node that lies is caught; a node that will not prove is not believed.",
+				"///",
+				"/// Ethereum only (spike 2026-12-06): Base's light client trusts a16z's",
+				"/// sequencer-commitment server (down when measured) and the sequencer's own",
+				"/// key, and nothing verifies Robinhood (Arbitrum Orbit), so those read as",
+				"/// before, from your node or the public ones.",
+				"///",
+				"/// Pure (Foundation): which reads are checked, the hosts, the checkpoint rule,",
+				"/// the beacon node's check and the words. `chain-verify-selftest.sh` holds",
+				"/// them; the session is `ChainVerifyStore`'s.",
+				"enum ChainVerify {",
+				"    /// The one network checked: Ethereum mainnet.",
+				"    static let chainId = 1",
+				"",
+				"    /// The reads Helios proves. Anything else (`eth_simulateV1`, receipts,",
+				"    /// transactions by hash, fees) reads from the node as before.",
+				"    static let methods: Set<String> = [",
+				"        \"eth_getBalance\", \"eth_getTransactionCount\", \"eth_getCode\", \"eth_getStorageAt\", \"eth_call\",",
+				"    ]",
+				"",
+				"    static func verifies(chainId: Int, method: String) -> Bool {",
+				"        chainId == Self.chainId && methods.contains(method)",
+				"    }",
+				"",
+				"    /// The beacon host when you have none: publicnode's beacon API, over Tor.",
+				"    /// It serves the light-client routes over HTTPS (measured). a16z's default",
+				"    /// redirects to plain HTTP, Lodestar's ran 119s behind, lightclientdata.org",
+				"    /// answered 503: none is used.",
+				"    static let publicBeacon = \"https://ethereum-beacon-api.publicnode.com\"",
+				"",
+				"    /// The node Helios asks for proofs when you have none of your own: it",
+				"    /// must prove a block a few behind the head, which `ethereum-rpc.publicnode.com`",
+				"    /// refuses (\"distance to target block exceeds maximum proof window\"), so",
+				"    /// only the first of Ethereum's two public nodes serves.",
+				"    static let publicExecution = \"https://rpc.mevblocker.io\"",
+				"",
+				"    static func execution(own: String?) -> String { own ?? publicExecution }",
+				"    static func beacon(own: String?) -> String { own ?? publicBeacon }",
+				"",
+				"    /// Where your beacon node is kept, beside your nodes (`OwnNode.Settings`):",
+				"    /// never a chain id, and never counted as a network."
+			],
+			"startLine": 1
+		}
+	]
+}
