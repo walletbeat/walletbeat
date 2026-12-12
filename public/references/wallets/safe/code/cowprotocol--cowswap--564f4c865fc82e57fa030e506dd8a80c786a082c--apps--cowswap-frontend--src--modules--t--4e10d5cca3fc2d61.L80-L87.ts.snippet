@@ -1,0 +1,37 @@
+{
+	"highlightRanges": [
+		{
+			"first": 80,
+			"last": 87
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"}): Promise<void | boolean> {"
+			],
+			"startLine": 47
+		},
+		{
+			"lines": [
+				"  })",
+				"  tradeConfirmActions.onSign(tradeAmounts)",
+				"",
+				"  try {",
+				"    // For now, bundling ALWAYS includes 2 steps: approve and presign.",
+				"    // In the feature users will be able to sort/add steps as they see fit",
+				"    logTradeFlow(LOG_PREFIX, 'STEP 2: build approval tx')",
+				"    const approveTx = await buildApproveTx({",
+				"      tokenAddress,",
+				"      spender,",
+				"      amountToApprove: BigInt(amountToApprove.quotient.toString()),",
+				"    })",
+				"",
+				"    orderParams.appData = await removePermitHookFromAppData(orderParams.appData, typedHooks)",
+				"",
+				"    logTradeFlow(LOG_PREFIX, 'STEP 3: post order')"
+			],
+			"startLine": 76
+		}
+	]
+}

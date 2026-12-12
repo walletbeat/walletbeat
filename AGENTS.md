@@ -15,7 +15,7 @@ pnpm dev             # Start development server (http://localhost:4321 by defaul
 pnpm dev:background  # Start development server, daemonize it, and print its URL; useful for keeping server running past single-turn execution.
 
 # Quality checks (run before committing, not after every edit)
-pnpm check:quick  # Fast checks (lint, syntax, spelling, misc)
+pnpm check:quick  # Fast checks (lint, syntax, spelling, misc, types)
 pnpm check:all    # Comprehensive checks (includes Astro check)
 
 # Building
@@ -55,7 +55,7 @@ Each attribute evaluates wallet features and returns one of 5 ratings:
 
 ### Schema rules
 
-- `/data` fields must be explicit: never `undefined` / `?` for new properties. Use `null` for unknown, and a named sentinel (`NO_*`) or empty array for "none / does not apply". This applies to features, entities, contributors, and new wallet metadata — not only `WalletFeatures`. See `resources/docs/contribute/wallet-data/wallet-data.md`.
+- `/data` fields must be explicit: never `undefined` / `?` for new properties. Use `null` for unknown, and a `NO_*` sentinel or empty array for "none / does not apply". This applies to features, entities, contributors, and new wallet metadata — not only `WalletFeatures`. See `resources/docs/contribute/wallet-data/wallet-data.md`.
 - Wallet feature data must be objective and unopinionated.
 - Attributes evaluate only feature data, no other inputs.
 - Some feature blobs allow per-field unknowns while `/data` is incomplete. For those, keep the exported feature type as the complete shape `F`, put `Nullable<F>` only on the `WalletBaseFeatures` field, and let `ResolvedFeatures` expose either a full `F` or `null`. In `resolveFeatures`, wrap these entries with `nullable()` so any remaining `null` property makes the whole resolved feature `null`; for `Support`-wrapped blobs, put `Nullable` inside the supported payload and resolve with `nullable<Support<ResolvedShape>>(...)`. See `.cursor/rules/50-wallet-schema.mdc` for the full pattern.
