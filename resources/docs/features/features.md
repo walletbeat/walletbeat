@@ -2148,6 +2148,7 @@ The scope of what the bug bounty program covers. To identify: look for a "Scope"
 - `APP_ONLY` = `'APP_ONLY'`: Only the wallet application (browser extension, mobile/desktop app) is in scope. Backend services, firmware, and hardware are excluded.
 - `FIRMWARE_ONLY` = `'FIRMWARE_ONLY'`: Only the device firmware is in scope. The app and hardware are excluded. Typically used for hardware wallets.
 - `HARDWARE_ONLY` = `'HARDWARE_ONLY'`: Only the hardware design is in scope. The app and firmware are excluded. Typically used for hardware wallets with a separate hardware bounty.
+- `SMART_CONTRACTS_ONLY` = `'SMART_CONTRACTS_ONLY'`: Only the smart contracts are in scope. The app and backend services are excluded. Typically used for smart contract wallets whose program covers the account contracts and modules but not the wallet app.
 
 ---
 
@@ -3892,6 +3893,7 @@ To identify: look for a LICENSE or LICENSE.md file in the wallet's source reposi
 
 - `APACHE_2_0` = `'Apache-2.0'`: Apache License 2.0 — permissive; requires attribution and preservation of copyright/license notices.
 - `GPL_3_0` = `'GPL-3.0'`: GNU General Public License v3.0 — strong copyleft; derivative works must also be licensed under GPL-3.0.
+- `AGPL_3_0` = `'AGPL-3.0'`: GNU Affero General Public License v3.0 — strong copyleft like GPL-3.0; users who interact with a modified version over a network must also be offered its source code.
 - `BSD_3_CLAUSE` = `'BSD-3-Clause'`: BSD 3-Clause License — permissive; requires attribution and prohibits use of the project name in endorsements.
 - `MIT` = `'MIT'`: MIT License — very permissive; requires only that the copyright notice and license text are included.
 - `MIT_WITH_CLAUSE` = `'MIT-C'`: MIT License with an additional restrictive clause that prevents it from qualifying as fully FOSS under the OSI definition. (e.g. MIT + Commons Clause, which prohibits selling the software commercially. The LICENSE file typically starts with the standard MIT text and appends a "Commons Clause" addendum at the end.) To identify: look for a LICENSE file whose text is MIT-based but includes additional restrictions. Do NOT use this for standard MIT — only when an extra clause is explicitly added.

@@ -15,7 +15,7 @@ pnpm dev             # Start development server (http://localhost:4321 by defaul
 pnpm dev:background  # Start development server, daemonize it, and print its URL; useful for keeping server running past single-turn execution.
 
 # Quality checks (run before committing, not after every edit)
-pnpm check:quick  # Fast checks (lint, syntax, spelling, misc)
+pnpm check:quick  # Fast checks (lint, syntax, spelling, misc, types)
 pnpm check:all    # Comprehensive checks (includes Astro check)
 
 # Building

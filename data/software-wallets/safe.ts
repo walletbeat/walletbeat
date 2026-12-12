@@ -8,12 +8,20 @@ import type { AddressResolutionData } from '@/schema/features/privacy/address-re
 import { PrivateTransferTechnology } from '@/schema/features/privacy/transaction-privacy'
 import { WalletProfile } from '@/schema/features/profile'
 import {
+	BugBountyPlatform,
+	BugBountyProgramAvailability,
+	type BugBountyProgramImplementation,
+	CoverageBreadth,
+	LegalProtectionType,
+} from '@/schema/features/security/bug-bounty-program'
+import {
 	HardwareWalletConnection,
 	HardwareWalletType,
 	type SupportedHardwareWallet,
 } from '@/schema/features/security/hardware-wallet-support'
 import { PasskeyVerificationLibrary } from '@/schema/features/security/passkey-verification'
 import { type ScamUrlWarning } from '@/schema/features/security/scam-alerts'
+import { SecurityFlawSeverity } from '@/schema/features/security/security-audits'
 import {
 	CallDataDisplay,
 	DataDisplayOptions,
@@ -39,6 +47,7 @@ import {
 } from '@/schema/features/transparency/release-transparency'
 import { type MustRef, refNotNecessary, refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { nonEmptySet } from '@/types/utils/non-empty'
 
 export const safe: SoftwareWallet = {
 	metadata: {
@@ -48,7 +57,7 @@ export const safe: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [nconsigny, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-11-30',
+		lastUpdated: '2026-12-09',
 		urls: {
 			docs: ['https://docs.safe.global/'],
 			repositories: [
@@ -268,7 +277,44 @@ export const safe: SoftwareWallet = {
 		profile: WalletProfile.GENERIC,
 		security: {
 			accountRecovery: null,
-			bugBountyProgram: null,
+			bugBountyProgram: supported<BugBountyProgramImplementation>({
+				ref: [
+					{
+						explanation:
+							'Safe runs its own bug bounty program by email. It covers smart contract vulnerabilities only, and Safe{Wallet} (web, mobile, and backend) is generally out of scope. Each report needs a bond of 1337 SAFE tokens, which is returned in full after a 30-day lockup.',
+						label: 'Safe bug bounty program',
+						url: 'https://docs.safefoundation.org/security/bug-bounty',
+					},
+					{
+						explanation:
+							'Safe added its bug bounty program page to its documentation on 2020-07-20, with rewards of up to $100,000.',
+						label: 'Bug bounty program page added to the Safe docs',
+						url: 'https://github.com/safe-global/safe-docs/blob/b0314fb084a475ac0c990abbd0d38e551fe7687c/docs/intro_bug_bounty.md#L7-L8',
+					},
+				],
+				availability: BugBountyProgramAvailability.ACTIVE,
+				coverageBreadth: nonEmptySet(CoverageBreadth.SMART_CONTRACTS_ONLY),
+				dateStarted: '2020-07-20' as const,
+				disclosure: notSupported,
+				legalProtections: supported({
+					type: LegalProtectionType.LEGAL_ASSURANCE,
+					ref: [
+						{
+							explanation:
+								'The program page says that Safe will not pursue legal action against reports that follow its guidelines. It does not use the term Safe Harbor.',
+							label: 'Safe bug bounty program',
+							url: 'https://docs.safefoundation.org/security/bug-bounty',
+						},
+					],
+				}),
+				platform: BugBountyPlatform.SELF_HOSTED,
+				rewards: supported({
+					currency: 'USDC',
+					maximum: 1000000,
+					minimum: 0,
+				}),
+				upgradePathAvailable: true,
+			}),
 			duressResistance: null,
 			hardwareWalletSupport: {
 				ref: refTodo,
@@ -356,15 +402,37 @@ export const safe: SoftwareWallet = {
 					ref: 'https://github.com/safe-fndn/safe-smart-account/blob/a0f4c3691fc4385ceb09785b0c0b76f5a2d09c20/docs/Safe_Audit_Report_1_5_0_Certora.pdf#binary-file',
 					auditDate: '2025-01-14',
 					auditor: certora,
-					unpatchedFlaws: 'NONE_FOUND',
+					unpatchedFlaws: 'ALL_FIXED',
 					variantsScope: 'ALL_VARIANTS',
 				},
 				{
 					ref: 'https://github.com/safe-fndn/safe-smart-account/blob/a0f4c3691fc4385ceb09785b0c0b76f5a2d09c20/docs/Safe_Audit_Report_1_5_0_Ackee.pdf#binary-file',
 					auditDate: '2025-05-28',
 					auditor: ackee,
-					unpatchedFlaws: 'NONE_FOUND',
+					unpatchedFlaws: 'ALL_FIXED',
 					variantsScope: 'ALL_VARIANTS',
+				},
+				{
+					ref: {
+						explanation:
+							'Certora reviewed how the mobile app stores and uses private keys. Safe fixed all critical and high findings. Safe disregarded the medium-severity finding M-01, and the private key import still keeps the key in React state.',
+						label: 'Certora Safe{Mobile} security assessment report',
+						url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/docs/audits/2025.07%20-%20Certora%20Audit.pdf#binary-file',
+					},
+					auditDate: '2025-07-14',
+					auditor: certora,
+					codeSnapshot: {
+						commit: 'b1577a32884eb1c77eeeaee5faec959711d26133',
+						date: '2025-07-02',
+					},
+					unpatchedFlaws: [
+						{
+							name: 'Private key remains exposed in React state for too long',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+					],
+					variantsScope: { [Variant.MOBILE]: true },
 				},
 			],
 			scamAlerts: {

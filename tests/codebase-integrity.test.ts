@@ -40,6 +40,7 @@ const ALLOWED_EXTENSIONS = new Set([
 	'.ico',
 	'.svg',
 	'.pdf',
+	'.pptx',
 	'.sh',
 	'.py',
 	'.sty',

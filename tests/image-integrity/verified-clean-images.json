@@ -171,6 +171,10 @@
 		"hash": "4b4f52035d676442baa7a3ed72751238ad6cd307088bcb442e8d46d5e2719074",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/zerion.svg": {
+		"hash": "8117a299080eb4b793d51bb4bd7c5788978d9a812cc788e4186fcb54245c7d62",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/ethereum-logo.svg": {
 		"hash": "7fc0107156fc3764e786f02f32a2879b6d359ed75c1d9108910e56e4d252455e",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -511,6 +515,70 @@
 		"hash": "40d99193291802f6c65eb653920847b0e1fdd1a1de355a65750db7560d9809a6",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-ledger-connect.png": {
+		"hash": "e5b7033d56ea6da02c5f37daf039c0208158fc170a98092462147b33fc1fe2b5",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-lock-screen.png": {
+		"hash": "8379aab4d81481b0cc88a6b1aeb4779109fc4b9114112bde7babbb2315a70a37",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-manage-wallets.png": {
+		"hash": "de20344c588e40d2ff1d8577b74f2646ac809619c5089ea356b9ba0ef0404b2d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-02-browser-wallet-switcher.png": {
+		"hash": "915fa8b4e8cf234f3b1bd15ec6288632db0af3047ecc5903fdc8d8c8109b4e3e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-eip5792-test.png": {
+		"hash": "0897c874ccfd02a31714f006e417f98084b2c75ad700e25c3ef7e62a5abe29fb",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-ens-lookup-capture.png": {
+		"hash": "5ef385b468af0fcb6f804c1d61284f22f4e7f5740bbf4b5a0780a520496db029",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-ens-recipient.png": {
+		"hash": "ac538dfef66557eda5444711bba796b8951936e14cfed54d5c957af66533bd72",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-erc1155-revoke.png": {
+		"hash": "2dce2cd13d66a1e7ba4026f1a417fe442f44cf39cd553d5c061a754f8750557e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-erc7828-unresolved.png": {
+		"hash": "7641125171d1030cb7b3afe0847b103197fc64aeff5635532ae0d3a25b6a4dfe",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-erc7831-unresolved.png": {
+		"hash": "7edd71d8c8e649e49cb9da584f0f7c55e303395cf19f6fb32dbefb28ed30ff15",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-ethereum-rpc-localhost.png": {
+		"hash": "87f4cf7dacc018bfe4a881d850522531c83388bf6548e953628386c083e437ad",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-networks.png": {
+		"hash": "68a76f30425f4452a55080617e7695193258614e52a89e0f031a45d1bcf64544",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-nft-allowances.png": {
+		"hash": "e0f36ef747d8d3fd3ac3b55cd6edbcc35ab54d7f50db5ed6536c10d7f5d104c8",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-self-hosted-broadcast-capture.png": {
+		"hash": "0e0a2c7091fd1375fcffcbb5d0fb7284669141a14f0023adeaf2c899980c220e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-swap-review.png": {
+		"hash": "5b82dc4a9092e07ec026ff4f6feae09a277bcd4ac55deb0e2e9d45a2c9ebc3d1",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-token-allowances.png": {
+		"hash": "cf9179561ed53842a2f4a33057261cd01520e703893aea0b613a815ae38f3e8b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/gemwallet/screenshots/2026-09-04-rpc-configurable.jpg": {
 		"hash": "445435961148f77b094496ac18b00113079dac75557f8155948f4b90851b1ecc",
 		"passedTests": ["blockiness", "file-format"]
@@ -745,6 +813,14 @@
 	},
 	"public/references/wallets/metamask/screenshots/2026-10-04-metamask-mobile-erc7831-unresolved.png": {
 		"hash": "e73bf46b7bbc9d2964e33a619dc57ddbfabe3cfc1fa43a30c61648dacb821105",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/metamask/screenshots/2026-12-11-metamask-advanced-details-off.png": {
+		"hash": "e63f677192b37e1b7dae51e0d73af310b97e4773f891b7a41d5c039cb25d1d04",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/metamask/screenshots/2026-12-11-metamask-advanced-details-on.png": {
+		"hash": "3351fcc0e8e977a476f870106ed4a52500ebae26ebf26894f89e7e75af84e0cc",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/nufi/screenshots/2026-10-16-nufi-aave-supply.png": {
@@ -1615,6 +1691,14 @@
 		"hash": "bfef3a1a48a1b122cc53489639df2c275fcca6ec56c245d149f63b8b5bb89ba9",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/zerion/screenshots/2026-12-08-zerion-browser-unlock-password.png": {
+		"hash": "e9169d929080280ce9834a50b05695a1f5b20c401c2af3f8c8f02476f038adc4",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-08-zerion-ios-ledger-nano-x-bluetooth.png": {
+		"hash": "57302d2fdb3e31ddd66a299cfd122972925ce0087e3dcc814c4b676d47906bed",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/robot.png": {
 		"hash": "e79045fb9ca786cffb763c8bedccabc94161f2534418f7826c31f2a3e4210ce7",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -2315,16 +2399,44 @@
 		"hash": "91a29807a9d137dcdc1c45ddf6086de2d9d17d417174661048972c5c6461124a",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
-	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/cover.png": {
-		"hash": "daa887c81a8239f12b18271728519e3f2ceb569fb95a2c737d6f9df1b5afdad3",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
 	"resources/files/social-media/threads/2026-12-01 - November Ecosystem Update/november_monthly_update.png": {
 		"hash": "8c924b289f713373ecf9119122009aa216cca6436f9c4c75ed11f8838855b82d",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/cover.png": {
+		"hash": "daa887c81a8239f12b18271728519e3f2ceb569fb95a2c737d6f9df1b5afdad3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/social-media/threads/2026-12-02 - Ambire Private Transfers/screenshots.png": {
 		"hash": "a6930159df8f5e11fae412edea33c75b390f1aafbd918a97848f2d9f7e1de9f0",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/address_resolution.png": {
+		"hash": "60a1fe9b006d521eea376363e44c2f7410a958b6d1310ca5a5fc64b07e16fe6b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/approval_exposure.png": {
+		"hash": "c952ece6be3c68d14ca1b6420b4f3522dcb8f78971e3b3d8211cc43dfacb9da9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/other_areas.png": {
+		"hash": "f520c6d00638fbec9d16acd521ad0ab80129e8f831a8433927491c9f4ca6f981",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/privacy.png": {
+		"hash": "14df248ac518480591e0ad2fe5103c63905ec301d9bdb5036ea3e419bbc9289d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/security_checks.png": {
+		"hash": "da1137c589f29875a442f30a892b7bfdf80957d5ebf031867f0e50a5a06e97ec",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-03 - Security Hub Talk/talk_picture.png": {
+		"hash": "520cad08f19d1bd24f35907c45cbb8cb846a0e47f9655beaf0e869aea1a5b002",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-08 - A Tier Results/a_tier_results.png": {
+		"hash": "9c5096448065c0edc4d33dbec2fe3d9d85d9ee9f94b6c8e6af83a4227e572bca",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
