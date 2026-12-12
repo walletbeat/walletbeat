@@ -1,0 +1,67 @@
+{
+	"highlightRanges": [
+		{
+			"first": 641,
+			"last": 672
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum IngestSupport {"
+			],
+			"startLine": 7
+		},
+		{
+			"lines": [
+				"    final class TripLog: @unchecked Sendable {"
+			],
+			"startLine": 631
+		},
+		{
+			"lines": [
+				"        var read: (trips: [MoveClock.Trip], retries: [Date]) { lock.lock(); defer { lock.unlock() }; return (trips, retries) }",
+				"    }",
+				"    @TaskLocal static var tripLog: TripLog?",
+				"",
+				"    private static func send(_ request: URLRequest,",
+				"                             service: String? = nil) async -> (Data, HTTPURLResponse)? {",
+				"        let began = Date()",
+				"        defer { tripLog?.add(MoveClock.Trip(start: began, seconds: Date().timeIntervalSince(began))) }",
+				"        // A request naming a wallet goes through Tor (prd §1495, `TorRoute`).",
+				"        let way = TorRoute.way(for: request, service: service)",
+				"        let tor: String? = if case .tor(let key) = way { torIsolation ?? key } else { nil }",
+				"        NetworkLedger.shared.record(request, as: service, throughTor: tor != nil)",
+				"        // Alchemy's key is one pool for every install: a 429 there brakes",
+				"        // every Alchemy request on this phone, not just the one refused",
+				"        // (`AlchemyBrake`, 2026-10-20).",
+				"        let braked = AlchemyBrake.brakes(host: request.url?.host)",
+				"        WalletPerf.countRequest(host: request.url?.host)",
+				"        if braked { await AlchemyBrake.shared.waitForTurn() }",
+				"        var answer: (Data, URLResponse)?",
+				"        if let tor {",
+				"            answer = await torData(for: request, isolation: tor)",
+				"            // **THE ONE WAY AROUND A REFUSAL (0xBow's relayer, 2026-10-27).**",
+				"            // A host listed `directWhenRefused`, with Tor up and every circuit",
+				"            // refused, is read directly, counted so, and the move says so; no",
+				"            // Tor is still an outage, never a direct read. Its quote and",
+				"            // details only: the relay itself is the private send, and never",
+				"            // leaves Tor (spec 2026-12-10 item 12, `TorRoute.neverDirect`).",
+				"            if answer == nil, TorRoute.isRelay(path: request.url?.path() ?? \"\"), TorClient.shared.isConnected {",
+				"                TorFallback.shared.relayRefused()",
+				"            }",
+				"            if answer == nil, TorRoute.fallsBack(host: request.url?.host(), path: request.url?.path() ?? \"\"), TorClient.shared.isConnected {",
+				"                NetworkLedger.shared.record(request, as: service, throughTor: false)",
+				"                answer = try? await session.data(for: request)",
+				"                if answer != nil, let host = request.url?.host() { TorFallback.shared.note(host) }",
+				"            }",
+				"        } else {",
+				"            answer = try? await session.data(for: request)",
+				"        }",
+				"        guard let (data, response) = answer,",
+				"              let http = response as? HTTPURLResponse else { return nil }"
+			],
+			"startLine": 637
+		}
+	]
+}

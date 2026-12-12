@@ -1,0 +1,43 @@
+{
+	"highlightRanges": [
+		{
+			"first": 61,
+			"last": 74
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum TorRoute {"
+			],
+			"startLine": 23
+		},
+		{
+			"lines": [
+				"    /// circuit, up to 60s twice, and its plus looked dead. A read whose",
+				"    /// caller names a service that is not routed and declares the host goes",
+				"    /// direct, unless its body names a wallet (an RPC's params): \"Token",
+				"    /// prices\" carries a token, a ticker or typed words, never an account.",
+				"    static func way(host: String?, url: String, body: Data?, service: String? = nil) -> Way {",
+				"        guard let host = host?.lowercased(), !host.isEmpty else { return .direct }",
+				"        if let service, let named = NetworkReach.endpoint(forService: service), !named.throughTor,",
+				"           named.hosts.contains(where: { NetworkReach.matches(host: host, declared: $0) }),",
+				"           isolationKey(url: \"\", body: body, host: host) == host {",
+				"            return .direct",
+				"        }",
+				"        guard let endpoint = endpoint(forHost: host), endpoint.throughTor else { return .direct }",
+				"        if endpoint.refusesTor.contains(where: { NetworkReach.matches(host: host, declared: $0) }) {",
+				"            return .refusesTor",
+				"        }",
+				"        guard available else { return .direct }",
+				"        return .tor(isolation: isolationKey(url: url, body: body, host: host))",
+				"    }",
+				"",
+				"    /// Whether `host` may be read directly once Tor refused it",
+				"    /// (`NetworkReach.Endpoint.directWhenRefused`).",
+				"    ///"
+			],
+			"startLine": 57
+		}
+	]
+}
