@@ -6,7 +6,7 @@ import {
 	Rating,
 	Verifiability,
 } from '@/schema/attributes'
-import { isKnownSupported, isSupported } from '@/schema/features/support'
+import { isSupported } from '@/schema/features/support'
 import { isSourcePubliclyVisible } from '@/schema/features/transparency/license'
 import { verifiabilityRequiresSourceCodeAccess } from '@/schema/verifiability'
 import type { WalletMetadata } from '@/schema/wallet'
@@ -61,8 +61,8 @@ function computeAdvancedSignals(
 	hermeticBuilds: HermeticBuilds,
 ): AdvancedSignals {
 	const signing = isSupported(artifactSigning)
-	const reproducible = isKnownSupported(reproducibleBuilds)
-	const hermetic = isKnownSupported(hermeticBuilds)
+	const reproducible = reproducibleBuilds !== null && isSupported(reproducibleBuilds)
+	const hermetic = hermeticBuilds !== null && isSupported(hermeticBuilds)
 	const builds = reproducible || hermetic
 
 	const level: AdvancedGroupLevel =
@@ -79,8 +79,8 @@ function getBuildSignalLabel(
 	reproducibleBuilds: ReproducibleBuilds,
 	hermeticBuilds: HermeticBuilds,
 ): string | null {
-	const reproducible = isKnownSupported(reproducibleBuilds)
-	const hermetic = isKnownSupported(hermeticBuilds)
+	const reproducible = reproducibleBuilds !== null && isSupported(reproducibleBuilds)
+	const hermetic = hermeticBuilds !== null && isSupported(hermeticBuilds)
 
 	if (reproducible && hermetic) {
 		return 'reproducible and hermetic builds'
@@ -499,8 +499,10 @@ export const releaseProcess: Attribute = {
 
 		if (advancedSignals.builds) {
 			ctx.addRef(
-				isKnownSupported(rt.reproducibleBuilds) ? rt.reproducibleBuilds : null,
-				isKnownSupported(rt.hermeticBuilds) ? rt.hermeticBuilds : null,
+				rt.reproducibleBuilds !== null && isSupported(rt.reproducibleBuilds)
+					? rt.reproducibleBuilds
+					: null,
+				rt.hermeticBuilds !== null && isSupported(rt.hermeticBuilds) ? rt.hermeticBuilds : null,
 			)
 		} else {
 			ctx.addRef(rt.reproducibleBuilds, rt.hermeticBuilds)

@@ -12,7 +12,7 @@ import {
 	transactionSubmissionL2TypeName,
 	transactionSubmissionL2Types,
 } from '../features/self-sovereignty/transaction-submission'
-import { isKnownSupported, isSupported } from '../features/support'
+import { isSupported } from '../features/support'
 import { isSourcePubliclyVisible } from '../features/transparency/license'
 import {
 	type StageCriterionEvaluation,
@@ -93,7 +93,9 @@ const softwareWalletWalkawayTransactionInclusion =
 				submission.l1.selfBroadcastViaDirectGossip,
 				submission.l1.selfBroadcastViaSelfHostedNode,
 			]
-			const canBroadcastL1 = l1Broadcast.some(isKnownSupported)
+			const canBroadcastL1 = l1Broadcast.some(
+				broadcast => broadcast !== null && isSupported(broadcast),
+			)
 				? true
 				: l1Broadcast.includes(null)
 					? null
