@@ -115,7 +115,10 @@ export const casberi: SoftwareWallet = {
 		security: {
 			accountRecovery: null,
 			bugBountyProgram: notSupported,
-			duressResistance: null,
+			duressResistance: {
+				basicUnlock: 'NO_LOCK_MECHANISM',
+				duressMode: notSupported,
+			},
 			hardwareWalletSupport: null,
 			keysHandling: null,
 			lightClient: {

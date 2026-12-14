@@ -2,6 +2,7 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import { lucemans } from '@/data/contributors/lucemans'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import { ren2140 } from '@/data/contributors/ren2140'
+import { zebastieneth } from '@/data/contributors/zebastieneth'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { AccountType } from '@/schema/features/account-support'
 import type { AddressResolutionData } from '@/schema/features/privacy/address-resolution'
@@ -83,9 +84,9 @@ export const zerion: SoftwareWallet = {
 		displayName: 'Zerion',
 		tableName: 'Zerion',
 		coinspectId: 'zerion',
-		contributors: [lucemans, mattmatt, ren2140, minimalsm],
+		contributors: [lucemans, mattmatt, ren2140, minimalsm, zebastieneth],
 		iconExtension: 'svg',
-		lastUpdated: '2026-10-09',
+		lastUpdated: '2026-12-09',
 		urls: {
 			docs: ['https://developers.zerion.io/'],
 			extensions: [
@@ -674,10 +675,35 @@ export const zerion: SoftwareWallet = {
 					maximum: 25000,
 					minimum: 1000,
 				}),
-				upgradePathAvailable: false,
+				upgradePathAvailable: true,
 			}),
 			duressResistance: {
-				[Variant.BROWSER]: null,
+				[Variant.BROWSER]: {
+					basicUnlock: {
+						ref: [
+							{
+								explanation: 'The browser extension asks for a password to unlock.',
+								file: 'public/references/wallets/zerion/screenshots/2026-12-08-zerion-browser-unlock-password.png',
+								label: 'Zerion browser extension unlock screen',
+								lastRetrieved: '2026-12-08',
+							},
+							{
+								explanation: 'The unlock form sends the entered password to the login request.',
+								label: 'Browser extension unlock form',
+								url: 'https://github.com/zeriontech/zerion-wallet-extension/blob/f6d7b5bd0326fb641e5d4a0f8609e1c2346a5910/src/ui/pages/Login/Login.tsx#L153-L175',
+							},
+						],
+						mechanisms: {
+							[BasicUnlockMechanism.PIN]: notSupported,
+							[BasicUnlockMechanism.PASSWORD]: supported({
+								type: BasicUnlockMechanismSupport.REQUIRED,
+							}),
+							[BasicUnlockMechanism.BIOMETRIC]: notSupported,
+							[BasicUnlockMechanism.PATTERN]: notSupported,
+						},
+					},
+					duressMode: notSupported,
+				},
 				[Variant.MOBILE]: {
 					basicUnlock: {
 						ref: [
@@ -707,26 +733,58 @@ export const zerion: SoftwareWallet = {
 				},
 			},
 			hardwareWalletSupport: {
-				ref: [
-					{
-						explanation:
-							'Ledger has direct support in Zerion. Other hardware wallets (Trezor, Keystone, GridPlus, etc.) work via WalletConnect or external apps, with an extra hop.',
-						url: ['https://www.ledger.com/zerion'],
+				[Variant.BROWSER]: {
+					ref: [
+						{
+							explanation:
+								'Ledger has direct support in Zerion. Other hardware wallets (Trezor, Keystone, GridPlus, etc.) work via WalletConnect or external apps, with an extra hop.',
+							url: ['https://www.ledger.com/zerion'],
+						},
+					],
+					wallets: {
+						[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.webUSB],
+						}),
+						[HardwareWalletType.TREZOR]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
+						[HardwareWalletType.KEYSTONE]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
+						[HardwareWalletType.GRIDPLUS]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
 					},
-				],
-				wallets: {
-					[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
-						connectionTypes: [HardwareWalletConnection.webUSB],
-					}),
-					[HardwareWalletType.TREZOR]: supported<SupportedHardwareWallet>({
-						connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
-					}),
-					[HardwareWalletType.KEYSTONE]: supported<SupportedHardwareWallet>({
-						connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
-					}),
-					[HardwareWalletType.GRIDPLUS]: supported<SupportedHardwareWallet>({
-						connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
-					}),
+				},
+				[Variant.MOBILE]: {
+					ref: [
+						{
+							explanation:
+								'Ledger has direct support in Zerion. Other hardware wallets (Trezor, Keystone, GridPlus, etc.) work via WalletConnect or external apps, with an extra hop.',
+							url: ['https://www.ledger.com/zerion'],
+						},
+						{
+							explanation:
+								'The mobile app connects to a Ledger device over Bluetooth. The connection screen asks the user to enable Bluetooth on the device.',
+							file: 'public/references/wallets/zerion/screenshots/2026-12-08-zerion-ios-ledger-nano-x-bluetooth.png',
+							label: 'Zerion iOS Connect Ledger screen',
+							lastRetrieved: '2026-12-08',
+						},
+					],
+					wallets: {
+						[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.bluetooth],
+						}),
+						[HardwareWalletType.TREZOR]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
+						[HardwareWalletType.KEYSTONE]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
+						[HardwareWalletType.GRIDPLUS]: supported<SupportedHardwareWallet>({
+							connectionTypes: [HardwareWalletConnection.WALLET_CONNECT],
+						}),
+					},
 				},
 			},
 			keysHandling: {
@@ -1099,16 +1157,23 @@ export const zerion: SoftwareWallet = {
 							url: 'https://api.github.com/repos/zeriontech/zerion-wallet-extension/rulesets/12153885',
 						},
 						{
-							explanation: 'The repository has one ruleset and it targets branches, not tags.',
-							label: 'Repository ruleset list',
-							url: 'https://api.github.com/repos/zeriontech/zerion-wallet-extension/rulesets',
+							explanation:
+								'A tag ruleset blocks updating and deleting release tags matching `v*.*.*`.',
+							label: 'protect-release-tags ruleset',
+							url: 'https://api.github.com/repos/zeriontech/zerion-wallet-extension/rulesets/28414258',
+						},
+						{
+							explanation:
+								'A second tag ruleset blocks creating, updating and deleting tags across all tag names.',
+							label: 'hive-protect-tags ruleset',
+							url: 'https://api.github.com/repos/zeriontech/zerion-wallet-extension/rulesets/24997733',
 						},
 					],
 					branchDeletionBlocked: RepositoryChangeControlState.VERIFIABLY_PRESENT,
 					forcePushBlocked: RepositoryChangeControlState.VERIFIABLY_PRESENT,
 					requiredChecks: RepositoryChangeControlState.VERIFIABLY_ABSENT,
 					requiredReview: RepositoryChangeControlState.VERIFIABLY_ABSENT,
-					tagsImmutable: RepositoryChangeControlState.VERIFIABLY_ABSENT,
+					tagsImmutable: RepositoryChangeControlState.VERIFIABLY_PRESENT,
 				},
 				reproducibleBuilds: null,
 			},

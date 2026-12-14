@@ -33,6 +33,7 @@ import {
 	GitIgnoredFiles,
 } from '@/utils/codebase'
 import { isSameJson } from '@/utils/json'
+import { treasuryFiles } from '@/utils/treasury-files'
 
 /**
  * Path to the JSON whitelist of image files already verified as passing every
@@ -293,8 +294,8 @@ const BLOCKINESS_TEST: ImageTest = {
  * because they are optimized at font generation time.
  */
 const SVG_OPTIMIZATION_EXCLUDED: Set<string> = new Set([
-	'governance/treasury/treasury-expenses-over-time.svg',
-	'governance/treasury/treasury-expenses-breakdown.svg',
+	treasuryFiles.expensesOverTime,
+	treasuryFiles.expensesBreakdown,
 ])
 
 /** Paths under which every SVG is excluded from the optimization check. */
@@ -395,8 +396,8 @@ const EMBEDDED_IMAGE_RATIO_THRESHOLD = 0.95
  * SVGs excluded from the SVG vector check.
  */
 const SVG_VECTOR_EXCLUDED: Set<string> = new Set([
-	'governance/treasury/treasury-expenses-over-time.svg',
-	'governance/treasury/treasury-expenses-breakdown.svg',
+	treasuryFiles.expensesOverTime,
+	treasuryFiles.expensesBreakdown,
 ])
 
 /** Paths under which every SVG is excluded from the vector check (auto-generated font SVGs). */

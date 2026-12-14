@@ -8,18 +8,27 @@ import type { AddressResolutionData } from '@/schema/features/privacy/address-re
 import { PrivateTransferTechnology } from '@/schema/features/privacy/transaction-privacy'
 import { WalletProfile } from '@/schema/features/profile'
 import {
+	BugBountyPlatform,
+	BugBountyProgramAvailability,
+	type BugBountyProgramImplementation,
+	CoverageBreadth,
+	LegalProtectionType,
+} from '@/schema/features/security/bug-bounty-program'
+import {
 	HardwareWalletConnection,
 	HardwareWalletType,
 	type SupportedHardwareWallet,
 } from '@/schema/features/security/hardware-wallet-support'
 import { PasskeyVerificationLibrary } from '@/schema/features/security/passkey-verification'
 import { type ScamUrlWarning } from '@/schema/features/security/scam-alerts'
+import { SecurityFlawSeverity } from '@/schema/features/security/security-audits'
 import {
 	CallDataDisplay,
 	DataDisplayOptions,
 	displaysFullTransactionDetails,
 } from '@/schema/features/security/transaction-legibility'
 import { RpcEndpointConfiguration } from '@/schema/features/self-sovereignty/chain-configurability'
+import { BuiltInSwapDefaultApprovalBehavior } from '@/schema/features/self-sovereignty/permissions-management'
 import {
 	TransactionSubmissionL2Support,
 	TransactionSubmissionL2Type,
@@ -36,8 +45,9 @@ import {
 	type ArtifactSigningDetails,
 	RepositoryChangeControlState,
 } from '@/schema/features/transparency/release-transparency'
-import { refNotNecessary, refTodo, type WithRef } from '@/schema/reference'
+import { type MustRef, refNotNecessary, refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { nonEmptySet } from '@/types/utils/non-empty'
 
 export const safe: SoftwareWallet = {
 	metadata: {
@@ -47,7 +57,7 @@ export const safe: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [nconsigny, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-11-23',
+		lastUpdated: '2026-12-09',
 		urls: {
 			docs: ['https://docs.safe.global/'],
 			repositories: [
@@ -173,12 +183,7 @@ export const safe: SoftwareWallet = {
 			delegation: null,
 		},
 		integration: {
-			browser: {
-				ref: refTodo,
-				'1193': null,
-				'2700': null,
-				'6963': null,
-			},
+			browser: 'WEB_BASED_WALLET',
 		},
 		licensing: {
 			type: LicensingType.SINGLE_WALLET_REPO_AND_LICENSE,
@@ -272,7 +277,44 @@ export const safe: SoftwareWallet = {
 		profile: WalletProfile.GENERIC,
 		security: {
 			accountRecovery: null,
-			bugBountyProgram: null,
+			bugBountyProgram: supported<BugBountyProgramImplementation>({
+				ref: [
+					{
+						explanation:
+							'Safe runs its own bug bounty program by email. It covers smart contract vulnerabilities only, and Safe{Wallet} (web, mobile, and backend) is generally out of scope. Each report needs a bond of 1337 SAFE tokens, which is returned in full after a 30-day lockup.',
+						label: 'Safe bug bounty program',
+						url: 'https://docs.safefoundation.org/security/bug-bounty',
+					},
+					{
+						explanation:
+							'Safe added its bug bounty program page to its documentation on 2020-07-20, with rewards of up to $100,000.',
+						label: 'Bug bounty program page added to the Safe docs',
+						url: 'https://github.com/safe-global/safe-docs/blob/b0314fb084a475ac0c990abbd0d38e551fe7687c/docs/intro_bug_bounty.md#L7-L8',
+					},
+				],
+				availability: BugBountyProgramAvailability.ACTIVE,
+				coverageBreadth: nonEmptySet(CoverageBreadth.SMART_CONTRACTS_ONLY),
+				dateStarted: '2020-07-20' as const,
+				disclosure: notSupported,
+				legalProtections: supported({
+					type: LegalProtectionType.LEGAL_ASSURANCE,
+					ref: [
+						{
+							explanation:
+								'The program page says that Safe will not pursue legal action against reports that follow its guidelines. It does not use the term Safe Harbor.',
+							label: 'Safe bug bounty program',
+							url: 'https://docs.safefoundation.org/security/bug-bounty',
+						},
+					],
+				}),
+				platform: BugBountyPlatform.SELF_HOSTED,
+				rewards: supported({
+					currency: 'USDC',
+					maximum: 1000000,
+					minimum: 0,
+				}),
+				upgradePathAvailable: true,
+			}),
 			duressResistance: null,
 			hardwareWalletSupport: {
 				ref: refTodo,
@@ -360,15 +402,37 @@ export const safe: SoftwareWallet = {
 					ref: 'https://github.com/safe-fndn/safe-smart-account/blob/a0f4c3691fc4385ceb09785b0c0b76f5a2d09c20/docs/Safe_Audit_Report_1_5_0_Certora.pdf#binary-file',
 					auditDate: '2025-01-14',
 					auditor: certora,
-					unpatchedFlaws: 'NONE_FOUND',
+					unpatchedFlaws: 'ALL_FIXED',
 					variantsScope: 'ALL_VARIANTS',
 				},
 				{
 					ref: 'https://github.com/safe-fndn/safe-smart-account/blob/a0f4c3691fc4385ceb09785b0c0b76f5a2d09c20/docs/Safe_Audit_Report_1_5_0_Ackee.pdf#binary-file',
 					auditDate: '2025-05-28',
 					auditor: ackee,
-					unpatchedFlaws: 'NONE_FOUND',
+					unpatchedFlaws: 'ALL_FIXED',
 					variantsScope: 'ALL_VARIANTS',
+				},
+				{
+					ref: {
+						explanation:
+							'Certora reviewed how the mobile app stores and uses private keys. Safe fixed all critical and high findings. Safe disregarded the medium-severity finding M-01, and the private key import still keeps the key in React state.',
+						label: 'Certora Safe{Mobile} security assessment report',
+						url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/docs/audits/2025.07%20-%20Certora%20Audit.pdf#binary-file',
+					},
+					auditDate: '2025-07-14',
+					auditor: certora,
+					codeSnapshot: {
+						commit: 'b1577a32884eb1c77eeeaee5faec959711d26133',
+						date: '2025-07-02',
+					},
+					unpatchedFlaws: [
+						{
+							name: 'Private key remains exposed in React state for too long',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+					],
+					variantsScope: { [Variant.MOBILE]: true },
 				},
 			],
 			scamAlerts: {
@@ -418,7 +482,73 @@ export const safe: SoftwareWallet = {
 			},
 		},
 		selfSovereignty: {
-			permissionsManagement: null,
+			permissionsManagement: {
+				[Variant.BROWSER]: {
+					ref: [
+						{
+							explanation:
+								'Safe transaction review for a swap that sells 1 USDC with the built-in swap. The transaction approves the token and places the order together. The approval sets the USDC allowance of the CoW Protocol vault relayer to exactly 1 USDC, the amount sold.',
+							file: 'public/references/wallets/safe/screenshots/2026-11-30-safe-browser-swap-approve-exact-amount.png',
+							label: 'Safe transaction review showing a USDC allowance of exactly 1 for the swap',
+							lastRetrieved: '2026-11-30',
+						},
+						{
+							explanation:
+								'The web app has no page that lists or revokes token approvals. Its security overview defines a token approvals check, but this check is commented out, so the app does not show it.',
+							label: 'Token approvals check commented out',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/web/src/features/security/data/securityChecks.ts#L63-L70',
+						},
+						{
+							explanation:
+								'The built-in swap uses the CoW Swap widget. Safe turns on the `disableInfiniteApprove` setting of the widget.',
+							label: 'Safe swap widget settings',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/web/src/features/swap/helpers/widgetParams.ts#L49-L61',
+						},
+						{
+							explanation:
+								'With `disableInfiniteApprove` turned on, the CoW Swap widget approves only the amount of the trade and never an unlimited amount.',
+							urls: [
+								{
+									label: 'Description of the widget setting',
+									url: 'https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/libs/widget-lib/src/types.ts#L463-L470',
+								},
+								{
+									label: 'Approval amount when the setting is on',
+									url: 'https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/apps/cowswap-frontend/src/modules/erc20Approve/hooks/useGetAmountToSignApprove.tsx#L51-L58',
+								},
+							],
+						},
+						{
+							explanation:
+								'A Safe account approves the token and places the swap order in one transaction. This transaction uses the same approval amount.',
+							urls: [
+								{
+									label: 'Approval amount for Safe accounts',
+									url: 'https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/apps/cowswap-frontend/src/modules/tradeFlow/hooks/useSafeBundleFlowContext.ts#L15-L18',
+								},
+								{
+									label: 'Approval in the Safe swap transaction',
+									url: 'https://github.com/cowprotocol/cowswap/blob/564f4c865fc82e57fa030e506dd8a80c786a082c/apps/cowswap-frontend/src/modules/tradeFlow/services/safeBundleFlow/safeBundleApprovalFlow.ts#L80-L87',
+								},
+							],
+						},
+					],
+					approvalsManagement: notSupported,
+					builtInSwapApprovals: BuiltInSwapDefaultApprovalBehavior.MINIMAL_AMOUNT,
+				},
+				[Variant.MOBILE]: {
+					ref: [
+						{
+							explanation:
+								'The home screen of the mobile app has only Receive and Send actions. The mobile app has no swap or bridge feature, and no page that lists or revokes token approvals.',
+							label: 'Mobile app home screen actions',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/src/features/Assets/components/AssetsHeader/AssetsHeader.tsx#L35-L72',
+						},
+					],
+					approvalsManagement: notSupported,
+					builtInSwapApprovals: 'NO_BUILT_IN_SWAP',
+				},
+			},
 			transactionSubmission: {
 				l1: {
 					ref: refTodo,
@@ -528,6 +658,24 @@ export const safe: SoftwareWallet = {
 									},
 								],
 							},
+							{
+								explanation:
+									'The web release job can write attestations. It uses `actions/attest` to create a signed build provenance attestation for the release archive.',
+								label: 'Safe web release workflow',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/.github/workflows/web-tag-release.yml#L100-L104,L214-L217',
+							},
+							{
+								explanation:
+									'GitHub publishes the attestations of the Safe repository. Each attestation is signed with the identity of the GitHub Actions workflow that built the artifact.',
+								label: 'Safe repository attestations',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/attestations',
+							},
+							{
+								explanation:
+									'The attestation for the `web-v1.105.0` release archive is in the public Sigstore transparency log.',
+								label: 'Sigstore transparency log entry',
+								url: 'https://search.sigstore.dev/?logIndex=3669618074',
+							},
 						],
 						publication: 'SIGSTORE_REKOR',
 						signer: 'BUILD_INFRA_IDENTITY',
@@ -535,14 +683,46 @@ export const safe: SoftwareWallet = {
 					[Variant.MOBILE]: notSupported,
 				},
 				dependencyAgeGate: null,
-				dependencyLocking: supported({
-					ref: {
-						explanation:
-							'The release build installs the exact dependency versions recorded in the repository and fails if they would change.',
-						label: 'Dependency install step',
-						url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/d09c30200d532d36570f4b8c6b886130ebdf7170/.github/actions/yarn/action.yml#L48-L51',
-					},
-				}),
+				dependencyLocking: {
+					[Variant.BROWSER]: supported({
+						ref: [
+							{
+								explanation:
+									'The shared Yarn setup action installs dependencies with `yarn install --immutable`, which fails if `yarn.lock` would change.',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/.github/actions/yarn/action.yml#L65-L68',
+							},
+							{
+								explanation:
+									'The web release job uses this action to install dependencies before it builds the release.',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/.github/workflows/web-tag-release.yml#L143-L148',
+							},
+						],
+					}),
+					[Variant.MOBILE]: notSupportedWithRef({
+						ref: [
+							{
+								explanation:
+									"Safe builds the mobile app with the Expo build service. The public production build profile does not set `EAS_NO_FROZEN_LOCKFILE`. However, it uses the `production` environment, which also loads private environment variables from Safe's Expo account.",
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/apps/mobile/eas.json#L7-L15,L44-L61',
+							},
+							{
+								explanation:
+									'The mobile app uses Expo SDK 55 and React Native 0.83. These versions meet the version condition of the Expo build service for a frozen lockfile.',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/apps/mobile/package.json#L97,L122',
+							},
+							{
+								explanation:
+									'The Expo build service uses a frozen lockfile for Expo SDK 53 or newer and React Native 0.79 or newer, but only if `EAS_NO_FROZEN_LOCKFILE` is not set. A private environment variable can set it, so the public build configuration does not decide this.',
+								url: 'https://github.com/expo/eas-cli/blob/f4b4f035b04a42618ef0338f84ef621dc5511221/packages/build-tools/src/utils/packageManager.ts#L137-L164',
+							},
+							{
+								explanation:
+									'With Yarn 2 or newer, a frozen lockfile install runs `yarn install --immutable`. Otherwise, the install runs `yarn install --no-immutable`, which can change `yarn.lock`. Public evidence does not show that the mobile release build locks its dependencies.',
+								url: 'https://github.com/expo/eas-cli/blob/f4b4f035b04a42618ef0338f84ef621dc5511221/packages/build-tools/src/common/installDependencies.ts#L43-L54',
+							},
+						],
+					}),
+				},
 				dependencySandboxing: notSupportedWithRef({
 					ref: {
 						explanation:
@@ -570,16 +750,32 @@ export const safe: SoftwareWallet = {
 				hasPublicChangelog: {
 					[Variant.BROWSER]: supported({
 						ref: {
-							label: 'Safe{Wallet} releases',
+							explanation: 'Safe publishes web app release notes via GitHub Releases.',
+							label: 'Safe web app releases on GitHub',
 							url: 'https://github.com/safe-global/safe-wallet-monorepo/releases',
 						},
 					}),
-					[Variant.MOBILE]: supported({
-						ref: {
-							explanation: 'Each Safe{Mobile} version on the App Store comes with release notes.',
-							label: 'Safe{Mobile} on the App Store',
-							url: 'https://apps.apple.com/us/app/safe-mobile/id6748754793',
-						},
+					[Variant.MOBILE]: supported<MustRef<{}>>({
+						ref: [
+							{
+								explanation:
+									'The App Store version history lists release notes for each version of the Safe mobile app.',
+								label: 'Safe mobile app on the App Store',
+								url: 'https://apps.apple.com/us/app/safe-mobile/id6748754793',
+							},
+							{
+								explanation:
+									'The iOS and Android apps are built from one app configuration with one version number, so the App Store version history also covers the Android releases.',
+								label: 'Safe mobile app version',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/35070b7353c03fe1007f04b48f58cd0ca2afe00e/apps/mobile/app.config.ts#L30-L34',
+							},
+							{
+								explanation:
+									'The Google Play listing shows the release notes of the latest Android version only.',
+								label: 'Safe mobile app on Google Play',
+								url: 'https://play.google.com/store/apps/details?id=global.safe.mobileapp',
+							},
+						],
 					}),
 				},
 				hermeticBuilds: notSupported,

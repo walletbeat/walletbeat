@@ -20,6 +20,7 @@ import { sonicLabs } from '@/data/entities/sonic-labs'
 import { trustWallet } from '@/data/entities/trust-wallet'
 import { uniswapLabs } from '@/data/entities/uniswap-labs'
 import { walletbeat } from '@/data/entities/walletbeat'
+import { zerionEntity } from '@/data/entities/zerion'
 import type { Entity } from '@/schema/entity'
 
 /**
@@ -49,6 +50,7 @@ export const allEntities = {
 	trustWallet,
 	uniswapLabs,
 	walletbeat,
+	zerion: zerionEntity,
 }
 
 /** A valid Entity ID. */

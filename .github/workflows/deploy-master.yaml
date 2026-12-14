@@ -7,7 +7,7 @@ on:
 
 env:
   ENS_DOMAIN: walletbeat.eth
-  SKIP_HELIOS: 'true' # Temp for devcon 2026
+  SKIP_HELIOS: 'false'
 
 jobs:
   check:
@@ -154,6 +154,7 @@ jobs:
         env:
           DEPLOY_DIRECTORY: dist
           OMNIPIN_PK: ${{ secrets.WALLETBEAT_ETH_UPDATER_EOA_PRIVATE_KEY }}
+          ENS_GAS_BUFFER: '5000'
   unpin-old-ipfs-pins:
     name: Unpin old IPFS pins
     runs-on: ubuntu-latest

@@ -1,11 +1,5 @@
 import { type CalendarDate, daysBetween, today } from '@/types/date'
-
-export interface PriceDataRow {
-	Date: CalendarDate
-	Asset: string
-	Value: string
-	Denomination: string
-}
+import type { PriceDataRow } from '@/utils/price-data'
 
 interface CoinGeckoHistoryResponse {
 	market_data: {
@@ -30,22 +24,6 @@ const COINGECKO_IDS: Record<string, string> = {
 	ETH: 'ethereum',
 	BTC: 'bitcoin',
 	FIL: 'filecoin',
-}
-
-// --- Helpers ---
-
-/** Normalize an asset symbol (e.g., WETH → ETH) for price lookups. */
-export function normalizeAsset(asset: string): string {
-	if (asset === 'WETH') {
-		return 'ETH'
-	}
-
-	return asset
-}
-
-/** Key used to index price entries: "YYYY-MM-DD|ASSET" */
-export function priceKey(date: CalendarDate, asset: string): string {
-	return `${date}|${asset}`
 }
 
 // --- Fetching ---
