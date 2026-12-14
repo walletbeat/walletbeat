@@ -9,6 +9,7 @@ import { consensys } from '@/data/entities/consensys'
 import { deBank } from '@/data/entities/debank'
 import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
+import { horizontalSystems } from '@/data/entities/horizontal-systems'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
 import { monad } from '@/data/entities/monad'
 import { quicknode } from '@/data/entities/quicknode'
@@ -39,6 +40,7 @@ export const allEntities = {
 	debank: deBank,
 	flashbots,
 	github,
+	horizontalSystems,
 	hyperFoundation,
 	monad,
 	quicknode,
