@@ -4,6 +4,8 @@ What's good, what could be better, and where are the gaps?
 
 A Walletbeat thread 🧵
 
+![MetaMask on Walletbeat: Stage 0 and its rating for each attribute](./cover.png)
+
 ---
 
 In this thread, we'll be analyzing @MetaMask against Walletbeat's attributes.
@@ -12,7 +14,7 @@ We'll be evaluating this wallet across five dimensions: security, self-sovereign
 
 ---
 
-🔒 1/5 Security
+🔒 1. Security
 
 What’s good about @MetaMask’s security?
 
@@ -165,11 +167,9 @@ A backup can get lost or stop working without you noticing. Periodic check-ups c
 
 It also doesn't run two recommended recovery drills: periodic private key and guardian account check-ups. 
 
-![Recovery Phrase Reminder](./recovery_phrase_reminder.png)
-
 ---
 
-🏰 2/5 Self-sovereignty
+🏰 2. Self-sovereignty
 
 What’s good about @MetaMask’s self-sovereignty?
 
@@ -247,7 +247,7 @@ A token approval lets another address spend your tokens until you revoke it. If 
 
 ---
 
-🕵️ 3/5 Transparency
+🕵️ 3. Transparency
 
 What’s good about MetaMask’s transparency?
 
@@ -337,7 +337,7 @@ A support article explains how to turn it off. The transaction screen should dis
 
 ---
 
-🌳 4/5 Ecosystem alignment
+🌳 4. Ecosystem alignment
 
 What’s good about @MetaMask’s ecosystem alignment?
 
@@ -387,7 +387,7 @@ It should sum balances such as USDC or ETH across chains.
 
 ---
 
-😎 5/5 Privacy
+😎 5. Privacy
 
 Privacy is where MetaMask has the most to cover.
 

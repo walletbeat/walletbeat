@@ -2263,6 +2263,10 @@
 		"hash": "53a1ae62b6df2c09c36ff3c3c253f9d6c6d9f627ce391a7ce3f8f2453c191924",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-10-12 - Breakdown Thread Metamask/cover.png": {
+		"hash": "e4df89a393701b7abf1b9ccd6733690bb76462c13227401bd1194a46be144d61",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/social-media/threads/2026-10-12 - Breakdown Thread Metamask/ecosystem_attributes.png": {
 		"hash": "726e9ff4e96b8f954d89fadb71c5bf41f3faf91778798fbfb34787a977e135f9",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -2281,10 +2285,6 @@
 	},
 	"resources/files/social-media/threads/2026-10-12 - Breakdown Thread Metamask/privacy_attributes.png": {
 		"hash": "d488e9667e676ba67e84d3ba16553cc5bd546789946aa3a33fb99e7f9c06c62e",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"resources/files/social-media/threads/2026-10-12 - Breakdown Thread Metamask/recovery_phrase_reminder.png": {
-		"hash": "b66d5ae0cfc75d308f80b83a1164466693871ca44cdf5593a7c44b5e994b7c79",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-10-12 - Breakdown Thread Metamask/security_attributes.png": {
