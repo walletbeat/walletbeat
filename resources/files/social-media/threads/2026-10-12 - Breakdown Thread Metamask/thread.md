@@ -72,7 +72,7 @@ It should undergo a new security audit.
 
 🚨 Scam prevention
 
-Ethereum transactions are very hard to reverse. A warning before you sign is often the only chance to stop a scam.
+Ethereum transactions are impossible to reverse. A warning before you sign is often the only chance to stop a scam.
 
 @MetaMask warns you about unknown recipients, address poisoning, known scam contracts, first-time and newly deployed contracts, and known scam apps.
 
@@ -331,7 +331,7 @@ Whoever sees your transaction before it is onchain may profit from it. You can�
 
 ❌ @MetaMask auctions your transactions to block builders by default through Smart Transactions, but the confirmation screen doesn’t mention it.
 
-A support article explains how to turn it off. The transaction screen should disclose the auction as visibly as it shows fees, and link to it.
+The transaction screen should disclose the auction as visibly as it shows fees, and link to it.
 
 ![Orderflow transparency card](./card_orderflow_transparency.png)
 
@@ -399,7 +399,7 @@ Four attributes fail and one passes only partially.
 
 What could be better about @MetaMask’s privacy?
 
-🕸️ Address correlation
+🕸️ Wallet Address Privacy
 
 Your address is public and permanent. Once it is linked to personal data like your IP, your whole history can be tied to you.
 
@@ -450,7 +450,7 @@ Public blockchains show your history to everyone. You wouldn’t publish your ba
 
 ❌ @MetaMask does not support any type of private token transfers.
 
-It should support one, such as stealth addresses, and make it the default way to send.
+It should support one, and make it the default way to send.
 
 ![Private token transfers card](./card_private_transfers.png)
 
