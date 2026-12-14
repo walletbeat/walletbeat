@@ -3,12 +3,16 @@ title: Walkaway Test
 description: 'The walkaway test checks whether an Ethereum wallet keeps working, and keeps its users in control, if its team and servers disappear.'
 ---
 
-[Vitalik Buterin wrote](https://x.com/VitalikButerin/status/2010621884811845708) that "Ethereum itself must pass the walkaway test."
-Applications built on Ethereum should work like tools: once users have them, they keep working, with or without their developers.
-**Ethereum wallets should meet the same standard.**
+If the team behind your wallet stopped working on it tomorrow and shut down its servers, could you still use it safely and stay in control of your account?
 
-A self-custodial wallet gives users their keys, yet many wallets would fall apart if the team behind them disappears or gets compromised.
-The walkaway test asks a simple question: if the team stopped working on the wallet tomorrow and shut down its servers, could users still use it safely and remain in control of their account?
+Wallet teams can run out of funding, change direction, or get compromised.
+Your account needs to outlast all of that.
 
-Wallets are long-lived infrastructure.
-Users should not depend on a wallet team's availability, funding, or goodwill to keep control of their funds.
+A self-custodial wallet gives you your keys, but many wallets still rely on the team's servers to show balances and send transactions.
+If those servers go away, having your keys doesn't mean you can easily use them.
+
+To pass, a wallet must work without its team's servers, let users take their account to another wallet, and prevent anyone else from taking it over.
+Anyone must also be able to rebuild the wallet from its source code.
+
+The same standard applies to the network that wallets are built on.
+As [Vitalik Buterin wrote](https://x.com/VitalikButerin/status/2010621884811845708), "Ethereum itself must pass the walkaway test."
