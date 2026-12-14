@@ -2439,6 +2439,146 @@
 		"hash": "9c5096448065c0edc4d33dbec2fe3d9d85d9ee9f94b6c8e6af83a4227e572bca",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_account_abstraction.png": {
+		"hash": "52d19fd7c585c388fd97f40d29af70bfabd75fbe834388c16f77dad8edae1905",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_account_portability.png": {
+		"hash": "457c72d4d4014ec7d5be18800f0e794a5614e1d6b3fbe326beab9439ec7e82e0",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_account_recovery.png": {
+		"hash": "ab6b938d7b12d9a9c234576983bee99c0e1830aac70a8491caadb4c829480169",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_account_unruggability.png": {
+		"hash": "9be413c4f72c3d613df4155ca89068a703dc69d929d18f39bb53cf42072b47a0",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_address_correlation.png": {
+		"hash": "bf2b4c17e98ba6b9877c214b7b2a509c7393f5823b2cf96f1a4e437b8fa87818",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_address_resolution.png": {
+		"hash": "d5441c0ab1228a632f9b8f6284232947c83fbc6c0142e4696fe66c67d120982f",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_app_isolation.png": {
+		"hash": "11db9033b8b8127c469c50db2e6f50403d90122825d197a65d99b94a8c7be957",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_browser_integration.png": {
+		"hash": "9a586565bd1dd39688e8c4b54fffbb68497de77f1f9e0b97955dced52fe3780f",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_chain_abstraction.png": {
+		"hash": "98d023015864b8970dea0b664af06fb52d5eae8aed8ad5aa684c57cada9664e4",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_chain_verification.png": {
+		"hash": "eda7c0e9fb0e37c504f018996d1b3c001f3bdd428ddba20b40c11a46692c4f02",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_duress_resistance.png": {
+		"hash": "ce002fc60ab0a3bb00ec8ec86bec7c4b684631049bda6f2e6072e2fe57c38bd4",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_fee_transparency.png": {
+		"hash": "6ab5515d01cae4c9486c724c2250fd459c072ef40dc42292581726f6d0fe1699",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_funding.png": {
+		"hash": "04f250b1bc3e7f5d967a0c8231ab6f9f8f8ad11877fc0fc8b8e47b25c5b89ebc",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_hardware_wallet_interoperability.png": {
+		"hash": "cff718066fba7b1a6dbe631732e7da1db34e591855eed0cb5b7ac395981504bd",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_hardware_wallet_support.png": {
+		"hash": "0014dee70feb946e5f129e000a88bd52f3386e3cc058b9d7e9533682ad19621c",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_l1_provider_independence.png": {
+		"hash": "36513f8f071b0b529843abdcbf10f9d4dec2d3b61c1935cdf87f42ea0adf959b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_multi_address_correlation.png": {
+		"hash": "c0eeb2daed2a965db47fd517dd74bf3d0980dc9877bb6cc7c14ec134713ff471",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_open_source.png": {
+		"hash": "a2914920281eeff8b1a64b69fc3aa08f9585d87d5910d3047ce472f0961bda29",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_orderflow_transparency.png": {
+		"hash": "1112c8fdbe976814212ae91e68a8901176b520e8b0c619c1e06495170bd688a9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_permissions_management.png": {
+		"hash": "aacdc06f6d4765ed455db059a8864e94af53d4b71546e9cf1c81f55acef48d82",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_privacy_hygiene.png": {
+		"hash": "df5fd023beee55ed9d2cb19efd0a4f436d846b192f776e5a404578c492154cd7",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_private_transfers.png": {
+		"hash": "e0c700e8fcaecf8142769f04a7f178a00de7451d57bc8a379ba0236cd45d1760",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_release_process.png": {
+		"hash": "a8bd90ee6094b842c94bea2697b10299dab1130e8e12cecd1d1fc84349d177f5",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_scam_prevention.png": {
+		"hash": "001a39243db1f1e96b5532ceed301cde19888c96ee726bc635861e782af1ef84",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_security_audits_and_bounties.png": {
+		"hash": "0070345ce895a0aaf23ec3e97b0feaccaf2bf5c0f7be150a3ad096a79940c2c2",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_security_best_practices.png": {
+		"hash": "6dfde64dfc4722c7ab9f154af29b8b6f3eea5603b257dad41aa03acf38a93d38",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_transaction_batching.png": {
+		"hash": "7f2b48d9ebe1fbdd541607c733bbbcba6a9c59a7452e7051f814d8b3c40f8b52",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_transaction_inclusion.png": {
+		"hash": "ce92500c2b48301b796a511129a95f17fcfc1940b69db9f206a92fa676a667cf",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/card_transaction_legibility.png": {
+		"hash": "4215ec4f46fe0c6bf054d872681017c76beb50e09ffab6a5781a0c36441d7576",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/cover.png": {
+		"hash": "7f839190f377299f41d35cfda2e871528a3617bf942d8dfdda2b253d608de50e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/ecosystem_attributes.png": {
+		"hash": "726e9ff4e96b8f954d89fadb71c5bf41f3faf91778798fbfb34787a977e135f9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/privacy_attributes.png": {
+		"hash": "d488e9667e676ba67e84d3ba16553cc5bd546789946aa3a33fb99e7f9c06c62e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/security_attributes.png": {
+		"hash": "c6e73a2990abcd07e4dd46c8f2776e894c02cfa2310783644e1853f9351b74e1",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/self_sovereignty_attributes.png": {
+		"hash": "9412d6c1d6f1f7c120e3e2d67b877398cae027ccb53b60c26b9b5a004c1e8c01",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/transparency_attributes.png": {
+		"hash": "e5970a52476f46942476c3e1b25cb3a914844b5c3507b82a7dc6dcf38016fb29",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
