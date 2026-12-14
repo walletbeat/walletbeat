@@ -317,6 +317,53 @@ export type CodebaseCrawOptions = {
 	  }
 )
 
+export type RepositoryIndex = {
+	files: ReadonlySet<string>
+	directories: ReadonlySet<string>
+	markdownDirectories: ReadonlySet<string>
+	rootEntries: ReadonlySet<string>
+}
+
+/** All ancestor directories of a path, innermost last. */
+function ancestorDirs(file: string): string[] {
+	const dirs: string[] = []
+	let index = file.indexOf('/')
+
+	while (index !== -1) {
+		dirs.push(file.slice(0, index))
+		index = file.indexOf('/', index + 1)
+	}
+
+	return dirs
+}
+
+/**
+ * Index repository content from the working tree, excluding gitignored
+ * artifacts. Symlinks count as files, matching how git stores them.
+ * Call once at the build or test owner and pass the result to consumers.
+ */
+export async function crawlRepositoryIndex(): Promise<RepositoryIndex> {
+	const files = new Set<string>()
+
+	await crawlCodebase({
+		ignore: ['.git', await GitIgnoredFiles()],
+		baseTraversalFn: entry => {
+			if (entry.type === CodebaseEntryType.FILE || entry.type === CodebaseEntryType.SYMLINK) {
+				files.add(entry.path)
+			}
+		},
+	})
+
+	return {
+		files,
+		directories: new Set([...files].flatMap(ancestorDirs)),
+		markdownDirectories: new Set(
+			[...files].filter(file => file.endsWith('.md')).flatMap(ancestorDirs),
+		),
+		rootEntries: new Set([...files].map(file => file.split('/', 1)[0])),
+	}
+}
+
 /**
  * Crawl the codebase and call traversalFn for each entry.
  * This is the core traversal logic that can be reused by different indexing operations.
