@@ -1,0 +1,53 @@
+{
+	"update_url": "https://clients2.google.com/service/update2/crx",
+	"manifest_version": 3,
+	"name": "FoxWallet",
+	"description": "Your Go-to Web3 Wallet.",
+	"version": "0.15.1",
+	"icons": {
+		"128": "logo.png"
+	},
+	"action": {
+		"default_title": "FoxWallet"
+	},
+	"permissions": [
+		"storage",
+		"clipboardWrite",
+		"unlimitedStorage",
+		"tabs",
+		"offscreen",
+		"sidePanel"
+	],
+	"host_permissions": [
+		"https://api.provable.com/*",
+		"https://aleo1-web3.foxnb.net/*",
+		"https://aleo2-web3.foxnb.net/*",
+		"https://aleo3-web3.foxnb.net/*",
+		"https://aleo4-web3.foxnb.net/*",
+		"https://aleo5-web3.foxnb.net/*"
+	],
+	"content_security_policy": {
+		"extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+	},
+	"web_accessible_resources": [
+		{
+			"matches": ["http://localhost/*", "http://127.0.0.1/*", "https://*/*"],
+			"resources": ["injector.js"]
+		}
+	],
+	"minimum_chrome_version": "120",
+	"background": {
+		"type": "module",
+		"service_worker": "background.js"
+	},
+	"side_panel": {
+		"default_path": "sidepanel.html"
+	},
+	"content_scripts": [
+		{
+			"matches": ["http://*/*", "https://*/*"],
+			"run_at": "document_start",
+			"js": ["content-scripts/content.js"]
+		}
+	]
+}

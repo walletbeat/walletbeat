@@ -99,6 +99,10 @@
 		"hash": "c4094ddadbbae83dd7a745e5b8af33fb5ecb2b3de3b746ff759a17f34cb5e638",
 		"passedTests": ["file-format"]
 	},
+	"public/images/entities/foxwallet.svg": {
+		"hash": "50371a9d4d54954e353f94dcadaefd02860f730f7015cc79af7976db52c674a0",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/github.svg": {
 		"hash": "e7f8fbf3a9aa1c0b00ab924f6786bde8857a60a1060ce61aed9f5d110169ba8a",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -246,6 +250,10 @@
 	"public/images/wallets/firefly.jpg": {
 		"hash": "c4094ddadbbae83dd7a745e5b8af33fb5ecb2b3de3b746ff759a17f34cb5e638",
 		"passedTests": ["file-format"]
+	},
+	"public/images/wallets/foxwallet.svg": {
+		"hash": "50371a9d4d54954e353f94dcadaefd02860f730f7015cc79af7976db52c674a0",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/frame.svg": {
 		"hash": "b2ac2594c53d5b0dacd759dfe9da81f21b6208d034ff0b399322074c021f57c5",

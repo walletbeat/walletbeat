@@ -8,6 +8,7 @@ import { cloudinary } from '@/data/entities/cloudinary'
 import { consensys } from '@/data/entities/consensys'
 import { deBank } from '@/data/entities/debank'
 import { flashbots } from '@/data/entities/flashbots'
+import { foxWalletEntity } from '@/data/entities/foxwallet'
 import { github } from '@/data/entities/github'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
 import { monad } from '@/data/entities/monad'
@@ -38,6 +39,7 @@ export const allEntities = {
 	consensys,
 	debank: deBank,
 	flashbots,
+	foxwallet: foxWalletEntity,
 	github,
 	hyperFoundation,
 	monad,
