@@ -1323,6 +1323,34 @@
 		"hash": "905a95cdb3e9fa4edfc88f67ec78832d6806c39b37d6ce120b89d8d490ba1315",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-edit-network-fee.png": {
+		"hash": "de5ffdeffac5c534916096bf2b7e68d21bde3275ebc4115ecada326129351e62",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-send-usdc-confirm-updated-fee.png": {
+		"hash": "aee5c84a91d5bb33042ed314512379adf87d47becc863d47200a5b12adf4eec5",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-send-usdc-confirm.png": {
+		"hash": "0730084e7074030a91cd396ac75cda679c8ed0497c7146c2bc14d7fe6f11f176",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-uniswap-swap.png": {
+		"hash": "19ffa953f7141e3bc595ae96cc8918a886d760c2ab5da8e82016a34221a0e6f6",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-send-eth-confirm.png": {
+		"hash": "c6bba87aa436a9dba756f62aaeef29f882c64ad32689c144dc22a7d9cdf0c5fb",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-swap-default.png": {
+		"hash": "2a1dbfe17217a751915a4ab6f67369e03ae9e8115fea9c8cfcb586ece4c92e70",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-swap-fees-expanded.png": {
+		"hash": "4e4249932c04d67c40579e3c7e50fa894f1be77e28c24d48e84722018112acc3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/uniswap-wallet/screenshots/2026-08-31-browser-tests.png": {
 		"hash": "5b5321fdcb41c07a239d25c121e1985308346d30862bfcdc7fa5fc745e0ba9e2",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]

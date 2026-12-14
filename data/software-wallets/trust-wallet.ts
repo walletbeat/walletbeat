@@ -155,6 +155,12 @@ export const trustWallet: SoftwareWallet = {
 					label: 'TechCrunch report on the Binance acquisition',
 					url: 'https://techcrunch.com/2018/07/31/crypto-exchange-binance-buys-trust-wallet-in-first-acquisition-deal',
 				},
+				{
+					explanation:
+						'Trust Wallet charges a fee on built-in swaps. The fee breakdown lists it on a separate line from the network fee.',
+					file: 'public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-swap-fees-expanded.png',
+					label: 'Trust Wallet browser extension swap screen with the fee breakdown open',
+				},
 			],
 			revenueBreakdownIsPublic: false,
 			strategies: {
@@ -323,8 +329,8 @@ export const trustWallet: SoftwareWallet = {
 						ref: [
 							{
 								explanation:
-									'The swap screen shows one total for fees in dollars by default. This swap is from ETH on Ethereum to USDC on BNB Chain.',
-								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-swap-default.png',
+									'The screen for a swap from ETH to USDC on Ethereum shows one total for fees in dollars by default.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-swap-default.png',
 								label: 'Trust Wallet browser extension swap screen with a single fee total',
 							},
 							{
