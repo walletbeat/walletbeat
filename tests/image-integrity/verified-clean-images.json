@@ -55,6 +55,10 @@
 		"hash": "f856b2270608a00928cc180b28b30d0472c3dcc7ece2dfd08663a351bc127f89",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/arx-research.png": {
+		"hash": "33281eead5b87de1bb95310fa239e34f5d13a362eb7ef5dbc44cf6ceb058eee3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/images/entities/binance.svg": {
 		"hash": "12b2b1e267242e71ce389b0d22b7ab19031ef83d5fe6df18fd797c081b4e805d",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -209,6 +213,10 @@
 	},
 	"public/images/wallets/bitget.svg": {
 		"hash": "f33d87558479be61e91b70a06ac9322bc592c05b52c39d10e61efb3318354549",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/burner.svg": {
+		"hash": "3177cdbaaf94a4b3024fec9c46cb62f3f3aa32e45f694b7a56b8d22d5a904cd1",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/casberi.svg": {
