@@ -1,6 +1,6 @@
 import type { SoftwareAttributeGroupId } from '@/data/software-wallets'
 import { sentence } from '@/types/content'
-import { setContains } from '@/types/utils/non-empty'
+import { type NonEmptyArray, setContains } from '@/types/utils/non-empty'
 import { commaListFormat } from '@/types/utils/text'
 import type { RatedWalletStageSlice } from '@/utils/stage'
 
@@ -42,20 +42,37 @@ const softwareWalletIndependentReassembly =
 			const sourceVisible = isSourcePubliclyVisible(variantWallet.features.licensing)
 			const { reproducibleBuilds, hermeticBuilds } =
 				variantWallet.features.transparency.releaseTransparency
-			const missing = commaListFormat([
-				sourceVisible === false && 'publicly available source code',
-				hermeticBuilds !== null && !isSupported(hermeticBuilds) && 'hermetic builds',
-				reproducibleBuilds !== null && !isSupported(reproducibleBuilds) && 'reproducible builds',
-			])
+			const requirements: NonEmptyArray<{ name: string; met: boolean | null }> = [
+				{ name: 'publicly available source code', met: sourceVisible },
+				{
+					name: 'hermetic builds',
+					met: hermeticBuilds === null ? null : isSupported(hermeticBuilds),
+				},
+				{
+					name: 'reproducible builds',
+					met: reproducibleBuilds === null ? null : isSupported(reproducibleBuilds),
+				},
+			]
+			const knownMissing = requirements.filter(({ met }) => met === false)
+			const unknown = requirements.filter(({ met }) => met === null)
 
-			if (missing !== '') {
+			if (knownMissing.length > 0) {
+				const missingText = `{{WALLET_NAME}} does not have ${commaListFormat(knownMissing.map(({ name }) => name))}`
+				const unknownText =
+					unknown.length > 0
+						? `, and it is unknown whether it has ${commaListFormat(
+								unknown.map(({ name }) => name),
+								'or',
+							)}`
+						: ''
+
 				return {
 					rating: StageCriterionRating.FAIL,
-					explanation: sentence(`{{WALLET_NAME}} does not have ${missing}.`),
+					explanation: sentence(`${missingText}${unknownText}.`),
 				}
 			}
 
-			if (sourceVisible === null || reproducibleBuilds === null || hermeticBuilds === null) {
+			if (unknown.length > 0) {
 				return { rating: StageCriterionRating.UNRATED }
 			}
 
@@ -113,22 +130,53 @@ const softwareWalletWalkawayTransactionInclusion =
 				l2Type =>
 					submission.l2[l2Type] === TransactionSubmissionL2Support.SUPPORTED_BUT_NO_FORCE_INCLUSION,
 			)
-			const missing = commaListFormat([
-				canBroadcastL1 === false &&
-					'cannot broadcast L1 transactions without relying on intermediaries',
-				hasBuiltInBridging === true &&
-					noForceWithdrawalL2Types.length > 0 &&
-					`lets users bridge funds to L2s but does not support force-withdrawal from ${commaListFormat(noForceWithdrawalL2Types.map(transactionSubmissionL2TypeName))} L2s`,
-			])
+			const canWithdrawBridgedFunds = ((): boolean | null => {
+				if (hasBuiltInBridging === false) {
+					return true
+				}
 
-			if (missing !== '') {
+				if (noForceWithdrawalL2Types.length > 0) {
+					return hasBuiltInBridging === null ? null : false
+				}
+
+				return unknownL2Types.length > 0 ? null : true
+			})()
+			const requirements: NonEmptyArray<{
+				capability: string
+				failure: string
+				met: boolean | null
+			}> = [
+				{
+					capability: 'can broadcast L1 transactions without relying on intermediaries',
+					failure: 'cannot broadcast L1 transactions without relying on intermediaries',
+					met: canBroadcastL1,
+				},
+				{
+					capability: 'lets users withdraw all bridged funds without relying on intermediaries',
+					failure: `lets users bridge funds to L2s but does not support force-withdrawal from ${commaListFormat(noForceWithdrawalL2Types.map(transactionSubmissionL2TypeName))} L2s`,
+					met: canWithdrawBridgedFunds,
+				},
+			]
+			const knownFailures = requirements.filter(({ met }) => met === false)
+			const unknown = requirements.filter(({ met }) => met === null)
+
+			if (knownFailures.length > 0) {
+				const failureText = `{{WALLET_NAME}} ${commaListFormat(knownFailures.map(({ failure }) => failure))}`
+				const unknownText =
+					unknown.length > 0
+						? `, and it is unknown whether it ${commaListFormat(
+								unknown.map(({ capability }) => capability),
+								'or',
+							)}`
+						: ''
+
 				return {
 					rating: StageCriterionRating.FAIL,
-					explanation: sentence(`{{WALLET_NAME}} ${missing}.`),
+					explanation: sentence(`${failureText}${unknownText}.`),
 				}
 			}
 
-			if (canBroadcastL1 === null) {
+			if (unknown.length > 0) {
 				return { rating: StageCriterionRating.UNRATED }
 			}
 
@@ -139,10 +187,6 @@ const softwareWalletWalkawayTransactionInclusion =
 						'{{WALLET_NAME}} can broadcast L1 transactions without relying on intermediaries, and does not let users bridge funds to L2s.',
 					),
 				}
-			}
-
-			if (unknownL2Types.length > 0 || noForceWithdrawalL2Types.length > 0) {
-				return { rating: StageCriterionRating.UNRATED }
 			}
 
 			return {
