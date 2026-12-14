@@ -10,6 +10,7 @@ import { anonWallet } from './software-wallets/anon-wallet'
 import { bitget } from './software-wallets/bitget'
 import { casberi } from './software-wallets/casberi'
 import { cloaked } from './software-wallets/cloaked'
+import { coin98 } from './software-wallets/coin98'
 import { coinbaseWallet } from './software-wallets/coinbase-wallet'
 import { daimo } from './software-wallets/daimo'
 import { elytro } from './software-wallets/elytro'
@@ -76,6 +77,7 @@ export const softwareWallets = {
 	bitget,
 	casberi,
 	cloaked,
+	coin98,
 	coinbaseWallet,
 	daimo,
 	elytro,
