@@ -1,11 +1,21 @@
 Ethereum Wallet Security Audits Tier List: When was your wallet last audited?
 
-At @walletbeat, a security audit within the last year is a Stage 1 requirement.
+At @walletbeat, a public security audit within the last year is a Stage 1 requirement.
+
+An audit that is not published cannot be verified. Without the report, it is only a claim.
 
 Here's how current wallets rank 🧵
 
-BONUS: Do they run an active bug bounty?
 ![Tier List](./security-audits-tier-list.png)
+
+---
+How the tiers work:
+
+S: every version of the wallet was audited in the past year.
+A: only some versions were audited in the past year.
+B: audited, but over a year ago.
+C: audited, but with unfixed flaws.
+F: no public security audit.
 
 ---
 Why security audits matter:
@@ -26,16 +36,9 @@ Finding flaws is only half the job. They also need to get fixed.
 
 ---
 
-Taking it a step further, wallets should run a bug bounty program.
-
-It rewards security researchers for reporting flaws, instead of exploiting them.
-
----
-
 @ambire
 
 ⚠️ Last audit is over a year old
-Bug bounty: ⚠️ Inactive
 
 ![Ambire security audits](./ambire-audits.png)
 
@@ -45,7 +48,6 @@ Bug bounty: ⚠️ Inactive
 
 ❌ No public audit for the browser extension
 ⚠️ Mobile audits are over a year old
-Bug bounty: ✅ Active
 
 ![Coinbase Wallet security audits](./coinbase-wallet-audits.png)
 
@@ -54,7 +56,6 @@ Bug bounty: ✅ Active
 @BitgetWallet
 
 ❌ No public security audit
-Bug bounty: ✅ Active
 
 ![Bitget Wallet security audits](./bitget-audits.png)
 
@@ -63,7 +64,6 @@ Bug bounty: ✅ Active
 @casberi_app (Casberi)
 
 ❌ No public security audit
-Bug bounty: ❌ None
 
 ![Casberi security audits](./casberi-audits.png)
 
@@ -72,7 +72,6 @@ Bug bounty: ❌ None
 @gemwallet
 
 ✅ Audited in April 2026, with all medium or higher flaws fixed
-Bug bounty: ⚠️ Inactive
 
 ![Gem Wallet security audits](./gemwallet-audits.png)
 
@@ -81,7 +80,6 @@ Bug bounty: ⚠️ Inactive
 @imTokenOfficial
 
 ⚠️ Last audit was in 2018
-Bug bounty: ✅ Active
 
 ![imToken security audits](./imtoken-audits.png)
 
@@ -90,7 +88,6 @@ Bug bounty: ✅ Active
 @MetaMask
 
 ⚠️ Last audit is over a year old
-Bug bounty: ✅ Active
 
 ![MetaMask security audits](./metamask-audits.png)
 
@@ -99,7 +96,6 @@ Bug bounty: ✅ Active
 @mtpelerin (Bridge Wallet)
 
 ❌ No public security audit
-Bug bounty: ✅ Active
 
 ![Bridge Wallet security audits](./mtpelerin-audits.png)
 
@@ -108,7 +104,6 @@ Bug bounty: ✅ Active
 @wallet (OKX Wallet)
 
 ❌ No public security audit
-Bug bounty: ✅ Active
 
 ![OKX Wallet security audits](./okx-audits.png)
 
@@ -117,7 +112,6 @@ Bug bounty: ✅ Active
 @phantom
 
 ⚠️ Last audit is over a year old
-Bug bounty: ✅ Active
 
 ![Phantom security audits](./phantom-audits.png)
 
@@ -126,7 +120,6 @@ Bug bounty: ✅ Active
 @Rabby_io
 
 ❌ Unfixed security flaws, and the last audit is over a year old
-Bug bounty: ✅ Active
 
 ![Rabby security audits](./rabby-audits.png)
 
@@ -135,7 +128,6 @@ Bug bounty: ✅ Active
 @rainbowdotme
 
 ❌ No public security audit
-Bug bounty: ❌ None
 
 ![Rainbow security audits](./rainbow-audits.png)
 
@@ -144,7 +136,6 @@ Bug bounty: ❌ None
 @SafeLabs_
 
 ❌ An unfixed medium flaw in the mobile app, and the last audit is over a year old
-Bug bounty: ✅ Active
 
 ![Safe security audits](./safe-audits.png)
 
@@ -154,7 +145,6 @@ Bug bounty: ✅ Active
 
 ❌ No public audit for the mobile app
 ⚠️ Browser extension audits are over a year old
-Bug bounty: ✅ Active
 
 ![Trust Wallet security audits](./trust-wallet-audits.png)
 
@@ -163,7 +153,6 @@ Bug bounty: ✅ Active
 @Uniswap (Uniswap Wallet)
 
 ❌ Unfixed security flaws, and the last audit is over a year old
-Bug bounty: ✅ Active
 
 ![Uniswap Wallet security audits](./uniswap-wallet-audits.png)
 
@@ -172,15 +161,12 @@ Bug bounty: ✅ Active
 @zerion
 
 ❌ No public security audit
-Bug bounty: ✅ Active
 
 ![Zerion security audits](./zerion-audits.png)
 
 ---
 
 1/16 rated wallets has been audited in the past year.
-
-12/16 run an active bug bounty program.
 
 A recent security audit should be a basic requirement for any Ethereum wallet.
 
