@@ -2647,6 +2647,18 @@
 		"hash": "9c5096448065c0edc4d33dbec2fe3d9d85d9ee9f94b6c8e6af83a4227e572bca",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/cover.png": {
+		"hash": "7f839190f377299f41d35cfda2e871528a3617bf942d8dfdda2b253d608de50e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/custom-network-rejected.png": {
+		"hash": "c65a0b7d9bffe060d8133b0004b864c142c968e57b4d584e0fab87c902f5477b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Breakdown Thread Rabby/signing-screens.png": {
+		"hash": "e3929e147c83fef35ec01c1f8757bc681ef553d7915c21d5685de0cfdb867237",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
