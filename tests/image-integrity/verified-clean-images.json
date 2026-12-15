@@ -2647,6 +2647,94 @@
 		"hash": "9c5096448065c0edc4d33dbec2fe3d9d85d9ee9f94b6c8e6af83a4227e572bca",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/account-abstraction-tier-list.png": {
+		"hash": "caa846895d1b9d10583f4c1cfca21d7b5a44eee7355bf10420ff497047676df9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/ambire-account-abstraction.png": {
+		"hash": "972d088b18f13e0357fb6bb501d16fcf6d2513497a9b538708d64b6ffd1ff8d9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/bitget-account-abstraction.png": {
+		"hash": "7a40b52318768ac0d8bd7c4f93ae176df0dc824aa9928b8063ed05aaf6c91baa",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/coinbase-wallet-account-abstraction.png": {
+		"hash": "dc42cdfbb65a0eeef22142e55f947bc7152b382d8fce17bad444c9e5538cecdc",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/daimo-account-abstraction.png": {
+		"hash": "0bb3bb7410bd93b920a81b4ce0809535841afa6eefb3f772705c835e9e7f178f",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/elytro-account-abstraction.png": {
+		"hash": "9829d46fe5d97ec9a52ce2c5cdf035f2eba393095b6f036dd38a347bdb820a8c",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/family-account-abstraction.png": {
+		"hash": "3c22d8f6b1267b19a5a36de99bc4cb94b952a37d9cf52dae35a5c743a878b951",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/frame-account-abstraction.png": {
+		"hash": "78380383a04770eeaa09b1162088f47f05b50f33dad1661adf863750349ee753",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/gemwallet-account-abstraction.png": {
+		"hash": "f77c706a6b4ae02124dfb5dff11d25fc7cf7d7fd0912adb38ee520a2ac346bd3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/imtoken-account-abstraction.png": {
+		"hash": "521f4f2df5ae29daf6a7ac24641ab0321a68380bea7d52d0f8199fb303de472f",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/metamask-account-abstraction.png": {
+		"hash": "24ecd932eb1cd57e80842b26067d0f69f667ea51774dbe8648912bad3b2a2565",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/nufi-account-abstraction.png": {
+		"hash": "25be850582c3b0ed2f7d756cbd27057c79f783a7e4ab3fc4af6f0bafbbb8deea",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/okx-account-abstraction.png": {
+		"hash": "f964fd1315f05c9f3cc999c814675404a9e7d0631f6e0ee60d8891e3b3971e3c",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/phantom-account-abstraction.png": {
+		"hash": "b474178d23cd8437422deb62e894d13e4a9c163e770a11dea73256c2358b5e69",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/pillarx-account-abstraction.png": {
+		"hash": "4df913636f4b582a94868b7f2da70eee9e76052a1e749a220290b03c36efbe53",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/rabby-account-abstraction.png": {
+		"hash": "0007f0e836cd6b6fd5e971a120ef6e9b2f46866310e51d93794b78f78299e3ba",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/rainbow-account-abstraction.png": {
+		"hash": "ca7b3fd5f78826d07ee9f18b1196f3e13106fc92c4bcae0f6054b17f940ce7a3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/safe-account-abstraction.png": {
+		"hash": "6d5194465e192cc3d6b5a14443d74f53166d7124fa50b9b7cb69cbe8891c8cef",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/uniswap-wallet-account-abstraction.png": {
+		"hash": "1ccaa3840fc0007eb4a588a2c6aef11e080207bb94dcb92406499ccb771d0e59",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/why-it-matters.png": {
+		"hash": "b700ea96b133a8d412dce04bc26d64b5cacbcbce9aac16bd4641388b2ce649e6",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/zerion-account-abstraction.png": {
+		"hash": "b2b87f5416b9f2ccb18912ef07daf6b612e970937e57f50179bf2d85a5be6ee6",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Account Abstraction Tier List/zeus-account-abstraction.png": {
+		"hash": "a594e377393c30d8a9e30fb44f138d131e59e2933a52c53554d8fb135d6a0da3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
