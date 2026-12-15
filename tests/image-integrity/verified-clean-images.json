@@ -159,6 +159,10 @@
 		"hash": "dd45661ffb6b18f48eb41e79c8543c84ab38caf0a342ff74b865179da6818c3a",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/images/entities/thesis.png": {
+		"hash": "a198a68969c6e55f929660861667df27278ac91ee14b0c5553ffea5e39ccbd9a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/images/entities/trustWallet.svg": {
 		"hash": "8d061fb735928e5050e88a0dab04ce30b231e0770e7411dbbd63fb42f5f94c67",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -329,6 +333,10 @@
 	},
 	"public/images/wallets/safe.svg": {
 		"hash": "b585a7c804cda44c869922f55ef2d6c4619d6abc8d2e44a7eb36de336b59d4bc",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/taho.svg": {
+		"hash": "be8bb34e864cb6d3bd6589cd588bb11c2150c57d14e3f194165e7698f2c864c1",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/trezor.svg": {
