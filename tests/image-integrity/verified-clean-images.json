@@ -143,6 +143,10 @@
 		"hash": "82ca026067fb3c643b3c642df8356035d99e6d680d8242c48b5f1b55da22c967",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/myetherwallet.svg": {
+		"hash": "acecf1e8bceb923d7a787a608c6a50c21f3c2041a1a1737aeb6bec2ff8d58868",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/oath.svg": {
 		"hash": "581053bc76a9a16bdb4aca991e294e956d5539967c6fd955eb67ee70b6559c22",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -285,6 +289,10 @@
 	},
 	"public/images/wallets/metamask.svg": {
 		"hash": "b680d3f3bcad4205c5c80fbf7809dc15531d44cd37cc01e6ba795b1109c2a0a0",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/mew-wallet.svg": {
+		"hash": "5bff9dd3b09aeaef2996a49991f23ad016c3d29b3701cccd0e67a77401d2f9f8",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/mtpelerin.svg": {
