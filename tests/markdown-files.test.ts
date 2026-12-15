@@ -16,8 +16,9 @@ import {
 	normalizePath,
 } from '@/utils/codebase'
 import { extractMarkdownLinks } from '@/utils/markdown-utils'
-import { githubInRepoPath } from '@/utils/satteri-url-rewrite-plugin'
+import { githubInRepoPath, rewriteUrl } from '@/utils/satteri-url-rewrite-plugin'
 
+import { redirects } from './postbuild/redirects-map'
 import { grammarLint, grammarLintMessages } from './utils/grammar'
 
 /**
@@ -35,22 +36,14 @@ const RENDERED_MARKDOWN_DIRS = Object.values(MARKDOWN_ASTRO_COLLECTIONS).map(c =
  * received or decided records. Their prose is not rewritten for site grammar
  * rules, but their links are maintained like every other Markdown file.
  */
-const EXTERNAL_RECORD_MARKDOWN_DIRS: ReadonlyArray<string> = [
-	'governance/grants',
-	'governance/minutes',
-]
+const EXTERNAL_RECORD_MARKDOWN_DIRS = ['governance/grants', 'governance/minutes'] as const
 
 const isExternalRecordMarkdownFile = (filePath: string): boolean =>
 	EXTERNAL_RECORD_MARKDOWN_DIRS.some(dir => filePath.startsWith(dir + '/'))
 
 /** Whether a repo-root-relative path refers to a rendered markdown file. */
-function isRenderedMarkdownPath(repoPath: string): boolean {
-	if (!repoPath.endsWith('.md')) {
-		return false
-	}
-
-	return RENDERED_MARKDOWN_DIRS.some(dir => repoPath.startsWith(dir + '/'))
-}
+const isRenderedMarkdownPath = (repoPath: string) =>
+	repoPath.endsWith('.md') && RENDERED_MARKDOWN_DIRS.some(dir => repoPath.startsWith(dir + '/'))
 
 /**
  * Repo-root-relative directories of standalone written content (threads,
@@ -149,15 +142,16 @@ describe('markdown files', async () => {
 					// Check if file exists directly or as a directory.
 					// It might be a .md, .astro, .html, etc., or a directory.
 					const absResolved = path.join(getRepositoryRoot(), resolvedPath)
-					let exists = false
-
-					try {
-						const stat = await fs.stat(absResolved)
-
-						exists = stat.isFile() || stat.isDirectory()
-					} catch {
-						// File doesn't exist
-					}
+					const exists = await fs
+						.stat(absResolved)
+						.then(stat => stat.isFile() || stat.isDirectory())
+						.catch(
+							(error: unknown) =>
+								error instanceof Error &&
+								'code' in error &&
+								error.code === 'ENOENT' &&
+								Object.hasOwn(redirects, rewriteUrl('/' + resolvedPath, '/', repositoryIndex).url),
+						)
 
 					expect(exists).toSatisfy(
 						v => v === true,
@@ -185,7 +179,11 @@ describe('markdown files', async () => {
 					const githubPath = githubInRepoPath(url, repositoryIndex)
 					const repoPath = githubPath?.replace(/^\//, '').split(/[?#]/, 1)[0] ?? null
 
-					if (repoPath !== null && isRenderedMarkdownPath(repoPath)) {
+					if (
+						repoPath !== null &&
+						isRenderedMarkdownPath(repoPath) &&
+						!Object.hasOwn(redirects, rewriteUrl('/' + repoPath, '/', repositoryIndex).url)
+					) {
 						violations.push(
 							`${filePath}:${line} links to ${url} (a rendered markdown file) via GitHub; use a repo-root-relative link instead (e.g. /${repoPath})`,
 						)

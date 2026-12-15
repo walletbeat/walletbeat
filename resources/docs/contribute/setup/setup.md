@@ -3,7 +3,7 @@ title: Contributor setup for Walletbeat
 description: 'Guide on setting up a development environment for Walletbeat.'
 shortTitle: 'Contributor setup'
 icon: '🐙'
-isVisibleInNavigation: true
+isAlwaysVisibleInNavigation: true
 ---
 
 # Contributing to Walletbeat

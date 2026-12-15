@@ -4,31 +4,30 @@ import { remark } from 'remark'
 import {
 	ContentType,
 	type Frontmatter,
-	type MarkdownContent,
 	type MarkdownContentWithFrontmatter,
 	prerenderTypographicContent,
 	type TypographicContent,
 } from '../types/content'
 import type { Strings } from '../types/utils/string-templates'
 
-const standaloneUrlRegExps = {
+const STANDALONE_URL_REGEXPS = {
 	prose: /\bhttps?:\/\/[^\s,)'"\]]+/gi,
 	source: /https?:\/\/[^\s'"`<>]+/gi,
-}
+} as const
 
 /** Find URL ranges, stopping at string delimiters in source and surrounding punctuation in prose. */
 export function extractUrlRanges(
 	text: string,
 	context: 'prose' | 'source' = 'prose',
 ): { start: number; end: number }[] {
-	return Array.from(text.matchAll(standaloneUrlRegExps[context]), match => ({
+	return Array.from(text.matchAll(STANDALONE_URL_REGEXPS[context]), match => ({
 		start: match.index,
 		end: match.index + match[0].length,
 	}))
 }
 
 /** Prose and excluded ranges share the source text's UTF-16 offsets. */
-export interface ExtractedProse {
+interface ExtractedProse {
 	prose: string
 	excludedRanges: { start: number; end: number }[]
 }
@@ -99,7 +98,7 @@ export function extractProse(
 /**
  * A Markdown link or image destination extracted from a document.
  */
-export interface ExtractedLink {
+interface ExtractedLink {
 	/** The URL of the link. */
 	url: string
 	/** The 1-based line number where the link appears. */
@@ -115,38 +114,24 @@ type MarkdownAstNode = {
 	position?: { start: { line: number } }
 }
 
-const frontmatterRegExp = /^---\n[\s\S]*?\n---\n/
-
-/** Replace frontmatter with whitespace while preserving line numbers. */
-function maskFrontmatter(content: string): string {
-	return content.replace(frontmatterRegExp, match => match.replace(/[^\r\n]/g, ' '))
-}
-
 /**
  * Extract Markdown link and image destinations using the Markdown parser.
  * Reference definitions are included because they own their destinations;
  * link references without inline destinations are not separate links.
+ * Frontmatter is masked without changing source line numbers.
  */
-export function extractMarkdownLinks(content: string): ExtractedLink[] {
-	const links: ExtractedLink[] = []
-	const visit = (node: MarkdownAstNode): void => {
-		if (
-			(node.type === 'link' || node.type === 'image' || node.type === 'definition') &&
-			node.url !== undefined
-		) {
-			links.push({
-				url: node.url,
-				line: node.position?.start.line ?? 0,
-				isImage: node.type === 'image',
-			})
-		}
+export const extractMarkdownLinks = (content: string) => {
+	const linksFrom = (node: MarkdownAstNode): ExtractedLink[] => [
+		...((node.type === 'link' || node.type === 'image' || node.type === 'definition') &&
+		node.url !== undefined
+			? [{ url: node.url, line: node.position?.start.line ?? 0, isImage: node.type === 'image' }]
+			: []),
+		...(node.children?.flatMap(linksFrom) ?? []),
+	]
 
-		node.children?.forEach(visit)
-	}
-
-	visit(remark().parse(maskFrontmatter(content)))
-
-	return links
+	return linksFrom(
+		remark.parse(content.replace(/^---\n[\s\S]*?\n---\n/, match => match.replace(/[^\r\n]/g, ' '))),
+	)
 }
 
 /**
@@ -154,16 +139,6 @@ export function extractMarkdownLinks(content: string): ExtractedLink[] {
  */
 export function normalizeMarkdownBlankLines(content: string): string {
 	return content.replace(/\n{3,}/g, '\n\n')
-}
-
-/**
- * Convert text into markdown blockquote lines, handling multi-line input.
- */
-export function markdownBlockquote(text: string): string[] {
-	return text
-		.trim()
-		.split('\n')
-		.map(line => (line === '' ? '>' : `> ${line}`))
 }
 
 /**
@@ -417,95 +392,5 @@ export function parseMarkdownWithFrontmatter<_Frontmatter extends Frontmatter = 
 		markdown: body,
 		strings: null,
 		frontmatter: parsedFrontmatter,
-	}
-}
-
-/**
- * Strip the single H1 title from a MarkdownContent body.
- * Validates that there is exactly one H1 heading and it is the first non-empty line.
- * Also strips blank lines between the H1 and the next content.
- *
- * @param content The Markdown content.
- * @throws Error if there is no H1, multiple H1s, or if the H1 is not the first non-empty line.
- * @returns MarkdownContent with the H1 and surrounding blank lines removed.
- */
-export function stripMarkdownTitle<_Strings extends Strings = null>(
-	content: MarkdownContent<_Strings>,
-): MarkdownContent<_Strings> {
-	const lines = content.markdown.split('\n')
-	const h1Indices: number[] = []
-	let inCodeBlock = false
-
-	for (let i = 0; i < lines.length; i++) {
-		const line = lines[i]
-
-		// Track triple-backtick code blocks
-		if (line.trim().startsWith('```')) {
-			inCodeBlock = !inCodeBlock
-			continue
-		}
-
-		// Only look for H1 headings outside code blocks
-		if (!inCodeBlock && /^# /.test(line)) {
-			h1Indices.push(i)
-		}
-	}
-
-	// Validate exactly one H1
-	if (h1Indices.length === 0) {
-		throw new Error('Markdown body must contain exactly one H1 heading, but found none')
-	}
-
-	if (h1Indices.length > 1) {
-		throw new Error(
-			`Markdown body must contain exactly one H1 heading, but found ${h1Indices.length}. Found at indices: ${h1Indices.join(', ')}`,
-		)
-	}
-
-	const h1Index = h1Indices[0]
-
-	// Validate it's the first non-empty line
-	for (let i = 0; i < h1Index; i++) {
-		if (lines[i].trim() !== '') {
-			throw new Error(
-				`The H1 heading must be the first non-empty line, but found content at line ${i + 1}: ${lines[i]}`,
-			)
-		}
-	}
-
-	// Remove the H1 and any blank lines before and after it
-	const resultLines: string[] = []
-
-	// Keep blank lines before H1 (there shouldn't be any non-empty lines, validated above)
-	// Actually, we strip leading blank lines too since they come from the frontmatter separation
-	// Find the first non-empty line (which should be the H1)
-	let start = 0
-
-	while (start < lines.length && lines[start].trim() === '') {
-		start++
-	}
-
-	// Skip the H1 line
-	start++
-
-	// Skip blank lines immediately after the H1
-	while (start < lines.length && lines[start].trim() === '') {
-		start++
-	}
-
-	// Copy the rest
-	for (let i = start; i < lines.length; i++) {
-		resultLines.push(lines[i])
-	}
-
-	// Strip trailing blank lines from the result
-	while (resultLines.length > 0 && resultLines[resultLines.length - 1].trim() === '') {
-		resultLines.pop()
-	}
-
-	return {
-		contentType: ContentType.MARKDOWN,
-		markdown: resultLines.join('\n'),
-		strings: content.strings,
 	}
 }
