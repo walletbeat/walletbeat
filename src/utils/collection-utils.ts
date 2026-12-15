@@ -8,7 +8,7 @@ import {
 import type { WBIconEmoji } from '@/styles/wbicons'
 import { nonEmptyKeys } from '@/types/utils/non-empty'
 
-export type MarkdownAstroCollectionName = keyof typeof MARKDOWN_ASTRO_COLLECTIONS
+type MarkdownAstroCollectionName = keyof typeof MARKDOWN_ASTRO_COLLECTIONS
 
 export type CollectionPage = {
 	collection: MarkdownAstroCollectionName
@@ -24,10 +24,10 @@ export type CollectionPage = {
 	icon: WBIconEmoji | null
 	/**
 	 * Opt-in presence in the site navigation. Markdown pages declare
-	 * `isVisibleInNavigation` in frontmatter; statically implemented pages declare
+	 * `isAlwaysVisibleInNavigation` in frontmatter; statically implemented pages declare
 	 * it in their collection definition.
 	 */
-	isVisibleInNavigation: boolean
+	isAlwaysVisibleInNavigation: boolean
 	children: CollectionPage[]
 }
 
@@ -43,10 +43,10 @@ export const buildCollectionPages = (
 		throw new Error(`Multiple Markdown entries publish at the same URL in /${collection}`)
 	}
 
-	for (const slug of staticSlugs) {
-		if (entriesBySlug.has(slug)) {
-			throw new Error(`Static page /${collection}/${slug}/ also has a Markdown source`)
-		}
+	const duplicateSlug = staticSlugs.find(slug => entriesBySlug.has(slug))
+
+	if (duplicateSlug !== undefined) {
+		throw new Error(`Static page /${collection}/${duplicateSlug}/ also has a Markdown source`)
 	}
 
 	const slugs = new Set(
@@ -59,18 +59,20 @@ export const buildCollectionPages = (
 		slug.slice(0, Math.max(0, slug.lastIndexOf('/'))),
 	)
 
-	const childrenOf = (parent: string): CollectionPage[] => {
-		const orderOf = (slug: string) =>
-			entriesBySlug.get(slug)?.data.order ?? definition.staticPages[slug]?.order ?? Infinity
-
-		return (childrenByParent.get(parent) ?? [])
-			.sort((a, b) => orderOf(a) - orderOf(b) || a.localeCompare(b))
+	const orderOf = (slug: string) =>
+		entriesBySlug.get(slug)?.data.order ?? definition.staticPages[slug]?.order ?? Infinity
+	const childrenOf = (parent: string): CollectionPage[] =>
+		(childrenByParent.get(parent) ?? [])
+			.toSorted((a, b) => orderOf(a) - orderOf(b) || a.localeCompare(b))
 			.map(slug => {
 				const entry = entriesBySlug.get(slug) ?? null
 				const staticPage = definition.staticPages[slug]
-				const segment = slug.slice(slug.lastIndexOf('/') + 1)
 				const title =
-					entry?.data.title ?? segment.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+					entry?.data.title ??
+					slug
+						.slice(slug.lastIndexOf('/') + 1)
+						.replace(/[-_]/g, ' ')
+						.replace(/\b\w/g, c => c.toUpperCase())
 
 				return {
 					collection,
@@ -82,12 +84,13 @@ export const buildCollectionPages = (
 					metadata: { title, description: entry?.data.description ?? null },
 					shortTitle: entry?.data.shortTitle ?? staticPage?.shortTitle ?? title,
 					icon: entry?.data.icon ?? staticPage?.icon ?? null,
-					isVisibleInNavigation:
-						entry?.data.isVisibleInNavigation ?? staticPage?.isVisibleInNavigation ?? false,
+					isAlwaysVisibleInNavigation:
+						entry?.data.isAlwaysVisibleInNavigation ??
+						staticPage?.isAlwaysVisibleInNavigation ??
+						false,
 					children: childrenOf(slug),
 				}
 			})
-	}
 
 	return {
 		collection,
@@ -97,7 +100,7 @@ export const buildCollectionPages = (
 		metadata: { title: definition.indexTitle, description: definition.indexDescription },
 		shortTitle: definition.indexTitle,
 		icon: definition.icon,
-		isVisibleInNavigation: false,
+		isAlwaysVisibleInNavigation: false,
 		children: childrenOf(''),
 	}
 }
@@ -110,13 +113,13 @@ export const collectionPages = await Promise.all(
 
 /**
  * Presence in the navigation below a collection root: a page is shown when it
- * declares `isVisibleInNavigation`, is the current page or one of its ancestors,
+ * declares `isAlwaysVisibleInNavigation`, is the current page or one of its ancestors,
  * or has a shown descendant, so subtrees without any such page are pruned.
  */
-export const isShownInNavigation = (page: CollectionPage, currentHref: string): boolean =>
-	page.isVisibleInNavigation ||
+export const isVisibleInNavigation = (page: CollectionPage, currentHref: string): boolean =>
+	page.isAlwaysVisibleInNavigation ||
 	currentHref.startsWith(page.href) ||
-	page.children.some(child => isShownInNavigation(child, currentHref))
+	page.children.some(child => isVisibleInNavigation(child, currentHref))
 
 export const flattenCollectionPages = (page: CollectionPage): CollectionPage[] => [
 	page,

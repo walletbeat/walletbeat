@@ -12,7 +12,7 @@ import { remap } from './types/utils/remap.ts'
 export const docSchema = z.object({
 	title: z.string(),
 	description: z.string().nullable().default(null),
-	isVisibleInNavigation: z.boolean().default(false),
+	isAlwaysVisibleInNavigation: z.boolean().default(false),
 	shortTitle: z.string().nullable().default(null),
 	icon: z
 		.custom<WBIconEmoji>(value => typeof value === 'string' && wbIconIDsByEmoji.has(value))

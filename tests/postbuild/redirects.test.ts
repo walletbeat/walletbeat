@@ -27,7 +27,7 @@ const documentFile = (pathname: string): string =>
  * Extract the target of a `<meta http-equiv="refresh">` content value — the
  * part after `<delay>;url=` — or null when the value has no `url` directive.
  */
-function refreshTarget(content: string): string | null {
+const refreshTarget = (content: string) => {
 	const separator = content.indexOf(';')
 
 	if (separator === -1) {
@@ -93,7 +93,7 @@ const htmlFiles: string[] = readdirSync(dist, { recursive: true, withFileTypes: 
  * specific first. Page routes are directories with an `index.html`; assets are
  * files at their own path.
  */
-function candidateFiles(pathname: string): string[] {
+const candidateFiles = (pathname: string) => {
 	const path = stripSuffix(pathname).replace(/^\/+/, '')
 	const indexFile = path === '' ? 'index.html' : path.replace(/\/?$/, '/') + 'index.html'
 
@@ -115,7 +115,7 @@ type Resolution =
  * decision, so that chains surface as distinct outcomes rather than being
  * flattened away.
  */
-function resolvePathname(pathname: string): Resolution {
+const resolvePathname = (pathname: string): Resolution => {
 	for (const file of candidateFiles(pathname)) {
 		const absolute = join(dist, file)
 

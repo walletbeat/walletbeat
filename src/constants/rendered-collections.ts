@@ -15,7 +15,7 @@ export type ContentPagePresentation = {
 	shortTitle: string | null
 	icon: WBIconEmoji | null
 	order: number | null
-	isVisibleInNavigation: boolean
+	isAlwaysVisibleInNavigation: boolean
 }
 
 export type MarkdownAstroCollection = {
@@ -31,7 +31,7 @@ export type MarkdownAstroCollection = {
 
 	/**
 	 * Statically implemented pages belonging to the collection, keyed by slug.
-	 * `isVisibleInNavigation` opts a page into the site navigation.
+	 * `isAlwaysVisibleInNavigation` opts a page into the site navigation.
 	 */
 	staticPages: Readonly<Record<string, ContentPagePresentation>>
 }
@@ -47,7 +47,7 @@ export const MARKDOWN_ASTRO_COLLECTIONS = {
 				shortTitle: 'FAQ',
 				icon: '❔',
 				order: 2,
-				isVisibleInNavigation: true,
+				isAlwaysVisibleInNavigation: true,
 			},
 		},
 	},

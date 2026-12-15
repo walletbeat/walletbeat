@@ -3,7 +3,7 @@ title: About Walletbeat
 description: 'Describes Walletbeat as a project: the vision, the mission, project objectives and commitments.'
 shortTitle: 'Mission / Values'
 icon: '❤️'
-isVisibleInNavigation: true
+isAlwaysVisibleInNavigation: true
 order: 1
 ---
 

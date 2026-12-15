@@ -7,7 +7,7 @@ import { wbIconEmojiSequences, wbIconIDsByEmoji } from '@/styles/wbicons'
 import {
 	buildCollectionPages,
 	flattenCollectionPages,
-	isShownInNavigation,
+	isVisibleInNavigation,
 } from '@/utils/collection-utils'
 
 const entry = (
@@ -27,20 +27,20 @@ const shownSlugs = (
 	}: { collection?: 'docs' | 'about' | 'governance'; currentHref?: string } = {},
 ) =>
 	flattenCollectionPages(buildCollectionPages(entries, collection))
-		.filter(page => isShownInNavigation(page, currentHref))
+		.filter(page => isVisibleInNavigation(page, currentHref))
 		.map(page => page.slug)
 		.sort()
 
-describe('isShownInNavigation', () => {
+describe('isVisibleInNavigation', () => {
 	it('shows opted-in pages and their ancestors only', () => {
 		expect(
 			shownSlugs([
-				entry('guide/setup/setup', { isVisibleInNavigation: true }),
+				entry('guide/setup/setup', { isAlwaysVisibleInNavigation: true }),
 				entry('guide/other/other'),
 				entry('guide/titled/titled', { shortTitle: 'Titled' }),
-				entry('guide/declined/declined', { isVisibleInNavigation: false }),
+				entry('guide/declined/declined', { isAlwaysVisibleInNavigation: false }),
 				entry('solo'),
-				entry('tree/deep/leaf/leaf', { isVisibleInNavigation: true }),
+				entry('tree/deep/leaf/leaf', { isAlwaysVisibleInNavigation: true }),
 			]),
 		).toEqual(['', 'guide', 'guide/setup', 'tree', 'tree/deep', 'tree/deep/leaf'])
 	})
