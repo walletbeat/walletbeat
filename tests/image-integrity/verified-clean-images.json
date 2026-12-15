@@ -159,6 +159,10 @@
 		"hash": "dd45661ffb6b18f48eb41e79c8543c84ab38caf0a342ff74b865179da6818c3a",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/images/entities/tokenpocket.svg": {
+		"hash": "30b012a8b3547f6564d847d4d3a3b4be8c6e68c2edd55e3d34f03627da5b491c",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/trustWallet.svg": {
 		"hash": "8d061fb735928e5050e88a0dab04ce30b231e0770e7411dbbd63fb42f5f94c67",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -275,6 +279,10 @@
 		"hash": "358098d86167fb48947aa4edd8a994f2a2048d0f82df74096b074eadf16130a1",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/wallets/keypal.png": {
+		"hash": "7377ca07f4d3ec6fa9c89ceeb06e9a991e446db5f3a6946094debaaab184a24d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/images/wallets/keystone.svg": {
 		"hash": "b0fe212c6583010c77210cb5f704190298caa0f313cf792c24a9ea32c58d0712",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -329,6 +337,10 @@
 	},
 	"public/images/wallets/safe.svg": {
 		"hash": "b585a7c804cda44c869922f55ef2d6c4619d6abc8d2e44a7eb36de336b59d4bc",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/tokenpocket.svg": {
+		"hash": "30b012a8b3547f6564d847d4d3a3b4be8c6e68c2edd55e3d34f03627da5b491c",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/trezor.svg": {
