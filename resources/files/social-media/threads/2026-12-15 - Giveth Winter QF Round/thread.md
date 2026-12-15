@@ -4,7 +4,7 @@ The round kicks off today with $75K in matching funds for public goods, sponsore
 
 📅 December 16 - January 10
 
-giveth.io/project/walletbeat?roundId=239
+https://giveth.io/project/walletbeat?roundId=239
 
 [image: giveth-winter-round-walletbeat.png]
 
@@ -28,11 +28,11 @@ Our project page is updated with our latest wins, progress, and plans.
 
 Take a few minutes to explore it, discover our work, and give what you can to a cause you care about.
 
-giveth.io/project/walletbeat?roundId=239
+https://giveth.io/project/walletbeat?roundId=239
 
 ---
 
-Thank you @wesley for nominating us and helping Walletbeat get into the Giveth Winter QF Round. 💜
+Thank you @wslyvh for nominating us and helping Walletbeat get into the Giveth Winter QF Round. 💜
 
 And thanks to @wintermute_t for bringing Quadratic Funding back to the wider public goods community.
 
@@ -40,4 +40,4 @@ And thanks to @wintermute_t for bringing Quadratic Funding back to the wider pub
 
 There's no better time to show up for public goods.
 
-giveth.io/project/walletbeat?roundId=239 🌸
+https://giveth.io/project/walletbeat?roundId=239 🌸
