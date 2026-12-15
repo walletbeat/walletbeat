@@ -28,6 +28,7 @@ import { pillarx } from './software-wallets/pillarx'
 import { rabby } from './software-wallets/rabby'
 import { rainbow } from './software-wallets/rainbow'
 import { safe } from './software-wallets/safe'
+import { shapeshift } from './software-wallets/shapeshift'
 import { trustWallet } from './software-wallets/trust-wallet'
 import { uniswapWallet } from './software-wallets/uniswap-wallet'
 import { unratedTemplate as unratedSoftwareTemplate } from './software-wallets/unrated.tmpl'
@@ -94,6 +95,7 @@ export const softwareWallets = {
 	rabby,
 	rainbow,
 	safe,
+	shapeshift,
 	trustWallet,
 	uniswapWallet,
 	walletchan,
