@@ -173,7 +173,7 @@ export const rabby: SoftwareWallet = {
 		coinspectId: 'rabby-wallet',
 		contributors: [polymutex, nconsigny, mattmatt, ren2140, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-10-08',
+		lastUpdated: '2026-12-15',
 		urls: {
 			androidManifestXml:
 				'https://raw.githubusercontent.com/RabbyHub/rabby-mobile/develop/apps/mobile/android/app/src/main/AndroidManifest.xml',
@@ -1533,6 +1533,151 @@ export const rabby: SoftwareWallet = {
 					},
 					unpatchedFlaws: 'ALL_FIXED',
 					variantsScope: 'ALL_VARIANTS',
+				},
+				{
+					ref: [
+						{
+							explanation:
+								'SlowMist audited version 0.93.42 of the browser extension. All findings are suggestions.',
+							label: 'SlowMist audit of the Rabby browser extension (August 2025)',
+							url: 'https://github.com/RabbyHub/Rabby/blob/c261e7a707709c1b0a15ac58d0a3f7952a95cc0e/audits/2025/%5B20250821%5DRabby%20Browser%20Extension%20Wallet%20-%20SlowMist%20Audit%20Report.pdf#binary-file',
+						},
+						{
+							explanation:
+								'SlowMist audited version 0.6.31 of the Android app. All findings are suggestions.',
+							label: 'SlowMist audit of the Rabby Android app (August 2025)',
+							url: 'https://github.com/RabbyHub/rabby-mobile/blob/a427eb2a81fbcdce2a8ccf36d96aa27a31c4f101/audits/2025/Rabby%20mobile%20wallet%20Android%20-%20SlowMist%20Audit%20Report-20250821.pdf#binary-file',
+						},
+						{
+							explanation:
+								'SlowMist audited version 0.6.31 of the iOS app. All findings are suggestions.',
+							label: 'SlowMist audit of the Rabby iOS app (August 2025)',
+							url: 'https://github.com/RabbyHub/rabby-mobile/blob/a427eb2a81fbcdce2a8ccf36d96aa27a31c4f101/audits/2025/Rabby%20mobile%20wallet%20iOS%20-%20SlowMist%20Audit%20Report-20250821.pdf#binary-file',
+						},
+					],
+					auditDate: '2025-08-15',
+					auditor: slowMist,
+					unpatchedFlaws: 'NONE_FOUND',
+					variantsScope: { [Variant.BROWSER]: true, [Variant.MOBILE]: true },
+				},
+				{
+					ref: [
+						{
+							explanation:
+								'Least Authority found two medium-severity issues in the browser extension. Rabby fixed one of them.',
+							label: 'Least Authority audit of the Rabby browser extension (September 2025)',
+							url: 'https://github.com/RabbyHub/Rabby/blob/c261e7a707709c1b0a15ac58d0a3f7952a95cc0e/audits/2025/%5B20250903%5DLeast%20Authority%20-%20Rabby%20Wallet%20Wallet%20Extension%20Final%20Audit%20Report.pdf#binary-file',
+						},
+						{
+							explanation:
+								'Least Authority found one medium-severity issue in the mobile app. Rabby did not fix it.',
+							label: 'Least Authority audit of the Rabby mobile app (September 2025)',
+							url: 'https://github.com/RabbyHub/rabby-mobile/blob/a427eb2a81fbcdce2a8ccf36d96aa27a31c4f101/audits/2025/Least%20Authority%20-%20Rabby%20Wallet%20Mobile%20Application%20Final%20Audit%20Report-20250903.pdf#binary-file',
+						},
+					],
+					auditDate: '2025-09-02',
+					auditor: leastAuthority,
+					unpatchedFlaws: [
+						{
+							name: 'Browser extension, Issue A: QR Code Wallet Address Sync Vulnerable to Eavesdropper',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+						{
+							name: 'Mobile app, Issue A: Weak Key Derivation Function and Parameters',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+					],
+					variantsScope: { [Variant.BROWSER]: true, [Variant.MOBILE]: true },
+				},
+				{
+					ref: {
+						explanation: 'SlowMist audited the browser extension. All findings are suggestions.',
+						label: 'SlowMist audit of the Rabby browser extension (August 2026)',
+						url: 'https://github.com/RabbyHub/Rabby/blob/c261e7a707709c1b0a15ac58d0a3f7952a95cc0e/audits/2026/%5B20260824%5DRabby_Browser_Extension_Wallet_SlowMist_Audit_Report.pdf#binary-file',
+					},
+					auditDate: '2026-08-07',
+					auditor: slowMist,
+					codeSnapshot: { commit: '606cd9c641a79aff335ee992ebe7fa8d8982c0bd', date: '2026-07-31' },
+					unpatchedFlaws: 'NONE_FOUND',
+					variantsScope: { [Variant.BROWSER]: true },
+				},
+				{
+					ref: [
+						{
+							explanation:
+								'SlowMist audited version 0.6.80 of the Android app. All findings are suggestions.',
+							label: 'SlowMist audit of the Rabby Android app (August 2026)',
+							url: 'https://github.com/RabbyHub/rabby-mobile/blob/a427eb2a81fbcdce2a8ccf36d96aa27a31c4f101/audits/2026/2026-08-24-Rabby%20Mobile%20Wallet%20Android%20-%20SlowMist%20Audit%20Report.pdf#binary-file',
+						},
+						{
+							explanation: 'SlowMist audited the iOS app. All findings are suggestions.',
+							label: 'SlowMist audit of the Rabby iOS app (August 2026)',
+							url: 'https://github.com/RabbyHub/rabby-mobile/blob/a427eb2a81fbcdce2a8ccf36d96aa27a31c4f101/audits/2026/2026-08-24-Rabby%20Mobile%20Wallet%20iOS%20-%20SlowMist%20Audit%20Report.pdf#binary-file',
+						},
+					],
+					auditDate: '2026-08-12',
+					auditor: slowMist,
+					codeSnapshot: { commit: '37c094f9fd6327c6dfd96498b4b7313d686965b8', date: '2026-07-17' },
+					unpatchedFlaws: 'NONE_FOUND',
+					variantsScope: { [Variant.MOBILE]: true },
+				},
+				{
+					ref: [
+						{
+							explanation:
+								'Least Authority found two medium-severity issues in the browser extension. One is partially resolved and one is unresolved.',
+							label: 'Least Authority audit of the Rabby browser extension (October 2026)',
+							url: 'https://github.com/RabbyHub/Rabby/blob/c261e7a707709c1b0a15ac58d0a3f7952a95cc0e/audits/2026/%5B20261009%5DLeast%20Authority%20-%20Rabby%20Wallet%20Extension%20Final%20Audit%20Report.pdf#binary-file',
+						},
+						{
+							explanation:
+								'Least Authority found ten medium-severity issues in the mobile app. Five are resolved, one is partially resolved, and four are unresolved.',
+							label: 'Least Authority audit of the Rabby mobile app (October 2026)',
+							url: 'https://github.com/RabbyHub/rabby-mobile/blob/a427eb2a81fbcdce2a8ccf36d96aa27a31c4f101/audits/2026/2026-10-09-Rabby%20Mobile%20Application%20-%20Least%20Authority%20Final%20Audit%20Report.pdf#binary-file',
+						},
+					],
+					auditDate: '2026-10-09',
+					auditor: leastAuthority,
+					unpatchedFlaws: [
+						{
+							name: 'Browser extension, Issue A: Perps Agent Keys Remain in Memory After Wallet Lock',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+						{
+							name: 'Browser extension, Issue B: Inconsistent Account and Operation Binding Across Signing Flows',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+						{
+							name: 'Mobile app, Issue A: Password Derivation Provides Limited Resistance to Offline Guessing',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+						{
+							name: 'Mobile app, Issue C: Batch Security Review Covers Only the Final Transaction',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+						{
+							name: 'Mobile app, Issue D: Bridge Deposit Transactions Are Not Checked Against Local Intent',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+						{
+							name: 'Mobile app, Issue F: Mnemonic Backup Views Do Not Enable Screenshot Protection',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+						{
+							name: 'Mobile app, Issue I: Failed Password Attempts Are Weakly Limited',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+					],
+					variantsScope: { [Variant.BROWSER]: true, [Variant.MOBILE]: true },
 				},
 			],
 			scamAlerts: {
