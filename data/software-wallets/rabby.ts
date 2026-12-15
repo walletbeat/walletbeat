@@ -1,4 +1,5 @@
 import { mattmatt } from '@/data/contributors/0xmattmatt'
+import { mattpereira } from '@/data/contributors/mattpereira'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import { nconsigny } from '@/data/contributors/nconsigny'
 import { polymutex } from '@/data/contributors/polymutex'
@@ -171,7 +172,7 @@ export const rabby: SoftwareWallet = {
 		displayName: 'Rabby',
 		tableName: 'Rabby',
 		coinspectId: 'rabby-wallet',
-		contributors: [polymutex, nconsigny, mattmatt, ren2140, minimalsm],
+		contributors: [polymutex, nconsigny, mattmatt, ren2140, minimalsm, mattpereira],
 		iconExtension: 'svg',
 		lastUpdated: '2026-12-09',
 		urls: {
