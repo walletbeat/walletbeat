@@ -1599,6 +1599,14 @@
 		"hash": "df6ec2e00ff4dff1e2fbe58ce473c0007eeeafda020f74d44577c7179ded5288",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/walletchan/screenshots/2026-12-15-walletchan-browser-biometric-unlock.png": {
+		"hash": "c2146c5dd81cc74dc96268891e826d3c6b0058ebb75adbe84e4b9fb9e92e0d39",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-15-walletchan-browser-unlock-password.png": {
+		"hash": "4de7cee34f3f3a935aba8261315c3e9bc7be3a70baa2b1a7d66532cb330a0f5e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/zerion/screenshots/2026-07-24-zerion-address-book.png": {
 		"hash": "03a48150f2c60c65cfc016de36fdcb827fe9ad32ce128b3eff4fe053f40a0d9c",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
