@@ -9,6 +9,10 @@ import {
 	LegalProtectionType,
 } from '@/schema/features/security/bug-bounty-program'
 import {
+	BasicUnlockMechanism,
+	BasicUnlockMechanismSupport,
+} from '@/schema/features/security/duress-resistance'
+import {
 	HardwareWalletConnection,
 	HardwareWalletType,
 	type SupportedHardwareWallet,
@@ -66,7 +70,7 @@ export const trustWallet: SoftwareWallet = {
 		coinspectId: 'trust-wallet',
 		contributors: [minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-11-11',
+		lastUpdated: '2026-12-16',
 		urls: {
 			docs: ['https://developer.trustwallet.com/developer'],
 			extensions: [
@@ -216,7 +220,67 @@ export const trustWallet: SoftwareWallet = {
 				}),
 				upgradePathAvailable: true,
 			}),
-			duressResistance: null,
+			duressResistance: {
+				[Variant.BROWSER]: {
+					basicUnlock: {
+						ref: [
+							{
+								explanation: 'The browser extension asks for a password to unlock.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-unlock-password.png',
+								label: 'Trust Wallet browser extension unlock screen',
+								lastRetrieved: '2026-12-15',
+							},
+							{
+								explanation: 'Biometrics login is an optional setting that can be turned on.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-biometrics-login.png',
+								label: 'Trust Wallet browser extension security settings',
+								lastRetrieved: '2026-12-15',
+							},
+						],
+						mechanisms: {
+							[BasicUnlockMechanism.PIN]: notSupported,
+							[BasicUnlockMechanism.PASSWORD]: supported({
+								type: BasicUnlockMechanismSupport.REQUIRED,
+							}),
+							[BasicUnlockMechanism.BIOMETRIC]: supported({
+								type: BasicUnlockMechanismSupport.OPTIONAL,
+							}),
+							[BasicUnlockMechanism.PATTERN]: notSupported,
+						},
+					},
+					duressMode: notSupported,
+				},
+				[Variant.MOBILE]: {
+					basicUnlock: {
+						ref: [
+							{
+								explanation: 'The app asks for a 6-digit passcode to unlock.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-16-trust-wallet-ios-unlock-passcode.jpg',
+								label: 'Trust Wallet iOS unlock screen',
+								lastRetrieved: '2026-12-16',
+							},
+							{
+								explanation:
+									'The security settings have separate switches for the passcode and Face ID.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-16-trust-wallet-ios-security-settings.jpg',
+								label: 'Trust Wallet iOS security settings',
+								lastRetrieved: '2026-12-16',
+							},
+						],
+						mechanisms: {
+							[BasicUnlockMechanism.PIN]: supported({
+								type: BasicUnlockMechanismSupport.REQUIRED,
+							}),
+							[BasicUnlockMechanism.PASSWORD]: notSupported,
+							[BasicUnlockMechanism.BIOMETRIC]: supported({
+								type: BasicUnlockMechanismSupport.OPTIONAL,
+							}),
+							[BasicUnlockMechanism.PATTERN]: notSupported,
+						},
+					},
+					duressMode: notSupported,
+				},
+			},
 			hardwareWalletSupport: {
 				[Variant.BROWSER]: {
 					ref: {
