@@ -2,32 +2,35 @@ import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { defineCollection } from 'astro:content'
 
-import { RENDERED_MARKDOWN_COLLECTIONS } from './constants/rendered-collections.ts'
-import { assertStringHasPrefix } from './types/utils/text.ts'
+import {
+	MARKDOWN_ASTRO_COLLECTIONS,
+	type MarkdownAstroCollection,
+} from './constants/rendered-collections.ts'
+import { type WBIconEmoji, wbIconIDsByEmoji } from './styles/wbicons.ts'
+import { remap } from './types/utils/remap.ts'
 
-const docSchema = z.object({
+export const docSchema = z.object({
 	title: z.string(),
-	description: z.string().optional(),
+	description: z.string().nullable().default(null),
+	isVisibleInNavigation: z.boolean().default(false),
+	shortTitle: z.string().nullable().default(null),
+	icon: z
+		.custom<WBIconEmoji>(value => typeof value === 'string' && wbIconIDsByEmoji.has(value))
+		.nullable()
+		.default(null),
+	order: z.number().nullable().default(null),
 })
 
-function repoDirToGlobBase(repoDir: `/${string}`): string {
-	return assertStringHasPrefix(repoDir, '/').slice(1)
-}
-
-const docs = defineCollection({
-	loader: glob({
-		base: `./${repoDirToGlobBase(RENDERED_MARKDOWN_COLLECTIONS.docs.repoDir)}`,
-		pattern: '**/*.md',
-	}),
-	schema: docSchema,
-})
-
-const governance = defineCollection({
-	loader: glob({
-		base: `./${repoDirToGlobBase(RENDERED_MARKDOWN_COLLECTIONS.governance.repoDir)}`,
-		pattern: '**/*.md',
-	}),
-	schema: docSchema,
-})
-
-export const collections = { docs, governance }
+export const collections = remap(
+	MARKDOWN_ASTRO_COLLECTIONS,
+	(_, { repoDir }: MarkdownAstroCollection) =>
+		defineCollection({
+			loader: glob({
+				base: `.${repoDir}`,
+				pattern: '**/*.md',
+				generateId: ({ entry }) => entry.slice(0, -3),
+				retainBody: false,
+			}),
+			schema: docSchema,
+		}),
+)

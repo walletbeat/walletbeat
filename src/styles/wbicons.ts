@@ -72,6 +72,14 @@ export const wbIconEmojiSequences = {
 /** Icon ID for WBIcon. */
 export type WBIconID = keyof typeof wbIconEmojiSequences
 
+/** Emoji of a WBIcon, the form in which content refers to an icon. */
+export type WBIconEmoji = (typeof wbIconEmojiSequences)[WBIconID]
+
+/** The icon ID rendered for each WBIcon emoji. */
+export const wbIconIDsByEmoji: ReadonlyMap<string, WBIconID> = new Map(
+	Object.entries(wbIconEmojiSequences).map(([id, emoji]) => [emoji, id]),
+)
+
 /** The wbicons data-icon variant markers. */
 export const wbiconsMarkers = new Set(['wbicons-complex', 'wbicons-simple'])
 

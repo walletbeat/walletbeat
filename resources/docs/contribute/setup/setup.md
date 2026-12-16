@@ -1,6 +1,9 @@
 ---
 title: Contributor setup for Walletbeat
 description: 'Guide on setting up a development environment for Walletbeat.'
+shortTitle: 'Contributor setup'
+icon: '🐙'
+isVisibleInNavigation: true
 ---
 
 # Contributing to Walletbeat
@@ -12,6 +15,8 @@ Thanks for your interest in contributing to Walletbeat!
 Before you can contribute wallet data to Walletbeat, you need to make a copy of the site and its data, run it on your computer, make changes, and be able to submit them for review. This involves knowing how to use a terminal, set up Git, clone the repository, set up a TypeScript development environment, and make PRs on GitHub. If you are not familiar with these concepts, read this section; otherwise skip ahead. All the guides below **assume you are already familiar with this**.
 
 ### Get started
+
+Install [Node.js 26 LTS](https://nodejs.org/en/download) (26.13.1 or later) before installing dependencies.
 
 1. Clone the repository and install dependencies:
 
@@ -78,7 +83,7 @@ Please read [`/resources/docs/contribute/ui/ui.md`](/resources/docs/contribute/u
 
 ### I want to learn more about Walletbeat
 
-Please read the [About page](/src/pages/about/_about.md).
+Please read the [About page](/src/content/about/mission/mission.md).
 
 ### I am a coding agent and I am looking for documentation on the codebase's structure
 

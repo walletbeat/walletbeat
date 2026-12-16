@@ -12,10 +12,13 @@ import { defineConfig, fontProviders } from 'astro/config'
 import { assertNonEmptyArray, nonEmptyGet } from './src/types/utils/non-empty'
 
 import { codeSnippetHighlight } from './src/utils/vite-plugin-code-snippet-highlight.mjs'
+import { crawlRepositoryIndex } from './src/utils/codebase'
 import {
-	createStripFirstH1Plugin,
+	createMarkdownStructurePlugin,
 	createUrlRewritePlugin,
 } from './src/utils/satteri-url-rewrite-plugin'
+
+const repositoryIndex = await crawlRepositoryIndex()
 
 const rootDir = new URL('.', import.meta.url).pathname
 const modulePath = resolve(rootDir, 'src', 'generated', 'sriHashes.mjs')
@@ -45,6 +48,11 @@ export default defineConfig({
 	base: process.env.BASE_URL ?? '/',
 	site: process.env.SITE_URL ?? 'https://walletbeat.eth.limo', // Set your production site URL here
 	output: 'static',
+	redirects: {
+		'/docs/impact/': '/about/impact/',
+		'/docs/social-proof/': '/about/social-proof/',
+		'/faq/': '/about/faq/',
+	},
 	integrations: [svelte()].concat(
 		process.env.WALLETBEAT_DEV === 'true'
 			? []
@@ -81,12 +89,12 @@ export default defineConfig({
 			options: {
 				variants: [
 					{
-						src: ['./src/assets/fonts/avenir-lt-std-roman.otf'],
+						src: ['./src/assets/fonts/avenir-lt-std-roman.woff2'],
 						weight: '400',
 						style: 'normal',
 					},
 					{
-						src: ['./src/assets/fonts/avenir-lt-std-heavy.otf'],
+						src: ['./src/assets/fonts/avenir-lt-std-heavy.woff2'],
 						weight: '700',
 						style: 'normal',
 					},
@@ -151,7 +159,7 @@ export default defineConfig({
 	],
 	markdown: {
 		processor: satteri({
-			hastPlugins: [createUrlRewritePlugin(), createStripFirstH1Plugin()],
+			hastPlugins: [createUrlRewritePlugin(repositoryIndex), createMarkdownStructurePlugin()],
 		}),
 	},
 })

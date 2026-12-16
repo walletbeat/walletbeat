@@ -128,6 +128,13 @@ export enum CoverageBreadth {
 	 * Typically used for hardware wallets with a separate hardware bounty.
 	 */
 	HARDWARE_ONLY = 'HARDWARE_ONLY',
+
+	/**
+	 * Only the smart contracts are in scope. The app and backend services are
+	 * excluded. Typically used for smart contract wallets whose program covers
+	 * the account contracts and modules but not the wallet app.
+	 */
+	SMART_CONTRACTS_ONLY = 'SMART_CONTRACTS_ONLY',
 }
 
 /**

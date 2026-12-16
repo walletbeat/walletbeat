@@ -40,6 +40,7 @@ const ALLOWED_EXTENSIONS = new Set([
 	'.ico',
 	'.svg',
 	'.pdf',
+	'.pptx',
 	'.sh',
 	'.py',
 	'.sty',
@@ -174,6 +175,32 @@ describe('codebase integrity', () => {
 			expect(
 				filesWithInvalidExtensions,
 				`Files with invalid extensions:\n\n${filesWithInvalidExtensions.join('\n')}\n\nPlease rename the file, add the extension to the whitelist, or remove the file.`,
+			).toEqual([])
+		})
+	})
+
+	describe('all file paths are short enough to check out on Windows', async () => {
+		/**
+		 * Windows limits full paths to 260 characters by default. This leaves
+		 * room for the directory the repository is checked out into.
+		 */
+		const maxRelativePathLength = 200
+
+		const pathsTooLong: string[] = []
+
+		await crawlCodebase({
+			ignore: ['.git', await GitIgnoredFiles()],
+			baseTraversalFn: entry => {
+				if (entry.path.length > maxRelativePathLength) {
+					pathsTooLong.push(`${entry.path} (${entry.path.length} characters)`)
+				}
+			},
+		})
+
+		it(`all file paths are at most ${maxRelativePathLength} characters long`, () => {
+			expect(
+				pathsTooLong,
+				`Paths longer than ${maxRelativePathLength} characters:\n\n${pathsTooLong.join('\n')}\n\nPlease shorten them.`,
 			).toEqual([])
 		})
 	})
@@ -521,15 +548,13 @@ describe('codebase integrity', () => {
 			/^\d{4}-\d{2}-\d{2} - [-\w ]+(\.[a-z0-9]+)*$/, // 'YYYY-MM-DD - Something'
 		]
 
+		/** Astro route parameters use the same lower-case or camelCase names inside brackets. */
+		const DYNAMIC_ROUTE_COMPONENT_REGEX =
+			/^\[(?:\.\.\.)?[a-z][a-zA-Z0-9]*\](?:\.\[[a-z][a-zA-Z0-9]*\])*(?:\.[a-z0-9]+)*$/
+
 		/** Path components that are exempt from the check. */
 		const PATH_COMPONENT_WHITELIST = new Set<string>([
 			'eternalsafe.Containerfile',
-			'[attrGroupId].astro',
-			'[eip].astro',
-			'[walletName]',
-			'[...slug]',
-			'[...path].[ext].ts',
-			'_about.md',
 			'APPEND_SYSTEM.md',
 		])
 
@@ -546,7 +571,10 @@ describe('codebase integrity', () => {
 				const components = entry.path.split('/')
 
 				for (const component of components) {
-					if (PATH_COMPONENT_WHITELIST.has(component)) {
+					if (
+						PATH_COMPONENT_WHITELIST.has(component) ||
+						(entry.path.startsWith('src/pages/') && DYNAMIC_ROUTE_COMPONENT_REGEX.test(component))
+					) {
 						continue
 					}
 
