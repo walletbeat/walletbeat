@@ -21,7 +21,7 @@ Why security audits matter:
 
 Wallets handle sensitive data and funds. Regular audits help keep the code secure as it changes. 
 
-It lists each serious flaw they found, and whether the wallet fixed it.
+A published report lists each serious flaw they found, and whether the wallet fixed it.
 
 ![Why it matters](./why-it-matters.png)
 
