@@ -9,7 +9,7 @@ The goal: bring the app layer into protocol work early. Ethereum's PQAI transiti
 
 ---
 
-Leaders across Ethereum's development teams shared what's being built for Hegotá, the first PQAI upgrade, and worked through open questions and challenges together with builders.
+Leaders across Ethereum's development teams shared what's being built for Hegota, the first PQAI upgrade, and worked through open questions and challenges together with builders.
 
 ---
 
