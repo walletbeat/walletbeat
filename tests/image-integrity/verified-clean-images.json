@@ -951,6 +951,10 @@
 		"hash": "5734c8f473a7fab3c8bbd0a4f85d625f5227b61e222a942e784ca38eca8e97ec",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/phantom/screenshots/2026-12-15-phantom-browser-unlock-password.png": {
+		"hash": "4b7877c0146d08ca3825fea28b7ff9e62af4c182b6fae1533cedc12dc33c1965",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/rabby/screenshots/2026-02-27-transaction_legibility_1.png": {
 		"hash": "c96f27da5a7b2f8f4ca0c3255da0b422745bd20aa758c657c286bcd1b865afd7",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
