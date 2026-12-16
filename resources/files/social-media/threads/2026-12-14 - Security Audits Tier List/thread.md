@@ -11,7 +11,7 @@ Here's how current wallets rank 🧵
 ---
 How the tiers work:
 
-S: every version of the wallet was audited in the past year.
+S: every variant of the wallet was audited in the past year.
 A: audited, but over a year ago.
 B: audited, but with unfixed flaws.
 F: no public security audit.
@@ -19,19 +19,13 @@ F: no public security audit.
 ---
 Why security audits matter:
 
-Wallets handle sensitive data and funds. Regular audits help keep the code secure as it changes. 
-
-A published report lists each serious flaw they found, and whether the wallet fixed it.
-
-![Why it matters](./why-it-matters.png)
-
----
-
-An audit is a snapshot of the code at one point in time.
+Wallets handle sensitive data and funds. An audit is a snapshot of the code at one point in time.
 
 Wallets keep shipping updates, so an old audit says little about the app you're running today.
 
-Finding flaws is only half the job. They also need to get fixed.
+A published report lists each serious flaw the audit found, and whether the wallet fixed it.
+
+![Why it matters](./why-it-matters.png)
 
 ---
 
