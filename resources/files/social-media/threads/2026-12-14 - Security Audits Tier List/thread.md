@@ -1,8 +1,8 @@
-Ethereum Wallet Security Audits Tier List: When was your wallet last audited?
+Wallet Security Audits Tier List: When was your wallet last audited?
 
 At @walletbeat, a public security audit within the last year is a Stage 1 requirement.
 
-An audit that is not published cannot be verified. Without the report, it is only a claim.
+A published audit report shows who did the audit, when, and which version of the code they checked. Anyone can read the report and check the results.
 
 Here's how current wallets rank 🧵
 
@@ -12,17 +12,16 @@ Here's how current wallets rank 🧵
 How the tiers work:
 
 S: every version of the wallet was audited in the past year.
-A: only some versions were audited in the past year.
-B: audited, but over a year ago.
-C: audited, but with unfixed flaws.
+A: audited, but over a year ago.
+B: audited, but with unfixed flaws.
 F: no public security audit.
 
 ---
 Why security audits matter:
 
-Wallets handle sensitive data and funds. Regular audits help keep the code secure as it changes.
+Wallets handle sensitive data and funds. Regular audits help keep the code secure as it changes. 
 
-Published reports also let users see what was checked and what was fixed.
+It lists each serious flaw they found, and whether the wallet fixed it.
 
 ![Why it matters](./why-it-matters.png)
 

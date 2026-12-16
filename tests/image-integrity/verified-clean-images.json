@@ -2492,7 +2492,7 @@
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/security-audits-tier-list.png": {
-		"hash": "797c3c6fb4bb0c77e250f2d50c2cd278718dfeda1fe3daa2f8a2bf7160f9e3bb",
+		"hash": "e842830e20fd8912f419f890a594c6188f798329ab8aeb42437f5a23aace0885",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/trust-wallet-audits.png": {
