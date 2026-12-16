@@ -12,15 +12,18 @@
 
 	// Props
 	let {
+		sectionId,
 		tableId,
 		title,
 	}: {
+		sectionId?: string
 		tableId?: string
 		title?: string
 	} = $props()
 </script>
 
 <WalletTable
+	{sectionId}
 	{tableId}
 	{title}
 	ladders={softwareLadders}
