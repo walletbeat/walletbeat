@@ -487,6 +487,10 @@
 		"hash": "35eb6c2ee21702b90d0fcfa17ba820ff4b22d7bc51d628d2bcc6c5ce8c3ec5d9",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/bitget/screenshots/2026-12-15-bitget-browser-unlock-password.png": {
+		"hash": "2368aebf37a95c6d285d3e253f00831bed1602a1a354ebfc2c288f5ce66e8efd",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/casberi/screenshots/2026-11-24-casberi-send-eth-review.png": {
 		"hash": "d753df57479bb50490b50f75028897c6ee0bf8ce7bbb1997091bde85a05e9a42",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]

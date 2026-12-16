@@ -48,7 +48,7 @@ export const bitget: SoftwareWallet = {
 		coinspectId: 'bitget',
 		contributors: [mattmatt, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-10-18',
+		lastUpdated: '2026-12-16',
 		urls: {
 			docs: ['https://web3.bitget.com/en/docs'],
 			extensions: [
@@ -213,7 +213,25 @@ export const bitget: SoftwareWallet = {
 				upgradePathAvailable: false,
 			}),
 			duressResistance: {
-				[Variant.BROWSER]: null,
+				[Variant.BROWSER]: {
+					basicUnlock: {
+						ref: {
+							explanation: 'The browser extension asks for a password to unlock.',
+							file: 'public/references/wallets/bitget/screenshots/2026-12-15-bitget-browser-unlock-password.png',
+							label: 'Bitget Wallet browser extension unlock screen',
+							lastRetrieved: '2026-12-15',
+						},
+						mechanisms: {
+							[BasicUnlockMechanism.PIN]: notSupported,
+							[BasicUnlockMechanism.PASSWORD]: supported({
+								type: BasicUnlockMechanismSupport.REQUIRED,
+							}),
+							[BasicUnlockMechanism.BIOMETRIC]: notSupported,
+							[BasicUnlockMechanism.PATTERN]: notSupported,
+						},
+					},
+					duressMode: notSupported,
+				},
 				[Variant.MOBILE]: {
 					basicUnlock: {
 						ref: [
