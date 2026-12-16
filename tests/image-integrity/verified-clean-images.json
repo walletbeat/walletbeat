@@ -2983,6 +2983,10 @@
 		"hash": "239cac6c1392e733e675c91d185be1e170138b6f5dd079739c2c714ebbac9a5c",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
 	},
+	"resources/files/wbicons/wbicons-simple/flower.svg": {
+		"hash": "94ac20fc91f234c752c3f08beb8066063f1907c03774f9419d27cdde7bc1bda7",
+		"passedTests": ["file-format", "svg-vector"]
+	},
 	"resources/files/wbicons/wbicons-simple/free_and_open_source_license.svg": {
 		"hash": "da5a2d56149cf6d8c90a7cc801b8fb3557b149d06180101ebc19f49db57318a4",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
@@ -3168,11 +3172,11 @@
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"src/assets/fonts/wbicons-complex/wbicons-complex.svg": {
-		"hash": "319a3696996deb21ecdc0ea4eac6e0f7c742224a4f8bf3f8b3ea30bd97bce21b",
+		"hash": "85b5b1889f8fafcd9b3ff3732f8fc721dacdfa1a5f0b88a7959d84cbca9215ce",
 		"passedTests": ["file-format"]
 	},
 	"src/assets/fonts/wbicons-simple/wbicons-simple.svg": {
-		"hash": "1ea9dbe7272022b1beef4b632971f5b19e1bde55d8c8bf97f276f48ebba409f2",
+		"hash": "1d226f4b736fa8aa4f13738aef6545b4d0e85f12fc0822007fc84ae79fba2f2d",
 		"passedTests": ["file-format"]
 	},
 	"src/icons/farcaster.svg": {
