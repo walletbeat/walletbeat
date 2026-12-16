@@ -455,6 +455,10 @@
 		"hash": "588a5db254b6ecb4e02ba896b90e7436f39cf70a2c8c85bd5f690d5dbed3cc4b",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/anon-wallet/screenshots/2026-12-15-anon-wallet-browser-unlock-password.png": {
+		"hash": "59d141db521b4f2cab1d01185c2d1b3c83e4eb66456a94d4acd0ba284c9bd25b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/bitget/screenshots/2026-09-23-bitget-erc7730-aave-supply.png": {
 		"hash": "1895d6aeb48a07ceae6855ee8ddffe2768150f342201aeea930b6abb5167afa6",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
