@@ -85,7 +85,7 @@ export const phantom: SoftwareWallet = {
 		coinspectId: 'phantom',
 		contributors: [nconsigny, mattmatt, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-10-09',
+		lastUpdated: '2026-12-16',
 		urls: {
 			docs: ['https://docs.phantom.com/'],
 			extensions: [
@@ -300,7 +300,12 @@ export const phantom: SoftwareWallet = {
 			duressResistance: {
 				[Variant.BROWSER]: {
 					basicUnlock: {
-						ref: refTodo,
+						ref: {
+							explanation: 'The browser extension asks for a password to unlock.',
+							file: 'public/references/wallets/phantom/screenshots/2026-12-15-phantom-browser-unlock-password.png',
+							label: 'Phantom browser extension unlock screen',
+							lastRetrieved: '2026-12-15',
+						},
 						mechanisms: {
 							[BasicUnlockMechanism.PIN]: notSupported,
 							[BasicUnlockMechanism.PASSWORD]: supported({

@@ -455,6 +455,10 @@
 		"hash": "588a5db254b6ecb4e02ba896b90e7436f39cf70a2c8c85bd5f690d5dbed3cc4b",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/anon-wallet/screenshots/2026-12-15-anon-wallet-browser-unlock-password.png": {
+		"hash": "59d141db521b4f2cab1d01185c2d1b3c83e4eb66456a94d4acd0ba284c9bd25b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/bitget/screenshots/2026-09-23-bitget-erc7730-aave-supply.png": {
 		"hash": "1895d6aeb48a07ceae6855ee8ddffe2768150f342201aeea930b6abb5167afa6",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -949,6 +953,10 @@
 	},
 	"public/references/wallets/phantom/screenshots/2026-09-24-phantom-erc8213-eip712-struct.png": {
 		"hash": "5734c8f473a7fab3c8bbd0a4f85d625f5227b61e222a942e784ca38eca8e97ec",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/phantom/screenshots/2026-12-15-phantom-browser-unlock-password.png": {
+		"hash": "4b7877c0146d08ca3825fea28b7ff9e62af4c182b6fae1533cedc12dc33c1965",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/rabby/screenshots/2026-02-27-transaction_legibility_1.png": {
@@ -1597,6 +1605,14 @@
 	},
 	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-volatile-outcome.png": {
 		"hash": "df6ec2e00ff4dff1e2fbe58ce473c0007eeeafda020f74d44577c7179ded5288",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-15-walletchan-browser-biometric-unlock.png": {
+		"hash": "c2146c5dd81cc74dc96268891e826d3c6b0058ebb75adbe84e4b9fb9e92e0d39",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-15-walletchan-browser-unlock-password.png": {
+		"hash": "4de7cee34f3f3a935aba8261315c3e9bc7be3a70baa2b1a7d66532cb330a0f5e",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/zerion/screenshots/2026-07-24-zerion-address-book.png": {

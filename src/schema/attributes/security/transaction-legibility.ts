@@ -52,6 +52,7 @@ import {
 } from '@/schema/features/support'
 import { refNotNecessary } from '@/schema/reference'
 import { markdown, paragraph, sentence } from '@/types/content'
+import { assertNonNull, ensureNonNull } from '@/types/utils/nullable'
 import { commaListFormat } from '@/types/utils/text'
 
 import { pickWorstRating, unrated } from '../common'
@@ -128,10 +129,12 @@ function analyzeHardwareFeatures(
 		dataExtraction: { supported: [], missing: [] },
 		messageSigning: { supported: [], missing: [], decodedLocation: null },
 		calldataDigest: calldataDigestLocation,
-		erc4361Supported: erc4361 !== null && isSupported(erc4361),
+		erc4361Supported: isSupported(ensureNonNull(erc4361)),
 	}
 
-	if (erc7730 !== null && isSupported(erc7730)) {
+	assertNonNull(erc7730)
+
+	if (isSupported(erc7730)) {
 		let hasOnDeviceDecoding = false
 		let hasOffDeviceDecoding = false
 
@@ -390,8 +393,8 @@ function unwrapHardwareErc8213(support: HardwareTransactionLegibilityImplementat
 	calldataDigestLocation: DataLocation | null
 	messageSigningLegibility: HardwareWalletErc8213['messageSigningLegibility'] | null
 } {
-	const erc8213Data =
-		support.erc8213 !== null && isSupported(support.erc8213) ? support.erc8213 : null
+	assertNonNull(support.erc8213)
+	const erc8213Data = isSupported(support.erc8213) ? support.erc8213 : null
 	let calldataDigestLocation: DataLocation | null = null
 
 	if (erc8213Data !== null && erc8213Data.calldataDisplay !== null) {
@@ -644,10 +647,10 @@ function analyzeSoftwareFeatures({
 	transactionSimulations,
 	transactionDetailsDisplay,
 }: SoftwareTransactionLegibilityImplementation): SoftwareFeatureDetails {
-	const { calldataDisplay, messageSigningLegibility } =
-		erc8213 !== null && isSupported(erc8213)
-			? erc8213
-			: { calldataDisplay: null, messageSigningLegibility: null }
+	assertNonNull(erc8213)
+	const { calldataDisplay, messageSigningLegibility } = isSupported(erc8213)
+		? erc8213
+		: { calldataDisplay: null, messageSigningLegibility: null }
 
 	const isDisplayed = (opt: DataDisplayOptions): boolean =>
 		opt === DataDisplayOptions.SHOWN_BY_DEFAULT || opt === DataDisplayOptions.SHOWN_OPTIONALLY
@@ -667,7 +670,7 @@ function analyzeSoftwareFeatures({
 			calldataDigest: erc8213CalldataDigest,
 			eip712Digest: erc8213Eip712Digest,
 		},
-		erc4361Supported: erc4361 !== null && isSupported(erc4361),
+		erc4361Supported: isSupported(ensureNonNull(erc4361)),
 	}
 
 	// Analyze calldata display
@@ -728,11 +731,11 @@ function analyzeSoftwareFeatures({
 		}
 	}
 
-	const erc7730Data = erc7730 !== null && isSupported(erc7730) ? erc7730 : null
-	const simData =
-		transactionSimulations !== null && isSupported(transactionSimulations)
-			? transactionSimulations
-			: null
+	assertNonNull(erc7730)
+	const erc7730Data = isSupported(erc7730) ? erc7730 : null
+
+	assertNonNull(transactionSimulations)
+	const simData = isSupported(transactionSimulations) ? transactionSimulations : null
 
 	/**
 	 * No null checks per individual simulation data.
