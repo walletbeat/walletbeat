@@ -3001,7 +3001,7 @@
 	},
 	"resources/files/wbicons/wbicons-simple/flower.svg": {
 		"hash": "94ac20fc91f234c752c3f08beb8066063f1907c03774f9419d27cdde7bc1bda7",
-		"passedTests": ["file-format", "svg-vector"]
+		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
 	},
 	"resources/files/wbicons/wbicons-simple/free_and_open_source_license.svg": {
 		"hash": "da5a2d56149cf6d8c90a7cc801b8fb3557b149d06180101ebc19f49db57318a4",
