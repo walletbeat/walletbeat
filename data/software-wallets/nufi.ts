@@ -104,6 +104,8 @@ export const nufi: SoftwareWallet = {
 					walletSponsored: notSupported,
 				},
 			},
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -179,6 +181,8 @@ export const nufi: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: null,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: null,
 			scamAlerts: null,
 			securityBestPractices: null,

@@ -441,6 +441,8 @@ export const rabby: SoftwareWallet = {
 		},
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -1403,6 +1405,8 @@ export const rabby: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [
 				{
 					ref: {

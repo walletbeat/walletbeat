@@ -74,6 +74,10 @@ import {
 } from '@/schema/features/security/light-client'
 import { PasskeyVerificationLibrary } from '@/schema/features/security/passkey-verification'
 import {
+	EcdsaAuthority,
+	PostQuantumSignatureScheme,
+} from '@/schema/features/security/post-quantum-account'
+import {
 	type ContractTransactionWarning,
 	type ScamUrlWarning,
 	type SendTransactionWarning,
@@ -360,6 +364,13 @@ export const completedTemplate: SoftwareWallet = {
 					walletSponsored: featureSupported,
 				},
 			},
+			frameTransactions: supported({ ref: refTodo }),
+			postQuantumMigration: supported({
+				ref: refTodo,
+				disablesEcdsaKey: featureSupported,
+				keepsAddress: featureSupported,
+				singleTransaction: featureSupported,
+			}),
 		},
 		integration: {
 			browser: {
@@ -701,6 +712,19 @@ export const completedTemplate: SoftwareWallet = {
 			passkeyVerification: supported({
 				ref: refTodo,
 				library: PasskeyVerificationLibrary.WEB_AUTHN_SOL,
+			}),
+			postQuantumAccount: supported({
+				ref: refTodo,
+				defaultForNewAccounts: true,
+				ecdsaAuthority: EcdsaAuthority.NEVER_EXISTED,
+				formalVerification: supported({ ref: refTodo }),
+				signatureScheme: PostQuantumSignatureScheme.LEAN_SPHINCS,
+			}),
+			postQuantumRiskWarnings: supported({
+				ref: refTodo,
+				accountDependencyWarning: featureSupported,
+				contractInteractionWarning: featureSupported,
+				residualKeyExposureWarning: featureSupported,
 			}),
 			publicSecurityAudits: [recentAudit],
 			scamAlerts: {

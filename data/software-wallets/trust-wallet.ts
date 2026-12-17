@@ -108,6 +108,8 @@ export const trustWallet: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -350,6 +352,8 @@ export const trustWallet: SoftwareWallet = {
 				}),
 			},
 			passkeyVerification: null,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: securityAudits,
 			scamAlerts: null,
 			securityBestPractices: {

@@ -148,6 +148,8 @@ export const daimo: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: 'NOT_A_BROWSER_WALLET',
@@ -416,6 +418,8 @@ export const daimo: SoftwareWallet = {
 				libraryUrl:
 					'https://github.com/daimo-eth/p256-verifier/blob/402e7b4ec4b91f941529f43f9270a8727f647c98/src/P256Verifier.sol',
 			}),
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [
 				{
 					ref: 'https://github.com/daimo-eth/daimo/blob/0a31a01bf47dcf339db57df4891db23ba914f1ba/audits/2023-10-veridise-daimo.pdf#binary-file',

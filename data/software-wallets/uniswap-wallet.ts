@@ -347,6 +347,8 @@ export const uniswapWallet: SoftwareWallet = {
 					walletSponsored: notSupported,
 				},
 			},
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -863,6 +865,8 @@ export const uniswapWallet: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: trailOfBitsAudits,
 			scamAlerts: {
 				contractTransactionWarning: supported({

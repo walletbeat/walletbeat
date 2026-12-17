@@ -90,6 +90,8 @@ export const elytro: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -158,6 +160,8 @@ export const elytro: SoftwareWallet = {
 				libraryUrl:
 					'https://github.com/OpenZeppelin/openzeppelin-contracts/blob/d183d9b07a6cb0772ff52aa4e3e40165e99d6359/contracts/utils/cryptography/P256.sol',
 			}),
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: elytroAudits,
 			scamAlerts: null,
 			securityBestPractices: null,
