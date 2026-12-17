@@ -1015,7 +1015,7 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 			<div class="pie-navigation-geometry">
 				<NavigationItems
 				{destinationState}
-					items={pieNavigationItems}
+					groups={[pieNavigationItems]}
 					showLabels={false}
 					showSearch={false}
 					defaultOpen
@@ -1049,7 +1049,7 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 		>
 			<NavigationItems
 				{destinationState}
-				items={attributeNavigationItems}
+				groups={[attributeNavigationItems]}
 				showSearch={false}
 				defaultOpen
 				afterLabelSnippet={navigationBadgeSnippet}
@@ -1709,7 +1709,6 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 			gap: 0;
 
 			&[data-sticky-container] {
-				--scrollItem-inlineDetached-maxSize: inherit;
 				--scrollItem-inlineDetached-paddingStart: 0px;
 				--scrollItem-inlineDetached-paddingEnd: 0px;
 			}
@@ -1794,6 +1793,7 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 					position: static;
 				}
 				&[data-sticky-container] {
+					--scrollItem-inlineDetached-maxSize: inherit;
 					--scrollItem-inlineDetached-paddingStart: inherit;
 					--scrollItem-inlineDetached-paddingEnd: inherit;
 				}

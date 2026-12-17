@@ -2,6 +2,10 @@ import { minimalsm } from '@/data/contributors/minimalsm'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import {
+	BasicUnlockMechanism,
+	BasicUnlockMechanismSupport,
+} from '@/schema/features/security/duress-resistance'
+import {
 	KeyGenerationLocation,
 	MultiPartyKeyReconstruction,
 } from '@/schema/features/security/keys-handling'
@@ -11,7 +15,7 @@ import {
 	SecureRngSource,
 } from '@/schema/features/security/security-best-practices'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
-import { featureSupported, supported } from '@/schema/features/support'
+import { featureSupported, notSupported, supported } from '@/schema/features/support'
 import { LicensingType, SourceNotAvailableLicense } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
@@ -27,7 +31,7 @@ export const anonWallet: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-10-18',
+		lastUpdated: '2026-12-16',
 		urls: {
 			docs: ['https://docs.anon.inc'],
 			extensions: [
@@ -134,7 +138,28 @@ export const anonWallet: SoftwareWallet = {
 		security: {
 			accountRecovery: null,
 			bugBountyProgram: null,
-			duressResistance: null,
+			duressResistance: {
+				[Variant.BROWSER]: {
+					basicUnlock: {
+						ref: {
+							explanation: 'The browser extension asks for a password to unlock.',
+							file: 'public/references/wallets/anon-wallet/screenshots/2026-12-15-anon-wallet-browser-unlock-password.png',
+							label: 'Anon Wallet browser extension unlock screen',
+							lastRetrieved: '2026-12-15',
+						},
+						mechanisms: {
+							[BasicUnlockMechanism.PIN]: notSupported,
+							[BasicUnlockMechanism.PASSWORD]: supported({
+								type: BasicUnlockMechanismSupport.REQUIRED,
+							}),
+							[BasicUnlockMechanism.BIOMETRIC]: notSupported,
+							[BasicUnlockMechanism.PATTERN]: notSupported,
+						},
+					},
+					duressMode: notSupported,
+				},
+				[Variant.MOBILE]: null,
+			},
 			hardwareWalletSupport: null,
 			keysHandling: {
 				[Variant.BROWSER]: {

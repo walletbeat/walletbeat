@@ -1,6 +1,8 @@
 // Types
 import type { ComputedSlice } from '@/components/pie-geometry'
-import type { WBIconID } from '@/styles/wbicons'
+import { repositoryUrl } from '@/constants'
+import type { WBIconEmoji, WBIconID } from '@/styles/wbicons'
+import { type CollectionPage, collectionPages, isShownInNavigation } from '@/utils/collection-utils'
 
 export type LucideNavigationIcon =
 	| 'ICON_AT_SIGN'
@@ -26,7 +28,8 @@ export type LucideNavigationIcon =
 
 export type WalletImageNavigationIcon = `ICON_WALLET_IMG:${string}`
 
-export type NavigationIconID = WBIconID | LucideNavigationIcon | WalletImageNavigationIcon
+export type NavigationIconID =
+	WBIconID | WBIconEmoji | LucideNavigationIcon | WalletImageNavigationIcon
 
 export type NavigationItem = {
 	id: string
@@ -71,25 +74,11 @@ function eipTrackerNavigationItems(idPrefix: string, walletType: WalletType): Na
 		}))
 }
 
-export const navigationFaq = {
-	id: 'faq',
-	icon: 'faq',
-	title: 'FAQ',
-	href: '/faq/',
-} as const satisfies NavigationItem
-
-export const navigationAbout = {
-	id: 'about',
-	icon: 'about',
-	title: 'About',
-	href: '/about/',
-} as const satisfies NavigationItem
-
 export const navigationRepository = {
 	id: 'code-repository',
 	icon: 'repository',
 	title: 'GitHub',
-	href: 'https://github.com/walletbeat/walletbeat',
+	href: repositoryUrl,
 } as const satisfies NavigationItem
 
 export const navigationTwitter = {
@@ -104,13 +93,6 @@ export const navigationTesting = {
 	icon: 'wallet_test',
 	title: 'Playground',
 	href: '/test/',
-} as const satisfies NavigationItem
-
-export const navigationDocs = {
-	id: 'docs',
-	icon: 'about',
-	title: 'Documentation',
-	href: '/docs/',
 } as const satisfies NavigationItem
 
 export const navigationDonate = {
@@ -156,12 +138,30 @@ export const navigationWalkaway = {
 } as const satisfies NavigationItem
 
 export const topbarNavigationItems = [
-	navigationAbout,
-	navigationFaq,
 	navigationRepository,
 	navigationTwitter,
 	navigationFarcasterChannel,
 ] as const satisfies NavigationItem[]
+
+const collectionNavigationItem =
+	(currentHref: string) =>
+	(page: CollectionPage): NavigationItem => ({
+		id: page.href,
+		title: page.shortTitle,
+		href: page.href,
+		...(page.icon === null ? {} : { icon: page.icon }),
+		children: page.children
+			.filter(child => isShownInNavigation(child, currentHref))
+			.map(collectionNavigationItem(currentHref)),
+	})
+
+export const getTopbarNavigationItems = (currentHref: string) =>
+	[
+		...collectionPages.map(collectionNavigationItem(currentHref)),
+		navigationRepository,
+		navigationTwitter,
+		navigationFarcasterChannel,
+	] as const satisfies NavigationItem[]
 
 export const defaultNavigationItems = [
 	{
@@ -253,6 +253,5 @@ export const defaultNavigationItems = [
 	navigationNews,
 	navigationWalletEips,
 	navigationTesting,
-	navigationDocs,
 	navigationDonate,
 ] as const satisfies NavigationItem[]
