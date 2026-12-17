@@ -455,6 +455,10 @@
 		"hash": "588a5db254b6ecb4e02ba896b90e7436f39cf70a2c8c85bd5f690d5dbed3cc4b",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/anon-wallet/screenshots/2026-12-15-anon-wallet-browser-unlock-password.png": {
+		"hash": "59d141db521b4f2cab1d01185c2d1b3c83e4eb66456a94d4acd0ba284c9bd25b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/bitget/screenshots/2026-09-23-bitget-erc7730-aave-supply.png": {
 		"hash": "1895d6aeb48a07ceae6855ee8ddffe2768150f342201aeea930b6abb5167afa6",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -949,6 +953,10 @@
 	},
 	"public/references/wallets/phantom/screenshots/2026-09-24-phantom-erc8213-eip712-struct.png": {
 		"hash": "5734c8f473a7fab3c8bbd0a4f85d625f5227b61e222a942e784ca38eca8e97ec",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/phantom/screenshots/2026-12-15-phantom-browser-unlock-password.png": {
+		"hash": "4b7877c0146d08ca3825fea28b7ff9e62af4c182b6fae1533cedc12dc33c1965",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/rabby/screenshots/2026-02-27-transaction_legibility_1.png": {
@@ -2653,6 +2661,10 @@
 	},
 	"resources/files/social-media/threads/2026-12-08 - A Tier Results/a_tier_results.png": {
 		"hash": "9c5096448065c0edc4d33dbec2fe3d9d85d9ee9f94b6c8e6af83a4227e572bca",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-15 - Giveth Winter QF Round/giveth-winter-round-walletbeat.png": {
+		"hash": "18284aa176975b5334607591857b153838707c01ec9430a5eedf22f013fdfbd3",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
