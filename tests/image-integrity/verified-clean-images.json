@@ -3019,6 +3019,10 @@
 		"hash": "60f9e9ae9749f87110fe6ec7fa2d5501f1f36516f9880c8d1435505c3666d32f",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
 	},
+	"resources/files/wbicons/wbicons-complex/walkaway_test.svg": {
+		"hash": "e56419bf446c34f783fbbaf2487926dd9492a3e5f8c28af3e59edd88d35a2410",
+		"passedTests": ["file-format", "svg-vector"]
+	},
 	"resources/files/wbicons/wbicons-complex/wallet_address_privacy.svg": {
 		"hash": "d3b819b064b77213b725b6383c5503af41a0aef12cb05a2fd66db779b1f635e0",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
@@ -3332,11 +3336,11 @@
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"src/assets/fonts/wbicons-complex/wbicons-complex.svg": {
-		"hash": "85b5b1889f8fafcd9b3ff3732f8fc721dacdfa1a5f0b88a7959d84cbca9215ce",
+		"hash": "44152ea3489bfef74d35094d66d2249542ee34e697a06f6b8a199cb5ae71ffdd",
 		"passedTests": ["file-format"]
 	},
 	"src/assets/fonts/wbicons-simple/wbicons-simple.svg": {
-		"hash": "1d226f4b736fa8aa4f13738aef6545b4d0e85f12fc0822007fc84ae79fba2f2d",
+		"hash": "3fe31870d9fabae7469976df6b7284993640c26518762060b4fe14a4404238cc",
 		"passedTests": ["file-format"]
 	},
 	"src/icons/farcaster.svg": {
