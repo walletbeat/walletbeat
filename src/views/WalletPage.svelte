@@ -442,6 +442,8 @@
 
 	const primaryStage = $derived(getWalletStageAndLadder(wallet))
 
+	const walkawayEvaluation = $derived(showStage ? getWalletWalkawayEvaluation(wallet) : 'NOT_APPLICABLE')
+
 	const evalTree = $derived(
 		((selectedVariant && wallet.variants[selectedVariant]?.attributes) ||
 			wallet.overall) satisfies EvaluationTree<_AttributeGroupId>,
@@ -762,6 +764,7 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 	import ReferenceLinks from '@/views/ReferenceLinks.svelte'
 	import ScoreBadge from '@/views/ScoreBadge.svelte'
 	import WalletStageBadge from '@/views/WalletStageBadge.svelte'
+	import WalletWalkawayBadge from '@/views/WalletWalkawayBadge.svelte'
 	import WalletTags from '@/views/WalletTags.svelte'
 	import WalletPageNavigationBadge from '@/views/WalletPageNavigationBadge.svelte'
 	import WalletStageOverview from '@/views/WalletStageOverview.svelte'
@@ -770,6 +773,7 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 	import AccountUnruggabilityDetails from './attributes/self-sovereignty/AccountUnruggabilityDetails.svelte'
 	import SecurityNews from '@/views/SecurityNews.svelte'
 	import NavigationItems from '@/views/NavigationItems.svelte'
+	import { getWalletWalkawayEvaluation } from '@/schema/walkaway/software-wallet-walkaway.js'
 </script>
 
 <svelte:head>
@@ -938,6 +942,10 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 					{/each}
 				{:else if primaryStage.ladderEvaluation !== null}
 					<WalletStageBadge stage={primaryStage.stage} ladderEvaluation={primaryStage.ladderEvaluation} size="large" href={primaryStage.stage && typeof primaryStage.stage === 'object' ? `#${primaryStage.stage.id}` : '#stages'} />
+				{/if}
+
+				{#if walkawayEvaluation !== 'NOT_APPLICABLE'}
+					<WalletWalkawayBadge evaluation={walkawayEvaluation} size="large" />
 				{/if}
 			{/if}
 

@@ -203,10 +203,10 @@ const sealedEnclaveEndpoint: Endpoint = {
  */
 const recentAudit: SecurityAudit = {
 	ref: 'https://example.com', // Replace with URL to the public audit report
-	auditDate: '2025-12-15',
+	auditDate: '2026-12-15',
 	auditor: exampleSecurityAuditor,
 	codeSnapshot: {
-		date: '2025-12-01',
+		date: '2026-12-01',
 	},
 	unpatchedFlaws: 'NONE_FOUND',
 	variantsScope: { [Variant.BROWSER]: true, [Variant.MOBILE]: true },
