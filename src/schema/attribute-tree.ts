@@ -3,8 +3,10 @@ import { accountAbstraction } from '@/schema/attributes/ecosystem/account-abstra
 import { addressResolution } from '@/schema/attributes/ecosystem/address-resolution.ts'
 import { browserIntegration } from '@/schema/attributes/ecosystem/browser-integration.ts'
 import { chainAbstraction } from '@/schema/attributes/ecosystem/chain-abstraction.ts'
+import { frameTransactions } from '@/schema/attributes/ecosystem/frame-transactions.ts'
 import { hardwareWalletInteroperability } from '@/schema/attributes/ecosystem/hardware-wallet-interoperability.ts'
 import { appConnectionSupport } from '@/schema/attributes/ecosystem/hw-app-connection-support.ts'
+import { postQuantumMigration } from '@/schema/attributes/ecosystem/post-quantum-migration.ts'
 import { transactionBatching } from '@/schema/attributes/ecosystem/transaction-batching.ts'
 import { addressCorrelation } from '@/schema/attributes/privacy/address-correlation.ts'
 import { appIsolation } from '@/schema/attributes/privacy/app-isolation.ts'
@@ -16,6 +18,8 @@ import { accountRecovery } from '@/schema/attributes/security/account-recovery.t
 import { duressResistance } from '@/schema/attributes/security/duress-resistance.ts'
 import { firmware } from '@/schema/attributes/security/firmware.ts'
 import { hardwareWalletSupport } from '@/schema/attributes/security/hardware-wallet-support.ts'
+import { postQuantumAccount } from '@/schema/attributes/security/post-quantum-account.ts'
+import { postQuantumRiskWarnings } from '@/schema/attributes/security/post-quantum-risk-warnings.ts'
 import { scamPrevention } from '@/schema/attributes/security/scam-prevention.ts'
 import { securityAuditsAndBounties } from '@/schema/attributes/security/security-audits-bounties'
 import { securityBestPractices } from '@/schema/attributes/security/security-best-practices.ts'
@@ -99,6 +103,14 @@ const attributeGroupDefinitions = [
 			},
 			{
 				attribute: duressResistance,
+				weight: 1.0,
+			},
+			{
+				attribute: postQuantumAccount,
+				weight: 1.0,
+			},
+			{
+				attribute: postQuantumRiskWarnings,
 				weight: 1.0,
 			},
 		],
@@ -227,6 +239,14 @@ const attributeGroupDefinitions = [
 			},
 			{
 				attribute: transactionBatching,
+				weight: 1.0,
+			},
+			{
+				attribute: frameTransactions,
+				weight: 1.0,
+			},
+			{
+				attribute: postQuantumMigration,
 				weight: 1.0,
 			},
 			{
