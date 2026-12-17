@@ -4,11 +4,16 @@ export type Nullable<T extends NullableObject> = { [K in keyof T]: T[K] | null }
 
 export type NonNull<T extends NullableObject> = { [K in keyof T]: Exclude<T[K], null> }
 
-/** Returns `value` as non-null, or throws if it is `null`. */
-export function assertNonNull<T>(value: T | null): T {
+/** Throws if `value` is `null`, narrowing it to non-null otherwise. */
+export function assertNonNull<T>(value: T | null): asserts value is NonNullable<T> {
 	if (value === null) {
 		throw new Error('Unexpected null value')
 	}
+}
+
+/** Returns `value` as non-null, or throws if it is `null`. */
+export function ensureNonNull<T>(value: T | null): T {
+	assertNonNull(value)
 
 	return value
 }
