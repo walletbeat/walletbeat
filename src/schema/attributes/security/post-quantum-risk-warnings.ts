@@ -130,7 +130,7 @@ export const postQuantumRiskWarnings: Attribute = {
 		wallet knows the account, its assets, and the transaction about to be
 		signed, so it is in the best place to warn them.
 	`),
-	// TODO: Removelast line once EIP-7851 and EIP-8151 are both live.
+	// TODO: Remove the last line once EIP-7851 and EIP-8151 are both live.
 	methodology: markdown(`
 		Walletbeat checks whether the wallet proactively warns users about:
 
