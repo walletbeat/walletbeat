@@ -1,3 +1,4 @@
+import { mattmatt } from '@/data/contributors/0xmattmatt'
 import { AryaS } from '@/data/contributors/4ryas'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import type { SoftwareWallet } from '@/data/software-wallets'
@@ -36,7 +37,7 @@ export const walletchan: SoftwareWallet = {
 		displayName: 'WalletChan',
 		tableName: 'WalletChan',
 		coinspectId: { type: 'NO_COINSPECT_ID' },
-		contributors: [minimalsm, AryaS],
+		contributors: [minimalsm, AryaS, mattmatt],
 		iconExtension: 'png',
 		lastUpdated: '2026-12-16',
 		urls: {
