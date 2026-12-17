@@ -5,12 +5,14 @@ import type { Entity } from './entity'
 import type { AccountSupport } from './features/account-support'
 import type { ChainAbstraction } from './features/ecosystem/chain-abstraction'
 import type { DelegationHandling } from './features/ecosystem/delegation-handling'
+import type { FrameTransactionSupport } from './features/ecosystem/frame-transactions'
 import type { AppConnectionSupport } from './features/ecosystem/hw-app-connection-support'
 import {
 	notApplicableWalletIntegration,
 	type WalletCallIntegration,
 	type WalletIntegration,
 } from './features/ecosystem/integration'
+import type { PostQuantumMigration } from './features/ecosystem/post-quantum-migration'
 import type { AddressResolution } from './features/privacy/address-resolution'
 import type { AppIsolation as AppIsolation } from './features/privacy/app-isolation'
 import type { CollectionPolicy, DataCollection } from './features/privacy/data-collection'
@@ -25,6 +27,8 @@ import type { HardwareWalletSupport } from './features/security/hardware-wallet-
 import type { KeysHandlingSupport } from './features/security/keys-handling'
 import type { EthereumL1LightClientSupport } from './features/security/light-client'
 import type { PasskeyVerificationImplementation } from './features/security/passkey-verification'
+import type { PostQuantumAccount } from './features/security/post-quantum-account'
+import type { PostQuantumRiskWarnings } from './features/security/post-quantum-risk-warnings'
 import type { ScamAlerts } from './features/security/scam-alerts'
 import type { SecureElementSupport } from './features/security/secure-element'
 import type { SecurityAudit } from './features/security/security-audits'
@@ -224,6 +228,13 @@ export type WalletSoftwareFeatures = WalletBaseFeatures & {
 
 		/** Passkey verification implementation */
 		passkeyVerification: VariantFeature<Support<PasskeyVerificationImplementation>>
+
+		/** Support for accounts controlled by a post-quantum signature scheme. */
+		postQuantumAccount: VariantFeature<Support<WithRef<PostQuantumAccount>>>
+
+		/** Warnings about the risks of moving away from ECDSA signatures. */
+		postQuantumRiskWarnings: VariantFeature<Support<WithRef<PostQuantumRiskWarnings>>>
+
 		transactionLegibility: WalletBaseFeatures['security']['transactionLegibility'] &
 			VariantFeature<SoftwareTransactionLegibilityImplementation>
 	}
@@ -245,6 +256,12 @@ export type WalletSoftwareFeatures = WalletBaseFeatures & {
 	ecosystem: {
 		/** EIP-7702 delegation handling. */
 		delegation: VariantFeature<DelegationHandling>
+
+		/** Support for EIP-8141 frame transactions. */
+		frameTransactions: VariantFeature<FrameTransactionSupport>
+
+		/** Migration of existing EOAs to post-quantum accounts. */
+		postQuantumMigration: VariantFeature<Support<WithRef<PostQuantumMigration>>>
 	}
 
 	/** Level of configurability for chains. */
@@ -401,6 +418,8 @@ export interface ResolvedFeatures {
 			HardwareTransactionLegibilityImplementation | SoftwareTransactionLegibilityImplementation
 		>
 		passkeyVerification: ResolvedFeature<Support<PasskeyVerificationImplementation>>
+		postQuantumAccount: ResolvedFeature<Support<WithRef<PostQuantumAccount>>>
+		postQuantumRiskWarnings: ResolvedFeature<Support<WithRef<PostQuantumRiskWarnings>>>
 		bugBountyProgram: ResolvedFeature<Support<BugBountyProgramImplementation>>
 		firmware: ResolvedFeature<FirmwareSupport>
 		keysHandling: ResolvedFeature<WithRef<KeysHandlingSupport>>
@@ -443,6 +462,10 @@ export interface ResolvedFeatures {
 			repositoryChangeControls: ResolvedFeature<RepositoryChangeControls>
 			reproducibleBuilds: ResolvedFeature<ReproducibleBuilds>
 		}
+	}
+	ecosystem: {
+		frameTransactions: ResolvedFeature<FrameTransactionSupport>
+		postQuantumMigration: ResolvedFeature<Support<WithRef<PostQuantumMigration>>>
 	}
 	chainAbstraction: ResolvedFeature<ChainAbstraction>
 	chainConfigurability: ResolvedFeature<Support<WithRef<ChainConfigurability>>>
@@ -555,6 +578,14 @@ export function resolveFeatures(
 					'security.passkeyVerification',
 					features => features.security.passkeyVerification,
 				),
+			postQuantumAccount: softwareFeat(
+				'security.postQuantumAccount',
+				features => features.security.postQuantumAccount,
+			),
+			postQuantumRiskWarnings: softwareFeat(
+				'security.postQuantumRiskWarnings',
+				features => features.security.postQuantumRiskWarnings,
+			),
 			bugBountyProgram: baseFeat(
 				'security.bugBountyProgram',
 				features => features.security.bugBountyProgram,
@@ -690,6 +721,16 @@ export function resolveFeatures(
 					features => features.transparency.releaseTransparency.reproducibleBuilds,
 				),
 			},
+		},
+		ecosystem: {
+			frameTransactions: softwareFeat(
+				'ecosystem.frameTransactions',
+				features => features.ecosystem.frameTransactions,
+			),
+			postQuantumMigration: softwareFeat(
+				'ecosystem.postQuantumMigration',
+				features => features.ecosystem.postQuantumMigration,
+			),
 		},
 		chainAbstraction: nullable(
 			softwareFeat('chainAbstraction', features => features.chainAbstraction),
