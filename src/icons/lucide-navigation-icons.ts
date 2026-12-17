@@ -1,4 +1,5 @@
 import AtSignIcon from 'lucide-static/icons/at-sign.svg?raw'
+import AtomIcon from 'lucide-static/icons/atom.svg?raw'
 import BellIcon from 'lucide-static/icons/bell.svg?raw'
 import BookOpenIcon from 'lucide-static/icons/book-open.svg?raw'
 import ChartBarIcon from 'lucide-static/icons/chart-bar.svg?raw'
@@ -24,6 +25,7 @@ import XIcon from '@/icons/x.svg?raw'
 /** Raw SVG markup for each Lucide icon usable as a navigation or EIP icon. */
 export const lucideNavigationIcons: Record<LucideNavigationIcon, string> = {
 	ICON_AT_SIGN: AtSignIcon,
+	ICON_ATOM: AtomIcon,
 	ICON_BELL: BellIcon,
 	ICON_BOOK_OPEN: BookOpenIcon,
 	ICON_CHART_BAR: ChartBarIcon,
