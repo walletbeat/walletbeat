@@ -50,19 +50,19 @@ export const casberi: SoftwareWallet = {
 			ref: [
 				{
 					explanation:
-						'A typed ENS name is resolved onchain through the ENS Universal Resolver with `eth_call`, on the same Ethereum nodes the account reads. Only a name whose resolver answers with `OffchainLookup` (a gateway name, such as a name on Base) is looked up through web3.bio.',
+						'When you type an ENS name, Casberi asks the ENS contracts on Ethereum directly, through the same Ethereum nodes it reads your account from. Only a name stored outside Ethereum, such as a name on Base, is looked up through web3.bio.',
 					label: 'ENS resolution onchain first',
 					url: `${chainSource}/Casberi/Casberi/Model/ENS.swift#L49-L73`,
 				},
 				{
 					explanation:
-						'The To field reads ERC-7828 (`alice.eth@base`, `0x…@eip155:1#checksum`) and ERC-7831 (`alice.eth:base`) addresses. The network is taken from the address, a checksum that does not match is refused, and so is a network Casberi does not send on.',
+						'The To field in Send accepts an address with its network written in, such as alice.eth@base or alice.eth:base. Casberi sends on the network the address gives. An address with a wrong checksum is refused, and so is a network Casberi does not send on.',
 					label: 'Chain-specific addresses in Send',
 					url: `${chainSource}/Casberi/Casberi/Model/ChainAddress.swift#not-line-specific`,
 				},
 				{
 					explanation:
-						'A name written with a network other than Ethereum reads the address it set for that network (ENSIP-11), else its default EVM address (ENSIP-19), and never its Ethereum address. A name with neither is refused.',
+						'When a name is written with a network other than Ethereum, Casberi uses the address the name set for that network, or else the default address the name set for every EVM network. It never falls back to the Ethereum address. A name with neither is refused.',
 					label: 'Chain-specific ENS records',
 					url: `${chainSource}/Casberi/Casberi/Model/ENS.swift#L75-L101`,
 				},
@@ -84,9 +84,9 @@ export const casberi: SoftwareWallet = {
 			ref: [
 				{
 					explanation:
-						'The Nodes page takes one RPC address per network for Ethereum, Base and Robinhood Chain. The address must answer `eth_chainId` for that network. A node that is set is used directly and alone, with no fallback. The page is reached after the account exists.',
+						'The Nodes page takes your own node for Base, Ethereum and Robinhood, and for the beacon chain and Aztec. A node for Base, Ethereum or Robinhood must answer for that network before Casberi uses it. From then on that network is read from your node alone, with no fallback to public nodes. Here a Base node is set and connected.',
+					file: 'public/references/wallets/casberi/screenshots/2026-12-17-casberi-own-node-per-network.png',
 					label: 'Own node per network',
-					url: `${chainSource}/Casberi/Casberi/Model/OwnNode.swift#L3-L16`,
 				},
 				{
 					explanation:
