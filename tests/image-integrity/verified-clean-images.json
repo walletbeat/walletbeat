@@ -495,6 +495,10 @@
 		"hash": "274ce69b012a2d04fada6d819777922f9d0a0a2529c93e7f0625572b59cda3e7",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/casberi/screenshots/2026-12-17-casberi-own-node-per-network.png": {
+		"hash": "6db9c920a3726603d8355cb79f4f3093ce746121848bf06b4981b265fc3b0afa",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/coinbase-wallet/screenshots/2026-06-19-multi-address-add-wallet-sheet.png": {
 		"hash": "4bac1d664f7693867cd725d1a1700d239335913fbf56ed29edc656645ecd883e",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
