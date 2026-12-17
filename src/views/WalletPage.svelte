@@ -56,6 +56,7 @@
 	import { getAttributeOverride } from '@/schema/wallet'
 	import { slugifyCamelCase } from '@/types/utils/text'
 	import { setItems } from '@/types/utils/non-empty'
+	import { getWalletPqaiEvaluation } from '@/schema/pqai/software-wallet-pqai'
 	import { getWalletStageAndLadder } from '@/utils/stage'
 	import { getHowIsEvaluatedHeading, getHowToImproveHeading } from '@/utils/attribute-display'
 	import { scoreToColor } from '@/utils/colors'
@@ -443,6 +444,7 @@
 	const primaryStage = $derived(getWalletStageAndLadder(wallet))
 
 	const walkawayEvaluation = $derived(showStage ? getWalletWalkawayEvaluation(wallet) : 'NOT_APPLICABLE')
+	const pqaiEvaluation = $derived(showStage ? getWalletPqaiEvaluation(wallet) : 'NOT_APPLICABLE')
 
 	const evalTree = $derived(
 		((selectedVariant && wallet.variants[selectedVariant]?.attributes) ||
@@ -946,6 +948,9 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 
 				{#if walkawayEvaluation !== 'NOT_APPLICABLE'}
 					<WalletFlatTestBadge evaluation={walkawayEvaluation} size="large" href="/walkaway/" />
+				{/if}
+				{#if pqaiEvaluation !== 'NOT_APPLICABLE'}
+					<WalletFlatTestBadge evaluation={pqaiEvaluation} size="large" href="/pqai/" />
 				{/if}
 			{/if}
 
