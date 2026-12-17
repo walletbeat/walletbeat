@@ -267,6 +267,10 @@
 		--icon-content: '🕶️';
 	}
 
+	&[data-icon~='walkaway_test'] {
+		--icon-content: '🚶';
+	}
+
 	&[data-icon~='wallet_address_privacy'] {
 		--icon-content: '🔗';
 	}
@@ -537,6 +541,10 @@
 
 	&[data-icon~='user_privacy'] {
 		--icon-content: '🕶️';
+	}
+
+	&[data-icon~='walkaway_test'] {
+		--icon-content: '🚶';
 	}
 
 	&[data-icon~='wallet_address_privacy'] {
@@ -1108,6 +1116,15 @@
 	---icon-ink-maxX-complex: 0.843;
 	---icon-ink-height-complex: 1;
 	---icon-ink-top-complex: 0;
+	---icon-ink-advance-complex: 1;
+}
+
+[data-icon~='walkaway_test'],
+[data-icon-metrics='walkaway_test'] {
+	---icon-ink-minX-complex: 0.047;
+	---icon-ink-maxX-complex: 0.9478472222;
+	---icon-ink-height-complex: 0.9199433594;
+	---icon-ink-top-complex: 0.047;
 	---icon-ink-advance-complex: 1;
 }
 
@@ -1721,6 +1738,15 @@
 	---icon-ink-height-simple: 0.9997;
 	---icon-ink-top-simple: -0.0002;
 	---icon-ink-advance-simple: 0.999;
+}
+
+[data-icon~='walkaway_test'],
+[data-icon-metrics='walkaway_test'] {
+	---icon-ink-minX-simple: 0.047;
+	---icon-ink-maxX-simple: 0.9478472222;
+	---icon-ink-height-simple: 0.9199433594;
+	---icon-ink-top-simple: 0.047;
+	---icon-ink-advance-simple: 1;
 }
 
 [data-icon~='wallet_address_privacy'],
