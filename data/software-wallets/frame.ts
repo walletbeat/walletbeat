@@ -64,6 +64,8 @@ export const frame: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -136,6 +138,8 @@ export const frame: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: null,
 			scamAlerts: null,
 			securityBestPractices: null,

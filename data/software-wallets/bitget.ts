@@ -128,6 +128,8 @@ export const bitget: SoftwareWallet = {
 		chainConfigurability: notSupported,
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -311,6 +313,8 @@ export const bitget: SoftwareWallet = {
 			passkeyVerification: notSupported,
 			// No public audit of the wallet app or extension code found; Bitget cites CertiK and SlowMist audits of its swap contracts only.
 			// Source: https://web3.bitget.com/en/about/security-technology
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: {
 				contractTransactionWarning: notSupported,
