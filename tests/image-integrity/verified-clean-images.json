@@ -2527,6 +2527,10 @@
 		"hash": "1ce5615822c6ad5fb74394a199433f61fa2b3fd576c56ef7034eb3097d1b845e",
 		"passedTests": ["file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-10-31 - Devcon Call to Action/cover.png": {
+		"hash": "77cb412718df88197a35e8a416a9414e2c6768c692b716dae5fe0b8bf7f060e1",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/social-media/threads/2026-11-09 - October Monthly Update/eip-tracker-upgrade.jpg": {
 		"hash": "ce2697ecad458523d4351c0ba6e0104159dd23a6de6f66f751eaf1f845165bd5",
 		"passedTests": ["blockiness", "file-format"]
