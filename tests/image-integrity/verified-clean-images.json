@@ -2663,6 +2663,78 @@
 		"hash": "9c5096448065c0edc4d33dbec2fe3d9d85d9ee9f94b6c8e6af83a4227e572bca",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/ambire-audits.png": {
+		"hash": "d9cb93735714e124051799a1afd48cc547496d1bf755d0572a61e479c2f256ed",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/bitget-audits.png": {
+		"hash": "a51612ff93f164726b7ca818a7387057ff98f1e8646ec144b01a2dc1ed4cdb0d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/casberi-audits.png": {
+		"hash": "4567325dcf2104362cabc8c36e670d23fd8d983da7ee3cdc7409acef9d310720",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/coinbase-wallet-audits.png": {
+		"hash": "2bc96152121d6691008f021797ccc3e215ea234c84badb37875d37f61edd82fa",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/gemwallet-audits.png": {
+		"hash": "c1d9936d61b11c3fb8bd2cf5dd3b896dc2cb4bec973c0f20c08af81a83aea6c8",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/imtoken-audits.png": {
+		"hash": "d7b3fc20e8a0092847c2d06e905fc82bb84b0c9188660055a4fc351295b1383a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/metamask-audits.png": {
+		"hash": "4e2188c87792451279fe25e9d55c7e1f23a92654a254043641fecf649f1040c6",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/mtpelerin-audits.png": {
+		"hash": "7d93f34eb789e9a5b0b511bf8134f9a51e48078b746e0f2c69aca875e78e1b67",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/okx-audits.png": {
+		"hash": "7b55341db783923abed0395304bd62e4dbc52028c57e2612192badbc2ec5b2fd",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/phantom-audits.png": {
+		"hash": "2cd4dc6d0fb561ad345a42ea1572872e9ef20bfd0e94494eabd5fa1b334aa392",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/rabby-audits.png": {
+		"hash": "5749a0c19c6b3c24efd1b5491e5edd2c6f2bf4fccc09ec545f62911e6a6b1786",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/rainbow-audits.png": {
+		"hash": "090668526d4a1e6a75364b1bb9b6d1eca5e601c8f471c590ed5c48a9b3962dad",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/safe-audits.png": {
+		"hash": "5a402c1c7264b43d4949b24d60c209bb9816f3cc336223fb0a24b720c56c7351",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/security-audits-tier-list.png": {
+		"hash": "e842830e20fd8912f419f890a594c6188f798329ab8aeb42437f5a23aace0885",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/trust-wallet-audits.png": {
+		"hash": "f0f42d088e35e6babe369f8abec48ddf99af288cc96c360067ff1fe29c7a2c1d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/uniswap-wallet-audits.png": {
+		"hash": "cb93c0ab8b3fc8fc7818db91970a32de2175dc2703e4629e86122a95bcea078b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/why-it-matters.png": {
+		"hash": "1f726496c9bbf12389936008c08cd55d829540a073478789d3a2c325ce394d61",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-14 - Security Audits Tier List/zerion-audits.png": {
+		"hash": "a9c4013a10c7c72c5fe17bb691fd59f0a1bcec8ce7122c3d3836deaa940a3255",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/social-media/threads/2026-12-15 - Giveth Winter QF Round/giveth-winter-round-walletbeat.png": {
 		"hash": "18284aa176975b5334607591857b153838707c01ec9430a5eedf22f013fdfbd3",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
