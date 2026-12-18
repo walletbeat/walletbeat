@@ -7,6 +7,7 @@ import { cloudflare } from '@/data/entities/cloudflare'
 import { cloudinary } from '@/data/entities/cloudinary'
 import { consensys } from '@/data/entities/consensys'
 import { deBank } from '@/data/entities/debank'
+import { exodusEntity } from '@/data/entities/exodus'
 import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
@@ -37,6 +38,7 @@ export const allEntities = {
 	cloudinary,
 	consensys,
 	debank: deBank,
+	exodus: exodusEntity,
 	flashbots,
 	github,
 	hyperFoundation,
