@@ -7,6 +7,7 @@ import { type BaseWallet, type RatedWallet, rateWallet } from '@/schema/wallet'
 
 import { ambire } from './software-wallets/ambire'
 import { anonWallet } from './software-wallets/anon-wallet'
+import { biowallet } from './software-wallets/biowallet'
 import { bitget } from './software-wallets/bitget'
 import { casberi } from './software-wallets/casberi'
 import { cloaked } from './software-wallets/cloaked'
@@ -73,6 +74,7 @@ export type SoftwareWallet = BaseWallet<SoftwareAttributeGroupId> & {
 export const softwareWallets = {
 	ambire,
 	anonWallet,
+	biowallet,
 	bitget,
 	casberi,
 	cloaked,
