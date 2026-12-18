@@ -2127,6 +2127,50 @@
 		"hash": "2179a16f6cf9e2d0bb81348617afccb0222ae9d8e4d41e307225d3a8f88c6c6f",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/account-recovery.png": {
+		"hash": "64a7f0a976ae3e131757649bc83fc3700b8d1c5d748a2d2c7449a4fa6bda4981",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/clear-signing.png": {
+		"hash": "c696fe8e80261a1efee67640a2526b9be4c64d02be425b7f50c8148916890c33",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/duress-resistance.png": {
+		"hash": "a5f2b1e69d55933a3291aa3a96abc8385b66be14a6a85f837b076424e90098bc",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/hardware-wallet-support.png": {
+		"hash": "e98045c34c9f35c3bce5cee062182eb27e529d5f1a87902e6447056f053494a3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/scam-alerting.png": {
+		"hash": "9e8a2babeda8b92870915ef1d429d224dc6eafeee30c0bdbbc50f05c0ca297a8",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/security-attribute.png": {
+		"hash": "700c2e6fa73113acea4810c33fdb223a86ffd38f261a21a0e278db9caa55a614",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/security-audits.png": {
+		"hash": "d6172593ff297e5ac5593b35c54c58aff65b3fd347b20ce63ad14cb53de3e28e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/security-best-practices.png": {
+		"hash": "b897292470a142f8138b523c59c9a2f9dc4ad99feda8137816ab91f2937df642",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/transaction-legibility.png": {
+		"hash": "4a463f30f0f1d4cb212a12a28213f0d308199e744b5e52d92a02a55f5b5dfc29",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/walletbeat-cta.png": {
+		"hash": "f1ddda183db99a4b6342a841bfb9e6cd788ee6fc2c6518f8e8312fd0049f750a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-16 - Security Attribute Deep Dive/walletbeat-five-categories.png": {
+		"hash": "3c973d5186410ebfc075e28dd8445ee8568ad231c4bf117d91278b44141d71ee",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/social-media/threads/2026-09-17 - Minimal Data Collection Meme/minimal-data-collection.png": {
 		"hash": "140f949d356383e75d9ee4589a42aa8e235a739ec3d6731d10ac15473d836569",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
