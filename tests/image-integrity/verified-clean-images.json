@@ -59,6 +59,10 @@
 		"hash": "12b2b1e267242e71ce389b0d22b7ab19031ef83d5fe6df18fd797c081b4e805d",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/cake-labs.svg": {
+		"hash": "8c4f898a372c98caaba9d8ac7e467380833fa13980065972572234c68bd4b841",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/casberi.svg": {
 		"hash": "13904f9ccdeaa6e5a295e8c8ab516bdee9ba7a10ccf62faa8f05b96aa0fc9ebd",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -209,6 +213,10 @@
 	},
 	"public/images/wallets/bitget.svg": {
 		"hash": "f33d87558479be61e91b70a06ac9322bc592c05b52c39d10e61efb3318354549",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/cake-wallet.svg": {
+		"hash": "2170dc9f6746eec28c5e254e29cf8532408c4ba0d32ddb3871b8a8fa99e83a6a",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/casberi.svg": {
