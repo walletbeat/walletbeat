@@ -1,0 +1,44 @@
+{
+	"highlightRanges": [
+		{
+			"first": 211,
+			"last": 213
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export class SafeWalletProvider {"
+			],
+			"startLine": 128
+		},
+		{
+			"lines": [
+				"  private async makeRequest(request: RpcRequest, appInfo: AppInfo): Promise<unknown> {"
+			],
+			"startLine": 138
+		},
+		{
+			"lines": [
+				"    switch (method) {"
+			],
+			"startLine": 141
+		},
+		{
+			"lines": [
+				"      case 'safe_setSettings': {",
+				"        return this.safe_setSettings(...(params as [SafeSettings]))",
+				"      }",
+				"",
+				"      default: {",
+				"        return await this.sdk.proxy(method, params)",
+				"      }",
+				"    }",
+				"  }",
+				"",
+				"  async request("
+			],
+			"startLine": 207
+		}
+	]
+}
