@@ -1,0 +1,37 @@
+{
+	"highlightRanges": [
+		{
+			"first": 76,
+			"last": 83
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"final class PrivacyEngine: NSObject {"
+			],
+			"startLine": 33
+		},
+		{
+			"lines": [
+				"    /// Loads the page and the bundle; returns when the script says `ready`.",
+				"    func start() async throws {",
+				"        if isReady { return }",
+				"        if webView == nil {",
+				"            let config = WKWebViewConfiguration()",
+				"            // Nothing the page does is kept on disk: no cookies, no storage.",
+				"            config.websiteDataStore = .nonPersistent()",
+				"            config.setURLSchemeHandler(PrivacyEngineScheme.shared, forURLScheme: Self.scheme)",
+				"            let controller = config.userContentController",
+				"            controller.addScriptMessageHandler(PrivacyEngineNet(), contentWorld: .page, name: \"engineNet\")",
+				"            controller.add(PrivacyEngineLog(engine: self), name: \"engineLog\")",
+				"            let view = WKWebView(frame: CGRect(x: 0, y: 0, width: 1, height: 1), configuration: config)",
+				"            #if DEBUG",
+				"            view.isInspectable = true",
+				"            #endif",
+				"            view.navigationDelegate = self"
+			],
+			"startLine": 72
+		}
+	]
+}
