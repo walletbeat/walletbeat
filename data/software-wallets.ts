@@ -19,6 +19,7 @@ import { gemwallet } from './software-wallets/gemwallet'
 import { imtoken } from './software-wallets/imtoken'
 import { infinex } from './software-wallets/infinex'
 import { metamask } from './software-wallets/metamask'
+import { mewWallet } from './software-wallets/mew-wallet'
 import { mtpelerin } from './software-wallets/mtpelerin'
 import { nufi } from './software-wallets/nufi'
 import { oath } from './software-wallets/oath'
@@ -85,6 +86,7 @@ export const softwareWallets = {
 	imtoken,
 	infinex,
 	metamask,
+	mewWallet,
 	mtpelerin,
 	nufi,
 	oath,
