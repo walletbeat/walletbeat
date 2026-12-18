@@ -2,7 +2,11 @@
 import type { ComputedSlice } from '@/components/pie-geometry'
 import { repositoryUrl } from '@/constants'
 import type { WBIconEmoji, WBIconID } from '@/styles/wbicons'
-import { type CollectionPage, collectionPages, isShownInNavigation } from '@/utils/collection-utils'
+import {
+	type CollectionPage,
+	collectionPages,
+	isVisibleInNavigation,
+} from '@/utils/collection-utils'
 
 export type LucideNavigationIcon =
 	| 'ICON_AT_SIGN'
@@ -151,7 +155,7 @@ const collectionNavigationItem =
 		href: page.href,
 		...(page.icon === null ? {} : { icon: page.icon }),
 		children: page.children
-			.filter(child => isShownInNavigation(child, currentHref))
+			.filter(child => isVisibleInNavigation(child, currentHref))
 			.map(collectionNavigationItem(currentHref)),
 	})
 

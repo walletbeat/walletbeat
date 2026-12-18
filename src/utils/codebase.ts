@@ -325,24 +325,15 @@ export type RepositoryIndex = {
 }
 
 /** All ancestor directories of a path, innermost last. */
-function ancestorDirs(file: string): string[] {
-	const dirs: string[] = []
-	let index = file.indexOf('/')
-
-	while (index !== -1) {
-		dirs.push(file.slice(0, index))
-		index = file.indexOf('/', index + 1)
-	}
-
-	return dirs
-}
+const ancestorDirs = (file: string) =>
+	Array.from(file.matchAll(/\//g), match => file.slice(0, match.index))
 
 /**
  * Index repository content from the working tree, excluding gitignored
  * artifacts. Symlinks count as files, matching how git stores them.
  * Call once at the build or test owner and pass the result to consumers.
  */
-export async function crawlRepositoryIndex(): Promise<RepositoryIndex> {
+export const crawlRepositoryIndex = async (): Promise<RepositoryIndex> => {
 	const files = new Set<string>()
 
 	await crawlCodebase({
@@ -354,13 +345,15 @@ export async function crawlRepositoryIndex(): Promise<RepositoryIndex> {
 		},
 	})
 
+	const filePaths = [...files]
+
 	return {
 		files,
-		directories: new Set([...files].flatMap(ancestorDirs)),
+		directories: new Set(filePaths.flatMap(ancestorDirs)),
 		markdownDirectories: new Set(
-			[...files].filter(file => file.endsWith('.md')).flatMap(ancestorDirs),
+			filePaths.filter(file => file.endsWith('.md')).flatMap(ancestorDirs),
 		),
-		rootEntries: new Set([...files].map(file => file.split('/', 1)[0])),
+		rootEntries: new Set(filePaths.map(file => file.split('/', 1)[0])),
 	}
 }
 

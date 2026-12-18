@@ -88,7 +88,7 @@ const authored = COLLECTIONS.flatMap(([name, { repoDir }]) => {
 				shortTitle: presentation.shortTitle,
 				icon: presentation.icon,
 				order: presentation.order,
-				isVisibleInNavigation: presentation.isVisibleInNavigation,
+				isAlwaysVisibleInNavigation: presentation.isAlwaysVisibleInNavigation,
 			})
 
 			return {
@@ -250,10 +250,10 @@ describe('rendered content collections', () => {
 	const withAncestors = (route: string) =>
 		Array.from(collectionRoutes).filter(ancestor => route.startsWith(ancestor))
 	// Collection roots are always shown. Below them, a route is shown when its
-	// frontmatter or static definition sets `isVisibleInNavigation`, or it is the
+	// frontmatter or static definition sets `isAlwaysVisibleInNavigation`, or it is the
 	// current page; ancestors of any shown route are shown too.
 	const optedInRoutes = Array.from(pagePresentation)
-		.filter(([, presentation]) => presentation.isVisibleInNavigation)
+		.filter(([, presentation]) => presentation.isAlwaysVisibleInNavigation)
 		.map(([route]) => route)
 	const routesShownAt = (route: string) =>
 		new Set([...COLLECTION_ROOTS, ...[...optedInRoutes, route].flatMap(withAncestors)])
