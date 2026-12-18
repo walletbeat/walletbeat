@@ -1615,6 +1615,26 @@
 		"hash": "4de7cee34f3f3a935aba8261315c3e9bc7be3a70baa2b1a7d66532cb330a0f5e",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-erc20-send.png": {
+		"hash": "798571db1bc47a9d07f63d6474871e35d931adb4db71e3d36c968732ae3f3702",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-eth-send.png": {
+		"hash": "ebb285d128313c68249081a2ae83e5745a05c9f1c198a465cd710effe203de04",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-swap-default.png": {
+		"hash": "4db83ed99e98500a6f83fd7b70dde07eef8abe02619108bd5ee6fbf66cad98e1",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-swap-fee-details.png": {
+		"hash": "5631e6f2848a7bdf93949adf8f17f65ea064642111b8642449e94a2ea885f94a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-uniswap-swap.png": {
+		"hash": "16e0bae6b9a916ec73e5d761895035e1104d27d17737fb1bee6deb2371357d19",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/zerion/screenshots/2026-07-24-zerion-address-book.png": {
 		"hash": "03a48150f2c60c65cfc016de36fdcb827fe9ad32ce128b3eff4fe053f40a0d9c",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
