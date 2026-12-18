@@ -199,11 +199,16 @@ export const zerion: SoftwareWallet = {
 						},
 					}),
 				},
-				nonChainSpecificEnsResolution: supported<AddressResolutionData>({
-					medium: 'OFFCHAIN',
-					offchainDataVerifiability: 'NOT_VERIFIABLE',
-					offchainProviderConnection: 'DIRECT_CONNECTION',
-				}),
+				nameServices: {
+					ens: supported<AddressResolutionData>({
+						medium: 'OFFCHAIN',
+						offchainDataVerifiability: 'NOT_VERIFIABLE',
+						offchainProviderConnection: 'DIRECT_CONNECTION',
+					}),
+					gwei: null,
+					wei: null,
+					xns: null,
+				},
 			},
 			[Variant.MOBILE]: {
 				ref: [
@@ -235,11 +240,16 @@ export const zerion: SoftwareWallet = {
 						},
 					}),
 				},
-				nonChainSpecificEnsResolution: supported<AddressResolutionData>({
-					medium: 'OFFCHAIN',
-					offchainDataVerifiability: 'NOT_VERIFIABLE',
-					offchainProviderConnection: 'DIRECT_CONNECTION',
-				}),
+				nameServices: {
+					ens: supported<AddressResolutionData>({
+						medium: 'OFFCHAIN',
+						offchainDataVerifiability: 'NOT_VERIFIABLE',
+						offchainProviderConnection: 'DIRECT_CONNECTION',
+					}),
+					gwei: null,
+					wei: null,
+					xns: null,
+				},
 			},
 		},
 		chainAbstraction: {
