@@ -107,6 +107,10 @@
 		"hash": "f5250ba9776653c69c7ebb7d423d795eeca60729abf012fd1c6c0973a1b73f25",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/horizontal-systems.svg": {
+		"hash": "02364695cbb16c55eb60e9c492c31a172b890af21184dd817cac18e8c4c2413d",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/infinex.svg": {
 		"hash": "5a311c305646dfa835f6fea89b488b8952e358f82bd4eb4c852f850a6d9724a9",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -341,6 +345,10 @@
 	},
 	"public/images/wallets/uniswap-wallet.svg": {
 		"hash": "c8c7d819cee5310530a0e67f1213801960f5a05632b63e4b840a1e4aca16f89b",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/unstoppable-wallet.svg": {
+		"hash": "5ae832f879652da35900eab365fcfc9f50146872e5d81f7dcc602536bdf631ea",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/walletchan.png": {
