@@ -43,6 +43,10 @@
 		"hash": "ed5f8785be73b875edb156a767a57c59a39034829db2f481adc1bee03c1513d5",
 		"passedTests": ["file-format"]
 	},
+	"public/images/entities/1inch.svg": {
+		"hash": "57f4e92fa0c41afcb58067e125d6bf8fa10208277101297db4b27028386e6bdd",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/alphabet.svg": {
 		"hash": "e9e75fcfc51c870acf2b1f4cedf4cb3bb0d1cdad9c07760a01c8355ee2a59e6b",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -194,6 +198,10 @@
 	"public/images/misc/extension-network-capture-screenshots/network.png": {
 		"hash": "304abd38e152654bbf3e3100e98420c048c2344e3f305a0827e0e7bf5e0b9d7f",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/images/wallets/1inch.svg": {
+		"hash": "57f4e92fa0c41afcb58067e125d6bf8fa10208277101297db4b27028386e6bdd",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/ambire.svg": {
 		"hash": "7d158b1cd8c4bfcf6d83ffe6913e54a59764666096b13de91fa0a878aff515d6",

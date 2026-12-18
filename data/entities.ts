@@ -1,3 +1,4 @@
+import { oneInchEntity } from '@/data/entities/1inch'
 import { ackee } from '@/data/entities/ackee'
 import { alphabet } from '@/data/entities/alphabet'
 import { ambireEntity } from '@/data/entities/ambire'
@@ -28,6 +29,7 @@ import type { Entity } from '@/schema/entity'
  * If you add an Entity, also add it here by ID.
  */
 export const allEntities = {
+	'1inch': oneInchEntity,
 	ackee,
 	alphabet,
 	ambire: ambireEntity,

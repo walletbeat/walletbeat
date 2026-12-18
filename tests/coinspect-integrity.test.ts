@@ -13,7 +13,6 @@ import { getRepositoryRoot } from '@/utils/codebase'
  * Walletbeat wallet, or add the ID here after confirming it has no match.
  */
 const knownUnmappedCoinspect: ReadonlySet<string> = new Set([
-	'1inch',
 	'alpha-wallet',
 	'binance',
 	'brave',
