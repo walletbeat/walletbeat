@@ -1399,6 +1399,22 @@
 		"hash": "905a95cdb3e9fa4edfc88f67ec78832d6806c39b37d6ce120b89d8d490ba1315",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-biometrics-login.png": {
+		"hash": "8fe2d4845fbef907656012d964d0034f60387a7e32c55b07f1023c6f56dd1e1b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-unlock-password.png": {
+		"hash": "cd28c38f333e17722058fa6cc6a53c22668493b96dc4ba4d1c932a8b277ef34d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-16-trust-wallet-ios-security-settings.jpg": {
+		"hash": "c4f90c936536f4df2680626717d951b41133f72f00b93004460c4129d4cb294d",
+		"passedTests": ["blockiness", "file-format"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-16-trust-wallet-ios-unlock-passcode.jpg": {
+		"hash": "14b203500d64cbdcb62c0b53bde6e4fb581ca12823aec8c0db2af6be5d281bb5",
+		"passedTests": ["blockiness", "file-format"]
+	},
 	"public/references/wallets/uniswap-wallet/screenshots/2026-08-31-browser-tests.png": {
 		"hash": "5b5321fdcb41c07a239d25c121e1985308346d30862bfcdc7fa5fc745e0ba9e2",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
