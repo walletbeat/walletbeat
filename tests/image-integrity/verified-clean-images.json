@@ -2151,6 +2151,38 @@
 		"hash": "4fdcf9701c061d74db156f76b864d5f9ba34d4debe3c0dac0c9a314450adbf6b",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-09-21 - Transparency Attribute/fee_transparency.png": {
+		"hash": "1c2453f8eab513596c83aa364b7eb85d49204b6128021e17e1ce3f7d148af0b8",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-21 - Transparency Attribute/funding.png": {
+		"hash": "c4b3521ac6a28a5131104e05eeb8ceca5d07254dccb3235bc65a0be762df590b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-21 - Transparency Attribute/open_source_license.png": {
+		"hash": "12619e00fca4bc1615824cb66e845c5f64d2e759d5761a296bb82f0d9b8a4a5f",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-21 - Transparency Attribute/orderflow_transparency.png": {
+		"hash": "d7890b588b0c1fbdb3cded19cad1e6ded26dcc57743981c193a78c1f975f9c41",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-21 - Transparency Attribute/release_process_transparency.png": {
+		"hash": "54a3942a16cb273efca2a54b5d27db695d113169d3d5884aa46e0cbe974be6b3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-21 - Transparency Attribute/source_availability.png": {
+		"hash": "096174e666a72e0eb1b5da5be0d566903a8d8f60915520d4f02f18f34c66905d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-21 - Transparency Attribute/wallet_transparency.png": {
+		"hash": "e9ec890327cea0d89080b4b57c32e5bcb705998f9683d2f8fc3792b4100e093b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-09-21 - Transparency Attribute/walletbeat_cta.png": {
+		"hash": "f1ddda183db99a4b6342a841bfb9e6cd788ee6fc2c6518f8e8312fd0049f750a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/social-media/threads/2026-09-22 - UX Meme/ux-meme.png": {
 		"hash": "c62df172e7875f9610733efe545927d7c662f150bb3e291c5b2d89754c183087",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
