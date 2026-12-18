@@ -6,6 +6,7 @@ import type { Variant } from '@/schema/variants'
 import { type BaseWallet, type RatedWallet, rateWallet } from '@/schema/wallet'
 
 import { bitboxWallet } from './hardware-wallets/bitbox'
+import { burnerWallet } from './hardware-wallets/burner'
 import { cypherockWallet } from './hardware-wallets/cypherock'
 import { fireflyWallet } from './hardware-wallets/firefly'
 import { gridplusWallet } from './hardware-wallets/gridplus'
@@ -49,6 +50,7 @@ export type HardwareWallet = BaseWallet<HardwareAttributeGroupId> & {
 /** Set of all known hardware wallets. */
 export const hardwareWallets = {
 	bitbox: bitboxWallet,
+	burner: burnerWallet,
 	cypherock: cypherockWallet,
 	firefly: fireflyWallet,
 	gridplus: gridplusWallet,

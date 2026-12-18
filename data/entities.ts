@@ -2,6 +2,7 @@ import { ackee } from '@/data/entities/ackee'
 import { alphabet } from '@/data/entities/alphabet'
 import { ambireEntity } from '@/data/entities/ambire'
 import { apple } from '@/data/entities/apple'
+import { arxResearch } from '@/data/entities/arx-research'
 import { citrea } from '@/data/entities/citrea'
 import { cloudflare } from '@/data/entities/cloudflare'
 import { cloudinary } from '@/data/entities/cloudinary'
@@ -32,6 +33,7 @@ export const allEntities = {
 	alphabet,
 	ambire: ambireEntity,
 	apple,
+	arxResearch,
 	citrea,
 	cloudflare,
 	cloudinary,
