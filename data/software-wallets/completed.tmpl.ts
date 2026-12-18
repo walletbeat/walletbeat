@@ -67,7 +67,11 @@ import {
 	KeyGenerationLocation,
 	MultiPartyKeyReconstruction,
 } from '@/schema/features/security/keys-handling'
-import { EthereumL1LightClient } from '@/schema/features/security/light-client'
+import {
+	ChainDataVerification,
+	EthereumL1ChainData,
+	EthereumL1LightClient,
+} from '@/schema/features/security/light-client'
 import { PasskeyVerificationLibrary } from '@/schema/features/security/passkey-verification'
 import {
 	type ContractTransactionWarning,
@@ -684,7 +688,14 @@ export const completedTemplate: SoftwareWallet = {
 			lightClient: {
 				ethereumL1: supported({
 					ref: refTodo,
-					[EthereumL1LightClient.helios]: featureSupported,
+					[EthereumL1LightClient.helios]: supported({
+						[EthereumL1ChainData.balances]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.nameResolution]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.transactionHistory]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.transactionSimulation]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.tokenMetadata]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.quotes]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+					}),
 				}),
 			},
 			passkeyVerification: supported({
