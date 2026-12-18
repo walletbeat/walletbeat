@@ -3,8 +3,31 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
+import coinspectCheckDefinitions from '@/data/coinspect/checks.json'
 import { coinspectUpstreamCommit } from '@/data/coinspect/upstream-commit'
+import { softwareWallets } from '@/data/software-wallets'
 import { allWallets } from '@/data/wallets'
+import {
+	coinspectOverrideReason,
+	coinspectOverrides,
+	coinspectReportScore,
+	type CoinspectWallet,
+	isCoinspectCheckUID,
+} from '@/schema/coinspect'
+import { coinspectChecks, isMappedCoinspectCheck } from '@/schema/coinspect-checks'
+import {
+	type CoinspectCheck,
+	coinspectCheckResult,
+	type CoinspectReport,
+} from '@/schema/data-sources'
+import { type FullyQualifiedReference, hasRefs, refs, toFullyQualified } from '@/schema/reference'
+import { Variant } from '@/schema/variants'
+import {
+	coinspectWalletFilePath,
+	coinspectWalletFiles,
+	existingCoinspectWalletFiles,
+	readCoinspectReports,
+} from '@/tools/coinspect/coinspect-wallet-files'
 import { getRepositoryRoot } from '@/utils/codebase'
 
 /**
@@ -37,56 +60,7 @@ const CURRENT_REPORTS_DIR = 'data/coinspect/current-reports'
 const UPSTREAM_COMMIT_FILE = 'data/coinspect/upstream-commit.ts'
 const FULL_SHA1 = /^[0-9a-f]{40}$/
 
-function walletMakerUIDFromReport(parsed: unknown, reportPath: string): string {
-	if (typeof parsed !== 'object' || parsed === null) {
-		throw new Error(`${reportPath} is not a JSON object`)
-	}
-
-	if (!('walletMakerUID' in parsed)) {
-		throw new Error(`${reportPath} is missing walletMakerUID`)
-	}
-
-	const { walletMakerUID } = parsed
-
-	if (typeof walletMakerUID !== 'string' || walletMakerUID === '') {
-		throw new Error(`${reportPath} walletMakerUID must be a non-empty string`)
-	}
-
-	return walletMakerUID
-}
-
-function coinspectIdsFromReports(): Set<string> {
-	const reportsDir = path.join(getRepositoryRoot(), CURRENT_REPORTS_DIR)
-	const ids = new Set<string>()
-
-	for (const entry of fs.readdirSync(reportsDir, { withFileTypes: true })) {
-		if (!entry.isDirectory()) {
-			continue
-		}
-
-		const reportDir = path.join(reportsDir, entry.name)
-
-		for (const file of fs.readdirSync(reportDir, { withFileTypes: true })) {
-			if (!file.isFile() || !file.name.endsWith('.json')) {
-				continue
-			}
-
-			const reportPath = path.join(reportDir, file.name)
-			const relativePath = path.join(CURRENT_REPORTS_DIR, entry.name, file.name)
-			const parsed: unknown = JSON.parse(fs.readFileSync(reportPath, { encoding: 'utf-8' }))
-
-			ids.add(walletMakerUIDFromReport(parsed, relativePath))
-		}
-	}
-
-	if (ids.size === 0) {
-		throw new Error(`No Coinspect reports found in ${CURRENT_REPORTS_DIR}/`)
-	}
-
-	return ids
-}
-
-const coinspectIds = coinspectIdsFromReports()
+const coinspectIds = new Set(readCoinspectReports().map(report => report.walletMakerUID))
 
 const walletsByCoinspectId = new Map<string, string[]>()
 
@@ -202,5 +176,224 @@ describe('coinspect upstream pin', () => {
 			coinspectUpstreamCommit,
 			`${UPSTREAM_COMMIT_FILE} must export a full 40-character SHA-1`,
 		).toMatch(FULL_SHA1)
+	})
+})
+
+/**
+ * Check UIDs that vendored reports use but that `data/coinspect/checks.json`,
+ * taken from the same upstream commit, does not define (upstream renamed or
+ * versioned the check after these reports were made). Remove entries once a
+ * refresh brings reports and definitions back in line.
+ */
+const knownUndefinedChecks: ReadonlySet<string> = new Set(['WSR-PHYS-002.v1', 'WSR-THRE-002.v1'])
+
+const coinspectReports = Object.entries(
+	import.meta.glob<CoinspectReport>('/data/coinspect/current-reports/*/*.json', {
+		eager: true,
+		import: 'default',
+	}),
+)
+
+describe('coinspect check definitions', () => {
+	it('loads the vendored reports', () => {
+		expect(coinspectReports.length).toBeGreaterThan(0)
+	})
+
+	// Every check result in every report resolves to a check definition and to
+	// the criterion its score stands for, so references can quote it.
+	it('defines every check that reports use, with a criterion for each score', () => {
+		const failures = new Set<string>()
+		const undefinedChecksSeen = new Set<string>()
+
+		for (const [reportPath, report] of coinspectReports) {
+			for (const { checkResults } of report.scores.categories) {
+				for (const { checkUID } of checkResults) {
+					if (knownUndefinedChecks.has(checkUID)) {
+						undefinedChecksSeen.add(checkUID)
+						continue
+					}
+
+					try {
+						coinspectCheckResult(report, checkUID)
+					} catch (error) {
+						failures.add(`${reportPath}: ${error instanceof Error ? error.message : String(error)}`)
+					}
+				}
+			}
+		}
+
+		expect([...failures].sort()).toEqual([])
+		expect(
+			[...knownUndefinedChecks].filter(checkUID => !undefinedChecksSeen.has(checkUID)).sort(),
+			'remove these IDs from knownUndefinedChecks; no vendored report uses them',
+		).toEqual([])
+	})
+})
+
+describe('coinspect check mapping', () => {
+	const definedChecks: Record<string, CoinspectCheck> = coinspectCheckDefinitions
+	const usedChecks = new Set(
+		coinspectReports.flatMap(([, report]) =>
+			report.scores.categories.flatMap(category =>
+				category.checkResults.map(checkResult => checkResult.checkUID),
+			),
+		),
+	)
+	const knownChecks = new Set([...Object.keys(definedChecks), ...usedChecks])
+
+	it('has a row for every check that reports or definitions use', () => {
+		expect([...knownChecks].filter(checkUID => !isCoinspectCheckUID(checkUID)).sort()).toEqual([])
+	})
+
+	it('has no row for a check that neither reports nor definitions use', () => {
+		expect(Object.keys(coinspectChecks).filter(checkUID => !knownChecks.has(checkUID))).toEqual([])
+	})
+
+	it('maps every score a mapped check can give', () => {
+		const failures: string[] = []
+
+		for (const [checkUID, row] of Object.entries(coinspectChecks)) {
+			const scores = new Set(definedChecks[checkUID]?.criteria.map(criterion => criterion.score))
+
+			for (const [, report] of coinspectReports) {
+				const score = coinspectReportScore(report, checkUID)
+
+				if (score !== null) {
+					scores.add(score)
+				}
+			}
+
+			if (!isMappedCoinspectCheck(row)) {
+				expect(row.reason.trim(), checkUID).not.toBe('')
+				continue
+			}
+
+			for (const score of scores) {
+				if (!Object.hasOwn(row.scores, score)) {
+					failures.push(`${checkUID}: no mapping for score ${score}`)
+				}
+			}
+		}
+
+		expect(failures).toEqual([])
+	})
+})
+
+const coinspectWalletModules = new Map(
+	Object.entries(
+		import.meta.glob<CoinspectWallet>(
+			'/data/software-wallets/coinspect/*/*.coinspect.autogenerated.ts',
+			{ eager: true, import: 'default' },
+		),
+	).map(([modulePath, coinspectWallet]) => [modulePath.replace(/^\//, ''), coinspectWallet]),
+)
+
+describe('coinspect autogenerated wallet files', () => {
+	it('match what `pnpm coinspect:generate` writes', async () => {
+		const wanted = await coinspectWalletFiles()
+		const root = getRepositoryRoot()
+		const stale = [...wanted]
+			.filter(([file, content]) => {
+				const absolute = path.join(root, file)
+
+				return !fs.existsSync(absolute) || fs.readFileSync(absolute, 'utf8') !== content
+			})
+			.map(([file]) => file)
+		const extra = existingCoinspectWalletFiles().filter(file => !wanted.has(file))
+
+		expect(stale, 'run `pnpm coinspect:generate`').toEqual([])
+		expect(extra, 'run `pnpm coinspect:generate`').toEqual([])
+	})
+})
+
+/** Identifies one Coinspect finding reference: the report URL plus the check and score text. */
+function refKey(ref: FullyQualifiedReference): string[] {
+	return ref.urls.map(url => `${url.url} ${ref.explanation ?? ''}`)
+}
+
+describe('coinspect evidence in wallet data', () => {
+	const failures: string[] = []
+	/** Overridden checks per marked value that some finding disagrees with. */
+	const usedOverrides = new Map<object, Set<string>>()
+
+	for (const wallet of Object.values(softwareWallets)) {
+		if (typeof wallet.metadata.coinspectId !== 'string') {
+			continue
+		}
+
+		const filePath = coinspectWalletFilePath(wallet.metadata.id)
+		const coinspectWallet = coinspectWalletModules.get(filePath)
+
+		if (coinspectWallet === undefined) {
+			failures.push(`${wallet.metadata.id}: missing ${filePath}`)
+			continue
+		}
+
+		for (const variant of Object.values(Variant)) {
+			for (const finding of coinspectWallet.findings(variant)) {
+				if (finding.value === null) {
+					continue
+				}
+
+				const where = `${wallet.metadata.id} ${variant} ${finding.field.path} (${finding.checkUID} scored ${finding.score})`
+				const reading = finding.field.read(wallet.features, wallet.variants, variant)
+
+				if (reading === null) {
+					if (finding.field.fillable) {
+						failures.push(`${where}: field is null; use the Coinspect value`)
+					}
+
+					continue
+				}
+
+				if (reading.observed !== finding.value) {
+					if (coinspectOverrideReason(reading.holder, finding.checkUID) === null) {
+						failures.push(
+							`${where}: feature data says ${String(reading.observed)}; fix it or use overrideCoinspect`,
+						)
+					} else {
+						const used = usedOverrides.get(reading.holder) ?? new Set<string>()
+
+						used.add(finding.checkUID)
+						usedOverrides.set(reading.holder, used)
+					}
+
+					continue
+				}
+
+				const cited = new Set((hasRefs(reading.holder) ? refs(reading.holder) : []).flatMap(refKey))
+
+				if (
+					!toFullyQualified(finding.refs)
+						.flatMap(refKey)
+						.every(key => cited.has(key))
+				) {
+					failures.push(`${where}: cite the Coinspect refs for ${finding.checkUID}`)
+				}
+			}
+		}
+	}
+
+	// Every mapped check that asserts a fact must agree with the feature data
+	// and be cited there, unless the researched value overrides that check.
+	it('agrees with feature data, is cited, or is overridden', () => {
+		expect(failures).toEqual([])
+	})
+
+	// An override must still disagree with a current finding. Otherwise a
+	// refresh that made Coinspect agree, or a copy of the marked value that
+	// dropped the marker, would leave a stale reason in the data.
+	it('has no override that no finding disagrees with', () => {
+		const unused: string[] = []
+
+		for (const [value, reasons] of coinspectOverrides()) {
+			for (const checkUID of Object.keys(reasons)) {
+				if (usedOverrides.get(value)?.has(checkUID) !== true) {
+					unused.push(checkUID)
+				}
+			}
+		}
+
+		expect(unused, 'remove these overrideCoinspect entries').toEqual([])
 	})
 })

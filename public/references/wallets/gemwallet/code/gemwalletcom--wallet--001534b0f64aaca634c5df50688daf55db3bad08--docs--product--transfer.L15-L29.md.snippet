@@ -1,0 +1,44 @@
+{
+	"highlightRanges": [
+		{
+			"first": 15,
+			"last": 29
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"flowchart LR"
+			],
+			"startLine": 8
+		},
+		{
+			"lines": [
+				"    F -- cancel --> C",
+				"```",
+				"",
+				"1. The user taps Send on the wallet screen or an asset and picks the asset to send.",
+				"2. Recipient: the user pastes or types an address or a name, scans a QR code, or picks a contact or one of their own wallets; a memo field appears on networks that use one.",
+				"3. Amount: the user types in crypto or in fiat and switches between them, or taps Max, which keeps the network fee back on a native coin; the available balance is shown.",
+				"4. Confirm shows the amount with its value, the recipient with its name when known, the network, the Network Fee, the wallet, and any warning from the simulation of the transaction.",
+				"5. The user confirms with the device's authentication; the transaction is sent and the app returns to where Send started.",
+				"6. The transaction appears at once as Pending in Activity and on the asset, and its balance updates when the network confirms it.",
+				"",
+				"| When | Expected | Why |",
+				"|---|---|---|",
+				"| A typed name is registered for the network | it resolves to that address while typing | |",
+				"| An Aptos address is not `0x` followed by 64 hex digits, or one of the reserved addresses `0x0` to `0xf` | \"Invalid address\" wherever an address is typed, pasted or scanned | a shortened or Ethereum address would be padded with zeros into an account no one controls |",
+				"| A mixed-case EVM address has an invalid checksum | \"Invalid address\" wherever an address is typed, pasted or scanned | a typo must never turn into another account; single-case addresses are accepted |",
+				"| A TON address is marked for testnet or names a workchain other than 0 or -1 | \"Invalid address\" wherever an address is typed, pasted or scanned | sending on mainnet to an address meant elsewhere can strand the funds |",
+				"| The recipient is one of the user's own wallets or a contact | Confirm shows its name alone; a tap shows the address | the user gave that name |",
+				"| The recipient has any other name, such as `vitalik.eth` | the name with the short address beside it | a name the user did not give could imitate another address |",
+				"| The recipient is flagged | \"Suspicious address\" with one line on why, under the amount; Confirm stays disabled | |",
+				"| An XRP recipient's account requires a destination tag and none is entered | the required memo explanation | the account says so on the ledger, and the network refuses a payment to it without one |",
+				"| The balance can't cover the amount and the Network Fee, on any network | Insufficient Balance | the user sees what to fix, never a network error |",
+				"| A pending send has spent Bitcoin-family coins the wallet still shows | Confirm counts only the coins left unspent: Insufficient Balance when they can't cover the amount and the Network Fee, and Max sends what they hold less the fee; the Network Fee options stay open | the balance updates only when the network confirms, but only unspent coins can be signed |",
+				"| A Bitcoin-family coin is a mining reward that has not matured: under 100 confirmations, 240 on Dogecoin | the balance shows it as Pending, not Available, and a send never spends it: Insufficient Balance when the other coins can't cover the amount and the Network Fee, and Max sends what they hold less the fee | the network rejects a send that spends it before it matures |"
+			],
+			"startLine": 11
+		}
+	]
+}
