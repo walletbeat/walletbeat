@@ -71,6 +71,10 @@
 		"hash": "d451b6ab3368559fc2d6c03e89668bf745e91fc8417150c44ab7b11076c088e9",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/coinspace.svg": {
+		"hash": "24f33e778be09035718fef5bd5d7aaba23bdef531b4d447eb70340e9b55dfb82",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/coinspect.svg": {
 		"hash": "306306a0df86401ff5efded77f81728185beecb432e84c58a1c1a54c483ce4c2",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -218,6 +222,10 @@
 	"public/images/wallets/cloaked.png": {
 		"hash": "fb49af51cc0a44b56aee8fb7b4ea6a547057b8eb0e78b387bc144a6af39382b8",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/images/wallets/coin-wallet.svg": {
+		"hash": "24f33e778be09035718fef5bd5d7aaba23bdef531b4d447eb70340e9b55dfb82",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/coinbase-wallet.svg": {
 		"hash": "108fb550ab810d21684ecd18f0103aa2ccfc2d55d12b6e047ca2542be57c9a28",
