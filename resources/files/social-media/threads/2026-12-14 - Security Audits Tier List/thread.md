@@ -17,7 +17,7 @@ B: audited, but with unfixed flaws.
 F: no public security audit.
 
 ---
-Why security audits matter:
+Why public security audits matter:
 
 Wallets handle sensitive data and funds. An audit is a snapshot of the code at one point in time.
 
@@ -26,6 +26,12 @@ Wallets keep shipping updates, so an old audit says little about the app you're 
 A published report lists each serious flaw the audit found, and whether the wallet fixed it.
 
 ![Why it matters](./why-it-matters.png)
+
+---
+
+A private audit asks you to take the wallet's word for it. You can't see who checked the code, what they found, or what got fixed.
+
+So the security audit must be publicly available, and must be from a security auditor that has a traceable corporate entity distinct from the wallet's own development team.
 
 ---
 
