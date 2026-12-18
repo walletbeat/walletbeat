@@ -1,0 +1,94 @@
+{
+	"highlightRanges": [
+		{
+			"first": 608,
+			"last": 660
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"final class RailgunMove {"
+			],
+			"startLine": 24
+		},
+		{
+			"lines": [
+				"    func amount(for pick: Pick) -> String? {"
+			],
+			"startLine": 578
+		},
+		{
+			"lines": [
+				"        case .all:"
+			],
+			"startLine": 601
+		},
+		{
+			"lines": [
+				"            return Self.plain(held, decimals: h.decimals, places: min(h.decimals, 6))",
+				"        }",
+				"    }",
+				"",
+				"    /// What this move costs, in dollars and in its parts (prd §1728 item 6):",
+				"    /// Railgun's cut of the amount, then whoever pays the gas — your",
+				"    /// account, a broadcaster in its fee token, or your private ETH for a",
+				"    /// fresh sender. nil where a price is missing: the line then says",
+				"    /// Railgun's percentage, as before.",
+				"    var cost: PrivateCost? {",
+				"        func gasUSD(_ gas: Int, plus extraWei: Decimal = 0) -> Double? {",
+				"            guard let gasPriceWei, let ethUSD else { return nil }",
+				"            let wei = Decimal(gas) * gasPriceWei + extraWei",
+				"            return NSDecimalNumber(decimal: wei / pow(10, 18)).doubleValue * ethUSD",
+				"        }",
+				"        // **A 0ZK SEND UNSHIELDS NOTHING (prd §1988 item 1).** It stays",
+				"        // inside Railgun (`transact` with no unshield), so Railgun's cut of",
+				"        // an unshield is never taken: the cost is who carries it, alone. A",
+				"        // fresh sender is brought `railgunSendGas` at today's price",
+				"        // (`senderGasCost`, the most the send may use) and the relayer's fee,",
+				"        // never the unshield's measured 520K.",
+				"        if toPrivate {",
+				"            guard picked != nil else { return nil }",
+				"            if viaFresh {",
+				"                guard let gas = gasUSD(FreshTx.railgunSendGas, plus: RailgunPocket.lastRelayerFeeWei ?? 0) else { return nil }",
+				"                return PrivateCost(usd: gas, parts: [.init(words: String(localized: \"A new address of yours sends it, its gas from your private ETH\"),",
+				"                                                           figure: String(localized: \"about \\(Self.usd(gas))\"))])",
+				"            }",
+				"            guard let feeWords, let feeUSD = broadcasterFeeUSD else { return nil }",
+				"            return PrivateCost(usd: feeUSD, parts: [.init(words: String(localized: \"A Railgun broadcaster sends it\"), figure: feeWords)])",
+				"        }",
+				"        guard let picked, let h = holding, let price = h.price, let bps = feeBps,",
+				"              let units = Decimal(string: picked.units) else { return nil }",
+				"        var cutUnits = units * Decimal(bps) / 10_000, cut = Decimal()",
+				"        NSDecimalRound(&cut, &cutUnits, 0, .down)",
+				"        let cutText = NSDecimalNumber(decimal: cut).stringValue",
+				"        var usd = YourAccountOp.dollars(cutText, decimals: h.decimals, price: price)",
+				"        var parts = [PrivateCost.Part(words: String(localized: \"Railgun\"),",
+				"                               figure: RailgunHoldings.figure(cutText, decimals: h.decimals) + \" \" + h.symbol, brand: \"Railgun\")]",
+				"        switch mode {",
+				"        case .deposit:",
+				"            guard let gas = gasUSD(RailgunPocket.shieldGas) else { return nil }",
+				"            usd += gas",
+				"            parts.append(.init(words: String(localized: \"Gas, from your account\"), figure: String(localized: \"about \\(Self.usd(gas))\")))",
+				"        case .takeBack where toSomeoneElse && viaFresh:",
+				"            guard let gas = gasUSD(RailgunPocket.unshieldGas, plus: RailgunPocket.lastRelayerFeeWei ?? 0) else { return nil }",
+				"            usd += gas",
+				"            parts.append(.init(words: String(localized: \"A new address of yours sends it, its gas from your private ETH\"),",
+				"                               figure: String(localized: \"about \\(Self.usd(gas))\")))",
+				"        case .takeBack where toSomeoneElse:",
+				"            guard let feeWords, let feeUSD = broadcasterFeeUSD else { return nil }",
+				"            usd += feeUSD",
+				"            parts.append(.init(words: String(localized: \"A Railgun broadcaster sends it\"), figure: feeWords))",
+				"        case .takeBack:",
+				"            guard let gas = gasUSD(RailgunPocket.unshieldGas) else { return nil }",
+				"            usd += gas",
+				"            parts.append(.init(words: String(localized: \"Gas, from your account\"), figure: String(localized: \"about \\(Self.usd(gas))\")))",
+				"        case .swap:",
+				"            // Railgun takes its fee twice: out to the exchange and back in.",
+				"            usd *= 2",
+				"            parts[0] = .init(words: String(localized: \"Railgun, out and back in\"),"
+			],
+			"startLine": 604
+		}
+	]
+}

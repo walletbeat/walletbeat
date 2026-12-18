@@ -1,0 +1,39 @@
+{
+	"highlightRanges": [
+		{
+			"first": 3,
+			"last": 20
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import Foundation",
+				"",
+				"/// **A SWAP TO ANOTHER NETWORK, THROUGH ACROSS (prd §1555).** Across is a",
+				"/// bridge whose relayers are anyone (permissionless), whose contracts are",
+				"/// open, and whose refund is the contract's, not a company's promise: a",
+				"/// deposit no relayer fills by its deadline goes back to its depositor on",
+				"/// the network it left. The phone writes the deposit itself, as it writes a",
+				"/// swap (§1542): Across's API is asked only what its relayers charge now",
+				"/// (`suggested-fees`), and every byte signed is built here and checked",
+				"/// again before Face ID (`checked`), then simulated.",
+				"///",
+				"/// **What it carries.** ETH and each network's dollar, between Base,",
+				"/// Ethereum and Robinhood Chain — every one of the twelve routes measured",
+				"/// open on Across's `available-routes` (2026-10-26): ETH↔ETH on all six",
+				"/// pairs, USDC↔USDC between Base and Ethereum, USDC↔USDG to and from",
+				"/// Robinhood. Anything else is first swapped on the sending network into",
+				"/// one of those by the pools (§1542), in the same transaction; any other",
+				"/// token on the receiving network is bought there by its pools, through the",
+				"/// handler's message (`Arrival`, prd §1566), and a swap there that fails",
+				"/// pays the account the bridged token instead.",
+				"///",
+				"/// **ETH arrives as ETH.** A SpokePool pays a contract recipient WETH, never",
+				"/// ETH (`_unwrapwrappedNativeTokenTo`, read in Across's source), and the",
+				"/// account is a contract wherever it has been used. So ETH goes to Across's"
+			],
+			"startLine": 1
+		}
+	]
+}
