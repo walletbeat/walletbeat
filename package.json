@@ -2,7 +2,7 @@
 	"name": "walletbeat",
 	"type": "module",
 	"version": "0.0.1",
-	"packageManager": "pnpm@12.21.0",
+	"packageManager": "pnpm@12.26.0",
 	"engines": {
 		"node": ">=26.15.1"
 	},
