@@ -11,6 +11,7 @@ import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
 import { monad } from '@/data/entities/monad'
+import { myEtherWallet } from '@/data/entities/myetherwallet'
 import { quicknode } from '@/data/entities/quicknode'
 import { rainbow } from '@/data/entities/rainbow'
 import { rudderstack } from '@/data/entities/rudderstack'
@@ -41,6 +42,7 @@ export const allEntities = {
 	github,
 	hyperFoundation,
 	monad,
+	myEtherWallet,
 	quicknode,
 	rainbow,
 	rudderstack,

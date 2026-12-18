@@ -143,6 +143,10 @@
 		"hash": "82ca026067fb3c643b3c642df8356035d99e6d680d8242c48b5f1b55da22c967",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/myetherwallet.svg": {
+		"hash": "acecf1e8bceb923d7a787a608c6a50c21f3c2041a1a1737aeb6bec2ff8d58868",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/oath.svg": {
 		"hash": "581053bc76a9a16bdb4aca991e294e956d5539967c6fd955eb67ee70b6559c22",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -237,6 +241,10 @@
 	},
 	"public/images/wallets/elytro.svg": {
 		"hash": "cb7955797c3d1511d279680c2aa44776f87480cbd847a8ec0801cd84db89909b",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/enkrypt.svg": {
+		"hash": "636d5da523619a42afa630e1e7c9486b055207cc3a9f77a9cec9329681ccee97",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/family.png": {

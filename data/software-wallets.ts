@@ -13,6 +13,7 @@ import { cloaked } from './software-wallets/cloaked'
 import { coinbaseWallet } from './software-wallets/coinbase-wallet'
 import { daimo } from './software-wallets/daimo'
 import { elytro } from './software-wallets/elytro'
+import { enkrypt } from './software-wallets/enkrypt'
 import { family } from './software-wallets/family'
 import { frame } from './software-wallets/frame'
 import { gemwallet } from './software-wallets/gemwallet'
@@ -79,6 +80,7 @@ export const softwareWallets = {
 	coinbaseWallet,
 	daimo,
 	elytro,
+	enkrypt,
 	family,
 	frame,
 	gemwallet,
