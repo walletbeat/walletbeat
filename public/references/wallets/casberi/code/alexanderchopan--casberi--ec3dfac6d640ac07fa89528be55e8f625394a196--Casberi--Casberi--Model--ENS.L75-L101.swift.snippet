@@ -1,0 +1,68 @@
+{
+	"highlightRanges": [
+		{
+			"first": 75,
+			"last": 101
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum ENS {"
+			],
+			"startLine": 9
+		},
+		{
+			"lines": [
+				"    static func resolve(_ raw: String) async -> String? {"
+			],
+			"startLine": 55
+		},
+		{
+			"lines": [
+				"        case .offchain:"
+			],
+			"startLine": 69
+		},
+		{
+			"lines": [
+				"            return hex",
+				"        }",
+				"    }",
+				"",
+				"    /// **A NAME ON ANOTHER NETWORK (ERC-7828, `alice.eth@base`).** The",
+				"    /// address the name set for that network, else its default EVM address",
+				"    /// (`ENSName.Universal.coinTypes`), never its Ethereum one. A gateway",
+				"    /// name is not followed for another network: web3.bio answers one",
+				"    /// address for every network, which is the guess this refuses.",
+				"    static func resolve(_ raw: String, chainId: Int) async -> String? {",
+				"        guard chainId != 1 else { return await resolve(raw) }",
+				"        guard !DemoMode.isActive else { return nil }",
+				"        let name = raw.trimmingCharacters(in: .whitespacesAndNewlines)",
+				"        guard looksLikeName(name) else { return nil }",
+				"        for coin in ENSName.Universal.coinTypes(chainId: chainId) {",
+				"            guard let data = ENSName.Universal.calldata(for: name, coinType: coin) else { return nil }",
+				"            let answer: ENSName.Universal.Answer",
+				"            switch await WalletApprovals.ethCallKeepingRevert(network: \"eth-mainnet\",",
+				"                                                              to: ENSName.Universal.address, data: data) {",
+				"            case .result(let hex):         answer = ENSName.Universal.answer(coinResult: hex)",
+				"            case .reverted(let data):      answer = ENSName.Universal.answer(revertData: data)",
+				"            case .unreachable:             answer = .unreadable",
+				"            }",
+				"            switch answer {",
+				"            case .address(let hex): return hex",
+				"            case .noAddress: continue",
+				"            case .offchain, .unreadable: return nil",
+				"            }",
+				"        }",
+				"        return nil",
+				"    }",
+				"",
+				"    /// The primary name an address goes by, when it set one — reverse",
+				"    /// resolution through the same resolver (counterparty naming on wallet",
+				"    /// transfers, 2026-07-14: \"Received 0.2 ETH from vitalik.eth\" is a story;"
+			],
+			"startLine": 71
+		}
+	]
+}
