@@ -4,6 +4,8 @@ minimumReleaseAgeStrict: true
 trustPolicy: no-downgrade
 packages:
   - 'src/tools/wallet-data-collection/agent'
+patchedDependencies:
+  pi-ask-user@0.17.2: patches/pi-ask-user.txt
 allowBuilds:
   '@google/genai': false
   bufferutil: false
