@@ -1,0 +1,21 @@
+diff --git a/index.ts b/index.ts
+--- a/index.ts
++++ b/index.ts
+@@ -1078,3 +1078,3 @@
+          const mdComponent = new Markdown(md.trim(), 0, 0, mdTheme);
+-         lines = mdComponent.render(width);
++         lines = mdComponent.render(width).slice();
+       } else {
+@@ -1496,2 +1496,2 @@
+-   private buildQuestionLines(width: number): string[] {
++   private buildQuestionLines(width: number): readonly string[] {
+       return this.questionText.render(width);
+@@ -1501,3 +1501,3 @@
+       if (!this.contextComponent) return [];
+-      return this.contextComponent.render(width);
++      return this.contextComponent.render(width).slice();
+    }
+@@ -1703,2 +1703,2 @@
+-   private limitLines(lines: string[], budget: number, width: number, showOverflowMarker: boolean): string[] {
++   private limitLines(lines: readonly string[], budget: number, width: number, showOverflowMarker: boolean): string[] {
+       const safeBudget = Math.max(0, Math.floor(budget));
