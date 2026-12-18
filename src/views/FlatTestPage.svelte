@@ -1,15 +1,15 @@
 <script module lang="ts">
-	import type { WalkawayCriterionEvaluation, WalkawayTestResult } from '@/schema/walkaway'
+	import type { FlatTestCriterionEvaluation, FlatTestResult } from '@/schema/flat-test'
 	import type { NonEmptyArray } from '@/types/utils/non-empty'
 
-	/** A wallet listed on the walkaway test page. */
-	export type WalkawayPageWallet = {
+	/** A wallet listed on a flat test page. */
+	export type FlatTestPageWallet = {
 		id: string
 		displayName: string
 		href: string
 		iconSrc: string
-		result: WalkawayTestResult
-		criteria: NonEmptyArray<WalkawayCriterionEvaluation<string>>
+		result: FlatTestResult
+		criteria: NonEmptyArray<FlatTestCriterionEvaluation<string>>
 	}
 </script>
 
@@ -17,8 +17,7 @@
 <script lang="ts">
 	// Types/constants
 	import { StageCriterionRating, stageCriterionRatings } from '@/schema/stages'
-	import { walkawayTestResults } from '@/schema/walkaway'
-	import { softwareWalletWalkawayTest as test, walkawayTestResultLabels } from '@/schema/walkaway/software-wallet-walkaway'
+	import { flatTestResults, type WalletFlatTest } from '@/schema/flat-test'
 	import { wbIconEmojiSequences } from '@/styles/wbicons'
 	import { isTypographicContent } from '@/types/content'
 	import { countsAndStatusOfEvaluations } from '@/utils/stage-attributes'
@@ -26,12 +25,14 @@
 
 	// Props
 	const {
+		test,
 		wallets,
 		children,
 	}: {
-		wallets: WalkawayPageWallet[]
+		test: WalletFlatTest<string>
+		wallets: FlatTestPageWallet[]
 
-		/** Introduction to the walkaway test. */
+		/** Introduction to the test. */
 		children: Snippet
 	} = $props()
 
@@ -42,9 +43,9 @@
 	)
 
 	const resultGroups = $derived(
-		walkawayTestResults.items.map(result => ({
+		flatTestResults.items.map(result => ({
 			result,
-			display: walkawayTestResultLabels[result],
+			display: test.resultLabels[result],
 			rating: stageCriterionRatings[result],
 			wallets: wallets
 				.filter(wallet => wallet.result === result)
@@ -84,7 +85,7 @@
 				class="card scoreboard"
 				data-card="radius-6 padding-6"
 				data-column="gap-5"
-				aria-label="Walkaway test results"
+				aria-label="{test.label} results"
 			>
 				<div data-column="gap-1">
 					<span class="eyebrow">Results</span>

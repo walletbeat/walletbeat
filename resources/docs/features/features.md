@@ -24,8 +24,10 @@ _Auto-generated from TypeScript source. Run `pnpm fix` to regenerate._
 - [`src/schema/features/account-support.ts`](#srcschemafeaturesaccount-supportts)
 - [`src/schema/features/ecosystem/chain-abstraction.ts`](#srcschemafeaturesecosystemchain-abstractionts)
 - [`src/schema/features/ecosystem/delegation-handling.ts`](#srcschemafeaturesecosystemdelegation-handlingts)
+- [`src/schema/features/ecosystem/frame-transactions.ts`](#srcschemafeaturesecosystemframe-transactionsts)
 - [`src/schema/features/ecosystem/hw-app-connection-support.ts`](#srcschemafeaturesecosystemhw-app-connection-supportts)
 - [`src/schema/features/ecosystem/integration.ts`](#srcschemafeaturesecosystemintegrationts)
+- [`src/schema/features/ecosystem/post-quantum-migration.ts`](#srcschemafeaturesecosystempost-quantum-migrationts)
 - [`src/schema/features/guardian-scenario/guardian-data-loss.ts`](#srcschemafeaturesguardian-scenarioguardian-data-lossts)
 - [`src/schema/features/guardian-scenario/guardian-entity-turns-evil.ts`](#srcschemafeaturesguardian-scenarioguardian-entity-turns-evilts)
 - [`src/schema/features/guardian-scenario/guardian-scenario-common.ts`](#srcschemafeaturesguardian-scenarioguardian-scenario-commonts)
@@ -43,6 +45,8 @@ _Auto-generated from TypeScript source. Run `pnpm fix` to regenerate._
 - [`src/schema/features/security/keys-handling.ts`](#srcschemafeaturessecuritykeys-handlingts)
 - [`src/schema/features/security/light-client.ts`](#srcschemafeaturessecuritylight-clientts)
 - [`src/schema/features/security/passkey-verification.ts`](#srcschemafeaturessecuritypasskey-verificationts)
+- [`src/schema/features/security/post-quantum-account.ts`](#srcschemafeaturessecuritypost-quantum-accountts)
+- [`src/schema/features/security/post-quantum-risk-warnings.ts`](#srcschemafeaturessecuritypost-quantum-risk-warningsts)
 - [`src/schema/features/security/scam-alerts.ts`](#srcschemafeaturessecurityscam-alertsts)
 - [`src/schema/features/security/secure-element.ts`](#srcschemafeaturessecuritysecure-elementts)
 - [`src/schema/features/security/security-audits.ts`](#srcschemafeaturessecuritysecurity-auditsts)
@@ -142,6 +146,13 @@ type WalletSoftwareFeatures = WalletBaseFeatures & {
 
 		/** Passkey verification implementation */
 		passkeyVerification: VariantFeature<Support<PasskeyVerificationImplementation>>
+
+		/** Support for accounts controlled by a post-quantum signature scheme. */
+		postQuantumAccount: VariantFeature<Support<WithRef<PostQuantumAccount>>>
+
+		/** Warnings about the risks of moving away from ECDSA signatures. */
+		postQuantumRiskWarnings: VariantFeature<Support<WithRef<PostQuantumRiskWarnings>>>
+
 		transactionLegibility: WalletBaseFeatures['security']['transactionLegibility'] &
 			VariantFeature<SoftwareTransactionLegibilityImplementation>
 	}
@@ -163,6 +174,12 @@ type WalletSoftwareFeatures = WalletBaseFeatures & {
 	ecosystem: {
 		/** EIP-7702 delegation handling. */
 		delegation: VariantFeature<DelegationHandling>
+
+		/** Support for EIP-8141 frame transactions. */
+		frameTransactions: VariantFeature<FrameTransactionSupport>
+
+		/** Migration of existing EOAs to post-quantum accounts. */
+		postQuantumMigration: VariantFeature<Support<WithRef<PostQuantumMigration>>>
 	}
 
 	/** Level of configurability for chains. */
@@ -278,6 +295,8 @@ A set of features about a specific wallet variant. All features are resolved to 
   - `hardwareWalletSupport` (`ResolvedFeature<HardwareWalletSupport>`)
   - `transactionLegibility` (`ResolvedFeature< HardwareTransactionLegibilityImplementation | SoftwareTransactionLegibilityImplementation >`)
   - `passkeyVerification` (`ResolvedFeature<Support<PasskeyVerificationImplementation>>`)
+  - `postQuantumAccount` (`ResolvedFeature<Support<WithRef<PostQuantumAccount>>>`)
+  - `postQuantumRiskWarnings` (`ResolvedFeature<Support<WithRef<PostQuantumRiskWarnings>>>`)
   - `bugBountyProgram` (`ResolvedFeature<Support<BugBountyProgramImplementation>>`)
   - `firmware` (`ResolvedFeature<FirmwareSupport>`)
   - `keysHandling` (`ResolvedFeature<WithRef<KeysHandlingSupport>>`)
@@ -315,6 +334,9 @@ A set of features about a specific wallet variant. All features are resolved to 
     - `hermeticBuilds` (`ResolvedFeature<HermeticBuilds>`)
     - `repositoryChangeControls` (`ResolvedFeature<RepositoryChangeControls>`)
     - `reproducibleBuilds` (`ResolvedFeature<ReproducibleBuilds>`)
+- `ecosystem` (object)
+  - `frameTransactions` (`ResolvedFeature<FrameTransactionSupport>`)
+  - `postQuantumMigration` (`ResolvedFeature<Support<WithRef<PostQuantumMigration>>>`)
 - `chainAbstraction` (`ResolvedFeature<ChainAbstraction>`)
 - `chainConfigurability` (`ResolvedFeature<Support<WithRef<ChainConfigurability>>>`)
 - `accountSupport` (`ResolvedFeature<AccountSupport>`)
@@ -586,6 +608,20 @@ type DelegationHandling =
 
 ---
 
+## `src/schema/features/ecosystem/frame-transactions.ts`
+
+### Type: `FrameTransactionSupport`
+
+Support for creating and sending EIP-8141 frame transactions.
+
+To test: send a transaction from the wallet, look it up in a block explorer, and check whether its type is the EIP-8141 frame transaction type.
+
+```typescript
+type FrameTransactionSupport = WithRef<Support>
+```
+
+---
+
 ## `src/schema/features/ecosystem/hw-app-connection-support.ts`
 
 ### Enum: `AppConnectionMethod`
@@ -677,6 +713,22 @@ Level of integration of a wallet within browsers, mobile phones, etc.
 EIP-5792 Wallet Call API support.
 
 - `atomicMultiTransactions` (`Support`): `atomic` capability as reported by wallet_getCapabilities. This allows apps to execute multiple transactions atomically. https://eips.ethereum.org/EIPS/eip-5792#atomic-capability For the purpose of this attribute, we only look at support on L1. A reported value of 'ready' or 'supported' qualifies as supported.
+
+---
+
+## `src/schema/features/ecosystem/post-quantum-migration.ts`
+
+### Interface: `PostQuantumMigration`
+
+How the wallet migrates existing EOAs to post-quantum accounts.
+
+To test: import an EOA into the wallet and migrate it to a post-quantum account. Count the transactions that the wallet asks to sign, then look up the address and code of the resulting account.
+
+- `singleTransaction` (`Support`): Can users complete the whole migration by signing a single transaction?
+- `keepsAddress` (`Support`): Does the account keep its address? If not, users need to move each of their assets to a new account.
+- `disablesEcdsaKey` (`Support`): Does the migration permanently disable the ECDSA key of the account? With EIP-7851, the code of such an account starts with `0xef0101`.
+
+  To test: after the migration, call `eth_getCode` on the account. Code that starts with `0xef0100` is an EIP-7702 delegation, which leaves the ECDSA key active. Then sign a transaction with the old ECDSA key (from another wallet that holds the same seed phrase) and send it. The network must reject it. Also try an EIP-7702 authorization signed with the old key, which must not change the code of the account.
 
 ---
 
@@ -2493,6 +2545,65 @@ A record of passkey verification support. Set to not supported if the wallet doe
 ```typescript
 type PasskeyVerificationImplementation = WithRef<PasskeyVerificationSupport>
 ```
+
+---
+
+## `src/schema/features/security/post-quantum-account.ts`
+
+### Enum: `PostQuantumSignatureScheme`
+
+Signature schemes that remain secure against quantum computers.
+
+- `LEAN_SPHINCS` = `'LEAN_SPHINCS'`: Stateless hash-based scheme, optimized for verification on Ethereum.
+- `SLH_DSA` = `'SLH_DSA'`: Stateless hash-based scheme standardized as FIPS 205, also known as SPHINCS+.
+- `ML_DSA` = `'ML_DSA'`: Lattice-based scheme standardized as FIPS 204, also known as Dilithium.
+- `FN_DSA` = `'FN_DSA'`: Lattice-based scheme also known as Falcon.
+
+---
+
+### Enum: `EcdsaAuthority`
+
+Whether an ECDSA key has authority over the account.
+
+- `NEVER_EXISTED` = `'NEVER_EXISTED'`: No ECDSA key ever had authority over the account.
+- `PERMANENTLY_DISABLED` = `'PERMANENTLY_DISABLED'`: An ECDSA key had authority over the account, and was permanently disabled.
+- `ACTIVE` = `'ACTIVE'`: An ECDSA key can still act on behalf of the account.
+
+---
+
+### Interface: `PostQuantumAccount`
+
+Support for accounts controlled by a post-quantum signature scheme.
+
+To test: create a new account in the wallet, look up the code that the account runs, and check which signature schemes this code accepts.
+
+- `signatureScheme` (`PostQuantumSignatureScheme`): The signature scheme that authorizes transactions from the account.
+- `defaultForNewAccounts` (`boolean`): Are newly-created accounts post-quantum accounts, without the user having to change any setting?
+- `ecdsaAuthority` (`EcdsaAuthority`): Can an ECDSA key still act on behalf of the account?
+
+  To test: look up the code of the account. An account with an EIP-7702 delegation indicator starting with `0xef0100` still has an active ECDSA key. One starting with `0xef0101` (EIP-7851) does not.
+
+- `formalVerification` (`WithRef<Support>`): Has the account's signature verification code been formally verified? The reference should point to the proofs or to the verification report.
+
+---
+
+## `src/schema/features/security/post-quantum-risk-warnings.ts`
+
+### Interface: `PostQuantumRiskWarnings`
+
+Warnings about what may break or remain exposed when an account moves away from ECDSA signatures.
+
+- `accountDependencyWarning` (`Support`): Does the wallet warn users when disabling their ECDSA key could lock them out of their account, or out of contracts that rely on this key?
+
+  To test: use an account whose key is an owner of a contract that only accepts `ecRecover` signatures, such as a multisig with a fixed list of owners. Start disabling the ECDSA key and check whether the wallet warns about this contract.
+
+- `contractInteractionWarning` (`Support`): Does the wallet warn users when they interact with a contract that relies on quantum-vulnerable cryptography, particularly one that cannot be upgraded?
+
+  To test: start a deposit into a contract with an immutable elliptic-curve proof verifier, such as a Tornado Cash pool, and check whether the wallet shows a warning before signing.
+
+- `residualKeyExposureWarning` (`Support`): Does the wallet warn users about assets that signatures from their old ECDSA key can still move after the account has migrated?
+
+  To test: use an account that holds a token with ERC-2612 `permit` support. Start the migration and check whether the wallet lists this token as still exposed.
 
 ---
 

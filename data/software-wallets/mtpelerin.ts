@@ -77,6 +77,8 @@ export const mtpelerin: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -191,6 +193,8 @@ export const mtpelerin: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,

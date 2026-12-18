@@ -6,13 +6,13 @@ import { type CollectionPage, collectionPages, isShownInNavigation } from '@/uti
 
 export type LucideNavigationIcon =
 	| 'ICON_AT_SIGN'
+	| 'ICON_ATOM'
 	| 'ICON_BELL'
 	| 'ICON_BOOK_OPEN'
 	| 'ICON_CHART_BAR'
 	| 'ICON_EYE_OFF'
 	| 'ICON_FARCASTER'
 	| 'ICON_FILE_CODE'
-	| 'ICON_FOOTPRINTS'
 	| 'ICON_CHART_PIE'
 	| 'ICON_GLOBE'
 	| 'ICON_HASH'
@@ -132,7 +132,7 @@ export const navigationStages = {
 
 export const navigationWalkaway = {
 	id: 'walkaway',
-	icon: 'ICON_FOOTPRINTS',
+	icon: 'walkaway_test',
 	title: 'Walkaway Test',
 	href: '/walkaway/',
 } as const satisfies NavigationItem
@@ -154,6 +154,13 @@ const collectionNavigationItem =
 			.filter(child => isShownInNavigation(child, currentHref))
 			.map(collectionNavigationItem(currentHref)),
 	})
+
+export const navigationPqai = {
+	id: 'pqai',
+	icon: 'ICON_ATOM',
+	title: 'PQAI Test',
+	href: '/pqai/',
+} as const satisfies NavigationItem
 
 export const getTopbarNavigationItems = (currentHref: string) =>
 	[
@@ -250,6 +257,7 @@ export const defaultNavigationItems = [
 	},
 	navigationStages,
 	navigationWalkaway,
+	navigationPqai,
 	navigationNews,
 	navigationWalletEips,
 	navigationTesting,

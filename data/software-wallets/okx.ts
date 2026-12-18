@@ -115,6 +115,8 @@ export const okx: SoftwareWallet = {
 		chainConfigurability: notSupported,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -246,6 +248,8 @@ export const okx: SoftwareWallet = {
 			},
 			passkeyVerification: notSupported,
 			// SlowMist's 2023 OKX audits cover the OKX exchange app, not the OKX Wallet app or extension, so they are not listed.
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,
