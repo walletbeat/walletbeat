@@ -95,6 +95,10 @@
 		"hash": "63f86409b977ef886db43f9778f52752e9be182d77a3ac233ae76a3fee8e8bcb",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/edge.svg": {
+		"hash": "50b5b4e420540fbfe138a6fc9a5a2c52d6fa0894b5a600afee962fbba709fce5",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/firefly.jpg": {
 		"hash": "c4094ddadbbae83dd7a745e5b8af33fb5ecb2b3de3b746ff759a17f34cb5e638",
 		"passedTests": ["file-format"]
@@ -233,6 +237,10 @@
 	},
 	"public/images/wallets/default.svg": {
 		"hash": "7b6ccad00c67e358f401b4b28a24e2cc498e630a6d1a23017cd7c8885b0c87ba",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/edge-wallet.svg": {
+		"hash": "50b5b4e420540fbfe138a6fc9a5a2c52d6fa0894b5a600afee962fbba709fce5",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/elytro.svg": {
