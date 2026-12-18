@@ -86,7 +86,7 @@ export const zerion: SoftwareWallet = {
 		coinspectId: 'zerion',
 		contributors: [lucemans, mattmatt, ren2140, minimalsm, zebastieneth],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-09',
+		lastUpdated: '2026-12-18',
 		urls: {
 			docs: ['https://developers.zerion.io/'],
 			extensions: [
@@ -1110,7 +1110,139 @@ export const zerion: SoftwareWallet = {
 			},
 		},
 		transparency: {
-			operationFees: null,
+			operationFees: {
+				[Variant.BROWSER]: {
+					builtInErc20Swap: supported({
+						ref: [
+							{
+								explanation:
+									'By default, the swap screen shows only the network fee, as "Free". The Zerion fee is not shown.',
+								file: 'public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-swap-default.png',
+								label: 'Zerion extension default swap screen for USDC to ETH on Ethereum',
+							},
+							{
+								explanation:
+									'After a tap on "Details", the swap screen shows the network fee in US dollars and the Zerion fee as a percentage, on separate lines.',
+								file: 'public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-swap.png',
+								label:
+									'Zerion extension swap screen with details expanded for ETH to USDC on Ethereum',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: true,
+								[FeeType.WALLET_FEE]: true,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.PERCENTAGE,
+									WalletServiceFeeDisplayUnit.FIAT,
+								),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.AGGREGATED,
+								units: null,
+							},
+						},
+					}),
+					erc20L1Transfer: supported({
+						ref: [
+							{
+								explanation:
+									'By default, the send screen shows only the network fee in US dollars.',
+								file: 'public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-erc20-send-default.png',
+								label: 'Zerion extension default send screen for USDC on Ethereum',
+							},
+							{
+								explanation:
+									'After a tap on "Details", the send screen also shows the maximum fee in ETH and US dollars.',
+								file: 'public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-erc20-send.png',
+								label: 'Zerion extension send screen with details expanded for USDC on Ethereum',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: false,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.FIAT,
+									WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+								),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.AGGREGATED,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+					ethL1Transfer: supported({
+						ref: [
+							{
+								explanation:
+									'By default, the send screen shows only the network fee in US dollars.',
+								file: 'public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-eth-send-default.png',
+								label: 'Zerion extension default send screen for ETH on Ethereum',
+							},
+							{
+								explanation:
+									'After a tap on "Details", the send screen also shows the maximum fee in ETH and US dollars.',
+								file: 'public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-eth-send.png',
+								label: 'Zerion extension send screen with details expanded for ETH on Ethereum',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: false,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.FIAT,
+									WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+								),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.AGGREGATED,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+					uniswapUSDCToEtherSwap: supported({
+						ref: [
+							{
+								explanation:
+									'The approval screen shows only the network fee in US dollars. No wallet fee is added to transactions from Uniswap.',
+								file: 'public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-uniswap-swap.png',
+								label: 'Zerion extension approval screen for a Uniswap swap of ETH to USDC',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: true,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.AGGREGATED,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.AGGREGATED,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+				},
+				[Variant.MOBILE]: null,
+			},
 			orderflowPractices: null,
 			releaseTransparency: {
 				artifactSigning: notSupported,
