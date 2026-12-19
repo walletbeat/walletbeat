@@ -674,8 +674,8 @@ export const gemwallet: SoftwareWallet = {
 				ref: [
 					{
 						explanation:
-							"Gem doesn't show the recipient or the nonce when an app asks to send ETH.",
-						file: 'public/references/wallets/gemwallet/screenshots/2026-11-05-gemwallet-eth-transfer-request.png',
+							"Gem shows the recipient when an app asks to send ETH, but it doesn't show the nonce. The test wallet holds no ETH, so the review also shows balance warnings.",
+						file: 'public/references/wallets/gemwallet/screenshots/2026-12-19-gemwallet-eth-transfer-request.png',
 						label: 'Gem request from an app to send ETH',
 					},
 					{
