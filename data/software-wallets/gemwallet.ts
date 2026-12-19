@@ -191,6 +191,20 @@ export const gemwallet: SoftwareWallet = {
 						'Gem Wallet supports sending to ENS addresses, but users need to verify which chain they are using.',
 					url: 'https://gemwallet.com',
 				},
+				{
+					explanation:
+						"Gem resolves a name through Gem's own name service. The service reads the address from the ENS contracts on Ethereum.",
+					urls: [
+						{
+							label: 'Name lookup in the wallet',
+							url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/core/gemstone/src/services/name/mod.rs#L29-L31',
+						},
+						{
+							label: 'ENS lookup in the name service',
+							url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/core/crates/name_resolver/src/providers/ens/client.rs#L37-L66',
+						},
+					],
+				},
 			],
 			chainSpecificAddressing: {
 				erc7828: notSupported,
@@ -221,10 +235,11 @@ export const gemwallet: SoftwareWallet = {
 							label: 'Gem details sheet for a bridge from Ethereum to Base',
 						},
 						{
-							explanation: 'Gem takes a 0.25% fee on bridges.',
+							explanation:
+								'Gem takes a 0.5% fee on bridges, or 0.25% on bridges through Across. A few other providers carry a different fee, up to 1%.',
 							url: {
-								label: 'Gem bridge fee',
-								url: 'https://github.com/gemwalletcom/wallet/blob/eb67a811a2748d928e6144b02c1f24a20d2acc72/core/crates/swapper/src/fees/mod.rs#L12',
+								label: 'Gem fee on swaps and bridges',
+								url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/docs/product/swap.md#L104-L117',
 							},
 						},
 					],
@@ -944,10 +959,11 @@ export const gemwallet: SoftwareWallet = {
 							label: 'Gem details sheet for a swap from WETH to USDC',
 						},
 						{
-							explanation: 'Gem takes a 0.5% fee on swaps, or 0.25% on swaps between stablecoins.',
+							explanation:
+								'Gem takes a 0.5% fee on swaps, or 0.25% on swaps between stablecoins on one network. A few providers carry a different fee, up to 1%.',
 							url: {
-								label: 'Gem swap fee',
-								url: 'https://github.com/gemwalletcom/wallet/blob/eb67a811a2748d928e6144b02c1f24a20d2acc72/core/crates/swapper/src/fees/mod.rs#L10-L11',
+								label: 'Gem fee on swaps and bridges',
+								url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/docs/product/swap.md#L104-L117',
 							},
 						},
 					],
