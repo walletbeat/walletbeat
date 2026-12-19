@@ -70,6 +70,7 @@ import { nonEmptySet } from '@/types/utils/non-empty'
 import type { Nullable } from '@/types/utils/nullable'
 
 import { certik } from '../entities/certik'
+import { cure53 } from '../entities/cure53'
 import gemwalletAndroidParsed from './manifests/gemwallet/android.parsed.json'
 import gemwalletIosParsed from './manifests/gemwallet/ios.parsed.json'
 
@@ -83,6 +84,23 @@ const securityAudits: SecurityAudit[] = [
 		},
 		auditDate: '2026-04-08',
 		auditor: certik,
+		unpatchedFlaws: 'ALL_FIXED',
+		variantsScope: 'ALL_VARIANTS',
+	},
+	{
+		ref: {
+			explanation:
+				'Cure53 performed a white-box penetration test and source code audit of the Gem Wallet Rust core. It covered the v4 keystore and the boundary where secrets cross into the apps, the derivation, import, and signing primitives, and the iOS and Android password custody. The report lists no critical or high findings and 6 medium-severity findings. Cure53 verified that all 6 were fixed or mitigated.',
+			label: 'Gem Wallet Cure53 Audit Report (October 2026)',
+			url: 'https://static.gemwallet.com/audits/Gem-Wallet-Cure53-Audit-Report-October-2026.pdf',
+		},
+		auditDate: '2026-10-21',
+		auditor: cure53,
+		codeSnapshot: {
+			commit: 'bc5ba1b5b36b288079d6a008db071f541ce2df95',
+			date: '2026-09-19',
+			tag: '2.114.40',
+		},
 		unpatchedFlaws: 'ALL_FIXED',
 		variantsScope: 'ALL_VARIANTS',
 	},
@@ -112,7 +130,7 @@ export const gemwallet: SoftwareWallet = {
 		coinspectId: 'gem',
 		contributors: [h3rman, minimalsm, ren2140],
 		iconExtension: 'svg',
-		lastUpdated: '2026-11-04',
+		lastUpdated: '2026-12-19',
 		urls: {
 			androidManifestXml:
 				'https://raw.githubusercontent.com/gemwalletcom/wallet/main/android/app/src/raw/AndroidManifest.xml',
@@ -328,7 +346,7 @@ export const gemwallet: SoftwareWallet = {
 				ref: [
 					{
 						explanation: 'Gem Wallet is licensed under the GPL-3.0 license.',
-						url: 'https://github.com/gemwalletcom/gem-ios/blob/ef264f54eacacacba837735ac6ed605c9512f84a/LICENSE#not-line-specific',
+						url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/LICENSE#not-line-specific',
 					},
 				],
 				license: FOSSLicense.GPL_3_0,
@@ -1074,7 +1092,30 @@ export const gemwallet: SoftwareWallet = {
 						},
 					],
 				}),
-				dependencyVulnerabilityScanning: notSupported,
+				dependencyVulnerabilityScanning: supported<WithRef<{}>>({
+					ref: [
+						{
+							explanation:
+								'Dependabot opens security updates for the Android Gradle dependencies. A workflow submits the Gradle dependencies of the released app to the GitHub dependency graph on every change, so that known vulnerabilities in them are reported.',
+							urls: [
+								{
+									label: 'Dependabot security updates for Gradle',
+									url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/.github/dependabot.yml#L39-L49',
+								},
+								{
+									label: 'Gradle dependency graph submission',
+									url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/.github/workflows/android-dependency-graph.yml#L38-L44',
+								},
+							],
+						},
+						{
+							explanation:
+								'A Scorecard workflow runs every week and publishes its results. Its checks include known vulnerabilities in dependencies.',
+							label: 'Scorecard workflow',
+							url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/.github/workflows/scorecard.yml#L26-L31',
+						},
+					],
+				}),
 				hasPublicChangelog: supported({
 					ref: 'https://github.com/gemwalletcom/wallet/releases',
 				}),
@@ -1105,7 +1146,28 @@ export const gemwallet: SoftwareWallet = {
 					requiredReview: RepositoryChangeControlState.UNVERIFIABLE,
 					tagsImmutable: RepositoryChangeControlState.VERIFIABLY_ABSENT,
 				},
-				reproducibleBuilds: notSupported,
+				reproducibleBuilds: supported<WithRef<{}>>({
+					ref: [
+						{
+							explanation:
+								'Anyone can rebuild an Android release from its tag in a pinned Docker image and compare it with the published app file. Everything outside the signing block of the file must match byte for byte.',
+							label: 'Reproducible Android builds',
+							url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/android/reproducible/README.md#L1-L35',
+						},
+						{
+							explanation:
+								'F-Droid rebuilds each release from source with the same scripts. It publishes the app file signed by Gem only when its own build matches that file.',
+							label: 'F-Droid build recipe for Gem Wallet',
+							url: 'https://gitlab.com/fdroid/fdroiddata/-/blob/3e2b181cd0334d879646c9c3dfc074d25c795bd8/metadata/com.gemwallet.android.yml',
+						},
+						{
+							explanation:
+								'Anyone with a Mac can rebuild an iOS release from its tag and compare it with the copy that the App Store delivers. The comparison sets aside the code signature, the App Store encryption, and the table order of the asset catalog.',
+							label: 'Reproducible iOS builds',
+							url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/ios/reproducible/README.md#L1-L48',
+						},
+					],
+				}),
 			},
 		},
 		walletCall: notSupportedWithRef({
