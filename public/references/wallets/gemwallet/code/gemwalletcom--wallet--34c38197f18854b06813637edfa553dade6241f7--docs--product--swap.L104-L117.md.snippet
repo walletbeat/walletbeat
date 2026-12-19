@@ -1,0 +1,37 @@
+{
+	"highlightRanges": [
+		{
+			"first": 104,
+			"last": 117
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"| the provider needs the exact amount: Uniswap, Pancake, OKX, Jupiter, Orca, Mayan, Across, Bridgers, Stellar DEX, XRP Ledger DEX | Swap quotes the balance less a fee reserve; Confirm then sends everything but the actual network fee and shows that amount | the fee is known only on the confirmation screen |",
+				"| that provider is on Solana, TON, Tron, Sui, Aptos, Stellar or the XRP Ledger | the reserve stays in the wallet | those networks charge more than the fee shown: rent, forwarding, energy, a trust line's reserve |",
+				"| the provider takes any amount but builds a contract call | Confirm asks it again for everything but the network fee, as for a deposit | the call spends exactly the quoted amount, so the fee would not fit otherwise |",
+				"",
+				"## Gem fee",
+				"",
+				"Gem takes `0.5%` of every swap and bridge, with these exceptions:",
+				"",
+				"| Swap | Gem fee |",
+				"|---|---|",
+				"| A stablecoin to another stablecoin on one network, with any provider but OKX and SunSwap | `0.25%` |",
+				"| A bridge through Across | `0.25%` |",
+				"| Chainflip | `0.45%` |",
+				"| OKX | `0.7%` |",
+				"| SunSwap | `0.85%`, the most SUN's referral vault accepts; Gem receives half |",
+				"| NEAR Intents | `1%` asked, of which Gem receives `0.5%`; NEAR passes the other half to its buyback wallet |",
+				"",
+				"A stablecoin is one on the official list, USDT, USDC, USDS, USDe, USD1, USDG and PYUSD, on its issuer's networks; a token that only carries one of those names pays the full fee. A stablecoin moved to another network pays `0.5%`, or `0.25%` through Across.",
+				"",
+				"## Expected results",
+				"",
+				"### Swap screen"
+			],
+			"startLine": 100
+		}
+	]
+}
