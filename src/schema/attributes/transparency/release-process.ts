@@ -42,11 +42,12 @@ type ReproducibleBuilds = ReleaseTransparencyFeatures['reproducibleBuilds']
 type HermeticBuilds = ReleaseTransparencyFeatures['hermeticBuilds']
 
 function computeBasicSignals(
-	hasPublicChangelog: HasPublicChangelog,
-	dependencyLocking: DependencyLocking,
+	hasPublicChangelog: HasPublicChangelog | null,
+	dependencyLocking: DependencyLocking | null,
 ): BasicSignals {
-	const changelog = isSupported(hasPublicChangelog)
-	const locking = isSupported(dependencyLocking)
+	// A null input is treated as not supported.
+	const changelog = hasPublicChangelog !== null && isSupported(hasPublicChangelog)
+	const locking = dependencyLocking !== null && isSupported(dependencyLocking)
 
 	return {
 		changelog,
@@ -56,11 +57,12 @@ function computeBasicSignals(
 }
 
 function computeAdvancedSignals(
-	artifactSigning: ArtifactSigning,
+	artifactSigning: ArtifactSigning | null,
 	reproducibleBuilds: ReproducibleBuilds,
 	hermeticBuilds: HermeticBuilds,
 ): AdvancedSignals {
-	const signing = isSupported(artifactSigning)
+	// A null input is treated as not supported.
+	const signing = artifactSigning !== null && isSupported(artifactSigning)
 	const reproducible = reproducibleBuilds !== null && isSupported(reproducibleBuilds)
 	const hermetic = hermeticBuilds !== null && isSupported(hermeticBuilds)
 	const builds = reproducible || hermetic
@@ -107,6 +109,23 @@ function missingAdvancedSignal(advancedSignals: AdvancedSignalPresence): string 
 	}
 
 	return 'artifact signing and reproducible or hermetic builds'
+}
+
+// True when the release process is FAIL whichever way the unknown inputs resolve:
+// signing and builds are known to be missing, and a known basic signal is missing.
+function failsRegardlessOfUnknowns(rt: ReleaseTransparencyFeatures): boolean {
+	const signingMissing = rt.artifactSigning !== null && !isSupported(rt.artifactSigning)
+	// Builds are unknown only when both build inputs are null.
+	const buildsKnown = rt.reproducibleBuilds !== null || rt.hermeticBuilds !== null
+	const buildsMissing =
+		buildsKnown &&
+		!(rt.reproducibleBuilds !== null && isSupported(rt.reproducibleBuilds)) &&
+		!(rt.hermeticBuilds !== null && isSupported(rt.hermeticBuilds))
+	const basicMissing =
+		(rt.hasPublicChangelog !== null && !isSupported(rt.hasPublicChangelog)) ||
+		(rt.dependencyLocking !== null && !isSupported(rt.dependencyLocking))
+
+	return signingMissing && buildsMissing && basicMissing
 }
 
 function missingBasicSignals(basicSignals: BasicSignalPresence): string {
@@ -258,7 +277,12 @@ function partialBasicPassAdvancedPartial(
 	})
 }
 
-function fail(ctx: EvaluationContext, basicSignals: BasicSignalPresence): Evaluation {
+// unknownBasicSignals marks basic signals whose input is unknown (true = unknown).
+function fail(
+	ctx: EvaluationContext,
+	basicSignals: BasicSignalPresence,
+	unknownBasicSignals: BasicSignalPresence = { changelog: false, locking: false },
+): Evaluation {
 	// When advancedSignals.level is 'fail', only basic signals can appear in the
 	// "supported" list; advanced slots are always empty at the evaluate() call site.
 	const supportedBasicSignals = [
@@ -266,18 +290,37 @@ function fail(ctx: EvaluationContext, basicSignals: BasicSignalPresence): Evalua
 		basicSignals.locking ? 'dependency locking' : null,
 	].filter((signal): signal is string => signal !== null)
 
-	const detailsText =
-		supportedBasicSignals.length === 0
-			? '{{WALLET_NAME}} is missing basic signals and advanced signals.'
-			: `{{WALLET_NAME}} supports ${commaListFormat(supportedBasicSignals)}, but is missing ${missingBasicSignals(basicSignals)} and advanced signals.`
+	const unknownNames = [
+		unknownBasicSignals.changelog ? 'public changelog' : null,
+		unknownBasicSignals.locking ? 'dependency locking' : null,
+	].filter((signal): signal is string => signal !== null)
+
+	let detailsText: string
+	if (unknownNames.length === 0) {
+		detailsText =
+			supportedBasicSignals.length === 0
+				? '{{WALLET_NAME}} is missing basic signals and advanced signals.'
+				: `{{WALLET_NAME}} supports ${commaListFormat(supportedBasicSignals)}, but is missing ${missingBasicSignals(basicSignals)} and advanced signals.`
+	} else {
+		// An unknown basic signal counts as present here: it is never listed as missing.
+		const missingText = missingBasicSignals({
+			changelog: basicSignals.changelog || unknownBasicSignals.changelog,
+			locking: basicSignals.locking || unknownBasicSignals.locking,
+		})
+		const supportedPrefix =
+			supportedBasicSignals.length === 0
+				? ''
+				: `supports ${commaListFormat(supportedBasicSignals)}, but `
+		detailsText = `{{WALLET_NAME}} ${supportedPrefix}is missing ${missingText} and advanced signals. It is not yet known whether it has ${commaListFormat(unknownNames)}, but the result is the same either way.`
+	}
 
 	const bullets: string[] = []
 
-	if (!basicSignals.changelog) {
+	if (!basicSignals.changelog && !unknownBasicSignals.changelog) {
 		bullets.push('- **Public changelog**: publish release notes or a changelog for each release.')
 	}
 
-	if (!basicSignals.locking) {
+	if (!basicSignals.locking && !unknownBasicSignals.locking) {
 		bullets.push(
 			'- **Dependency locking**: use a lockfile (or equivalent) to pin all dependencies to known versions.',
 		)
@@ -428,31 +471,28 @@ export const releaseProcess: Attribute = {
 		return null
 	},
 	evaluate: (ctx: EvaluationContext): Evaluation => {
-		// Strict unknown handling for this attribute: if any required input is unknown,
-		// keep the result UNRATED rather than inferring a weaker rating.
+		// Strict unknown handling: if any required input is unknown, keep the result UNRATED
+		// unless the rating is FAIL whichever way the unknown inputs resolve.
 
 		const rt = ctx.features.transparency.releaseTransparency
 
 		const hasPublicChangelog = rt.hasPublicChangelog
-
-		if (hasPublicChangelog === null) {
-			return unrated(ctx)
-		}
-
-		if (rt.reproducibleBuilds === null && rt.hermeticBuilds === null) {
-			return unrated(ctx)
-		}
-
 		const artifactSigning = rt.artifactSigning
-
-		if (artifactSigning === null) {
-			return unrated(ctx)
-		}
-
 		const dependencyLocking = rt.dependencyLocking
 
-		if (dependencyLocking === null) {
+		const hasUnknownInput =
+			hasPublicChangelog === null ||
+			dependencyLocking === null ||
+			artifactSigning === null ||
+			(rt.reproducibleBuilds === null && rt.hermeticBuilds === null)
+
+		if (hasUnknownInput && !failsRegardlessOfUnknowns(rt)) {
 			return unrated(ctx)
+		}
+
+		const unknownBasicSignals: BasicSignalPresence = {
+			changelog: hasPublicChangelog === null,
+			locking: dependencyLocking === null,
 		}
 
 		const basicSignals = computeBasicSignals(hasPublicChangelog, dependencyLocking)
@@ -522,7 +562,7 @@ export const releaseProcess: Attribute = {
 		} else {
 			switch (advancedSignals.level) {
 				case 'fail':
-					return fail(ctx, basicSignals)
+					return fail(ctx, basicSignals, unknownBasicSignals)
 				case 'partial':
 					return partialBasicFailAdvancedPartial(
 						ctx,
