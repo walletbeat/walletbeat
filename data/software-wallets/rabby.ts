@@ -1242,7 +1242,25 @@ export const rabby: SoftwareWallet = {
 				upgradePathAvailable: true,
 			}),
 			duressResistance: {
-				[Variant.BROWSER]: null,
+				[Variant.BROWSER]: {
+					basicUnlock: {
+						ref: {
+							explanation: 'The browser extension asks for a password to unlock.',
+							file: 'public/references/wallets/rabby/screenshots/2026-12-15-rabby-browser-unlock-password.png',
+							label: 'Rabby browser extension unlock screen',
+							lastRetrieved: '2026-12-15',
+						},
+						mechanisms: {
+							[BasicUnlockMechanism.PIN]: notSupported,
+							[BasicUnlockMechanism.PASSWORD]: supported({
+								type: BasicUnlockMechanismSupport.REQUIRED,
+							}),
+							[BasicUnlockMechanism.BIOMETRIC]: notSupported,
+							[BasicUnlockMechanism.PATTERN]: notSupported,
+						},
+					},
+					duressMode: notSupported,
+				},
 				[Variant.MOBILE]: {
 					basicUnlock: {
 						ref: [

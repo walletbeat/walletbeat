@@ -25,6 +25,11 @@ import {
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
 import { notSupported, notSupportedWithRef, supported } from '@/schema/features/support'
 import {
+	FeeDisplayLevel,
+	FeeType,
+	WalletServiceFeeDisplayUnit,
+} from '@/schema/features/transparency/fee-display'
+import {
 	FOSSLicense,
 	LicensingType,
 	SourceNotAvailableLicense,
@@ -154,6 +159,12 @@ export const trustWallet: SoftwareWallet = {
 					label: 'TechCrunch report on the Binance acquisition',
 					url: 'https://techcrunch.com/2018/07/31/crypto-exchange-binance-buys-trust-wallet-in-first-acquisition-deal',
 				},
+				{
+					explanation:
+						'Trust Wallet charges a fee on built-in swaps. The fee breakdown lists it on a separate line from the network fee.',
+					file: 'public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-swap-fees-expanded.png',
+					label: 'Trust Wallet browser extension swap screen with the fee breakdown open',
+				},
 			],
 			revenueBreakdownIsPublic: false,
 			strategies: {
@@ -161,10 +172,10 @@ export const trustWallet: SoftwareWallet = {
 				ecosystemGrants: null,
 				governanceTokenLowFloat: null,
 				governanceTokenMostlyDistributed: null,
-				hiddenConvenienceFees: null,
+				hiddenConvenienceFees: false,
 				publicOffering: null,
 				selfFunded: null,
-				transparentConvenienceFees: null,
+				transparentConvenienceFees: true,
 				ventureCapital: null,
 			},
 		},
@@ -376,7 +387,150 @@ export const trustWallet: SoftwareWallet = {
 			},
 		},
 		transparency: {
-			operationFees: null,
+			operationFees: {
+				[Variant.BROWSER]: {
+					builtInErc20Swap: supported({
+						ref: [
+							{
+								explanation:
+									'The screen for a swap from ETH to USDC on Ethereum shows one total for fees in dollars by default.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-swap-default.png',
+								label: 'Trust Wallet browser extension swap screen with a single fee total',
+							},
+							{
+								explanation:
+									'A click on the fee total shows the Trust Wallet fee and the network fee on separate lines. Each fee is shown in ETH and in dollars, not as a percentage.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-swap-fees-expanded.png',
+								label: 'Trust Wallet browser extension swap screen with the fee breakdown open',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: true,
+								[FeeType.WALLET_FEE]: true,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.FIAT,
+									WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+								),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.AGGREGATED,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+					erc20L1Transfer: supported({
+						ref: [
+							{
+								explanation:
+									'The confirmation screen for a USDC transfer on Ethereum shows the network fee in ETH and in dollars by default.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-send-usdc-confirm.png',
+								label: 'Trust Wallet browser extension confirmation screen for a USDC transfer',
+							},
+							{
+								explanation:
+									'The network fee estimate updates while the confirmation screen is open.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-send-usdc-confirm-updated-fee.png',
+								label: 'Trust Wallet browser extension USDC transfer with an updated network fee',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: false,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.FIAT,
+									WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+								),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.FIAT,
+									WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+								),
+							},
+						},
+					}),
+					ethL1Transfer: supported({
+						ref: [
+							{
+								explanation:
+									'The confirmation screen for an ETH transfer on Ethereum shows the network fee in ETH and in dollars by default.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-send-eth-confirm.png',
+								label: 'Trust Wallet browser extension confirmation screen for an ETH transfer',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: false,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.FIAT,
+									WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+								),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.FIAT,
+									WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+								),
+							},
+						},
+					}),
+					uniswapUSDCToEtherSwap: supported({
+						ref: [
+							{
+								explanation:
+									'The approval screen for a swap from ETH to USDC on Uniswap shows the network fee in ETH and in dollars.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-uniswap-swap.png',
+								label: 'Trust Wallet browser extension approval screen for a Uniswap swap',
+							},
+							{
+								explanation:
+									'A click on the network fee shows the cost of each speed option in ETH and in dollars.',
+								file: 'public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-edit-network-fee.png',
+								label: 'Trust Wallet browser extension network fee options for a Uniswap swap',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: true,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.FIAT,
+									WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+								),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.FIAT,
+									WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+								),
+							},
+						},
+					}),
+				},
+				[Variant.MOBILE]: null,
+			},
 			orderflowPractices: null,
 			releaseTransparency: {
 				artifactSigning: null,
