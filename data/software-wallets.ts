@@ -15,6 +15,7 @@ import { coinbaseWallet } from './software-wallets/coinbase-wallet'
 import { daimo } from './software-wallets/daimo'
 import { elytro } from './software-wallets/elytro'
 import { enkrypt } from './software-wallets/enkrypt'
+import { exodus } from './software-wallets/exodus'
 import { family } from './software-wallets/family'
 import { frame } from './software-wallets/frame'
 import { gemwallet } from './software-wallets/gemwallet'
@@ -86,6 +87,7 @@ export const softwareWallets = {
 	daimo,
 	elytro,
 	enkrypt,
+	exodus,
 	family,
 	frame,
 	gemwallet,
