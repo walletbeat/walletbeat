@@ -5,6 +5,7 @@ import { softwareLadders } from '@/schema/ladders'
 import type { Variant } from '@/schema/variants'
 import { type BaseWallet, type RatedWallet, rateWallet } from '@/schema/wallet'
 
+import { oneInch } from './software-wallets/1inch'
 import { ambire } from './software-wallets/ambire'
 import { anonWallet } from './software-wallets/anon-wallet'
 import { bitget } from './software-wallets/bitget'
@@ -78,6 +79,7 @@ export type SoftwareWallet = BaseWallet<SoftwareAttributeGroupId> & {
 
 /** Set of all known software wallets. */
 export const softwareWallets = {
+	'1inch': oneInch,
 	ambire,
 	anonWallet,
 	bitget,
