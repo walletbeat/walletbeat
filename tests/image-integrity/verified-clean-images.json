@@ -1519,6 +1519,10 @@
 		"hash": "c132279824cd8f80c3890f4608e5ab39660fd7c7280fd0fe0e5056bddfe9dadb",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/uniswap-wallet/screenshots/2026-12-15-uniswap-wallet-browser-unlock-password.png": {
+		"hash": "13b4dde55df41a044a13a0d49defd6ed45ec50423ed65e3d4102c7126f03b862",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/uniswap-wallet/screenshots/non-chain-specific-ens-resolution.png": {
 		"hash": "c8a60ea325b7028436be7dff93ffea73645e8f431f9ebd88dc5ef347283b6f2c",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
