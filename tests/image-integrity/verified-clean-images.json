@@ -1079,6 +1079,10 @@
 		"hash": "c65a0b7d9bffe060d8133b0004b864c142c968e57b4d584e0fab87c902f5477b",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/rabby/screenshots/2026-12-15-rabby-browser-unlock-password.png": {
+		"hash": "bee6c788ef3168d15da9c65773e28f90dafed7a053a47bf35e9b38c3ced8389d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/rainbow/screenshots/2026-06-08-privacy-analytics-settings.png": {
 		"hash": "91fe1c9a3c97e4644f2c3c6fbf8f0d72ceb1ac394f8abcd85610fc38a6b96c07",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
