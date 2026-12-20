@@ -1,7 +1,7 @@
 ---
 // Types/constants
+import { trackerCallToAction } from '@/constants/calls-to-action'
 import { defaultNavigationItems } from '@/constants/navigation'
-import { repositoryUrl } from '@/constants'
 import { eips } from '@/data/eips'
 import { embeddedWalletAttributeTree, ratedEmbeddedWallets } from '@/data/embedded-wallets'
 import { hardwareWalletAttributeTree, ratedHardwareWallets } from '@/data/hardware-wallets'
@@ -25,7 +25,6 @@ import EipDetails from '@/views/EipDetails.svelte'
 import EipSupportPie from '@/views/EipSupportPie.svelte'
 import EipStatusSupportCards from '@/views/EipStatusSupportCards.svelte'
 import Navigation from '@/views/Navigation.astro'
-import GitHubIcon from '@/icons/github.svg?raw'
 
 export const prerender = true
 
@@ -97,6 +96,7 @@ const embeddedCards = eipStatusSupportCards(
 ---
 
 <Layout
+	callToAction={trackerCallToAction(eip.number)}
 	metadata={{
 		title: `Walletbeat - ${eipShortLabel(eip)} wallet adoption`,
 		description: `Which wallets implement ${eipShortLabel(eip)} (${eip.friendlyName})? Track the adoption of ${eipShortLabel(eip)} across the Ethereum wallet ecosystem.`,
@@ -147,22 +147,6 @@ const embeddedCards = eipStatusSupportCards(
 				client:visible
 			/>
 		)}
-
-		<footer data-scroll-item='inline-detached padding-match-end' data-row='center'>
-			<p>
-				Incorrect data? Submit a PR:{' '}
-				<a
-					href={repositoryUrl}
-					target='_blank'
-					rel='noopener noreferrer'
-					data-input
-					data-link='camouflaged'
-				>
-					<span data-icon set:html={GitHubIcon} />
-					GitHub Repository
-				</a>
-			</p>
-		</footer>
 	</main>
 </Layout>
 
@@ -195,18 +179,10 @@ const embeddedCards = eipStatusSupportCards(
 				0.04 * var(--scrollContainer-sizeInline),
 				3rem
 			);
-			--scrollItem-inlineDetached-maxPaddingMatchEnd: 5rem;
 		}
 	}
 
 	header {
 		font-size: 1.05rem;
-	}
-
-	footer {
-		p {
-			color: var(--text-secondary);
-			font-size: 0.9rem;
-		}
 	}
 </style>

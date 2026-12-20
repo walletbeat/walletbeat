@@ -18,6 +18,11 @@ import ExternalLinkIcon from 'lucide-static/icons/external-link.svg?raw'
 ---
 
 <Layout
+	callToAction={{
+		heading: 'Missing an incident?',
+		description: 'Share a public report of a wallet hack, vulnerability, or data breach.',
+		actions: ['incident', 'latest'],
+	}}
 	metadata={{
 		title: 'Wallet Security News',
 		keywordsAfter: ['news', 'security', 'incidents'],
@@ -167,20 +172,6 @@ import ExternalLinkIcon from 'lucide-static/icons/external-link.svg?raw'
 				<hr />
 			</>
 		))}
-
-		<section data-scroll-item='inline-detached padding-match-end' data-column='gap-5'>
-			<p>
-				Know about a security incident affecting a wallet? Please help by{' '}
-				<a
-					href='https://github.com/walletbeat/walletbeat'
-					target='_blank'
-					rel='noopener noreferrer'
-				>
-					contributing to our repository
-				</a>
-				!
-			</p>
-		</section>
 	</main>
 </Layout>
 
