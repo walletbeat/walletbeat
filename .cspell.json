@@ -910,6 +910,10 @@
 		{ "name": "Chrome extension literally", "pattern": "/\\bChrome extensions?\\b/g" },
 		{ "name": "Git commit ref pins", "pattern": "/@(?:[0-9a-f]{40}|[0-9a-f]{7})\\b/g" },
 		{ "name": "Git short commit hashes", "pattern": "/\\b[0-9a-f]{8}\\b/g" },
+		{
+			"name": "Link fragments",
+			"pattern": "/(?<=\\bhref\\s*=\\s*['\"][^'\"\\s]*|\\]\\([^\\s)]*)#[^\\s'\"<>`)]+/g"
+		},
 		{ "name": "GitHub line anchors", "pattern": "/\\bL\\d+(?:-\\d+)?\\b/g" },
 		{ "name": "Hexadecimal addresses", "pattern": "/\\b0x(?:addr)?[0-9a-f]+\\b/gi" },
 		{ "name": "Million-dollar and billion-dollar amounts", "pattern": "/\\$[.0-9a]+[BM]/g" },
@@ -947,6 +951,7 @@
 		"Git commit ref pins",
 		"Git short commit hashes",
 		"GitHub line anchors",
+		"Link fragments",
 		"Hexadecimal addresses",
 		"Million-dollar and billion-dollar amounts",
 		"Mixed-case filenames",
