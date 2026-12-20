@@ -193,7 +193,7 @@ export const gemwallet: SoftwareWallet = {
 				},
 				{
 					explanation:
-						"Gem resolves a name through Gem's own name service. The service reads the address from the ENS contracts on Ethereum.",
+						"Gem resolves a name through Gem's own name service, also when the user has set their own node. The service reads the address from the ENS contracts on Ethereum, and the wallet uses the response as it is.",
 					urls: [
 						{
 							label: 'Name lookup in the wallet',
@@ -211,7 +211,9 @@ export const gemwallet: SoftwareWallet = {
 				erc7831: notSupported,
 			},
 			nonChainSpecificEnsResolution: supported<AddressResolutionData>({
-				medium: 'CHAIN_CLIENT',
+				medium: 'OFFCHAIN',
+				offchainDataVerifiability: 'NOT_VERIFIABLE',
+				offchainProviderConnection: 'DIRECT_CONNECTION',
 			}),
 		},
 		chainAbstraction: {
