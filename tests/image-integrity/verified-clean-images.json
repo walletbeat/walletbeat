@@ -351,6 +351,10 @@
 		"hash": "6db838aa979b83248e5c9c13b4e4bc35f7a4ebec82133636e18a605666a619e9",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/wallets/taho.svg": {
+		"hash": "be8bb34e864cb6d3bd6589cd588bb11c2150c57d14e3f194165e7698f2c864c1",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/wallets/trezor.svg": {
 		"hash": "6765523805c5f15d0549e8a2cc8f97720e98acf196af748962a25815214cf488",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
