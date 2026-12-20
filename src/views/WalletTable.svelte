@@ -14,7 +14,7 @@
 ">
 	// Types/constants
 	import type { Filter } from '@/components/Filters.svelte'
-	import type { Column } from '@/components/Table.svelte'
+	import type { Column, TableState } from '@/components/Table.svelte'
 	import type { Ladders } from '@/schema/ladders'
 	import { variants } from '@/constants/variants'
 	import { allHardwareModels } from '@/data/hardware-wallets'
@@ -176,6 +176,15 @@
 		listedWallets
 	)
 
+	// Preserve a shared Stage group for matches. Rows outside the filters open the full list.
+	const browseScopes = $derived(new Set(filteredWallets.map(walletScope)))
+
+	function browseAnchor(wallet: RatedWallet<_AttributeGroupId>, sort: TableState['sortState']) {
+		return walletTableOrder(sort, browseScopes.size === 1 && filteredWallets.length > 1 && filteredWalletIds.has(wallet.metadata.id)
+			? walletScope(wallet)
+			: 'all')
+	}
+
 	const filteredWalletIds = $derived(
 		new Set(filteredWallets.map(wallet => wallet.metadata.id))
 	)
@@ -271,7 +280,9 @@
 	import { hasVariant } from '@/schema/variants'
 	import { attributeVariantSpecificity, VariantSpecificity,walletSupportedAccountTypes } from '@/schema/wallet'
 	import { getWalletUrl } from '@/utils/urls'
+	import { walletScope, walletTableOrder } from '@/utils/wallet-browse'
 	import { getWalletStageAndLadder, walletQualifiesForStageZero } from '@/utils/stage'
+	import { walletStageIndex } from '@/utils/wallet-sort'
 	import { isNonEmptyArray, nonEmptyMap } from '@/types/utils/non-empty'
 	import { isAttributeUsedInStage, stagesById } from '@/utils/stage-attributes'
 
@@ -288,20 +299,9 @@
 		walletA: RatedWallet<_AttributeGroupId>,
 		walletB: RatedWallet<_AttributeGroupId>,
 	): number => {
-		// Returns -1 for wallets that cleared no stage (or N/A);
-		// 0, 1, 2... for wallets that cleared stage 0, 1, 2...
-		const stageIndex = (wallet: RatedWallet<_AttributeGroupId>): number => {
-			const { stage, ladderEvaluation } = getWalletStageAndLadder(wallet)
-			if (stage === 'NOT_APPLICABLE' || stage === null || ladderEvaluation === null) return -1
-			if (typeof stage === 'string') return -1 // QUALIFIED_FOR_NO_STAGES
-			const idx = ladderEvaluation.ladder.stages.findIndex(s => s.id === stage.id)
-			return idx >= 0 ? idx : -1
-		}
-		const stageDiff = stageIndex(walletA) - stageIndex(walletB)
+		const stageDiff = walletStageIndex(walletA) - walletStageIndex(walletB)
 		if (stageDiff !== 0) return stageDiff
-		const scoreA = getWalletScore(walletA)
-		const scoreB = getWalletScore(walletB)
-		return ((scoreA as number | null) ?? 0) - ((scoreB as number | null) ?? 0)
+		return (getWalletScore(walletA) ?? 0) - (getWalletScore(walletB) ?? 0)
 	}
 
 
@@ -778,7 +778,7 @@
 						{
 							id: 'displayName',
 							name: 'Wallet',
-							value: wallet => wallet.metadata.displayName,
+							value: wallet => wallet.metadata.tableName,
 
 							sort: {
 								defaultDirection: SortDirection.Ascending,
@@ -844,6 +844,7 @@
 			bind:sortedColumn
 		>
 			{#snippet Cell({
+				sort,
 				row: wallet,
 				column,
 				value,
@@ -898,7 +899,7 @@
 							.filter(variant => variant in wallet.variants)
 					)}
 
-					{@const walletUrl = getWalletUrl(wallet, { variant: selectedVariant })}
+					{@const walletUrl = getWalletUrl(wallet, { variant: selectedVariant, attributeAnchor: browseAnchor(wallet, sort) })}
 
 					<TooltipOrAccordion
 						class="wallet-info-details"
@@ -1545,12 +1546,15 @@
 
 	<!-- Mobile wallet cards (shown only on mobile, replaces table) -->
 	<div class="mobile-wallet-list">
-		{#each filteredWallets.toSorted((walletA, walletB) => -walletStageThenScoreCompare(walletA, walletB)) as wallet, i}
+		{#each filteredWallets.toSorted(walletStageThenScoreCompare).toReversed() as wallet, i}
 			{@const { stage, ladderEvaluation } = getWalletStageAndLadder(wallet)}
 			{@const score = getWalletScore(wallet)}
 			{@const overallFilteredAttributeIds = attributeActiveFilters.size > 0 ? new Set(filteredAttributes.map(a => `${a.attributeGroupId}.${a.attributeId}`)) : null}
 			{@const cardSupportedVariants = [Variant.BROWSER, Variant.MOBILE, Variant.DESKTOP, Variant.EMBEDDED, Variant.HARDWARE].filter(v => v in wallet.variants)}
-			{@const walletUrl = getWalletUrl(wallet, { variant: selectedVariant })}
+			{@const walletUrl = getWalletUrl(wallet, {
+				variant: selectedVariant,
+				attributeAnchor: browseAnchor(wallet, { columnId: 'overall', direction: SortDirection.Descending }),
+			})}
 
 			<div class="mobile-wallet-card">
 				<!-- Header: rank · logo · name + variant icons -->

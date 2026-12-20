@@ -1,5 +1,6 @@
 ---
 // Types/constants
+import { ratingsCallToAction } from '@/constants/calls-to-action'
 import { WalletType } from '@/schema/wallet-types'
 import { defaultNavigationItems } from '@/constants/navigation'
 import { representativeWalletForType } from '@/data/wallets'
@@ -37,6 +38,7 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 ---
 
 <Layout
+	callToAction={ratingsCallToAction(WalletType.SOFTWARE)}
 	metadata={{
 		title: `Ethereum Wallets ${attrGroup.displayName} - Walletbeat`,
 		description: `Learn how ${attrGroup.displayName} impacts your wallet experience.`,

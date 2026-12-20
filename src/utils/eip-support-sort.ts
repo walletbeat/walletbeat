@@ -1,23 +1,17 @@
-import { type AttributeTree, calculateOverallScore } from '@/schema/attribute-groups'
+import type { AttributeTree } from '@/schema/attribute-groups'
 import { type EipStatusSupportCard, EipSupportStatus } from '@/schema/eip-support'
 import type { RatedWallet } from '@/schema/wallet'
 import type { CalendarDate } from '@/types/date'
-import { getWalletStageAndLadder, type RatedWalletStageSlice } from '@/utils/stage'
+import { compareWalletSortKeys, type WalletSortKey, walletSortKey } from '@/utils/wallet-sort'
 
 /** The values EIP support cards are ordered by. */
-export interface EipSupportCardSortKey {
+export interface EipSupportCardSortKey extends WalletSortKey {
 	/**
 	 * The earliest date on which a reference backing the card's support was
 	 * retrieved, or null if the card is not a "supported" card or none of its
 	 * references carry a retrieval date.
 	 */
 	earliestSupportEvidence: CalendarDate | null
-
-	/** Index of the stage the wallet cleared; -1 if it cleared none. */
-	stageIndex: number
-
-	/** The wallet's overall score, or null if it has none. */
-	score: number | null
 }
 
 /**
@@ -36,21 +30,6 @@ export function earliestSupportEvidence(
 		.filter((date): date is CalendarDate => date !== undefined)
 
 	return dates.toSorted().at(0) ?? null
-}
-
-/**
- * Index of the stage a wallet cleared on its primary ladder, matching the
- * homepage table's ordering: -1 for wallets that cleared no stage (or have no
- * applicable ladder), then 0, 1, 2... for Stage 0, 1, 2...
- */
-export function walletStageIndex(wallet: RatedWalletStageSlice): number {
-	const { stage, ladderEvaluation } = getWalletStageAndLadder(wallet)
-
-	if (stage === null || typeof stage === 'string' || ladderEvaluation === null) {
-		return -1
-	}
-
-	return ladderEvaluation.ladder.stages.findIndex(({ id }) => id === stage.id)
 }
 
 /**
@@ -77,11 +56,7 @@ export function compareEipSupportCardSortKeys(
 		return dateA < dateB ? -1 : 1
 	}
 
-	if (keyA.stageIndex !== keyB.stageIndex) {
-		return keyB.stageIndex - keyA.stageIndex
-	}
-
-	return (keyB.score ?? 0) - (keyA.score ?? 0)
+	return compareWalletSortKeys(keyA, keyB)
 }
 
 /**
@@ -99,8 +74,7 @@ export function sortEipSupportCards<_AttributeGroupId extends string>(
 			card,
 			key: {
 				earliestSupportEvidence: earliestSupportEvidence(card),
-				stageIndex: walletStageIndex(wallet),
-				score: calculateOverallScore(attributeTree, wallet.overall, () => true)?.score ?? null,
+				...walletSortKey(attributeTree, wallet),
 			},
 		}))
 		.toSorted((entryA, entryB) => compareEipSupportCardSortKeys(entryA.key, entryB.key))

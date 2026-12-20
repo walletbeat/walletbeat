@@ -1,4 +1,5 @@
 ---
+import { WalletType } from '@/schema/wallet-types'
 import { defaultNavigationItems } from '@/constants/navigation'
 import Layout from '@/layouts/Layout.astro'
 import Navigation from '@/views/Navigation.astro'
@@ -6,6 +7,13 @@ import StagesPage from '@/views/StagesPage.svelte'
 ---
 
 <Layout
+	callToAction={{
+		heading: 'See where wallets stand',
+		description:
+			'Stages group wallets by published criteria. Compare software wallets, or read the walkaway test.',
+		actions: [WalletType.SOFTWARE, 'walkaway'],
+		shortcuts: ['stageOverview', 'methodology'],
+	}}
 	metadata={{
 		title: 'Wallet Stages - Walletbeat',
 		description:

@@ -1,0 +1,37 @@
+.hero-actions {
+	font-family: var(--fontFamily-spaceGrotesk);
+	font-size: clamp(0.9375em, 0.875em + 0.4cqi, 1.0625em);
+
+	[data-input] {
+		---radius: 1.375em;
+		--icon-size: 1.15em;
+		text-decoration: none;
+		font-size: 0.8em;
+		min-block-size: calc(2 * var(---radius));
+		padding-block: 0;
+		padding-inline: calc(var(---radius) - var(--icon-size) / 2)
+			calc(0.66em + var(---radius) * (1 - pi / 4));
+		border-radius: var(---radius);
+		border-color: transparent;
+		color: light-dark(#531057, #ffd6f5);
+		background-color: light-dark(#fff8ff80, #ffffff20);
+
+		&:is(a)::after {
+			content: '';
+			position: absolute;
+			inset: min(0%, 50% - 22px) 0;
+			min-block-size: 44px;
+		}
+	}
+
+	> [data-row]:first-child a {
+		font-size: inherit;
+	}
+
+	> [data-row]:first-child a:first-child,
+	[data-input]:target {
+		color: light-dark(white, #280d34);
+		background-color: light-dark(#601769, #ffb2e4);
+		font-weight: 600;
+	}
+}

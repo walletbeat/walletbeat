@@ -10,6 +10,7 @@ import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 
 type Props = {
+	callToAction?: ComponentProps<typeof CallToAction>
 	metadata: ComponentProps<typeof Metadata>['metadata']
 
 	/**
@@ -31,12 +32,14 @@ const {
 	rewriteUrlTo,
 	preloadComplexIcons = false,
 	isSpMonoriumPreloadEnabled = false,
+	callToAction,
 } = Astro.props
 
 // Components
 import Metadata from '@/layouts/Metadata.astro'
 import Background from '@/components/Background.svelte'
 import Footer from '@/views/Footer.astro'
+import CallToAction from '@/views/CallToAction.astro'
 ---
 
 <!doctype html>
@@ -144,6 +147,7 @@ import Footer from '@/views/Footer.astro'
 			<slot name='nav' />
 			<div id='content' tabindex='-1' data-column='gap-0' data-sticky-container>
 				<slot />
+				{callToAction && <CallToAction {...callToAction} />}
 				<Footer />
 			</div>
 		</div>
@@ -224,6 +228,11 @@ import Footer from '@/views/Footer.astro'
 			align-self: stretch;
 			min-block-size: 0;
 			min-inline-size: 0;
+
+			/* Detached sections need room to follow a table as it scrolls horizontally. */
+			&:has(> :global(section)):has(:global([data-scroll-item~="inline-attached"])) {
+				min-inline-size: min-content;
+			}
 
 			@media (width <= 1024px) and (prefers-reduced-motion: no-preference) {
 				&:not(:has([data-sticky-breadcrumb~="root"])) {

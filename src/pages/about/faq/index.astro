@@ -259,6 +259,12 @@ import { defaultNavigationItems } from '@/constants/navigation'
 ---
 
 <Layout
+	callToAction={{
+		heading: 'Still have a question?',
+		description: 'Ask in GitHub Discussions, or read the About and contributor guides.',
+		actions: ['discuss'],
+		shortcuts: ['about', 'guides'],
+	}}
 	metadata={{
 		title: 'Walletbeat FAQ',
 		keywordsAfter: ['faq'],
@@ -281,12 +287,17 @@ import { defaultNavigationItems } from '@/constants/navigation'
 
 		<div data-scroll-item='inline-detached padding-match-end' data-column='gap-6'>
 			{frequentlyAskedQuestions.map(entry => (
-				<details id={entry.anchor} data-card='padding-5'>
+				<details data-card='padding-5'>
 					<summary style='--collapsible-markerAxis: z;'>
 						<h2>{entry.question}</h2>
 					</summary>
 
-					<div data-column='gap-5' data-prose>
+					<div
+						id={entry.anchor}
+						data-column='gap-5'
+						data-prose
+						style='scroll-margin-block-start: 7rem;'
+					>
 						<Typography content={entry.answer} />
 					</div>
 				</details>
