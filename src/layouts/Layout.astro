@@ -176,7 +176,6 @@ import Footer from '@/views/Footer.astro'
 			var(--safeArea-insetLeft);
 		display: grid;
 		align-items: start;
-		gap: var(--separator-width);
 
 		&[data-scroll-container] {
 			--sticky-paddingBlockStart: var(--safeArea-insetTop);
@@ -191,7 +190,6 @@ import Footer from '@/views/Footer.astro'
 				/ var(--navigation-desktop-inlineSize) minmax(0, 1fr);
 
 			&[data-sticky-container] {
-				--sticky-marginInlineStart: var(--separator-width);
 				--sticky-paddingInlineStart: var(--navigation-desktop-inlineSize);
 			}
 		}
@@ -203,7 +201,6 @@ import Footer from '@/views/Footer.astro'
 				/ minmax(0, 1fr);
 
 			&[data-sticky-container] {
-				--sticky-marginBlockStart: var(--separator-width);
 				--sticky-paddingBlockStart: var(--navigation-mobile-blockSize);
 			}
 		}
@@ -220,11 +217,6 @@ import Footer from '@/views/Footer.astro'
 				opacity: 0;
 				translate: -50% -150%;
 			}
-		}
-
-		> nav {
-			grid-area: Nav;
-			box-shadow: 0 0 0 var(--separator-width) var(--border-color);
 		}
 
 		> #content {
