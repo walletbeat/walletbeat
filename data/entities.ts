@@ -18,6 +18,7 @@ import { rainbow } from '@/data/entities/rainbow'
 import { rudderstack } from '@/data/entities/rudderstack'
 import { segment } from '@/data/entities/segment'
 import { sentry } from '@/data/entities/sentry'
+import { shapeshiftDao } from '@/data/entities/shapeshift'
 import { sonicLabs } from '@/data/entities/sonic-labs'
 import { trustWallet } from '@/data/entities/trust-wallet'
 import { uniswapLabs } from '@/data/entities/uniswap-labs'
@@ -50,6 +51,7 @@ export const allEntities = {
 	rudderstack,
 	segment,
 	sentry,
+	shapeshift: shapeshiftDao,
 	sonicLabs,
 	trustWallet,
 	uniswapLabs,
