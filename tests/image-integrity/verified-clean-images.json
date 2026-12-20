@@ -255,6 +255,10 @@
 		"hash": "cb7955797c3d1511d279680c2aa44776f87480cbd847a8ec0801cd84db89909b",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/wallets/enkrypt.svg": {
+		"hash": "636d5da523619a42afa630e1e7c9486b055207cc3a9f77a9cec9329681ccee97",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/wallets/family.png": {
 		"hash": "bdea08cca8efa676101139da7014e5035bcc7bfad7e4338d1c0b1283931299b2",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
