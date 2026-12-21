@@ -1,31 +1,39 @@
-import { AbiFunction, Address, Bytes, Ens, Hex } from 'ox'
+import { AbiError, AbiFunction, Address, Bytes, Ens, Hex } from 'ox'
 
 import { getErrorMessage, prefixError } from '@/types/errors'
 
-/**
- * The canonical ENS registry contract on Ethereum mainnet.
- * The `resolver(bytes32)` function is used to look up the resolver
- * responsible for a name.
- */
-const ENS_REGISTRY_ADDRESS = Address.from('0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e')
+/** Finds the resolver the way ENS clients do, including wildcard, composite and ENSv2 resolvers. */
+const UNIVERSAL_RESOLVER_ADDRESS = Address.from('0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe')
 
-/** The `resolver(bytes32 node) returns (address)` view function on the ENS registry. */
-const resolverAbi = {
-	name: 'resolver',
-	type: 'function',
-	inputs: [{ name: 'node', type: 'bytes32' }],
-	outputs: [{ name: '', type: 'address' }],
-	stateMutability: 'view',
-} as const
+const resolveAbi = AbiFunction.from(
+	'function resolve(bytes name, bytes data) view returns (bytes result, address resolver)',
+)
 
-/** The `contenthash(bytes32 node) returns (bytes)` view function on an ENS resolver. */
-const contenthashAbi = {
-	name: 'contenthash',
-	type: 'function',
-	inputs: [{ name: 'node', type: 'bytes32' }],
-	outputs: [{ name: '', type: 'bytes' }],
-	stateMutability: 'view',
-} as const
+const contenthashAbi = AbiFunction.from(
+	'function contenthash(bytes32 node) view returns (bytes contenthash)',
+)
+
+const noContentHashErrors = [
+	AbiError.from('error ResolverNotFound(bytes name)'),
+	AbiError.from('error ResolverNotContract(bytes name, address resolver)'),
+	AbiError.from('error UnsupportedResolverProfile(bytes4 selector)'),
+]
+
+const resolverError = AbiError.from('error ResolverError(bytes errorData)')
+
+function dnsEncode(name: string): Hex.Hex {
+	const labels = name.split('.').map(label => {
+		const bytes = Bytes.fromString(label)
+
+		if (bytes.length === 0 || bytes.length > 255) {
+			throw new Error(`Invalid ENS label \`${label}\` in \`${name}\`.`)
+		}
+
+		return Bytes.concat(Uint8Array.of(bytes.length), bytes)
+	})
+
+	return Hex.fromBytes(Bytes.concat(...labels, Uint8Array.of(0)))
+}
 
 /** Base32 (RFC 4648, lowercase, no padding) alphabet used by CIDv1 multibase `b`. */
 const BASE32_ALPHABET = 'abcdefghijklmnopqrstuvwxyz234567'
@@ -122,9 +130,36 @@ export function contentHashToCid(contentHash: Hex.Hex): string | null {
 	return `b${base32Encode(bytes.subarray(prefixLength))}`
 }
 
-/** Minimal JSON-RPC client used to make `eth_call` queries against an RPC URL. */
+/** Matches Omnipin's simulation gas limit; Universal Resolver lookups make nested calls. */
+const ETH_CALL_GAS = '0x1000000'
 
-const ETH_CALL_GAS = '0x100000' // 1_048_576
+class EthCallRpcError extends Error {
+	constructor(
+		message: string,
+		readonly revertData: Hex.Hex | null,
+	) {
+		super(message)
+	}
+}
+
+/**
+ * Extract revert data from a JSON-RPC error. Most RPCs put it in `data`;
+ * Helios only appends it (without `0x`) to the message.
+ */
+function extractRevertData(error: unknown): Hex.Hex | null {
+	if (typeof error !== 'object' || error === null) {
+		return null
+	}
+
+	if ('data' in error && Hex.validate(error.data)) {
+		return error.data
+	}
+
+	const data = /^execution reverted: (?:0x)?(?<data>[0-9a-f]+)$/iu.exec(getErrorMessage(error))
+		?.groups?.data
+
+	return data === undefined ? null : `0x${data}`
+}
 
 async function ethCall(
 	rpcUrl: string,
@@ -157,7 +192,10 @@ async function ethCall(
 	const { error, result } = payload as { error?: unknown; result?: unknown }
 
 	if (error !== undefined) {
-		throw new Error(`RPC returned an error: ${getErrorMessage(error)}`)
+		throw new EthCallRpcError(
+			`RPC returned an error: ${getErrorMessage(error)}`,
+			extractRevertData(error),
+		)
 	}
 
 	if (!Hex.validate(result)) {
@@ -167,56 +205,58 @@ async function ethCall(
 	return result
 }
 
-/** Read the ENS content-hash currently set for `domain` through `rpcUrl`. */
+function hasSelector(data: Hex.Hex, abiError: AbiError.AbiError): boolean {
+	return Hex.size(data) >= 4 && Hex.slice(data, 0, 4) === AbiError.getSelector(abiError)
+}
+
+function isNoContentHashRevert(revertData: Hex.Hex): boolean {
+	if (noContentHashErrors.some(abiError => hasSelector(revertData, abiError))) {
+		return true
+	}
+
+	// Resolvers without a `contenthash` function revert with no data.
+	if (hasSelector(revertData, resolverError)) {
+		const [errorData] = AbiError.decode(resolverError, revertData)
+
+		return errorData === '0x'
+	}
+
+	return false
+}
+
 export async function readEnsContentHashCid(
 	rpcUrl: string,
 	domain: string,
 	timeoutMs: number,
 ): Promise<string | null> {
-	const node = Ens.namehash(domain)
-	const resolverCalldata = AbiFunction.encodeData(resolverAbi, [node])
+	const calldata = AbiFunction.encodeData(resolveAbi, [
+		dnsEncode(domain),
+		AbiFunction.encodeData(contenthashAbi, [Ens.namehash(domain)]),
+	])
 
-	let resolverData: Hex.Hex
+	let resolveData: Hex.Hex
 
 	try {
-		resolverData = await ethCall(rpcUrl, ENS_REGISTRY_ADDRESS, resolverCalldata, timeoutMs)
+		resolveData = await ethCall(rpcUrl, UNIVERSAL_RESOLVER_ADDRESS, calldata, timeoutMs)
 	} catch (error) {
-		throw prefixError('Failed to query ENS resolver', error)
+		if (
+			error instanceof EthCallRpcError &&
+			error.revertData !== null &&
+			isNoContentHashRevert(error.revertData)
+		) {
+			return null
+		}
+
+		throw prefixError(`Failed to resolve the ENS content-hash of ${domain}`, error)
 	}
 
-	const resolverAddress = Address.from(AbiFunction.decodeResult(resolverAbi, resolverData))
+	const [contenthashData] = AbiFunction.decodeResult(resolveAbi, resolveData)
 
-	if (resolverAddress === Address.from('0x0000000000000000000000000000000000000000')) {
+	if (Hex.size(contenthashData) === 0) {
 		return null
-	}
-
-	const contenthashCalldata = AbiFunction.encodeData(contenthashAbi, [node])
-
-	let contenthashData: Hex.Hex
-
-	try {
-		contenthashData = await ethCall(rpcUrl, resolverAddress, contenthashCalldata, timeoutMs)
-	} catch (error) {
-		throw prefixError('Failed to query ENS resolver content-hash', error)
 	}
 
 	const contentHash = AbiFunction.decodeResult(contenthashAbi, contenthashData)
 
 	return contentHashToCid(contentHash)
-}
-
-/** Determine whether `domain` already points at `expectedCid`. */
-export async function ensPointsToCid(
-	rpcUrl: string,
-	domain: string,
-	expectedCid: string,
-	timeoutMs: number,
-): Promise<boolean> {
-	try {
-		const currentCid = await readEnsContentHashCid(rpcUrl, domain, timeoutMs)
-
-		return currentCid === expectedCid
-	} catch (error) {
-		throw prefixError(`Could not determine whether ${domain} points at ${expectedCid}`, error)
-	}
 }
