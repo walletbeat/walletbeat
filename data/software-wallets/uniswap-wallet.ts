@@ -789,6 +789,12 @@ export const uniswapWallet: SoftwareWallet = {
 					basicUnlock: {
 						ref: [
 							{
+								explanation: 'The browser extension asks for a password to unlock.',
+								file: 'public/references/wallets/uniswap-wallet/screenshots/2026-12-15-uniswap-wallet-browser-unlock-password.png',
+								label: 'Uniswap Wallet browser extension unlock screen',
+								lastRetrieved: '2026-12-15',
+							},
+							{
 								explanation:
 									'The extension unlock screen dispatches an Unlock auth action with the user-entered password, confirming password is a supported basic-unlock mechanism.',
 								url: 'https://github.com/Uniswap/interface/blob/da6d36f71c4d2fd665b0aae1a052a4ffda917b31/apps/extension/src/app/features/lockScreen/useUnlockWithPassword.ts#L1-L17',

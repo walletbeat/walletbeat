@@ -27,9 +27,15 @@ import {
 } from '@/schema/features/self-sovereignty/chain-configurability'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
 import { featureSupported, notSupported, supported } from '@/schema/features/support'
+import {
+	FeeDisplayLevel,
+	FeeType,
+	WalletServiceFeeDisplayUnit,
+} from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { nonEmptySet } from '@/types/utils/non-empty'
 
 export const walletchan: SoftwareWallet = {
 	metadata: {
@@ -39,7 +45,7 @@ export const walletchan: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [minimalsm, AryaS, mattmatt],
 		iconExtension: 'png',
-		lastUpdated: '2026-12-16',
+		lastUpdated: '2026-12-18',
 		urls: {
 			docs: ['https://docs.walletchan.com'],
 			others: [
@@ -310,7 +316,7 @@ export const walletchan: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
-			publicSecurityAudits: null,
+			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,
 			transactionLegibility: {
@@ -510,7 +516,135 @@ export const walletchan: SoftwareWallet = {
 			},
 		},
 		transparency: {
-			operationFees: null,
+			operationFees: {
+				builtInErc20Swap: supported({
+					ref: [
+						{
+							explanation:
+								'By default, the swap screen shows the price impact and the minimum amount received, but no fee.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-swap-default.png',
+							label: 'WalletChan default swap screen for USDC to ETH on Ethereum',
+						},
+						{
+							explanation:
+								'After a tap on "Minimum received", the swap screen shows the 0.1% wallet fee. It also shows how much of it goes to WalletChan and to 0x Protocol, in USDC.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-swap-fee-details.png',
+							label: 'WalletChan swap screen with fee details expanded for USDC to ETH on Ethereum',
+						},
+					],
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: true,
+							[FeeType.WALLET_FEE]: true,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.PERCENTAGE,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.AGGREGATED,
+							units: null,
+						},
+					},
+				}),
+				erc20L1Transfer: supported({
+					ref: [
+						{
+							explanation:
+								'The transaction request screen shows the gas fee in US dollars and in ETH.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-erc20-send.png',
+							label: 'WalletChan transaction request screen for a USDC send on Ethereum',
+						},
+					],
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: false,
+							[FeeType.WALLET_FEE]: false,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+					},
+				}),
+				ethL1Transfer: supported({
+					ref: [
+						{
+							explanation:
+								'The transaction request screen shows the gas fee in US dollars and in ETH.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-eth-send.png',
+							label: 'WalletChan transaction request screen for an ETH send on Ethereum',
+						},
+					],
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: false,
+							[FeeType.WALLET_FEE]: false,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+					},
+				}),
+				uniswapUSDCToEtherSwap: supported({
+					ref: [
+						{
+							explanation:
+								'The transaction request screen shows the gas fee in US dollars and in ETH. No wallet fee is added to transactions from Uniswap.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-uniswap-swap.png',
+							label: 'WalletChan transaction request screen for a Uniswap swap of ETH to USDC',
+						},
+					],
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: true,
+							[FeeType.WALLET_FEE]: false,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+					},
+				}),
+			},
 			orderflowPractices: null,
 			releaseTransparency: {
 				artifactSigning: null,

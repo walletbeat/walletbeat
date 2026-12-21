@@ -1,0 +1,71 @@
+{
+	"update_url": "https://clients2.google.com/service/update2/crx",
+	"homepage_url": "https://www.enkrypt.com",
+	"version": "2.20.0",
+	"name": "Enkrypt: ETH, BTC and Solana Wallet",
+	"short_name": "Enkrypt",
+	"description": "The best multichain crypto wallet",
+	"permissions": ["storage", "unlimitedStorage", "tabs", "clipboardRead", "clipboardWrite"],
+	"action": {
+		"default_icon": {
+			"16": "assets/img/icons/icon16.png",
+			"32": "assets/img/icons/icon32.png",
+			"64": "assets/img/icons/icon64.png",
+			"192": "assets/img/icons/icon192.png"
+		},
+		"default_title": "Enkrypt",
+		"default_popup": "action.html"
+	},
+	"content_scripts": [
+		{
+			"matches": ["file://*/*", "http://*/*", "https://*/*"],
+			"js": ["scripts/contentscript.js"],
+			"run_at": "document_start",
+			"all_frames": false
+		},
+		{
+			"matches": ["*://connect.trezor.io/*/*"],
+			"js": ["vendor/trezor-content-script.js"],
+			"run_at": "document_start"
+		},
+		{
+			"matches": ["file://*/*", "http://*/*", "https://*/*"],
+			"js": ["scripts/inject.js"],
+			"run_at": "document_start",
+			"all_frames": false,
+			"world": "MAIN"
+		}
+	],
+	"icons": {
+		"16": "assets/img/icons/icon16.png",
+		"32": "assets/img/icons/icon32.png",
+		"64": "assets/img/icons/icon64.png",
+		"192": "assets/img/icons/icon192.png"
+	},
+	"manifest_version": 3,
+	"background": {
+		"service_worker": "service-worker-loader.js",
+		"type": "module"
+	},
+	"commands": {
+		"_execute_action": {
+			"suggested_key": {
+				"windows": "Alt+Shift+E",
+				"mac": "Alt+Shift+E",
+				"chromeos": "Alt+Shift+E",
+				"linux": "Alt+Shift+E"
+			}
+		}
+	},
+	"web_accessible_resources": [
+		{
+			"matches": ["file://*/*", "http://*/*", "https://*/*"],
+			"resources": ["scripts/inject.js", "scripts/contentscript.js", "scripts/*.js.map"],
+			"use_dynamic_url": false
+		}
+	],
+	"minimum_chrome_version": "111",
+	"content_security_policy": {
+		"extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+	}
+}

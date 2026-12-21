@@ -1,22 +1,29 @@
+import { oneInchEntity } from '@/data/entities/1inch'
 import { ackee } from '@/data/entities/ackee'
 import { alphabet } from '@/data/entities/alphabet'
 import { ambireEntity } from '@/data/entities/ambire'
+import { andrei0x309 } from '@/data/entities/andrei0x309'
 import { apple } from '@/data/entities/apple'
+import { cakeLabs } from '@/data/entities/cake-labs'
 import { citrea } from '@/data/entities/citrea'
 import { cloudflare } from '@/data/entities/cloudflare'
 import { cloudinary } from '@/data/entities/cloudinary'
 import { consensys } from '@/data/entities/consensys'
 import { deBank } from '@/data/entities/debank'
+import { exodusEntity } from '@/data/entities/exodus'
 import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
 import { monad } from '@/data/entities/monad'
+import { myEtherWallet } from '@/data/entities/myetherwallet'
 import { quicknode } from '@/data/entities/quicknode'
 import { rainbow } from '@/data/entities/rainbow'
 import { rudderstack } from '@/data/entities/rudderstack'
 import { segment } from '@/data/entities/segment'
 import { sentry } from '@/data/entities/sentry'
+import { shapeshiftDao } from '@/data/entities/shapeshift'
 import { sonicLabs } from '@/data/entities/sonic-labs'
+import { thesis } from '@/data/entities/thesis'
 import { trustWallet } from '@/data/entities/trust-wallet'
 import { uniswapLabs } from '@/data/entities/uniswap-labs'
 import { walletbeat } from '@/data/entities/walletbeat'
@@ -28,25 +35,32 @@ import type { Entity } from '@/schema/entity'
  * If you add an Entity, also add it here by ID.
  */
 export const allEntities = {
+	'1inch': oneInchEntity,
 	ackee,
 	alphabet,
 	ambire: ambireEntity,
+	andrei0x309,
 	apple,
+	cakeLabs,
 	citrea,
 	cloudflare,
 	cloudinary,
 	consensys,
 	debank: deBank,
+	exodus: exodusEntity,
 	flashbots,
 	github,
 	hyperFoundation,
 	monad,
+	myEtherWallet,
 	quicknode,
 	rainbow,
 	rudderstack,
 	segment,
 	sentry,
+	shapeshift: shapeshiftDao,
 	sonicLabs,
+	thesis,
 	trustWallet,
 	uniswapLabs,
 	walletbeat,

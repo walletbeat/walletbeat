@@ -43,6 +43,10 @@
 		"hash": "ed5f8785be73b875edb156a767a57c59a39034829db2f481adc1bee03c1513d5",
 		"passedTests": ["file-format"]
 	},
+	"public/images/entities/1inch.svg": {
+		"hash": "57f4e92fa0c41afcb58067e125d6bf8fa10208277101297db4b27028386e6bdd",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/alphabet.svg": {
 		"hash": "e9e75fcfc51c870acf2b1f4cedf4cb3bb0d1cdad9c07760a01c8355ee2a59e6b",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -57,6 +61,10 @@
 	},
 	"public/images/entities/binance.svg": {
 		"hash": "12b2b1e267242e71ce389b0d22b7ab19031ef83d5fe6df18fd797c081b4e805d",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/entities/cake-labs.svg": {
+		"hash": "8c4f898a372c98caaba9d8ac7e467380833fa13980065972572234c68bd4b841",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/entities/casberi.svg": {
@@ -93,6 +101,10 @@
 	},
 	"public/images/entities/debank.svg": {
 		"hash": "63f86409b977ef886db43f9778f52752e9be182d77a3ac233ae76a3fee8e8bcb",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/entities/exodus.svg": {
+		"hash": "4988a97fa0ba2fcdde9764f03a1448560eb8678867a9390d06a9ddecd055a91e",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/entities/firefly.jpg": {
@@ -143,6 +155,10 @@
 		"hash": "82ca026067fb3c643b3c642df8356035d99e6d680d8242c48b5f1b55da22c967",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/myetherwallet.svg": {
+		"hash": "acecf1e8bceb923d7a787a608c6a50c21f3c2041a1a1737aeb6bec2ff8d58868",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/oath.svg": {
 		"hash": "581053bc76a9a16bdb4aca991e294e956d5539967c6fd955eb67ee70b6559c22",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -155,8 +171,16 @@
 		"hash": "0a7a84dbd45b5ca049612cceae644271d22fcded25064e845760f7a87a1727ba",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/images/entities/shapeshift.svg": {
+		"hash": "6db838aa979b83248e5c9c13b4e4bc35f7a4ebec82133636e18a605666a619e9",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/slowmist.png": {
 		"hash": "dd45661ffb6b18f48eb41e79c8543c84ab38caf0a342ff74b865179da6818c3a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/images/entities/thesis.png": {
+		"hash": "a198a68969c6e55f929660861667df27278ac91ee14b0c5553ffea5e39ccbd9a",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/images/entities/trustWallet.svg": {
@@ -195,6 +219,10 @@
 		"hash": "304abd38e152654bbf3e3100e98420c048c2344e3f305a0827e0e7bf5e0b9d7f",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/images/wallets/1inch.svg": {
+		"hash": "57f4e92fa0c41afcb58067e125d6bf8fa10208277101297db4b27028386e6bdd",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/wallets/ambire.svg": {
 		"hash": "7d158b1cd8c4bfcf6d83ffe6913e54a59764666096b13de91fa0a878aff515d6",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -211,9 +239,17 @@
 		"hash": "f33d87558479be61e91b70a06ac9322bc592c05b52c39d10e61efb3318354549",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/wallets/cake-wallet.svg": {
+		"hash": "2170dc9f6746eec28c5e254e29cf8532408c4ba0d32ddb3871b8a8fa99e83a6a",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/wallets/casberi.svg": {
 		"hash": "13904f9ccdeaa6e5a295e8c8ab516bdee9ba7a10ccf62faa8f05b96aa0fc9ebd",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/clear-wallet.png": {
+		"hash": "4a1439b052f9afaf27dc751dd7d9a30e7623d0ad1d498450d699f5c1ae7336ce",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/images/wallets/cloaked.png": {
 		"hash": "fb49af51cc0a44b56aee8fb7b4ea6a547057b8eb0e78b387bc144a6af39382b8",
@@ -237,6 +273,14 @@
 	},
 	"public/images/wallets/elytro.svg": {
 		"hash": "cb7955797c3d1511d279680c2aa44776f87480cbd847a8ec0801cd84db89909b",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/enkrypt.svg": {
+		"hash": "636d5da523619a42afa630e1e7c9486b055207cc3a9f77a9cec9329681ccee97",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/exodus.svg": {
+		"hash": "4988a97fa0ba2fcdde9764f03a1448560eb8678867a9390d06a9ddecd055a91e",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/family.png": {
@@ -287,6 +331,10 @@
 		"hash": "b680d3f3bcad4205c5c80fbf7809dc15531d44cd37cc01e6ba795b1109c2a0a0",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/wallets/mew-wallet.svg": {
+		"hash": "5bff9dd3b09aeaef2996a49991f23ad016c3d29b3701cccd0e67a77401d2f9f8",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/wallets/mtpelerin.svg": {
 		"hash": "00fe7a67a6419b04e329d1d648f0d8fa2ec7db8a7f758e300a8d8dd911b7c4d1",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -329,6 +377,14 @@
 	},
 	"public/images/wallets/safe.svg": {
 		"hash": "b585a7c804cda44c869922f55ef2d6c4619d6abc8d2e44a7eb36de336b59d4bc",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/shapeshift.svg": {
+		"hash": "6db838aa979b83248e5c9c13b4e4bc35f7a4ebec82133636e18a605666a619e9",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/taho.svg": {
+		"hash": "be8bb34e864cb6d3bd6589cd588bb11c2150c57d14e3f194165e7698f2c864c1",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/trezor.svg": {
@@ -489,6 +545,10 @@
 	},
 	"public/references/wallets/bitget/screenshots/2026-09-24-bitget-erc8213-eip712-struct.png": {
 		"hash": "35eb6c2ee21702b90d0fcfa17ba820ff4b22d7bc51d628d2bcc6c5ce8c3ec5d9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/bitget/screenshots/2026-12-15-bitget-browser-unlock-password.png": {
+		"hash": "2368aebf37a95c6d285d3e253f00831bed1602a1a354ebfc2c288f5ce66e8efd",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/casberi/screenshots/2026-11-24-casberi-send-eth-review.png": {
@@ -899,6 +959,10 @@
 		"hash": "366ab9fb093bf3f23cde2c4f2f15d93d479e5ad57e0e5d42b27ba01308bee792",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/okx/screenshots/2026-12-15-okx-browser-unlock-settings.png": {
+		"hash": "ac4ebb30aaaab421d0c8f1233209afc6abbf1f93c34324b1ce2c39cc8ed0bf4a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/phantom/screenshots/2026-08-26-address-resolution-confirm-send-ens-name.png": {
 		"hash": "74d81d3dbe0f208f96ef74ff8289fe4ba7b0f2087f5f3d6d81f5cebb57800b0e",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -1077,6 +1141,10 @@
 	},
 	"public/references/wallets/rabby/screenshots/2026-10-06-rabby-mobile-ethereum-custom-network-rejected.png": {
 		"hash": "c65a0b7d9bffe060d8133b0004b864c142c968e57b4d584e0fab87c902f5477b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/rabby/screenshots/2026-12-15-rabby-browser-unlock-password.png": {
+		"hash": "bee6c788ef3168d15da9c65773e28f90dafed7a053a47bf35e9b38c3ced8389d",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/rainbow/screenshots/2026-06-08-privacy-analytics-settings.png": {
@@ -1399,6 +1467,50 @@
 		"hash": "905a95cdb3e9fa4edfc88f67ec78832d6806c39b37d6ce120b89d8d490ba1315",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-edit-network-fee.png": {
+		"hash": "de5ffdeffac5c534916096bf2b7e68d21bde3275ebc4115ecada326129351e62",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-send-usdc-confirm-updated-fee.png": {
+		"hash": "aee5c84a91d5bb33042ed314512379adf87d47becc863d47200a5b12adf4eec5",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-send-usdc-confirm.png": {
+		"hash": "0730084e7074030a91cd396ac75cda679c8ed0497c7146c2bc14d7fe6f11f176",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-14-trust-wallet-browser-uniswap-swap.png": {
+		"hash": "19ffa953f7141e3bc595ae96cc8918a886d760c2ab5da8e82016a34221a0e6f6",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-biometrics-login.png": {
+		"hash": "8fe2d4845fbef907656012d964d0034f60387a7e32c55b07f1023c6f56dd1e1b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-send-eth-confirm.png": {
+		"hash": "c6bba87aa436a9dba756f62aaeef29f882c64ad32689c144dc22a7d9cdf0c5fb",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-swap-default.png": {
+		"hash": "2a1dbfe17217a751915a4ab6f67369e03ae9e8115fea9c8cfcb586ece4c92e70",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-swap-fees-expanded.png": {
+		"hash": "4e4249932c04d67c40579e3c7e50fa894f1be77e28c24d48e84722018112acc3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-15-trust-wallet-browser-unlock-password.png": {
+		"hash": "cd28c38f333e17722058fa6cc6a53c22668493b96dc4ba4d1c932a8b277ef34d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-16-trust-wallet-ios-security-settings.jpg": {
+		"hash": "c4f90c936536f4df2680626717d951b41133f72f00b93004460c4129d4cb294d",
+		"passedTests": ["blockiness", "file-format"]
+	},
+	"public/references/wallets/trust-wallet/screenshots/2026-12-16-trust-wallet-ios-unlock-passcode.jpg": {
+		"hash": "14b203500d64cbdcb62c0b53bde6e4fb581ca12823aec8c0db2af6be5d281bb5",
+		"passedTests": ["blockiness", "file-format"]
+	},
 	"public/references/wallets/uniswap-wallet/screenshots/2026-08-31-browser-tests.png": {
 		"hash": "5b5321fdcb41c07a239d25c121e1985308346d30862bfcdc7fa5fc745e0ba9e2",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -1519,6 +1631,10 @@
 		"hash": "c132279824cd8f80c3890f4608e5ab39660fd7c7280fd0fe0e5056bddfe9dadb",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/uniswap-wallet/screenshots/2026-12-15-uniswap-wallet-browser-unlock-password.png": {
+		"hash": "13b4dde55df41a044a13a0d49defd6ed45ec50423ed65e3d4102c7126f03b862",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/uniswap-wallet/screenshots/non-chain-specific-ens-resolution.png": {
 		"hash": "c8a60ea325b7028436be7dff93ffea73645e8f431f9ebd88dc5ef347283b6f2c",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -1613,6 +1729,26 @@
 	},
 	"public/references/wallets/walletchan/screenshots/2026-12-15-walletchan-browser-unlock-password.png": {
 		"hash": "4de7cee34f3f3a935aba8261315c3e9bc7be3a70baa2b1a7d66532cb330a0f5e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-erc20-send.png": {
+		"hash": "798571db1bc47a9d07f63d6474871e35d931adb4db71e3d36c968732ae3f3702",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-eth-send.png": {
+		"hash": "ebb285d128313c68249081a2ae83e5745a05c9f1c198a465cd710effe203de04",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-swap-default.png": {
+		"hash": "4db83ed99e98500a6f83fd7b70dde07eef8abe02619108bd5ee6fbf66cad98e1",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-swap-fee-details.png": {
+		"hash": "5631e6f2848a7bdf93949adf8f17f65ea064642111b8642449e94a2ea885f94a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-uniswap-swap.png": {
+		"hash": "16e0bae6b9a916ec73e5d761895035e1104d27d17737fb1bee6deb2371357d19",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/zerion/screenshots/2026-07-24-zerion-address-book.png": {
@@ -2999,6 +3135,10 @@
 		"hash": "239cac6c1392e733e675c91d185be1e170138b6f5dd079739c2c714ebbac9a5c",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
 	},
+	"resources/files/wbicons/wbicons-simple/flower.svg": {
+		"hash": "94ac20fc91f234c752c3f08beb8066063f1907c03774f9419d27cdde7bc1bda7",
+		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
+	},
 	"resources/files/wbicons/wbicons-simple/free_and_open_source_license.svg": {
 		"hash": "da5a2d56149cf6d8c90a7cc801b8fb3557b149d06180101ebc19f49db57318a4",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
@@ -3184,11 +3324,11 @@
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"src/assets/fonts/wbicons-complex/wbicons-complex.svg": {
-		"hash": "319a3696996deb21ecdc0ea4eac6e0f7c742224a4f8bf3f8b3ea30bd97bce21b",
+		"hash": "85b5b1889f8fafcd9b3ff3732f8fc721dacdfa1a5f0b88a7959d84cbca9215ce",
 		"passedTests": ["file-format"]
 	},
 	"src/assets/fonts/wbicons-simple/wbicons-simple.svg": {
-		"hash": "1ea9dbe7272022b1beef4b632971f5b19e1bde55d8c8bf97f276f48ebba409f2",
+		"hash": "1d226f4b736fa8aa4f13738aef6545b4d0e85f12fc0822007fc84ae79fba2f2d",
 		"passedTests": ["file-format"]
 	},
 	"src/icons/farcaster.svg": {
