@@ -18,7 +18,7 @@ export const arxResearch: CorporateEntity & WalletDeveloper = {
 	crunchbase: 'https://www.crunchbase.com/organization/arx-0980',
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: { extension: 'png', height: 460, width: 460 },
-	jurisdiction: { type: 'UNKNOWN' },
+	jurisdiction: 'Middletown, Delaware, United States',
 	linkedin: { type: 'NO_LINKEDIN_URL' },
 	privacyPolicy: 'https://www.burner.pro/privacy',
 	repoUrl: 'https://github.com/arx-research',
