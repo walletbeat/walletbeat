@@ -19,7 +19,7 @@ export const coin98Entity: CorporateEntity & WalletDeveloper = {
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: { extension: 'svg' },
 	jurisdiction: 'British Virgin Islands', // https://docs.coin98.com/legal/coin98-super-wallet/privacy-policy
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/coin98-finance/',
 	privacyPolicy: 'https://docs.coin98.com/legal/coin98-super-wallet/privacy-policy',
 	repoUrl: 'https://github.com/coin98',
 	twitter: 'https://x.com/coin98_wallet',
