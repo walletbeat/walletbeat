@@ -301,6 +301,7 @@ describe('codebase integrity', () => {
 			'↑',
 			'⌘',
 			'✗',
+			'✿',
 			'θ',
 			'○',
 			'▸',

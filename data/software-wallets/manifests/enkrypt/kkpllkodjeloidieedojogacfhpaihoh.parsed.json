@@ -1,0 +1,7 @@
+{
+	"contentScripts": "UNRESTRICTED",
+	"externallyConnectable": "NOT_DECLARED",
+	"hostPermissions": "NONE",
+	"permissions": ["storage", "unlimitedStorage", "tabs", "clipboardRead", "clipboardWrite"],
+	"webAccessibleResources": "UNRESTRICTED"
+}
