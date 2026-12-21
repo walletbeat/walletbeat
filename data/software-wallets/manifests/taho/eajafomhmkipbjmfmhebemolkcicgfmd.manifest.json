@@ -1,0 +1,63 @@
+{
+	"update_url": "https://clients2.google.com/service/update2/crx",
+	"name": "Taho",
+	"version": "0.67.2",
+	"description": "The community owned and operated Web3 wallet.",
+	"homepage_url": "https://taho.xyz",
+	"author": "https://taho.xyz",
+	"manifest_version": 3,
+	"content_security_policy": {
+		"extension_pages": "object-src 'self'; script-src 'self' 'wasm-unsafe-eval';"
+	},
+	"web_accessible_resources": [
+		{
+			"resources": ["*.js", "*.json"],
+			"matches": ["https://*/*"]
+		}
+	],
+	"content_scripts": [
+		{
+			"matches": ["file://*/*", "http://localhost/*", "https://*/*"],
+			"js": ["provider-bridge.js"],
+			"run_at": "document_start",
+			"world": "ISOLATED",
+			"all_frames": true
+		},
+		{
+			"matches": ["file://*/*", "http://localhost/*", "https://*/*"],
+			"js": ["window-provider.js"],
+			"run_at": "document_start",
+			"world": "MAIN",
+			"all_frames": true
+		}
+	],
+	"sandbox": {
+		"pages": ["provider-bridge.js"]
+	},
+	"commands": {
+		"_execute_action": {
+			"suggested_key": {
+				"windows": "Alt+T",
+				"mac": "Alt+T",
+				"chromeos": "Alt+T",
+				"linux": "Alt+T"
+			}
+		}
+	},
+	"icons": {
+		"128": "icon-128.png"
+	},
+	"action": {
+		"default_title": "Taho",
+		"default_popup": "popup.html"
+	},
+	"permissions": ["alarms", "storage", "unlimitedStorage", "activeTab"],
+	"optional_permissions": ["notifications"],
+	"background": {
+		"service_worker": "background.js"
+	},
+	"minimum_chrome_version": "107",
+	"externally_connectable": {
+		"ids": []
+	}
+}
