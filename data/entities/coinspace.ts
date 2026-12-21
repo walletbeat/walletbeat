@@ -15,7 +15,7 @@ export const coinspace: CorporateEntity & WalletDeveloper = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: true,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: 'https://www.crunchbase.com/organization/coinspace',
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: { extension: 'svg' },
 	jurisdiction: 'Georgia, United States',
