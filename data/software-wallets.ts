@@ -15,6 +15,7 @@ import { clearWallet } from './software-wallets/clear-wallet'
 import { cloaked } from './software-wallets/cloaked'
 import { coinbaseWallet } from './software-wallets/coinbase-wallet'
 import { daimo } from './software-wallets/daimo'
+import { edgeWallet } from './software-wallets/edge-wallet'
 import { elytro } from './software-wallets/elytro'
 import { enkrypt } from './software-wallets/enkrypt'
 import { exodus } from './software-wallets/exodus'
@@ -89,6 +90,7 @@ export const softwareWallets = {
 	cloaked,
 	coinbaseWallet,
 	daimo,
+	edgeWallet,
 	elytro,
 	enkrypt,
 	exodus,

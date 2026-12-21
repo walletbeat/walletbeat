@@ -10,6 +10,7 @@ import { cloudflare } from '@/data/entities/cloudflare'
 import { cloudinary } from '@/data/entities/cloudinary'
 import { consensys } from '@/data/entities/consensys'
 import { deBank } from '@/data/entities/debank'
+import { edgeEntity } from '@/data/entities/edge'
 import { exodusEntity } from '@/data/entities/exodus'
 import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
@@ -47,6 +48,7 @@ export const allEntities = {
 	cloudinary,
 	consensys,
 	debank: deBank,
+	edge: edgeEntity,
 	exodus: exodusEntity,
 	flashbots,
 	github,
