@@ -194,7 +194,7 @@ export const uniswapWallet: SoftwareWallet = {
 		coinspectId: 'uniswap',
 		contributors: [ren2140, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-10-08',
+		lastUpdated: '2026-12-16',
 		urls: {
 			androidManifestXml:
 				'https://raw.githubusercontent.com/Uniswap/interface/main/apps/mobile/android/app/src/main/AndroidManifest.xml',
@@ -782,6 +782,12 @@ export const uniswapWallet: SoftwareWallet = {
 				[Variant.BROWSER]: {
 					basicUnlock: {
 						ref: [
+							{
+								explanation: 'The browser extension asks for a password to unlock.',
+								file: 'public/references/wallets/uniswap-wallet/screenshots/2026-12-15-uniswap-wallet-browser-unlock-password.png',
+								label: 'Uniswap Wallet browser extension unlock screen',
+								lastRetrieved: '2026-12-15',
+							},
 							{
 								explanation:
 									'The extension unlock screen dispatches an Unlock auth action with the user-entered password, confirming password is a supported basic-unlock mechanism.',

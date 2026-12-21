@@ -14,6 +14,3 @@ allowBuilds:
   utf-8-validate: false
 trustPolicyExclude:
   - 'chokidar@4.0.3'
-  - 'tsrs@7.1.0-beta.tsrs3'
-minimumReleaseAgeExclude:
-  - omnipin@3.1.3 || 4.0.2
