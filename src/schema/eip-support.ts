@@ -223,6 +223,27 @@ const eipSupportResolvers: Record<EipNumber, (features: ResolvedFeatures) => Eip
 
 		return eipSupport(isSupported(walletCall), hasRefs(walletCall) ? walletCall.ref : undefined)
 	},
+	'6538': features => {
+		const transactionPrivacy = features.privacy.transactionPrivacy
+
+		if (transactionPrivacy === null) {
+			return 'UNKNOWN'
+		}
+
+		const stealthAddresses = transactionPrivacy[PrivateTransferTechnology.STEALTH_ADDRESSES]
+
+		// A wallet without stealth address support has no use for a stealth
+		// meta-address registry.
+		if (!isSupported(stealthAddresses)) {
+			return eipSupport(false, hasRefs(stealthAddresses) ? stealthAddresses.ref : undefined)
+		}
+
+		return eipSupport(
+			isSupported(stealthAddresses.metaAddressRegistry),
+			stealthAddresses.metaAddressRegistry.ref,
+			stealthAddresses.ref,
+		)
+	},
 	'6963': features => browserIntegrationEipSupport(features, '6963'),
 	'7702': features => {
 		const accountSupport = features.accountSupport

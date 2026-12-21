@@ -536,6 +536,7 @@ export const completedTemplate: SoftwareWallet = {
 						},
 					},
 					fees: 'NO_FEES_CHARGED',
+					metaAddressRegistry: supported({ ref: refTodo }),
 					privateKeyDerivation: {
 						type: 'LOCALLY',
 						ref: refTodo,
