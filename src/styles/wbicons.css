@@ -1121,10 +1121,10 @@
 
 [data-icon~='walkaway_test'],
 [data-icon-metrics='walkaway_test'] {
-	---icon-ink-minX-complex: 0.047;
-	---icon-ink-maxX-complex: 0.9478472222;
-	---icon-ink-height-complex: 0.9199433594;
-	---icon-ink-top-complex: 0.047;
+	---icon-ink-minX-complex: 0.011;
+	---icon-ink-maxX-complex: 0.9895128205;
+	---icon-ink-height-complex: 0.998;
+	---icon-ink-top-complex: 0;
 	---icon-ink-advance-complex: 1;
 }
 
@@ -1742,10 +1742,10 @@
 
 [data-icon~='walkaway_test'],
 [data-icon-metrics='walkaway_test'] {
-	---icon-ink-minX-simple: 0.047;
-	---icon-ink-maxX-simple: 0.9478472222;
-	---icon-ink-height-simple: 0.9199433594;
-	---icon-ink-top-simple: 0.047;
+	---icon-ink-minX-simple: 0.011;
+	---icon-ink-maxX-simple: 0.9895128205;
+	---icon-ink-height-simple: 0.998;
+	---icon-ink-top-simple: 0;
 	---icon-ink-advance-simple: 1;
 }
 
