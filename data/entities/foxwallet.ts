@@ -18,7 +18,7 @@ export const foxWalletEntity: CorporateEntity & WalletDeveloper = {
 	crunchbase: 'https://www.crunchbase.com/organization/foxwallet',
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: { extension: 'svg' },
-	jurisdiction: { type: 'UNKNOWN' },
+	jurisdiction: 'Singapore',
 	linkedin: { type: 'NO_LINKEDIN_URL' },
 	privacyPolicy: 'https://hc.foxwallet.com/privacy-policy',
 	repoUrl: 'https://github.com/foxwallet',
