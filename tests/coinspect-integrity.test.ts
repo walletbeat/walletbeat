@@ -13,17 +13,13 @@ import { getRepositoryRoot } from '@/utils/codebase'
  * Walletbeat wallet, or add the ID here after confirming it has no match.
  */
 const knownUnmappedCoinspect: ReadonlySet<string> = new Set([
-	'1inch',
 	'alpha-wallet',
 	'binance',
 	'brave',
 	'coin-98',
 	'coin-wallet',
 	'ctrl-wallet',
-	'enkrypt',
-	'exodus',
 	'fox',
-	'mew-wallet',
 	'okto',
 	// Walletbeat tracks OneKey Pro (hardware), not the OneKey software wallet Coinspect rates.
 	'one-key',

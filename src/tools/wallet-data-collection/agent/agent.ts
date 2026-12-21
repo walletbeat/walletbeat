@@ -2,6 +2,7 @@
  * Pi-based harness for the wallet-data-collection agent.
  */
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import {
 	createAgentSession,
@@ -17,7 +18,6 @@ import {
 	Theme,
 } from '@earendil-works/pi-coding-agent'
 import chalk from 'chalk'
-import askUserExtension from 'pi-ask-user/index.ts'
 import prompts from 'prompts'
 
 import { getRepositoryRoot } from '../../../utils/codebase'
@@ -89,7 +89,7 @@ const resourceLoader = new DefaultResourceLoader({
 	noThemes: true,
 	noContextFiles: true,
 	additionalSkillPaths: [],
-	extensionFactories: [askUserExtension],
+	additionalExtensionPaths: [fileURLToPath(import.meta.resolve('pi-ask-user/index.ts'))],
 	appendSystemPromptOverride: baseAppend => baseAppend.map(substituteWalletPlaceholders),
 })
 
@@ -116,7 +116,7 @@ const { session } = await createAgentSession({
 	customTools: [bashTool, readTool],
 	resourceLoader,
 	settingsManager,
-	sessionManager: SessionManager.inMemory(agentDir),
+	sessionManager: SessionManager.create(agentDir),
 })
 
 // Detect whether a model is configured and authenticated before running any prompt.
