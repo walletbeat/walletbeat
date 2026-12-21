@@ -1,8 +1,7 @@
 <script lang="ts">
 	// Types/constants
 	import { stageCriterionRatings } from '@/schema/stages'
-	import type { WalletWalkawayEvaluation } from '@/schema/walkaway'
-	import { walkawayTestResultLabels } from '@/schema/walkaway/software-wallet-walkaway'
+	import type { WalletFlatTestEvaluation } from '@/schema/flat-test'
 
 
 	// Props
@@ -11,14 +10,14 @@
 		size = 'medium',
 		href = '/walkaway/',
 	}: {
-		evaluation: WalletWalkawayEvaluation<string>
+		evaluation: WalletFlatTestEvaluation<string>
 		size?: 'small' | 'medium' | 'large'
 		href?: string
 	} = $props()
 
 
 	// Derived
-	const display = $derived(walkawayTestResultLabels[evaluation.result])
+	const display = $derived(evaluation.test.resultLabels[evaluation.result])
 
 	const title = $derived(
 		[
