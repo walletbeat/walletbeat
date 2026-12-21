@@ -15,18 +15,17 @@ import {
 import { isSupported } from '../features/support'
 import { isSourcePubliclyVisible } from '../features/transparency/license'
 import {
+	evaluateWalletOnFlatTest,
+	type WalletFlatTest,
+	type WalletFlatTestEvaluation,
+} from '../flat-test'
+import {
 	type StageCriterionEvaluation,
 	stageCriterionEvaluationPerVariant,
 	StageCriterionRating,
 	variantsMustPassAttribute,
 } from '../stages'
 import { softwareWalletVariants } from '../stages/software-wallet-stages'
-import {
-	evaluateWalletOnWalkawayTest,
-	type WalkawayTestResult,
-	type WalletWalkawayEvaluation,
-	type WalletWalkawayTest,
-} from '../walkaway'
 import { WalletType } from '../wallet-types'
 
 /**
@@ -199,9 +198,24 @@ const softwareWalletWalkawayTransactionInclusion =
 	)
 
 /** The walkaway test for software wallets. */
-export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGroupId> = {
+export const softwareWalletWalkawayTest: WalletFlatTest<SoftwareAttributeGroupId> = {
 	id: 'walkaway:software',
 	label: 'Walkaway Test',
+	badgeLabel: 'Walkaway',
+	resultLabels: {
+		[StageCriterionRating.PASS]: {
+			label: 'Pass',
+			title: 'Passes the walkaway test',
+		},
+		[StageCriterionRating.FAIL]: {
+			label: 'Fail',
+			title: 'Fails the walkaway test',
+		},
+		[StageCriterionRating.UNRATED]: {
+			label: 'Unrated',
+			title: 'Not enough data to rate the walkaway test',
+		},
+	},
 	description: sentence(
 		'The wallet keeps working, and its users stay in control of their funds, even if its development team and servers disappear.',
 	),
@@ -288,17 +302,15 @@ export const softwareWalletWalkawayTest: WalletWalkawayTest<SoftwareAttributeGro
 	applicableTo: wallet => setContains<WalletType>(wallet.types, WalletType.SOFTWARE),
 }
 
-/** All walkaway tests, in display priority order. */
-
 /**
  * Evaluate a wallet on the first walkaway test that applies to it.
  * Returns `'NOT_APPLICABLE'` if no walkaway test applies.
  */
 export function getWalletWalkawayEvaluation(
 	wallet: RatedWalletStageSlice,
-): WalletWalkawayEvaluation<string> | 'NOT_APPLICABLE' {
+): WalletFlatTestEvaluation<string> | 'NOT_APPLICABLE' {
 	for (const test of allWalkawayTests) {
-		const evaluation = evaluateWalletOnWalkawayTest(wallet, test)
+		const evaluation = evaluateWalletOnFlatTest(wallet, test)
 
 		if (evaluation !== 'NOT_APPLICABLE') {
 			return evaluation
@@ -308,23 +320,5 @@ export function getWalletWalkawayEvaluation(
 	return 'NOT_APPLICABLE'
 }
 
-/**
- * Walkaway-specific wording for each result.
- * Icons and colors come from `stageCriterionRatings`.
- */
-export const walkawayTestResultLabels = {
-	[StageCriterionRating.PASS]: {
-		label: 'Pass',
-		title: 'Passes the walkaway test',
-	},
-	[StageCriterionRating.FAIL]: {
-		label: 'Fail',
-		title: 'Fails the walkaway test',
-	},
-	[StageCriterionRating.UNRATED]: {
-		label: 'Unrated',
-		title: 'Not enough data to rate the walkaway test',
-	},
-} as const satisfies Record<WalkawayTestResult, { label: string; title: string }>
-
+/** All walkaway tests, in display priority order. */
 export const allWalkawayTests = [softwareWalletWalkawayTest] as const

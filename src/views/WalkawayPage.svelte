@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import type { WalkawayCriterionEvaluation, WalkawayTestResult } from '@/schema/walkaway'
+	import type { FlatTestCriterionEvaluation, FlatTestResult } from '@/schema/flat-test'
 	import type { NonEmptyArray } from '@/types/utils/non-empty'
 
 	/** A wallet listed on the walkaway test page. */
@@ -8,8 +8,8 @@
 		displayName: string
 		href: string
 		iconSrc: string
-		result: WalkawayTestResult
-		criteria: NonEmptyArray<WalkawayCriterionEvaluation<string>>
+		result: FlatTestResult
+		criteria: NonEmptyArray<FlatTestCriterionEvaluation<string>>
 	}
 </script>
 
@@ -17,8 +17,8 @@
 <script lang="ts">
 	// Types/constants
 	import { StageCriterionRating, stageCriterionRatings } from '@/schema/stages'
-	import { walkawayTestResults } from '@/schema/walkaway'
-	import { softwareWalletWalkawayTest as test, walkawayTestResultLabels } from '@/schema/walkaway/software-wallet-walkaway'
+	import { flatTestResults } from '@/schema/flat-test'
+	import { softwareWalletWalkawayTest as test } from '@/schema/walkaway/software-wallet-walkaway'
 	import { wbIconEmojiSequences } from '@/styles/wbicons'
 	import { isTypographicContent } from '@/types/content'
 	import { countsAndStatusOfEvaluations } from '@/utils/stage-attributes'
@@ -42,9 +42,9 @@
 	)
 
 	const resultGroups = $derived(
-		walkawayTestResults.items.map(result => ({
+		flatTestResults.items.map(result => ({
 			result,
-			display: walkawayTestResultLabels[result],
+			display: test.resultLabels[result],
 			rating: stageCriterionRatings[result],
 			wallets: wallets
 				.filter(wallet => wallet.result === result)
