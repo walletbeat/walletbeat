@@ -6,11 +6,11 @@ import { evaluateWalletOnFlatTest } from '@/schema/flat-test'
 import { softwareWalletWalkawayTest } from '@/schema/walkaway/software-wallet-walkaway'
 import { getWalletUrl } from '@/utils/urls'
 import Navigation from '@/views/Navigation.astro'
-import WalkawayPage, { type WalkawayPageWallet } from '@/views/WalkawayPage.svelte'
+import FlatTestPage, { type FlatTestPageWallet } from '@/views/FlatTestPage.svelte'
 
 import { Content, frontmatter } from './walkaway.md'
 
-const wallets = Object.values(ratedSoftwareWallets).flatMap((wallet): WalkawayPageWallet[] => {
+const wallets = Object.values(ratedSoftwareWallets).flatMap((wallet): FlatTestPageWallet[] => {
 	const evaluation = evaluateWalletOnFlatTest(wallet, softwareWalletWalkawayTest)
 
 	if (evaluation === 'NOT_APPLICABLE') {
@@ -40,8 +40,8 @@ const wallets = Object.values(ratedSoftwareWallets).flatMap((wallet): WalkawayPa
 	<Navigation slot='nav' navigationItems={defaultNavigationItems} />
 
 	<main data-column-item='flexible' data-sticky-container>
-		<WalkawayPage {wallets}>
+		<FlatTestPage test={softwareWalletWalkawayTest} {wallets}>
 			<Content />
-		</WalkawayPage>
+		</FlatTestPage>
 	</main>
 </Layout>

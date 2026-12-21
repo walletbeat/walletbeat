@@ -60,6 +60,7 @@ export const wbIconEmojiSequences = {
 	transaction_legibility: '🧾',
 	transparency: '🕵️',
 	user_privacy: '🕶️',
+	walkaway_test: '🚶',
 	wallet_address_privacy: '🔗',
 	wallet_browser: '🧩',
 	wallet_desktop: '🖥️',
@@ -99,4 +100,5 @@ export const knownSingleVariantIcons: Partial<Record<WBIconID, string>> = {
 	stages: 'simple',
 	discuss: 'complex',
 	faq: 'complex',
+	walkaway_test: 'complex',
 }
