@@ -764,7 +764,7 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 	import ReferenceLinks from '@/views/ReferenceLinks.svelte'
 	import ScoreBadge from '@/views/ScoreBadge.svelte'
 	import WalletStageBadge from '@/views/WalletStageBadge.svelte'
-	import WalletWalkawayBadge from '@/views/WalletWalkawayBadge.svelte'
+	import WalletFlatTestBadge from '@/views/WalletFlatTestBadge.svelte'
 	import WalletTags from '@/views/WalletTags.svelte'
 	import WalletPageNavigationBadge from '@/views/WalletPageNavigationBadge.svelte'
 	import WalletStageOverview from '@/views/WalletStageOverview.svelte'
@@ -945,7 +945,7 @@ const root = document.currentScript.closest('astro-island').querySelector('#top'
 				{/if}
 
 				{#if walkawayEvaluation !== 'NOT_APPLICABLE'}
-					<WalletWalkawayBadge evaluation={walkawayEvaluation} size="large" />
+					<WalletFlatTestBadge evaluation={walkawayEvaluation} size="large" href="/walkaway/" />
 				{/if}
 			{/if}
 
