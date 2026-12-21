@@ -1635,6 +1635,22 @@
 		"hash": "13b4dde55df41a044a13a0d49defd6ed45ec50423ed65e3d4102c7126f03b862",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/uniswap-wallet/screenshots/2026-12-18-uniswap-browser-erc20-send.png": {
+		"hash": "c2d0fe5d6712734e21d154083981c5f3f50672622413b13d16a6851c145c2111",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/uniswap-wallet/screenshots/2026-12-18-uniswap-browser-eth-send.png": {
+		"hash": "6f13174666f36b0ce9003e42cd8a230f12fb20c6f9e8a113b77c7a3f9bfbd104",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/uniswap-wallet/screenshots/2026-12-18-uniswap-browser-swap.png": {
+		"hash": "fba1e563cba8778352b06a2900b1038b9b9cf93ea95c91bb7475350d9c74cd61",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/uniswap-wallet/screenshots/2026-12-18-uniswap-browser-uniswap-swap.png": {
+		"hash": "661fefd0d44ff437eb2890036750d130256715e0a97e36dbcf327c5aae652e01",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/uniswap-wallet/screenshots/non-chain-specific-ens-resolution.png": {
 		"hash": "c8a60ea325b7028436be7dff93ffea73645e8f431f9ebd88dc5ef347283b6f2c",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
