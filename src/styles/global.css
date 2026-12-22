@@ -156,6 +156,13 @@
 	touch-action: pinch-zoom;
 
 	&[data-theme-transition] {
+		&[data-theme-transition='flower'] {
+			---theme-portalMask: var(--theme-portal-flower);
+		}
+		&[data-theme-transition='heart'] {
+			---theme-portalMask: var(--theme-portal-heart);
+		}
+
 		&::view-transition-old(root),
 		&::view-transition-new(root) {
 			animation: none;
@@ -164,6 +171,12 @@
 
 		&::view-transition-new(root) {
 			z-index: 1;
+			mask-image: var(---theme-portalMask, var(--theme-portal-flower));
+			mask-repeat: no-repeat;
+			mask-size: var(---theme-portalSize) var(---theme-portalSize);
+			mask-position: calc(var(--theme-portal-x, 50vw) - var(---theme-portalSize) / 2)
+				calc(var(--theme-portal-y, 2.5rem) - var(---theme-portalSize) / 2);
+			animation: theme-portal-wipe 0.7s var(--transition-easeInOutExpo) both;
 		}
 
 		&,
@@ -172,6 +185,21 @@
 		& *::after {
 			transition-duration: 0s !important;
 		}
+	}
+}
+
+@property ---theme-portalSize {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@keyframes theme-portal-wipe {
+	from {
+		---theme-portalSize: 0px;
+	}
+	to {
+		---theme-portalSize: 300vmax;
 	}
 }
 

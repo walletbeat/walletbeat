@@ -47,11 +47,21 @@ const theme = (
 				documentElement: {
 					attributes: new Map(),
 					setAttribute(name, value) { this.attributes.set(name, value) },
+					getAttribute(name) { return this.attributes.get(name) },
 					removeAttribute(name) { this.attributes.delete(name) },
 					hasAttribute(name) { return this.attributes.has(name) },
 					style: {
 						colorScheme: '',
-						removeProperty() { this.colorScheme = '' },
+						properties: new Map(),
+						getProperty(name) { return this.properties.get(name) },
+						setProperty(name, value) { this.properties.set(name, value) },
+						removeProperty(name) {
+							if (name === undefined || name === 'color-scheme') {
+								this.colorScheme = ''
+							} else {
+								this.properties.delete(name)
+							}
+						},
 					},
 				},
 				getElementById() { return this.toggle },
@@ -81,23 +91,11 @@ const theme = (
 	return (code: string): unknown => runInContext(code, context)
 }
 
-interface PortalKeyframe {
-	clipPath: string
-	offset: number
-}
-
 const isRecord = (value: unknown): value is Record<string, unknown> =>
 	typeof value === 'object' && value !== null
 
 const isPromiseLike = (value: unknown): value is PromiseLike<unknown> =>
 	isRecord(value) && typeof value['then'] === 'function'
-
-const isPortalKeyframes = (value: unknown): value is PortalKeyframe[] =>
-	Array.isArray(value) &&
-	value.every(
-		(item: unknown) =>
-			isRecord(item) && typeof item['clipPath'] === 'string' && typeof item['offset'] === 'number',
-	)
 
 describe('theme preference lifecycle', () => {
 	for (const systemDark of [false, true]) {
@@ -158,29 +156,23 @@ describe('theme preference lifecycle', () => {
 	for (const shapeRandom of [0.2, 0.8]) {
 		it(`runs portal view transition (${shapeRandom < 0.5 ? 'flower' : 'heart'})`, async () => {
 			const run = theme(false, 'dark')
+			const shape = shapeRandom < 0.5 ? 'flower' : 'heart'
 
 			run(`
 				Math.random = () => ${shapeRandom};
 				mount();
-				globalThis.animations = [];
 				globalThis.snapshotCheckedBeforeUpdate = null;
 				globalThis.snapshotSchemeBeforeUpdate = null;
 				let finishResolve;
-				let readyResolve;
-				document.documentElement.animate = (keyframes, options) => {
-					globalThis.animations.push({ keyframes, options });
-				};
 				document.startViewTransition = (cb) => {
 					globalThis.snapshotCheckedBeforeUpdate = document.toggle.checked;
 					globalThis.snapshotSchemeBeforeUpdate = document.documentElement.style.colorScheme;
 					cb();
 					const vt = {
-						ready: new Promise(r => { readyResolve = r }),
 						finished: new Promise(r => { finishResolve = r }),
 						skipTransition() { finishResolve?.() },
 					};
 					document.activeViewTransition = vt;
-					readyResolve();
 					return vt;
 				};
 				globalThis.finish = () => finishResolve?.();
@@ -189,32 +181,11 @@ describe('theme preference lifecycle', () => {
 			run('click()')
 			expect(run('snapshotCheckedBeforeUpdate')).toBe(false)
 			expect(run('snapshotSchemeBeforeUpdate')).toBe('dark')
-			expect(run("document.documentElement.hasAttribute('data-theme-transition')")).toBe(true)
+			expect(run("document.documentElement.getAttribute('data-theme-transition')")).toBe(shape)
+			expect(run("document.documentElement.style.getProperty('--theme-portal-x')")).toBe('916.0px')
+			expect(run("document.documentElement.style.getProperty('--theme-portal-y')")).toBe('36.0px')
 			expect(run('choice()')).toBe('light')
 			expect(run('document.documentElement.style.colorScheme')).toBe('')
-
-			const readyPromise = run('document.activeViewTransition.ready')
-
-			expect(isPromiseLike(readyPromise)).toBe(true)
-
-			if (isPromiseLike(readyPromise)) {
-				await readyPromise
-			}
-
-			expect(run('animations.length')).toBe(1)
-			expect(run('animations[0].options.pseudoElement')).toBe('::view-transition-new(root)')
-			const keyframes = run('animations[0].keyframes')
-
-			expect(isPortalKeyframes(keyframes)).toBe(true)
-
-			if (isPortalKeyframes(keyframes)) {
-				expect(keyframes.length >= 2).toBe(true)
-
-				for (const frame of keyframes) {
-					expect(frame.clipPath.startsWith('polygon(')).toBe(true)
-					expect(frame.clipPath.split(',').length).toBe(64)
-				}
-			}
 
 			run('finish()')
 			const finishedPromise = run('document.activeViewTransition.finished')
@@ -226,6 +197,8 @@ describe('theme preference lifecycle', () => {
 			}
 
 			expect(run("document.documentElement.hasAttribute('data-theme-transition')")).toBe(false)
+			expect(run("document.documentElement.style.getProperty('--theme-portal-x')")).toBeUndefined()
+			expect(run("document.documentElement.style.getProperty('--theme-portal-y')")).toBeUndefined()
 		})
 	}
 

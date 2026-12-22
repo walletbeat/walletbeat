@@ -160,11 +160,52 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 						opacity: 0;
 					}
 
+					> span {
+						transition-property: color, rotate, scale;
+					}
+
 					> span:first-of-type {
 						color: light-dark(currentColor, transparent);
+						rotate: 0deg;
+						scale: 1;
 					}
 					> :last-child {
 						color: light-dark(transparent, currentColor);
+						rotate: -90deg;
+						scale: 0.6;
+					}
+
+					:root:has(#theme-toggle:checked) & {
+						> span:first-of-type {
+							rotate: 90deg;
+							scale: 0.6;
+						}
+						> :last-child {
+							rotate: 0deg;
+							scale: 1;
+						}
+					}
+
+					@media (prefers-color-scheme: dark) {
+						> span:first-of-type {
+							rotate: 90deg;
+							scale: 0.6;
+						}
+						> :last-child {
+							rotate: 0deg;
+							scale: 1;
+						}
+
+						:root:has(#theme-toggle:checked) & {
+							> span:first-of-type {
+								rotate: 0deg;
+								scale: 1;
+							}
+							> :last-child {
+								rotate: -90deg;
+								scale: 0.6;
+							}
+						}
 					}
 				}
 			}
