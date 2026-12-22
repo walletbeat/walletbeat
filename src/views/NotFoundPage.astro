@@ -1,0 +1,44 @@
+---
+import { getDefaultNavigationItems } from '@/constants/navigation'
+import { getLocalizedHomePath, type Locale, m, resolveLocale } from '@/i18n'
+import Layout from '@/layouts/Layout.astro'
+import Navigation from '@/views/Navigation.astro'
+
+interface Props {
+	locale?: Locale
+}
+
+const { locale: explicitLocale } = Astro.props
+const locale = explicitLocale ?? resolveLocale(Astro.currentLocale, Astro.url.pathname)
+const options = { locale }
+---
+
+<Layout
+	{locale}
+	metadata={{
+		title: m.notFound_title({}, options),
+	}}
+>
+	<Navigation slot='nav' navigationItems={getDefaultNavigationItems(locale)} {locale} />
+
+	<main data-column-item='flexible' data-sticky-container data-column='gap-4'>
+		<h1>{m.notFound_heading({}, options)}</h1>
+
+		<p>{m.notFound_body({}, options)}</p>
+
+		<p data-scroll-item='padding-match-end'>
+			<a href={getLocalizedHomePath(locale)}>{m.notFound_home({}, options)}</a>
+		</p>
+	</main>
+</Layout>
+
+<style>
+	main {
+		align-self: stretch;
+		text-align: center;
+
+		h1 {
+			font-size: 6em;
+		}
+	}
+</style>

@@ -1,31 +1,39 @@
 ---
-import type { NavigationItem } from '@/constants/navigation'
-import { getTopbarNavigationItems } from '@/constants/navigation'
-import NavigationItems from './NavigationItems.svelte'
+import LuLanguages from 'lucide-static/icons/languages.svg?raw'
 import LuMenu from 'lucide-static/icons/menu.svg?raw'
 import LuMoon from 'lucide-static/icons/moon.svg?raw'
 import LuSun from 'lucide-static/icons/sun.svg?raw'
 
+import type { NavigationItem } from '@/constants/navigation'
+import { getTopbarNavigationItems } from '@/constants/navigation'
+import { getLocalizedHomePath, type Locale, m, resolveLocale } from '@/i18n'
+
+import NavigationItems from './NavigationItems.svelte'
+
 interface Props {
 	navigationItems: NavigationItem[]
 	currentHref?: string
+	locale?: Locale
 }
 
-const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
+const { navigationItems, currentHref = Astro.url.pathname, locale: explicitLocale } = Astro.props
+
+const locale = explicitLocale ?? resolveLocale(Astro.currentLocale, Astro.url.pathname)
+const languageLabel = m.nav_languageLabel({}, { locale })
 ---
 
 <nav
 	id='nav'
-	aria-label='Site'
+	aria-label={m.shell_navAria({}, { locale })}
 	data-column='gap-0'
 	data-sticky='backdrop-none'
 	data-sticky-container
 >
 	<header data-sticky='backdrop-self backdrop-always' data-row>
-		<a href='/' class='logo'>
+		<a href={getLocalizedHomePath(locale)} class='logo'>
 			<img
 				src='/logo.svg'
-				alt='Walletbeat'
+				alt={m.nav_logoAlt({}, { locale })}
 				width='516'
 				height='126'
 				data-safari='invert-lightness'
@@ -37,7 +45,7 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 				<button
 					type='button'
 					id='menu-toggle'
-					aria-label='Open navigation menu'
+					aria-label={m.shell_openNav({}, { locale })}
 					data-icon='circle'
 					popovertarget='nav-menu'
 				>
@@ -46,13 +54,19 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 			</li>
 
 			<li>
-				<label data-icon='circle' data-stack title='Toggle color theme'>
-					<input type='checkbox' id='theme-toggle' aria-label='Use opposite color theme' />
+				<label data-icon='circle' data-stack title={m.shell_themeTitle({}, { locale })}>
+					<input type='checkbox' id='theme-toggle' aria-label={m.shell_themeAria({}, { locale })} />
 					<span aria-hidden='true' set:html={LuSun} />
 					<span aria-hidden='true' set:html={LuMoon} />
 				</label>
 			</li>
 		</menu>
+
+		{Astro.url.pathname === getLocalizedHomePath(locale) && (
+			<a href='#languages' data-icon='circle' aria-label={languageLabel} title={languageLabel}>
+				<span aria-hidden='true' set:html={LuLanguages} />
+			</a>
+		)}
 	</header>
 
 	<div
@@ -66,9 +80,10 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 	>
 		<NavigationItems
 			client:load
-			transition:persist
-			groups={[navigationItems, getTopbarNavigationItems(currentHref)]}
+			transition:persist={`nav-items-${locale}`}
+			groups={[navigationItems, getTopbarNavigationItems(currentHref, locale)]}
 			currentHref={currentHref}
+			{locale}
 		/>
 	</div>
 </nav>
@@ -131,16 +146,21 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 
 			.logo {
 				display: flex;
+				min-inline-size: 0;
 				text-decoration: none;
 
 				img {
 					display: block;
 					width: auto;
+					max-inline-size: 100%;
+					object-fit: contain;
 					height: 2.35rem;
 				}
 			}
 
 			menu {
+				flex: none;
+
 				li {
 					display: contents;
 				}
@@ -182,6 +202,14 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 	}
 
 	@media (width > 1024px) {
+		#nav > header {
+			gap: 0.5rem;
+
+			menu {
+				margin-inline-start: auto;
+			}
+		}
+
 		nav:not(:has(> #nav-menu:popover-open)) li:has(#menu-toggle) {
 			display: none;
 		}
@@ -195,6 +223,7 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 			height: var(--navigation-mobile-blockSize);
 
 			> header {
+				--icon-size: max(2rem, 28px);
 				display: grid;
 				grid-template-columns: 1fr auto 1fr;
 				align-items: center;
@@ -207,6 +236,11 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 				menu {
 					grid-area: 1 / 1;
 					justify-self: start;
+				}
+
+				a[href="#languages"] {
+					grid-area: 1 / 3;
+					justify-self: end;
 				}
 			}
 

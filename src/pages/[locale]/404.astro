@@ -1,0 +1,19 @@
+---
+import { type Locale, NON_DEFAULT_LOCALES } from '@/i18n'
+import NotFoundPage from '@/views/NotFoundPage.astro'
+
+export function getStaticPaths() {
+	return NON_DEFAULT_LOCALES.map(locale => ({
+		params: { locale },
+		props: { locale },
+	}))
+}
+
+interface Props {
+	locale: Locale
+}
+
+const { locale } = Astro.props
+---
+
+<NotFoundPage {locale} />
