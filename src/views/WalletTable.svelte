@@ -18,6 +18,13 @@
 	import type { Ladders } from '@/schema/ladders'
 	import { variants } from '@/constants/variants'
 	import { allHardwareModels } from '@/data/hardware-wallets'
+	import {
+		type Locale,
+		localizedAttributeGroupName,
+		localizedRatingLabel,
+		localizedStageLabel,
+		m,
+	} from '@/i18n'
 	import type { AttributeTree } from '@/schema/attribute-groups'
 	import { type Attribute, type OutcomeMetadata, Rating, ratingIcons } from '@/schema/attributes'
 	import { AccountType } from '@/schema/features/account-support'
@@ -36,6 +43,7 @@
 		wallets,
 		attributeTree,
 		summaryVisualization = SummaryVisualization.Stage,
+		locale,
 	}: {
 		sectionId?: string,
 		tableId?: string,
@@ -45,7 +53,10 @@
 		wallets: RatedWallet<_AttributeGroupId>[]
 		attributeTree: AttributeTree<_AttributeGroupId>
 		summaryVisualization?: SummaryVisualization
+		locale?: Locale
 	} = $props()
+
+	const msgOptions = $derived(locale ? { locale } : undefined)
 
 	const walletListUiId = $props.id()
 	const walletListSelectId = `wallet-list-select-${walletListUiId}`
@@ -68,7 +79,7 @@
 			stagesById.entries(),
 			([stageId, stage]) => ({
 				id: `stage-${stageId}`,
-				label: stage.label,
+				label: localizedStageLabel(stageId, stage.label, locale),
 				filterFunction: ({ attribute }: { attribute: Attribute<OutcomeMetadata> }) => (
 					isAttributeUsedInStage(attribute, stageId)
 				),
@@ -168,8 +179,8 @@
 	)
 
 	const stageListSelectOptions = $derived([
-		{ value: 'stage-0' as const, label: `Stage 0+ (${stageZeroWallets.length})` },
-		{ value: 'others' as const, label: `Others (${otherWallets.length})` },
+		{ value: 'stage-0' as const, label: `${m.table_stageZeroPlus({}, msgOptions)} (${stageZeroWallets.length})` },
+		{ value: 'others' as const, label: `${m.table_others({}, msgOptions)} (${otherWallets.length})` },
 	])
 
 	let filteredWallets = $derived(
@@ -515,35 +526,36 @@
 				data-row
 			>
 				<Filters
+					{locale}
 					items={listedWallets}
 					filterGroups={
 						[
 							{
 								id: 'walletType',
-								label: 'Type',
+								label: m.tableFilters_type({}, msgOptions),
 								displayType: 'select',
 								exclusive: true,
 								defaultFilter: '',
 								filters: [
 									{
 										id: '',
-										label: 'All',
+										label: m.tableFilters_all({}, msgOptions),
 									},
 									{
 										id: 'walletType-software',
-										label: 'Software',
+										label: m.tableFilters_software({}, msgOptions),
 										icon: AppWindowIcon,
 										filterFunction: wallet => !hasVariant(wallet.variants, Variant.HARDWARE)
 									},
 									{
 										id: 'walletType-hardware',
-										label: 'Hardware',
+										label: m.tableFilters_hardware({}, msgOptions),
 										icon: HardwareIcon,
 										filterFunction: wallet => hasVariant(wallet.variants, Variant.HARDWARE)
 									},
 									{
 										id: 'walletType-embedded',
-										label: 'Embedded',
+										label: m.tableFilters_embedded({}, msgOptions),
 										icon: WalletIcon,
 										filterFunction: wallet => hasVariant(wallet.variants, Variant.EMBEDDED)
 									},
@@ -551,13 +563,13 @@
 							},
 							{
 								id: 'manufactureType',
-								label: 'Manufacture Type',
+								label: m.tableFilters_manufactureType({}, msgOptions),
 								displayType: 'group',
 								exclusive: false,
 								filters: [
 									{
 										id: `manufactureType-${HardwareWalletManufactureType.FACTORY_MADE}`,
-										label: 'Factory-Made',
+										label: m.tableFilters_factoryMade({}, msgOptions),
 										icon: FactoryIcon,
 										filterFunction: wallet => (
 											hasVariant(wallet.variants, Variant.HARDWARE) &&
@@ -566,7 +578,7 @@
 									},
 									{
 										id: `manufactureType-${HardwareWalletManufactureType.DIY}`,
-										label: 'DIY',
+										label: m.tableFilters_diy({}, msgOptions),
 										icon: HandymanIcon,
 										filterFunction: wallet => (
 											hasVariant(wallet.variants, Variant.HARDWARE) &&
@@ -577,7 +589,7 @@
 							},
 							{
 								id: 'variant',
-								label: 'Variant',
+								label: m.tableFilters_variant({}, msgOptions),
 								// displayType: 'select',
 								// exclusive: true,
 								displayType: 'group',
@@ -600,7 +612,7 @@
 							},
 							{
 								id: 'accountType',
-								label: 'Account Type',
+								label: m.tableFilters_accountType({}, msgOptions),
 								displayType: 'group',
 								exclusive: false,
 								filters: [
@@ -661,11 +673,12 @@
 
 				{#if !hasNonApplicableStages && stageFilterDefinitions.length > 0 && walletListTab !== 'others'}
 					<Filters
+						{locale}
 						items={allAttributes}
 						filterGroups={[
 							{
 								id: 'stage',
-								label: 'Attributes',
+								label: m.tableFilters_attributes({}, msgOptions),
 								displayType: 'group',
 								exclusive: false,
 								operation: 'union',
@@ -725,6 +738,7 @@
 	>
 		<Table
 			{tableId}
+			{locale}
 			class="wallet-table"
 
 			rows={listedWallets}
@@ -743,7 +757,7 @@
 						displayedAttributeGroups
 							.map(attrGroup => ({
 								id: attrGroup.id,
-								name: attrGroup.displayName,
+								name: localizedAttributeGroupName(attrGroup.id, attrGroup.displayName, locale),
 								value: wallet => {
 									const evalGroup = wallet.overall[attrGroup.id]
 									const attrGroupScore = evalGroup ? calculateAttributeGroupScore(attrGroup, evalGroup) : null
@@ -777,7 +791,7 @@
 					return [
 						{
 							id: 'displayName',
-							name: 'Wallet',
+							name: m.table_colWallet({}, msgOptions),
 							value: wallet => wallet.metadata.displayName,
 
 							sort: {
@@ -790,8 +804,8 @@
 						...(hasNonApplicableStages ? [] : [{
 							id: 'stage',
 							name: showStageListSelect
-								? (walletListTab === 'others' ? 'Others' : 'Stage 0+')
-								: 'Stage',
+								? (walletListTab === 'others' ? m.table_others({}, msgOptions) : m.table_stageZeroPlus({}, msgOptions))
+								: m.table_colStage({}, msgOptions),
 							HeaderExtra: showStageListSelect ? StageListSelect : undefined,
 							value: wallet => {
 								const { stage, ladderEvaluation } = getWalletStageAndLadder(wallet)
@@ -812,7 +826,7 @@
 							attrGroupColumns.length > 1 ?
 								{
 									id: 'overall',
-									name: 'Rating',
+									name: m.table_colRating({}, msgOptions),
 									value: wallet => getWalletScore(wallet),
 
 									sort: {
@@ -862,7 +876,7 @@
 					{#if stage === 'NOT_APPLICABLE' || stage === null || ladderEvaluation === null}
 						<small>N/A</small>
 					{:else if stage === 'UNRATED'}
-						<WalletStageBadge {stage} {ladderEvaluation} size="medium" />
+						<WalletStageBadge {stage} {ladderEvaluation} {locale} size="medium" />
 					{:else}
 						{@const stageValue = typeof stage === 'string' ? stage : stage.id}
 						{@const stageFilterId = `stage-${stageValue}`}
@@ -870,7 +884,7 @@
 						<div
 							role="button"
 							tabindex="0"
-							aria-label={stage === 'QUALIFIED_FOR_NO_STAGES' ? 'Filter by No Stage' : stage && typeof stage === 'object' ? `Filter by ${stage.label}` : 'Filter by stage'}
+							aria-label={stage === 'QUALIFIED_FOR_NO_STAGES' ? m.tableFilters_filterByNoStage({}, msgOptions) : stage && typeof stage === 'object' ? m.table_filterBy({ group: localizedStageLabel(stage.id, stage.label, locale) }, msgOptions) : m.tableFilters_filterByStage({}, msgOptions)}
 							onclick={event => {
 								event.preventDefault()
 								event.stopPropagation()
@@ -887,6 +901,7 @@
 							<WalletStageBadge
 								{stage}
 								{ladderEvaluation}
+								{locale}
 								size="medium"
 							/>
 						</div>
@@ -946,7 +961,7 @@
 														}
 													}
 													options={[
-														{ value: undefined, label: 'All models' },
+														{ value: undefined, label: m.table_allModels({}, msgOptions) },
 														...brandModels.map(m => ({ value: m.id.split('.')[1], label: `${m.modelName}`, icon: m.iconUrl })),
 													]}
 												/>
@@ -995,7 +1010,7 @@
 							<div class="wallet-summary" data-card={isInTooltip ? 'radius p-sm' : undefined} data-column="gap-4">
 								{#if selectedVariant && !wallet.variants[selectedVariant]}
 									<p>
-										{wallet.metadata.displayName} does not have a {selectedVariant} version.
+										{m.table_noVariant({ wallet: wallet.metadata.displayName, variant: selectedVariant }, msgOptions)}
 									</p>
 								{/if}
 
@@ -1005,7 +1020,7 @@
 										class="info-link"
 									>
 										<span aria-hidden="true">{@html ChartPieIcon}</span>
-										View report
+										{m.table_viewReport({}, msgOptions)}
 									</a>
 
 									{#if wallet.metadata.urls?.websites?.[0] !== undefined}
@@ -1017,7 +1032,7 @@
 											rel="noopener noreferrer"
 										>
 											<span data-icon="wbicons-simple browser_integration"></span>
-											Website
+											{m.table_website({}, msgOptions)}
 										</a>
 									{/if}
 
@@ -1030,7 +1045,7 @@
 											rel="noopener noreferrer"
 										>
 											<span data-icon="wbicons-simple code_repository"></span>
-											Source Code
+											{m.table_sourceCode({}, msgOptions)}
 										</a>
 									{/if}
 								</div>
@@ -1103,7 +1118,7 @@
 											id: `attrGroup_${attrGroup.id}`,
 											arcLabel: (groupScore !== null && groupScore.hasUnratedComponent) ? '*' : '',
 											arcIconId: attrGroup.icon,
-											ariaLabel: attrGroup.displayName,
+											ariaLabel: localizedAttributeGroupName(attrGroup.id, attrGroup.displayName, locale),
 											color: (
 												groupScore !== null ?
 													scoreToColor(groupScore.score)
@@ -1135,7 +1150,7 @@
 																	),
 																	arcLabel: '',
 																	arcIconId: attribute.attribute.icon,
-																	ariaLabel: `${attribute.attribute.displayName}: ${attribute.evaluation.outcome.rating}`,
+																	ariaLabel: `${attribute.attribute.displayName}: ${localizedRatingLabel(attribute.evaluation.outcome.rating, locale)}`,
 															...attribute.evaluation.outcome.rating === Rating.EXEMPT && {
 																opacity: 0.33,
 															},
@@ -1575,6 +1590,7 @@
 								<WalletStageBadge
 									{stage}
 									{ladderEvaluation}
+									{locale}
 									size="medium"
 								/>
 							</span>

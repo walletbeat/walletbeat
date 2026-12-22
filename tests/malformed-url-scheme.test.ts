@@ -159,7 +159,11 @@ describe('URLs in authored source must be well-formed', async () => {
 	for (const dir of CHECKED_DIRS) {
 		await crawlCodebase({
 			root: `${REPO_ROOT}${dir}/`,
-			ignore: commonExclusions.concat([SKIP_NON_SOURCE_FILES]),
+			ignore: commonExclusions.concat([
+				SKIP_NON_SOURCE_FILES,
+				filePath =>
+					dir === 'src' && (filePath === 'generated' || filePath.startsWith('generated/')),
+			]),
 			fullTraversalFn: entry => {
 				if (entry.type === CodebaseEntryType.FILE) {
 					const malformed = findMalformedUrls(entry.contents)

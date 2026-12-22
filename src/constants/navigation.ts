@@ -50,6 +50,7 @@ import { eips } from '@/data/eips'
 import { hardwareWallets } from '@/data/hardware-wallets'
 import { softwareWallets } from '@/data/software-wallets'
 import { representativeWalletForType } from '@/data/wallets'
+import { type Locale, localizedAttributeGroupName, m } from '@/i18n'
 import { mapNonExemptAttributeGroupsInTree } from '@/schema/attribute-groups'
 import { attributeTree } from '@/schema/attribute-tree'
 import { eipShortLabel } from '@/schema/eips'
@@ -61,14 +62,18 @@ import { getEipTrackerUrl, getWalletUrl } from '@/utils/urls'
  * Navigation entries for the per-EIP adoption tracker pages, limited to the
  * EIPs that apply to the given wallet type.
  */
-function eipTrackerNavigationItems(idPrefix: string, walletType: WalletType): NavigationItem[] {
+function eipTrackerNavigationItems(
+	idPrefix: string,
+	walletType: WalletType,
+	locale: Locale = 'en',
+): NavigationItem[] {
 	const variantsForType = allVariantsForWalletType(walletType)
 
 	return Object.values(eips)
 		.filter(eip => setItems(eip.appliesTo).some(v => variantsForType[v]))
 		.map(eip => ({
 			id: `${idPrefix}-eip-${eip.number}-tracker`,
-			title: `${eipShortLabel(eip)} Tracker`,
+			title: m.nav_eipTracker({ eip: eipShortLabel(eip) }, { locale }),
 			href: getEipTrackerUrl(eip),
 			icon: eip.icon,
 		}))
@@ -155,103 +160,121 @@ const collectionNavigationItem =
 			.map(collectionNavigationItem(currentHref)),
 	})
 
-export const getTopbarNavigationItems = (currentHref: string) =>
+export const getTopbarNavigationItems = (
+	currentHref: string,
+	locale: Locale = 'en',
+): NavigationItem[] =>
 	[
 		...collectionPages.map(collectionNavigationItem(currentHref)),
 		navigationRepository,
 		navigationTwitter,
 		navigationFarcasterChannel,
-	] as const satisfies NavigationItem[]
+	].map(item => {
+		switch (item.id) {
+			case 'testing-page':
+				return { ...item, title: m.nav_playground({}, { locale }) }
+			case 'donate':
+				return { ...item, title: m.nav_donate({}, { locale }) }
+			default:
+				return item
+		}
+	})
 
-export const defaultNavigationItems = [
-	{
-		id: 'software-wallets',
-		title: 'Software Wallets',
-		href: '/wallet/summary/',
-		icon: 'wallet_software',
-		children: [
-			{
-				id: 'software-by-rating',
-				title: 'By Rating',
-				icon: 'ICON_CHART_PIE',
-				children: mapNonExemptAttributeGroupsInTree(
-					attributeTree,
-					representativeWalletForType(WalletType.SOFTWARE).overall,
-					(attrGroup, _evalGroup) => ({
-						id: `software-${attrGroup.id}`,
-						title: attrGroup.displayName,
-						icon: attrGroup.icon,
-						iconVariant: 'emoji' as const,
-						href: `/wallet/${attrGroup.id}/`,
-					}),
-				),
-			},
-			{
-				id: 'software-by-wallet',
-				title: 'By Wallet',
-				icon: 'ICON_WALLET',
-				children: Object.entries(softwareWallets).map(([key, wallet]) => ({
-					id: key,
-					title: wallet.metadata.displayName,
-					href: getWalletUrl(wallet),
-					icon: walletImageIcon(wallet.metadata.id, wallet.metadata.iconExtension),
-				})),
-			},
-			{
-				id: 'software-eip-trackers',
-				title: 'EIP Trackers',
-				icon: 'ICON_CHART_BAR',
-				children: eipTrackerNavigationItems('software', WalletType.SOFTWARE),
-			},
-		],
-	},
-	{
-		id: 'hardware-wallets',
-		title: 'Hardware Wallets',
-		href: '/hww/summary/',
-		icon: 'wallet_hardware',
-		children: [
-			{
-				id: 'hardware-by-rating',
-				title: 'By Rating',
-				icon: 'ICON_CHART_PIE',
-				children: [
-					...mapNonExemptAttributeGroupsInTree(
+export function getDefaultNavigationItems(locale: Locale = 'en'): NavigationItem[] {
+	const options = { locale }
+
+	return [
+		{
+			id: 'software-wallets',
+			title: m.nav_softwareWallets({}, options),
+			href: '/wallet/summary/',
+			icon: 'wallet_software',
+			children: [
+				{
+					id: 'software-by-rating',
+					title: m.nav_byRating({}, options),
+					icon: 'ICON_CHART_PIE',
+					children: mapNonExemptAttributeGroupsInTree(
 						attributeTree,
-						representativeWalletForType(WalletType.HARDWARE).overall,
+						representativeWalletForType(WalletType.SOFTWARE).overall,
 						(attrGroup, _evalGroup) => ({
-							id: `hardware-${attrGroup.id}`,
-							title: attrGroup.displayName,
+							id: `software-${attrGroup.id}`,
+							title: localizedAttributeGroupName(attrGroup.id, attrGroup.displayName, locale),
 							icon: attrGroup.icon,
 							iconVariant: 'emoji' as const,
-							href: `/hww/${attrGroup.id}/`,
+							href: `/wallet/${attrGroup.id}/`,
 						}),
 					),
-				],
-			},
-			{
-				id: 'hardware-by-wallet',
-				title: 'By Wallet',
-				icon: 'ICON_WALLET',
-				children: Object.entries(hardwareWallets).map(([key, wallet]) => ({
-					id: key,
-					title: wallet.metadata.displayName.replace(' Wallet', ''),
-					href: getWalletUrl(wallet),
-					icon: walletImageIcon(wallet.metadata.id, wallet.metadata.iconExtension),
-				})),
-			},
-			{
-				id: 'hardware-eip-trackers',
-				title: 'EIP Trackers',
-				icon: 'ICON_CHART_BAR',
-				children: eipTrackerNavigationItems('hardware', WalletType.HARDWARE),
-			},
-		],
-	},
-	navigationStages,
-	navigationWalkaway,
-	navigationNews,
-	navigationWalletEips,
-	navigationTesting,
-	navigationDonate,
-] as const satisfies NavigationItem[]
+				},
+				{
+					id: 'software-by-wallet',
+					title: m.nav_byWallet({}, options),
+					icon: 'ICON_WALLET',
+					children: Object.entries(softwareWallets).map(([key, wallet]) => ({
+						id: key,
+						title: wallet.metadata.displayName,
+						href: getWalletUrl(wallet),
+						icon: walletImageIcon(wallet.metadata.id, wallet.metadata.iconExtension),
+					})),
+				},
+				{
+					id: 'software-eip-trackers',
+					title: m.nav_eipTrackers({}, options),
+					icon: 'ICON_CHART_BAR',
+					children: eipTrackerNavigationItems('software', WalletType.SOFTWARE, locale),
+				},
+			],
+		},
+		{
+			id: 'hardware-wallets',
+			title: m.nav_hardwareWallets({}, options),
+			href: '/hww/summary/',
+			icon: 'wallet_hardware',
+			children: [
+				{
+					id: 'hardware-by-rating',
+					title: m.nav_byRating({}, options),
+					icon: 'ICON_CHART_PIE',
+					children: [
+						...mapNonExemptAttributeGroupsInTree(
+							attributeTree,
+							representativeWalletForType(WalletType.HARDWARE).overall,
+							(attrGroup, _evalGroup) => ({
+								id: `hardware-${attrGroup.id}`,
+								title: localizedAttributeGroupName(attrGroup.id, attrGroup.displayName, locale),
+								icon: attrGroup.icon,
+								iconVariant: 'emoji' as const,
+								href: `/hww/${attrGroup.id}/`,
+							}),
+						),
+					],
+				},
+				{
+					id: 'hardware-by-wallet',
+					title: m.nav_byWallet({}, options),
+					icon: 'ICON_WALLET',
+					children: Object.entries(hardwareWallets).map(([key, wallet]) => ({
+						id: key,
+						title: wallet.metadata.displayName.replace(' Wallet', ''),
+						href: getWalletUrl(wallet),
+						icon: walletImageIcon(wallet.metadata.id, wallet.metadata.iconExtension),
+					})),
+				},
+				{
+					id: 'hardware-eip-trackers',
+					title: m.nav_eipTrackers({}, options),
+					icon: 'ICON_CHART_BAR',
+					children: eipTrackerNavigationItems('hardware', WalletType.HARDWARE, locale),
+				},
+			],
+		},
+		{ ...navigationStages, title: m.nav_stages({}, options) },
+		{ ...navigationWalkaway, title: m.nav_walkawayTest({}, options) },
+		{ ...navigationNews, title: m.nav_securityNews({}, options) },
+		{ ...navigationWalletEips, title: m.nav_standards({}, options) },
+		{ ...navigationTesting, title: m.nav_playground({}, options) },
+		{ ...navigationDonate, title: m.nav_donate({}, options) },
+	]
+}
+
+export const defaultNavigationItems: NavigationItem[] = getDefaultNavigationItems('en')

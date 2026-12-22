@@ -1,7 +1,16 @@
 ---
+import { getBaseUrl } from '@/base-url'
 // Types/constants
 import { imagesRoot } from '@/constants'
-import { getBaseUrl } from '@/base-url'
+import {
+	DEFAULT_LOCALE,
+	getLocaleSwitchHref,
+	type Locale,
+	LOCALE_METADATA,
+	m,
+	resolveLocale,
+	SUPPORTED_LOCALES,
+} from '@/i18n'
 
 type Icon = {
 	url: string
@@ -26,8 +35,6 @@ type MetadataConfig = {
 }
 
 const siteName = 'Walletbeat'
-const siteDescription =
-	'Walletbeat is an Ethereum wallet rating site. It aims to provide a trustworthy, up-to-date source of information about the state of the Ethereum wallet ecosystem'
 const defaultKeywords = ['walletbeat', 'ethereum', 'wallet', 'wallets', 'wallet beat', 'evm']
 const defaultIcons: Icon[] = [
 	{
@@ -38,15 +45,6 @@ const defaultIcons: Icon[] = [
 		url: `${imagesRoot}/icon.png`,
 	},
 ]
-const locale = 'en-US'
-
-// Default OG image — falls back to /banner.png in the public folder.
-const defaultOgImage: OpenGraphImage = {
-	url: '/banner.png',
-	width: 955,
-	height: 500,
-	alt: 'Walletbeat - Who watches the wallets?',
-}
 
 // Resolve a possibly-relative image URL into an absolute one using the
 // site's base URL so social-card crawlers can fetch it regardless of
@@ -55,11 +53,33 @@ const toAbsolute = (url: string): string => {
 	if (/^https?:\/\//i.test(url)) {
 		return url
 	}
+
 	const path = url.startsWith('/') ? url : `/${url}`
+
 	return `${getBaseUrl()}${path}`
 }
 
-// Functions
+// Props
+type Props = {
+	metadata: MetadataConfig
+	locale?: Locale
+	hasLocalizedVariants?: boolean
+}
+
+const { metadata: rawMetadata, locale: explicitLocale, hasLocalizedVariants = false } = Astro.props
+
+const locale = explicitLocale ?? resolveLocale(Astro.currentLocale, Astro.url.pathname)
+const siteDescription = m.metadata_siteDescription({}, { locale })
+const ogLocale = LOCALE_METADATA[locale].ogLocale
+
+// Default OG image — falls back to /banner.png in the public folder.
+const defaultOgImage: OpenGraphImage = {
+	url: '/banner.png',
+	width: 955,
+	height: 500,
+	alt: m.hero_title({}, { locale }),
+}
+
 const generateBasicMetadata = ({
 	title,
 	description,
@@ -79,17 +99,10 @@ const generateBasicMetadata = ({
 		title,
 		description: description ?? siteDescription,
 		siteName,
-		locale,
+		locale: ogLocale,
 		image: image ?? defaultOgImage,
 	},
 })
-
-// Props
-type Props = {
-	metadata: MetadataConfig
-}
-
-const { metadata: rawMetadata } = Astro.props
 
 const metadata = generateBasicMetadata(rawMetadata)
 const ogImageUrl = toAbsolute(metadata.openGraph.image.url)
@@ -102,6 +115,23 @@ const ogImageUrl = toAbsolute(metadata.openGraph.image.url)
 {metadata.icons.map(icon => (
 	<link rel='icon' href={icon.url} sizes={icon.sizes} />
 ))}
+
+{hasLocalizedVariants && (
+	<>
+		{SUPPORTED_LOCALES.map(target => (
+			<link
+				rel='alternate'
+				hreflang={target}
+				href={toAbsolute(getLocaleSwitchHref(Astro.url.pathname, locale, target))}
+			/>
+		))}
+		<link
+			rel='alternate'
+			hreflang='x-default'
+			href={toAbsolute(getLocaleSwitchHref(Astro.url.pathname, locale, DEFAULT_LOCALE))}
+		/>
+	</>
+)}
 
 {/* Open Graph — Facebook, LinkedIn, Slack, Discord */}
 <meta property='og:type' content={metadata.openGraph.type} />

@@ -1,10 +1,32 @@
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { existsSync } from 'node:fs'
 
 import { getMiddlewareHandler } from '@kindspells/astro-shield/core'
 import { getGlobalHashes } from '@kindspells/astro-shield/state'
-import { defineMiddleware } from 'astro:middleware'
+import { defineMiddleware, sequence } from 'astro:middleware'
 import path from 'path'
 import url from 'url'
+
+import {
+	getServerAsyncLocalStorage,
+	overwriteServerAsyncLocalStorage,
+	setLocale,
+} from '@/generated/paraglide/runtime'
+import { type Locale, resolveLocale } from '@/i18n'
+
+const localeStorage = new AsyncLocalStorage<{ locale?: Locale; origin?: string }>()
+
+if (!getServerAsyncLocalStorage()) {
+	overwriteServerAsyncLocalStorage(localeStorage)
+}
+
+const localeMiddleware = defineMiddleware((context, next) => {
+	const locale = resolveLocale(context.currentLocale, context.url.pathname)
+
+	void setLocale(locale, { reload: false })
+
+	return localeStorage.run({ locale, origin: context.url.origin }, () => next())
+})
 
 // SRI options matching the shield integration config in astro.config.mjs.
 const sriOptions = () => ({
@@ -159,7 +181,7 @@ export function shouldShield(pathName: string): boolean | null {
  * response data regardless of Content-type, corrupting data when not
  * dealing with unicode.
  */
-export const onRequest = defineMiddleware(async (context, next) => {
+const shieldMiddleware = defineMiddleware(async (context, next) => {
 	// Development resources are served by Vite and have no stable build-time
 	// integrity hash. The shield integration is disabled in astro.config.mjs
 	// for the same reason, so keep its middleware out of the dev request path.
@@ -192,3 +214,5 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
 	return await _shieldMiddleware(context, () => next())
 })
+
+export const onRequest = sequence(localeMiddleware, shieldMiddleware)

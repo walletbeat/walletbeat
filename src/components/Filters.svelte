@@ -32,7 +32,7 @@
 ">
 	// Types/constants
 	import type { SvelteHTMLElements } from 'svelte/elements'
-
+	import { type Locale, m } from '@/i18n'
 
 	// Props
 	import { SvelteSet } from 'svelte/reactivity'
@@ -40,6 +40,7 @@
 	let {
 		items,
 		filterGroups,
+		locale,
 		activeFilters = $bindable(
 			new SvelteSet<Filter<Item>>()
 		),
@@ -52,6 +53,7 @@
 	}: SvelteHTMLElements['form'] & {
 		items: Item[]
 		filterGroups: FilterGroup<Item>[]
+		locale?: Locale
 		activeFilters?: Set<Filter<Item>>
 		filteredItems: Item[]
 		toggleFilter?: typeof _toggleFilter
@@ -213,7 +215,7 @@
 									label: filter.label,
 								}))
 						}
-						aria-label="Filter by {group.label.toLowerCase()}"
+						aria-label={m.table_filterBy({ group: group.label.toLowerCase() }, locale ? { locale } : undefined)}
 					>
 						{#snippet optionContent(option)}
 							{@const filter = filterById.get(option.value)!}
@@ -288,7 +290,7 @@
 								)
 							}
 						}
-						aria-label="Filter by {group.label.toLowerCase()}"
+						aria-label={m.table_filterBy({ group: group.label.toLowerCase() }, locale ? { locale } : undefined)}
 					>
 						{#each visibleFilters as filter (filter.id)}
 							{@const count = (
@@ -357,7 +359,7 @@
 	<button
 		type="reset"
 	>
-		Reset Filters
+		{m.table_resetFilters({}, locale ? { locale } : undefined)}
 	</button>
 </form>
 

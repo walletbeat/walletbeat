@@ -335,6 +335,7 @@
 ">
 	// Types
 	import type { SvelteHTMLElements } from 'svelte/elements'
+	import { type Locale, m } from '@/i18n'
 
 	type _TableState = TableState<_RowValue, _CellValue, _ColumnId>
 	type _Column = Column<_RowValue, _CellValue, _ColumnId>
@@ -347,6 +348,7 @@
 	// Props
 	let {
 		tableId = `table_${id}`,
+		locale,
 
 		rows,
 		rowId: getRowId,
@@ -367,6 +369,7 @@
 		...restProps
 	}: SvelteHTMLElements['div'] & {
 		tableId?: string
+		locale?: Locale
 
 		rows: _RowValue[]
 
@@ -680,11 +683,11 @@
 
 		<nav
 			class="pagination"
-			aria-label="Table pages"
+			aria-label={m.table_pagesAria({}, locale ? { locale } : undefined)}
 			data-row="gap-3 wrap align-center"
 		>
 			<small class="pagination-range">
-				{firstRow}–{lastRow} of {table.totalRows}
+				{m.table_rowsRange({ first: String(firstRow), last: String(lastRow), total: String(table.totalRows) }, locale ? { locale } : undefined)}
 			</small>
 
 			<div data-row="gap-2 align-center">
@@ -695,11 +698,11 @@
 						table.currentPage -= 1
 					}}
 				>
-					Previous
+					{m.table_previous({}, locale ? { locale } : undefined)}
 				</button>
 
 				<small class="pagination-page">
-					Page {table.currentPage} of {table.totalPages}
+					{m.table_pageXofY({ current: String(table.currentPage), total: String(table.totalPages) }, locale ? { locale } : undefined)}
 				</small>
 
 				<button
@@ -709,7 +712,7 @@
 						table.currentPage += 1
 					}}
 				>
-					Next
+					{m.table_next({}, locale ? { locale } : undefined)}
 				</button>
 			</div>
 		</nav>

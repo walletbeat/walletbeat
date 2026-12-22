@@ -57,6 +57,7 @@
 		"backlinks",
 		"backpay",
 		"badgeholder",
+		"Bangla",
 		"bankless",
 		"bankr",
 		"bankrbot",
@@ -305,6 +306,7 @@
 		"Gantt",
 		"gatekeeping",
 		"GCM",
+		"Geeza",
 		"gemnodes",
 		"gemwallet",
 		"gemwalletcom",
@@ -338,12 +340,14 @@
 		"Headshot",
 		"hesterbruikman",
 		"Hinkal",
+		"Hiragino",
 		"HMAC",
 		"hmargin",
 		"hmmmm",
 		"hostable",
 		"hotfixes",
 		"hotspot",
+		"hreflang",
 		"Hugoo",
 		"Hulud",
 		"Huobi",
@@ -362,6 +366,7 @@
 		"Infinex",
 		"Infura",
 		"inkscape",
+		"inlang",
 		"inpage",
 		"inspectability",
 		"inspectable",
@@ -498,6 +503,7 @@
 		"myetherwallet",
 		"nameRegistry",
 		"narrowings",
+		"Nastaliq",
 		"naugtur",
 		"nconsigny",
 		"ncsgy",
@@ -508,6 +514,7 @@
 		"NGRAVE",
 		"niard",
 		"Nico",
+		"Nirmala",
 		"nloureiro",
 		"nobrowse",
 		"Noir",
@@ -539,6 +546,7 @@
 		"orderflow",
 		"OS",
 		"OtterSec",
+		"outdir",
 		"overbroad",
 		"overfitting",
 		"P256",
@@ -546,6 +554,7 @@
 		"pandoc",
 		"panopticon",
 		"ParaFi",
+		"paraglide",
 		"Pashov",
 		"passcode",
 		"passworder",
@@ -722,6 +731,7 @@
 		"swiftpm",
 		"T3",
 		"Taho",
+		"Tahoma",
 		"takeoverable",
 		"Tangem",
 		"tantodefi",
@@ -884,6 +894,7 @@
 		"public/references/wallets/*/code/*.snippet",
 		"resources/files/**",
 		"src/generated/**",
+		"src/i18n/messages/**",
 		"src/legacy/**",
 		"src/tools/wallet-data-collection/agent/backup-tree.bak/**",
 		"resources/contracts/cache/**",
@@ -894,22 +905,10 @@
 	],
 	"patterns": [
 		{ "name": "0xbow", "pattern": "/\\b0xbow\\b/gi" },
-		{
-			"name": "1kx",
-			"pattern": "/\\b1kx\\b/g"
-		},
-		{
-			"name": "4everland",
-			"pattern": "/\\b4everland\\b/gi"
-		},
-		{
-			"name": "Bitcoin addresses",
-			"pattern": "/\\bbtc:[0-9a-z]+/g"
-		},
-		{
-			"name": "CIDv1",
-			"pattern": "/\\bbafy\\w+/g"
-		},
+		{ "name": "1kx", "pattern": "/\\b1kx\\b/g" },
+		{ "name": "4everland", "pattern": "/\\b4everland\\b/gi" },
+		{ "name": "Bitcoin addresses", "pattern": "/\\bbtc:[0-9a-z]+/g" },
+		{ "name": "CIDv1", "pattern": "/\\bbafy\\w+/g" },
 		{
 			"name": "Chrome extension IDs",
 			"pattern": "/(?:chrome\\.google\\.com\\/webstore\\/[^\\s]*\\/[a-z]{32}\\b|\\b[a-z]{32}\\.manifest\\.json)/g"
