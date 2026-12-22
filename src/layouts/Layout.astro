@@ -57,7 +57,10 @@ import Footer from '@/views/Footer.astro'
 		<script is:inline>
 			;(() => {
 				const systemDark = matchMedia('(prefers-color-scheme: dark)')
+				const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 				let preference = null
+				let activeThemeTransition = null
+				let pendingCommit = null
 				try {
 					const stored = localStorage.getItem('theme')
 					if (stored === 'light' || stored === 'dark') {
@@ -78,19 +81,132 @@ import Footer from '@/views/Footer.astro'
 						doc.documentElement.style.colorScheme = preference
 					}
 				}
+				function buildPortalKeyframes(ox, oy, maxR) {
+					const steps = 64
+					const stops = [0, 0.25, 0.5, 0.75, 1]
+					if (Math.random() < 0.5) {
+						const petals = 5 + Math.floor(Math.random() * 4)
+						const depth = 0.22 + Math.random() * 0.1
+						const baseAngle = Math.random() * Math.PI * 2
+						const spin = (Math.random() - 0.5) * 0.8
+						const endRadius = (maxR / (1 - depth)) * 1.05
+						return stops.map(progress => {
+							const pts = []
+							const radius = progress * endRadius
+							const angleOffset = baseAngle + progress * spin
+							for (let i = 0; i < steps; i++) {
+								const theta = (Math.PI * 2 * i) / steps
+								const r = (1 - depth + depth * (0.5 + 0.5 * Math.cos(petals * theta))) * radius
+								const a = theta + angleOffset
+								pts.push(
+									`${(ox + Math.cos(a) * r).toFixed(1)}px ${(oy + Math.sin(a) * r).toFixed(1)}px`,
+								)
+							}
+							return { clipPath: `polygon(${pts.join(', ')})`, offset: progress }
+						})
+					}
+					const tilt = (Math.random() - 0.5) * 0.6
+					const cosT = Math.cos(tilt)
+					const sinT = Math.sin(tilt)
+					const endScale = (maxR / 7) * 1.08
+					const heartScales = [0, 0.1, 0.28, 0.6, 1]
+					return stops.map((progress, idx) => {
+						const pts = []
+						const scale = heartScales[idx] * endScale
+						for (let i = 0; i < steps; i++) {
+							const t = (Math.PI * 2 * i) / steps
+							const hx = 16 * Math.sin(t) ** 3
+							const hy =
+								-(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) -
+								2
+							const rx = hx * cosT - hy * sinT
+							const ry = hx * sinT + hy * cosT
+							pts.push(`${(ox + rx * scale).toFixed(1)}px ${(oy + ry * scale).toFixed(1)}px`)
+						}
+						return { clipPath: `polygon(${pts.join(', ')})`, offset: progress }
+					})
+				}
 				document.addEventListener('change', ({ target }) => {
 					if (!(target instanceof HTMLInputElement) || target.id !== 'theme-toggle') {
 						return
 					}
-					preference = target.checked !== systemDark.matches ? 'dark' : 'light'
-					try {
-						localStorage.setItem('theme', preference)
-					} catch {
-						/* Retain the choice in this document when storage is unavailable. */
+					if (pendingCommit) {
+						const flush = pendingCommit
+						pendingCommit = null
+						flush()
+					}
+					const initialScheme = document.documentElement.style.colorScheme
+					const nextPreference = initialScheme
+						? initialScheme === 'dark'
+							? 'light'
+							: 'dark'
+						: target.checked !== systemDark.matches
+							? 'dark'
+							: 'light'
+					const commitTheme = withPortal => {
+						if (withPortal) {
+							document.documentElement.setAttribute('data-theme-transition', '')
+						}
+						preference = nextPreference
+						try {
+							localStorage.setItem('theme', preference)
+						} catch {
+							/* Retain the choice in this document when storage is unavailable. */
+						}
+						restoreTheme()
+					}
+					if (typeof document.startViewTransition === 'function' && !reducedMotion.matches) {
+						if (
+							document.activeViewTransition &&
+							document.activeViewTransition !== activeThemeTransition
+						) {
+							document.activeViewTransition.skipTransition()
+						}
+						const anchor = target.closest?.('label') ?? target
+						const rect = anchor.getBoundingClientRect?.()
+						const ox =
+							rect && (rect.width || rect.height) ? rect.left + rect.width / 2 : innerWidth / 2
+						const oy =
+							rect && (rect.width || rect.height) ? rect.top + rect.height / 2 : innerHeight / 2
+						const maxR = Math.hypot(Math.max(ox, innerWidth - ox), Math.max(oy, innerHeight - oy))
+						const keyframes = buildPortalKeyframes(ox, oy, maxR)
+						target.checked = !target.checked
+						pendingCommit = () => commitTheme(true)
+						const vt = document.startViewTransition(() => {
+							if (pendingCommit) {
+								const run = pendingCommit
+								pendingCommit = null
+								run()
+							}
+						})
+						activeThemeTransition = vt
+						vt.ready.then(
+							() => {
+								document.documentElement.animate?.(keyframes, {
+									duration: 700,
+									easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+									pseudoElement: '::view-transition-new(root)',
+								})
+							},
+							() => {},
+						)
+						vt.finished.finally(() => {
+							if (activeThemeTransition === vt) {
+								activeThemeTransition = null
+								document.documentElement.removeAttribute('data-theme-transition')
+							}
+						})
+						return
+					}
+					document.activeViewTransition?.skipTransition()
+					commitTheme(false)
+				})
+				systemDark.addEventListener('change', () => {
+					if (!preference) {
+						document.activeViewTransition?.skipTransition()
 					}
 					restoreTheme()
 				})
-				systemDark.addEventListener('change', () => restoreTheme())
 				document.addEventListener('DOMContentLoaded', () => restoreTheme(), { once: true })
 				document.addEventListener('astro:before-swap', ({ newDocument }) =>
 					restoreTheme(newDocument),

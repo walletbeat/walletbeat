@@ -154,6 +154,25 @@
 
 	/* Block panning the root (content scrolls in `[data-scroll-container]`), but keep pinch zoom */
 	touch-action: pinch-zoom;
+
+	&[data-theme-transition] {
+		&::view-transition-old(root),
+		&::view-transition-new(root) {
+			animation: none;
+			mix-blend-mode: normal;
+		}
+
+		&::view-transition-new(root) {
+			z-index: 1;
+		}
+
+		&,
+		& *,
+		& *::before,
+		& *::after {
+			transition-duration: 0s !important;
+		}
+	}
 }
 
 :not(pre) > code {
