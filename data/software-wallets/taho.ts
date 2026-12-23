@@ -92,7 +92,7 @@ export const taho: SoftwareWallet = {
 		profile: WalletProfile.GENERIC,
 		security: {
 			accountRecovery: null,
-			bugBountyProgram: null,
+			bugBountyProgram: notSupported,
 			duressResistance: null,
 			hardwareWalletSupport: null,
 			keysHandling: null,
@@ -100,7 +100,64 @@ export const taho: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
-			publicSecurityAudits: null,
+			publicSecurityAudits: [
+				{
+					ref: 'https://leastauthority.com/static/publications/LeastAuthority-YLVIS_LLC_Tally_Browser_Extension_Wallet_Key_Handling_Final_Audit_Report.pdf',
+					auditDate: '2022-03-18',
+					auditor: leastAuthority,
+					codeSnapshot: {
+						commit: 'cc22b1bbdec37611511978c7f91373a4de7cc4fd',
+						date: '2021-10-25',
+					},
+					unpatchedFlaws: [
+						{
+							name: 'Issue A: Key Derivation Function Used for Passwords is Easy to Run in Parallel',
+							ref: {
+								explanation:
+									'Least Authority verified that Taho migrated its vault encryption to a stronger key derivation function and re-encrypts existing vaults.',
+								label: 'Least Authority audit of Taho Wallet, July 2023',
+								url: 'https://leastauthority.com/wp-content/uploads/2023/07/Thesis_Taho_Wallet_Extension_Final_Audit_Report_Least-Authority.pdf',
+							},
+							fixedDate: '2023-07-07',
+							presentStatus: 'FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+						{
+							name: 'Issue B: No Provision for Old Vaults to be Deleted or Updated',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+					],
+					variantsScope: { [Variant.BROWSER]: true },
+				},
+				{
+					ref: 'https://leastauthority.com/wp-content/uploads/2023/07/Thesis_Taho_Wallet_Extension_Final_Audit_Report_Least-Authority.pdf',
+					auditDate: '2023-07-07',
+					auditor: leastAuthority,
+					codeSnapshot: {
+						commit: '98ea9e7ead335ae6bc33527d815f985f3ad5c063',
+						date: '2023-05-12',
+					},
+					unpatchedFlaws: [
+						{
+							name: 'Issue A: Weak Passwords Allowed',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+						{
+							name: 'Issue B: Seed Phrase and Private Key Can Be Copied to Clipboard',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+						{
+							name: 'Issue C: No Option To Change User Passwords',
+							presentStatus: 'NOT_FIXED',
+							severityAtAuditPublication: SecurityFlawSeverity.MEDIUM,
+						},
+					],
+					variantsScope: { [Variant.BROWSER]: true },
+				},
+			],
 			scamAlerts: null,
 			securityBestPractices: null,
 			transactionLegibility: null,
