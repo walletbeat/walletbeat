@@ -13,6 +13,7 @@ import { cakeWallet } from './software-wallets/cake-wallet'
 import { casberi } from './software-wallets/casberi'
 import { clearWallet } from './software-wallets/clear-wallet'
 import { cloaked } from './software-wallets/cloaked'
+import { coin98 } from './software-wallets/coin98'
 import { coinbaseWallet } from './software-wallets/coinbase-wallet'
 import { daimo } from './software-wallets/daimo'
 import { edgeWallet } from './software-wallets/edge-wallet'
@@ -88,6 +89,7 @@ export const softwareWallets = {
 	casberi,
 	clearWallet,
 	cloaked,
+	coin98,
 	coinbaseWallet,
 	daimo,
 	edgeWallet,
