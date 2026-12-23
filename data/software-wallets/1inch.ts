@@ -124,7 +124,39 @@ export const oneInch: SoftwareWallet = {
 		profile: WalletProfile.GENERIC,
 		security: {
 			accountRecovery: null,
-			bugBountyProgram: null,
+			bugBountyProgram: supported<BugBountyProgramImplementation>({
+				ref: [
+					{
+						explanation:
+							'The program covers the 1inch Wallet iOS and Android apps. It pays from $100 to $100,000 depending on severity.',
+						label: '1inch Wallet bug bounty scope and rewards',
+						url: 'https://immunefi.com/bug-bounty/1inch-wallet/information/',
+					},
+					{
+						explanation:
+							'The 1inch Wallet program has been live since 23 June 2025. Public disclosure needs written consent.',
+						label: '1inch Wallet bug bounty program page',
+						url: 'https://hackenproof.com/programs/1inch-wallet',
+					},
+					{
+						explanation: '1inch runs the same bug bounty programs on two platforms.',
+						label: 'How to claim a 1inch bug bounty',
+						url: 'https://1inch.com/blog/post/how-to-claim-a-1inch-bug-bounty',
+					},
+				],
+				availability: BugBountyProgramAvailability.ACTIVE,
+				coverageBreadth: nonEmptySet(CoverageBreadth.APP_ONLY),
+				dateStarted: '2025-06-23',
+				disclosure: notSupported,
+				legalProtections: notSupported,
+				platform: BugBountyPlatform.HACKEN_PROOF,
+				rewards: supported({
+					currency: 'USD',
+					maximum: 100000,
+					minimum: 100,
+				}),
+				upgradePathAvailable: true,
+			}),
 			duressResistance: null,
 			hardwareWalletSupport: null,
 			keysHandling: null,
@@ -132,7 +164,7 @@ export const oneInch: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
-			publicSecurityAudits: null,
+			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,
 			transactionLegibility: null,
