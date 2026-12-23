@@ -79,7 +79,7 @@ export const clearWallet: SoftwareWallet = {
 		profile: WalletProfile.GENERIC,
 		security: {
 			accountRecovery: null,
-			bugBountyProgram: null,
+			bugBountyProgram: notSupported,
 			duressResistance: null,
 			hardwareWalletSupport: null,
 			keysHandling: null,
@@ -87,7 +87,7 @@ export const clearWallet: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
-			publicSecurityAudits: null,
+			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,
 			transactionLegibility: null,
