@@ -73,7 +73,7 @@ export const clearWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
-			privacyPolicy: null,
+			privacyPolicy: 'https://github.com/andrei0x309/clear-wallet/blob/main/PRIVACY_POLICY.md',
 			transactionPrivacy: null,
 		},
 		profile: WalletProfile.GENERIC,
