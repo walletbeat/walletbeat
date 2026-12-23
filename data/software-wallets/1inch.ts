@@ -52,7 +52,64 @@ export const oneInch: SoftwareWallet = {
 			},
 		},
 		licensing: fullyClosedSource,
-		monetization: null,
+		monetization: {
+			ref: [
+				{
+					explanation:
+						'1inch raised $12 million in its second funding round of 2020, after a $2.8 million seed round.',
+					label: '1inch closes $12 million funding round',
+					url: 'https://1inch.com/blog/post/1inch-successfully-closes-12-mln-funding-round-led-by-pantera-capital',
+				},
+				{
+					explanation:
+						'1inch sold $175 million of 1INCH tokens to institutional investors in a Series B led by Amber Group in December 2021.',
+					label: '1inch raises $175 million in token sale',
+					url: 'https://techcrunch.com/2021/12/01/decentralized-exchange-aggregator-1inch-grabs-175-million-in-token-sale/',
+				},
+				{
+					explanation:
+						'The founders of 1inch received a $50,000 Gitcoin grant after a 2019 hackathon.',
+					label: 'Gitcoin case study on 1inch',
+					url: 'https://gitcoin.co/case-studies/1inch-from-hackathon-to-decentralized-exchange-powerhouse',
+				},
+				{
+					explanation:
+						'Swaps in 1inch Wallet may include infrastructure fees of 0 to 0.05% for stable pairs and 0 to 0.3% for other pairs.',
+					label: '1inch infrastructure fees',
+					url: 'https://business.1inch.com/portal/documentation/faq/infrastructure-fee',
+				},
+				{
+					explanation:
+						'1inch Business keeps the swap surplus when the final price is better than the quoted price.',
+					label: 'Do I pay fees when using 1inch?',
+					url: 'https://help.1inch.com/en/articles/13531432-do-i-pay-fees-when-using-1inch',
+				},
+				{
+					explanation:
+						'The company behind 1inch receives the infrastructure fees and swap surplus. 1INCH is a governance token that was sold only in private rounds.',
+					label: '1inch Network disclosures',
+					url: 'https://app.blockworks.com/projects/1inch-network/disclosures',
+				},
+				{
+					explanation:
+						'1.42 billion 1INCH are circulating of a 1.5 billion maximum supply, a float of about 95%, as of December 2026.',
+					label: '1INCH circulating supply',
+					url: 'https://coinmarketcap.com/currencies/1inch/',
+				},
+			],
+			revenueBreakdownIsPublic: false,
+			strategies: {
+				donations: null,
+				ecosystemGrants: true,
+				governanceTokenLowFloat: false,
+				governanceTokenMostlyDistributed: true,
+				hiddenConvenienceFees: null,
+				publicOffering: false,
+				selfFunded: null,
+				transparentConvenienceFees: true,
+				ventureCapital: true,
+			},
+		},
 		multiAddress: null,
 		privacy: {
 			analytics: {
