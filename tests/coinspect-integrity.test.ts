@@ -25,7 +25,6 @@ const knownUnmappedCoinspect: ReadonlySet<string> = new Set([
 	'one-key',
 	'token-pocket',
 	'tomo',
-	'unstoppable-wallet',
 	'zengo',
 ])
 
