@@ -1,10 +1,14 @@
 import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
+import { SecurityFlawSeverity } from '@/schema/features/security/security-audits'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { notSupported } from '@/schema/features/support'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+
+import { leastAuthority } from '../entities/least-authority'
 
 export const taho: SoftwareWallet = {
 	metadata: {
@@ -14,7 +18,7 @@ export const taho: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-22',
+		lastUpdated: '2026-12-23',
 		urls: {
 			docs: ['https://tahowallet.notion.site/Taho-Knowledge-Base-4d95ed5439c64d6db3d3d27abf1fdae5'],
 			extensions: [
@@ -77,7 +81,54 @@ export const taho: SoftwareWallet = {
 				license: FOSSLicense.GPL_3_0,
 			},
 		},
-		monetization: null,
+		monetization: {
+			ref: [
+				{
+					explanation:
+						'Thesis raised $21 million in a Series A co-led by ParaFi Capital and Nascent. The funding was meant to help launch new projects, including a Web 3 wallet.',
+					label: 'Thesis raises $21 million in a Series A round',
+					url: 'https://www.theblock.co/news/deals/2021-07-22-crypto-venture-studio-thesis-21-million-series-a-funding-112214',
+				},
+				{
+					explanation:
+						'The team reported $76k in Gitcoin donations and a 0.5% fee per swap in its 2022 Optimism grant proposal. It said it was not asking for OP to fund development.',
+					label: 'Optimism Governance Fund proposal by Tally Ho',
+					url: 'https://gov.optimism.io/t/review-gf-phase-1-proposal-optimism-tally-ho/3517',
+				},
+				{
+					explanation: 'All fees from in-wallet swaps go to the Community Multisig.',
+					label: 'Taho blog: Introducing in-wallet swaps',
+					url: 'https://blog.taho.xyz/introducing-tally-swaps/',
+				},
+				{
+					explanation: 'Taho adds a swap fee for the Community Multisig to its 0x swap requests.',
+					label: 'Taho swap fee source code',
+					url: 'https://github.com/tahowallet/extension/blob/3eda426859abab8914ea75d68a0bd24d9cc17753/background/lib/0x-swap.ts#L121-L132',
+				},
+				{
+					explanation: 'Taho shows the swap fee as a DAO fee in the transaction details.',
+					label: 'Taho swap details source code',
+					url: 'https://github.com/tahowallet/extension/blob/3eda426859abab8914ea75d68a0bd24d9cc17753/ui/components/Signing/SignatureDetails/TransactionSignatureDetails/TransactionAdditionalDetails/SwapAssetDetails.tsx#L18-L21',
+				},
+				{
+					explanation: 'Taho has no standalone token.',
+					label: 'Taho security policy',
+					url: 'https://taho.xyz/SECURITY.md',
+				},
+			],
+			revenueBreakdownIsPublic: false,
+			strategies: {
+				donations: true,
+				ecosystemGrants: null,
+				governanceTokenLowFloat: false,
+				governanceTokenMostlyDistributed: false,
+				hiddenConvenienceFees: false,
+				publicOffering: false,
+				selfFunded: null,
+				transparentConvenienceFees: true,
+				ventureCapital: true,
+			},
+		},
 		multiAddress: null,
 		privacy: {
 			analytics: {
@@ -86,7 +137,7 @@ export const taho: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
-			privacyPolicy: null,
+			privacyPolicy: 'https://taho.xyz/privacy',
 			transactionPrivacy: null,
 		},
 		profile: WalletProfile.GENERIC,
