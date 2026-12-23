@@ -2,6 +2,7 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 
@@ -13,7 +14,7 @@ export const cakeWallet: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-15',
+		lastUpdated: '2026-12-22',
 		urls: {
 			appstore: 'https://apps.apple.com/us/app/cake-wallet/id1334702542',
 			docs: ['https://docs.cakewallet.com/'],
@@ -55,7 +56,25 @@ export const cakeWallet: SoftwareWallet = {
 				'6963': null,
 			},
 		},
-		licensing: null,
+		licensing: {
+			type: LicensingType.SINGLE_WALLET_REPO_AND_LICENSE,
+			walletAppLicense: {
+				ref: [
+					{
+						explanation: 'The Cake Wallet repository is licensed under the MIT license.',
+						label: 'Cake Wallet license',
+						url: 'https://github.com/cake-tech/cake_wallet/blob/440431effa1df1252f6e16242b7a2d6448b58b10/LICENSE.md#not-line-specific',
+					},
+					{
+						explanation:
+							'The repository README describes Cake Wallet as an open-source wallet for Android, iOS, macOS, and Linux.',
+						label: 'Cake Wallet README',
+						url: 'https://github.com/cake-tech/cake_wallet/blob/440431effa1df1252f6e16242b7a2d6448b58b10/README.md?plain=1#L19',
+					},
+				],
+				license: FOSSLicense.MIT,
+			},
+		},
 		monetization: null,
 		multiAddress: null,
 		privacy: {
