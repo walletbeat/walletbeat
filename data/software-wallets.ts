@@ -8,6 +8,7 @@ import { type BaseWallet, type RatedWallet, rateWallet } from '@/schema/wallet'
 import { oneInch } from './software-wallets/1inch'
 import { ambire } from './software-wallets/ambire'
 import { anonWallet } from './software-wallets/anon-wallet'
+import { biowallet } from './software-wallets/biowallet'
 import { bitget } from './software-wallets/bitget'
 import { cakeWallet } from './software-wallets/cake-wallet'
 import { casberi } from './software-wallets/casberi'
@@ -83,6 +84,7 @@ export const softwareWallets = {
 	'1inch': oneInch,
 	ambire,
 	anonWallet,
+	biowallet,
 	bitget,
 	cakeWallet,
 	casberi,
