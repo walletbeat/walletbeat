@@ -2,6 +2,11 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import {
+	FOSSLicense,
+	LicensingType,
+	SourceNotAvailableLicense,
+} from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 
@@ -13,7 +18,7 @@ export const exodus: SoftwareWallet = {
 		coinspectId: 'exodus',
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-15',
+		lastUpdated: '2026-12-22',
 		urls: {
 			appstore: 'https://apps.apple.com/us/app/exodus-crypto-payments/id1414384820',
 			docs: ['https://www.exodus.com/support/en'],
@@ -52,7 +57,53 @@ export const exodus: SoftwareWallet = {
 				'6963': null,
 			},
 		},
-		licensing: null,
+		licensing: {
+			type: LicensingType.SEPARATE_CORE_CODE_LICENSE_VS_WALLET_CODE_LICENSE,
+			coreLicense: {
+				ref: [
+					{
+						explanation:
+							'The Exodus keychain library, which handles private keys, is licensed under the MIT license.',
+						label: 'Exodus keychain license',
+						url: 'https://github.com/ExodusOSS/hydra/blob/ed2c2974955eb5c3ec015a9419720dd9c2528148/features/keychain/LICENSE#not-line-specific',
+					},
+					{
+						explanation: 'The Exodus transaction signer library is licensed under the MIT license.',
+						label: 'Exodus transaction signer license',
+						url: 'https://github.com/ExodusOSS/hydra/blob/ed2c2974955eb5c3ec015a9419720dd9c2528148/features/tx-signer/LICENSE#not-line-specific',
+					},
+					{
+						explanation:
+							'Exodus states that the libraries in its public Hydra repository are used in Exodus applications.',
+						label: 'Exodus Hydra documentation',
+						url: 'https://docs.exodus.com/open-source/hydra',
+					},
+					{
+						explanation: 'Exodus describes its public SDK as the one that powers Exodus itself.',
+						label: 'Exodus open source profile',
+						url: 'https://github.com/ExodusOSS/.github/blob/a211b88ba4b14b072733e1edfa452a79ceaca14f/profile/README.md?plain=1#L5',
+					},
+				],
+				license: FOSSLicense.MIT,
+			},
+			walletAppLicense: {
+				ref: [
+					{
+						explanation:
+							'Exodus publishes some of its code, but states that some components of Exodus are not open source.',
+						label: 'Exodus support article on open source',
+						url: 'https://www.exodus.com/support/en/articles/8598678-is-exodus-open-source',
+					},
+					{
+						explanation:
+							'Exodus describes the Exodus Platform, which includes its desktop and mobile apps, as proprietary software.',
+						label: 'Exodus 2025 annual report',
+						url: 'https://investors.exodus.com/investors/sec-filings/all-sec-filings/content/0001821534-26-000009/0001821534-26-000009.pdf',
+					},
+				],
+				license: SourceNotAvailableLicense.PROPRIETARY,
+			},
+		},
 		monetization: null,
 		multiAddress: null,
 		privacy: {
