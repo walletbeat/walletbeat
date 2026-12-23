@@ -2,6 +2,7 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 
@@ -13,7 +14,7 @@ export const enkrypt: SoftwareWallet = {
 		coinspectId: 'enkrypt',
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-15',
+		lastUpdated: '2026-12-22',
 		urls: {
 			docs: ['https://myetherwallet.gitbook.io/enkrypt-documentation'],
 			extensions: [
@@ -71,7 +72,24 @@ export const enkrypt: SoftwareWallet = {
 				'6963': null,
 			},
 		},
-		licensing: null,
+		licensing: {
+			type: LicensingType.SINGLE_WALLET_REPO_AND_LICENSE,
+			walletAppLicense: {
+				ref: [
+					{
+						explanation: 'The Enkrypt repository is licensed under the MIT License.',
+						label: 'Enkrypt repository license',
+						url: 'https://github.com/enkryptcom/enKrypt/blob/c5434c2d8160884d33c77c506db0e419f5e04ad9/LICENSE#not-line-specific',
+					},
+					{
+						explanation: 'The Enkrypt keyring package is licensed under the MIT License.',
+						label: 'Enkrypt keyring package license',
+						url: 'https://github.com/enkryptcom/enKrypt/blob/c5434c2d8160884d33c77c506db0e419f5e04ad9/packages/keyring/LICENSE#not-line-specific',
+					},
+				],
+				license: FOSSLicense.MIT,
+			},
+		},
 		monetization: null,
 		multiAddress: null,
 		privacy: {
