@@ -105,7 +105,34 @@ export const enkrypt: SoftwareWallet = {
 		profile: WalletProfile.GENERIC,
 		security: {
 			accountRecovery: null,
-			bugBountyProgram: null,
+			bugBountyProgram: supported<BugBountyProgramImplementation>({
+				ref: {
+					explanation:
+						'The program covers the Enkrypt browser extension and its source code. It pays from $350 to $3,000 depending on severity.',
+					label: 'Enkrypt bug bounty program page',
+					url: 'https://hackenproof.com/programs/enkrypt-wallet',
+				},
+				availability: BugBountyProgramAvailability.ACTIVE,
+				coverageBreadth: 'FULL_SCOPE',
+				dateStarted: '2023-06-21',
+				disclosure: notSupported,
+				legalProtections: supported({
+					type: LegalProtectionType.SAFE_HARBOR,
+					ref: {
+						explanation:
+							'The Safe Harbor section says MyEtherWallet will not initiate legal action over activities that follow the policy.',
+						label: 'Safe Harbor section of the Enkrypt bug bounty program',
+						url: 'https://hackenproof.com/programs/enkrypt-wallet',
+					},
+				}),
+				platform: BugBountyPlatform.HACKEN_PROOF,
+				rewards: supported({
+					currency: 'USD',
+					maximum: 3000,
+					minimum: 350,
+				}),
+				upgradePathAvailable: true,
+			}),
 			duressResistance: null,
 			hardwareWalletSupport: null,
 			keysHandling: null,
@@ -113,7 +140,7 @@ export const enkrypt: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
-			publicSecurityAudits: null,
+			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,
 			transactionLegibility: null,
