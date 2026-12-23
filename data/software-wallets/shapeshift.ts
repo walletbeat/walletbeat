@@ -2,6 +2,7 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 
@@ -13,7 +14,7 @@ export const shapeshift: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-15',
+		lastUpdated: '2026-12-22',
 		urls: {
 			appstore: 'https://apps.apple.com/us/app/shapeshift-crypto-platform/id996569075',
 			docs: ['https://shapeshift.com/faq'],
@@ -54,7 +55,31 @@ export const shapeshift: SoftwareWallet = {
 				'6963': null,
 			},
 		},
-		licensing: null,
+		licensing: {
+			type: LicensingType.SINGLE_WALLET_REPO_AND_LICENSE,
+			walletAppLicense: {
+				[Variant.BROWSER]: {
+					ref: [
+						{
+							explanation: "ShapeShift's web app is licensed under the MIT license.",
+							label: 'ShapeShift web app license',
+							url: 'https://github.com/shapeshift/web/blob/1c0c2da5f0b1837ff82a683ee67e7c1c78401db1/LICENSE.md#not-line-specific',
+						},
+					],
+					license: FOSSLicense.MIT,
+				},
+				[Variant.MOBILE]: {
+					ref: [
+						{
+							explanation: "ShapeShift's mobile app is licensed under the MIT license.",
+							label: 'ShapeShift mobile app license',
+							url: 'https://github.com/shapeshift/mobile-app/blob/fa1414d2bcddd3342a282a4deff5180db001af92/LICENSE#not-line-specific',
+						},
+					],
+					license: FOSSLicense.MIT,
+				},
+			},
+		},
 		monetization: null,
 		multiAddress: null,
 		privacy: {
