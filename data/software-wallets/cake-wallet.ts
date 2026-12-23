@@ -14,7 +14,7 @@ export const cakeWallet: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-22',
+		lastUpdated: '2026-12-23',
 		urls: {
 			appstore: 'https://apps.apple.com/us/app/cake-wallet/id1334702542',
 			docs: ['https://docs.cakewallet.com/'],
@@ -75,7 +75,46 @@ export const cakeWallet: SoftwareWallet = {
 				license: FOSSLicense.MIT,
 			},
 		},
-		monetization: null,
+		monetization: {
+			ref: [
+				{
+					explanation:
+						'The founder says they funded Cake Wallet on their own, without going to a VC. The company gets a portion of the fee from its exchange, on-ramp, and off-ramp partners, and from the cards it sells.',
+					label: 'Bitcoin Takeover interview with the Cake Wallet founder',
+					url: 'https://podscan.fm/podcasts/bitcoin-takeover-podcast/episodes/s16-e43-vikrant-sharma-on-cake-wallet-bitcoin-amp-privacy',
+				},
+				{
+					explanation:
+						'Cake Wallet does not charge a fee to send or receive. Swap, buy, and sell services build their spread or fee into the quoted rate.',
+					label: 'Cake Wallet docs: Does Cake Wallet charge a fee?',
+					url: 'https://docs.cakewallet.com/faq/common-questions#does-cake-wallet-charge-a-fee',
+				},
+				{
+					explanation:
+						'Cake Wallet passes a commission setting to Chainflip when it requests a swap quote.',
+					label: 'Cake Wallet Chainflip swap provider',
+					url: 'https://github.com/cake-tech/cake_wallet/blob/107854050a1c52f7b2d511c73bc9560e51a5d102/lib/exchange/provider/chainflip/chainflip_exchange_provider.dart#not-line-specific',
+				},
+				{
+					explanation:
+						'Cake Wallet adds an app fee and a fee recipient to NEAR Intents swap requests when the fee is configured.',
+					label: 'Cake Wallet NEAR Intents swap provider',
+					url: 'https://github.com/cake-tech/cake_wallet/blob/107854050a1c52f7b2d511c73bc9560e51a5d102/lib/exchange/provider/near_intents/near_intents_exchange_provider.dart#not-line-specific',
+				},
+			],
+			revenueBreakdownIsPublic: false,
+			strategies: {
+				donations: false,
+				ecosystemGrants: false,
+				governanceTokenLowFloat: false,
+				governanceTokenMostlyDistributed: false,
+				hiddenConvenienceFees: null,
+				publicOffering: false,
+				selfFunded: true,
+				transparentConvenienceFees: null,
+				ventureCapital: false,
+			},
+		},
 		multiAddress: null,
 		privacy: {
 			analytics: {
