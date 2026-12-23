@@ -2,6 +2,7 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 
@@ -13,7 +14,7 @@ export const clearWallet: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [mattmatt],
 		iconExtension: 'png',
-		lastUpdated: '2026-12-15',
+		lastUpdated: '2026-12-22',
 		urls: {
 			docs: ['https://clear-wallet.flashsoft.eu/docs/'],
 			extensions: [
@@ -52,7 +53,17 @@ export const clearWallet: SoftwareWallet = {
 				'6963': null,
 			},
 		},
-		licensing: null,
+		licensing: {
+			type: LicensingType.SINGLE_WALLET_REPO_AND_LICENSE,
+			walletAppLicense: {
+				ref: {
+					explanation: 'The Clear Wallet repository is licensed under the MIT license.',
+					label: 'Clear Wallet LICENSE file',
+					url: 'https://github.com/andrei0x309/clear-wallet/blob/044db6666801da7d3a52fe60ef3965665e0372c5/LICENSE#not-line-specific',
+				},
+				license: FOSSLicense.MIT,
+			},
+		},
 		monetization: null,
 		multiAddress: null,
 		privacy: {
