@@ -2,6 +2,11 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import {
+	FOSSLicense,
+	LicensingType,
+	SourceAvailableNonFOSSLicense,
+} from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 
@@ -13,7 +18,7 @@ export const edgeWallet: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-15',
+		lastUpdated: '2026-12-22',
 		urls: {
 			appstore: 'https://apps.apple.com/us/app/edge-crypto-bitcoin-wallet/id1344400091',
 			docs: ['https://support.edge.app/en/'],
@@ -51,7 +56,28 @@ export const edgeWallet: SoftwareWallet = {
 				'6963': null,
 			},
 		},
-		licensing: null,
+		licensing: {
+			type: LicensingType.SEPARATE_CORE_CODE_LICENSE_VS_WALLET_CODE_LICENSE,
+			coreLicense: {
+				ref: [
+					{
+						explanation:
+							'The Edge core library uses a custom license. Redistribution or use of modified source code requires written permission from Airbitz Inc.',
+						label: 'Edge core library license',
+						url: 'https://github.com/EdgeApp/edge-core-js/blob/c79340bde160948da79f196ee4450cb1746a6fe3/LICENSE#not-line-specific',
+					},
+				],
+				license: SourceAvailableNonFOSSLicense.PROPRIETARY_SOURCE_AVAILABLE,
+			},
+			walletAppLicense: {
+				ref: {
+					explanation: 'The Edge app is licensed under the BSD 3-Clause license.',
+					label: 'Edge app license',
+					url: 'https://github.com/EdgeApp/edge-react-gui/blob/cf8e05c818990a8d044033ec4108062257aae487/LICENSE#not-line-specific',
+				},
+				license: FOSSLicense.BSD_3_CLAUSE,
+			},
+		},
 		monetization: null,
 		multiAddress: null,
 		privacy: {
