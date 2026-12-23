@@ -1,10 +1,18 @@
 import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
+import {
+	BugBountyPlatform,
+	BugBountyProgramAvailability,
+	type BugBountyProgramImplementation,
+	CoverageBreadth,
+} from '@/schema/features/security/bug-bounty-program'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { notSupported, supported } from '@/schema/features/support'
 import { fullyClosedSource } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { nonEmptySet } from '@/types/utils/non-empty'
 
 export const oneInch: SoftwareWallet = {
 	metadata: {
@@ -14,7 +22,7 @@ export const oneInch: SoftwareWallet = {
 		coinspectId: '1inch',
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-22',
+		lastUpdated: '2026-12-23',
 		urls: {
 			appstore: 'https://apps.apple.com/us/app/1inch-defi-crypto-wallet/id1546049391',
 			docs: ['https://help.1inch.com/en/collections/2897068-1inch-wallet'],
@@ -118,7 +126,7 @@ export const oneInch: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
-			privacyPolicy: null,
+			privacyPolicy: 'https://1inch.com/assets/1inch_wallet_privacy_policy',
 			transactionPrivacy: null,
 		},
 		profile: WalletProfile.GENERIC,
