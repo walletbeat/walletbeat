@@ -4,6 +4,7 @@ import { alphabet } from '@/data/entities/alphabet'
 import { ambireEntity } from '@/data/entities/ambire'
 import { andrei0x309 } from '@/data/entities/andrei0x309'
 import { apple } from '@/data/entities/apple'
+import { arxResearch } from '@/data/entities/arx-research'
 import { cakeLabs } from '@/data/entities/cake-labs'
 import { citrea } from '@/data/entities/citrea'
 import { cloudflare } from '@/data/entities/cloudflare'
@@ -42,6 +43,7 @@ export const allEntities = {
 	ambire: ambireEntity,
 	andrei0x309,
 	apple,
+	arxResearch,
 	cakeLabs,
 	citrea,
 	cloudflare,
