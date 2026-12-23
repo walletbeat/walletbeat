@@ -2089,6 +2089,7 @@ Platforms that host bug bounty programs. To identify: look for a "Bug Bounty", "
 - `INTIGRITI` = `'Intigriti'`
 - `IMMUNEFI` = `'Immunefi'`
 - `BUGRAP` = `'Bugrap'`
+- `HACKEN_PROOF` = `'HackenProof'`
 
 ---
 
