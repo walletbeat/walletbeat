@@ -78,7 +78,51 @@ export const edgeWallet: SoftwareWallet = {
 				license: FOSSLicense.BSD_3_CLAUSE,
 			},
 		},
-		monetization: null,
+		monetization: {
+			ref: [
+				{
+					explanation:
+						'A venture fund invested $450,000 in Airbitz, the former name of Edge, and led its seed round in 2015.',
+					label: 'Airbitz seed round announcement',
+					url: 'https://edge.app/blog/company-news/block26-leads-seed-round-in-bitcoin-wallet-platform-airbitz-with-450000-investment/',
+				},
+				{
+					explanation:
+						'Airbitz opened its 2016 funding round to the public through equity crowdfunding.',
+					label: 'Crowdfunding Airbitz with Title III',
+					url: 'https://edge.app/blog/company-news/crowdfunding-airbitz-with-title-iii/',
+				},
+				{
+					explanation: 'Two venture capital firms led the 2019 funding round of Edge.',
+					label: 'Edge 2019 funding round announcement',
+					url: 'https://edge.app/blog/market-updates/bitmex-and-fenbushi-lead-funding-round-with-bnk-to-the-future-campaign/',
+				},
+				{
+					explanation:
+						'Edge states that exchange fees are typically around 0.5% to 2%, and can be 5% or higher for some trades.',
+					label: 'Edge support: exchange fees',
+					url: 'https://support.edge.app/en/articles/13892243-what-are-the-fees-when-using-exchange',
+				},
+				{
+					explanation:
+						'The 0x swap plugin of Edge sets a default fee of 0.75% and a default address that receives it.',
+					label: 'Edge 0x swap plugin fee options',
+					url: 'https://github.com/EdgeApp/edge-exchange-plugins/blob/c5e7a3e1a385b66cb9737237f4254c69c9de35c8/src/swap/defi/0x/types.ts#L3-L10',
+				},
+			],
+			revenueBreakdownIsPublic: false,
+			strategies: {
+				donations: false,
+				ecosystemGrants: false,
+				governanceTokenLowFloat: false,
+				governanceTokenMostlyDistributed: false,
+				hiddenConvenienceFees: null,
+				publicOffering: true,
+				selfFunded: null,
+				transparentConvenienceFees: true,
+				ventureCapital: true,
+			},
+		},
 		multiAddress: null,
 		privacy: {
 			analytics: {
