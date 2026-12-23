@@ -84,7 +84,7 @@ export const cakeWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
-			privacyPolicy: null,
+			privacyPolicy: 'https://cakewallet.com/privacy/',
 			transactionPrivacy: null,
 		},
 		profile: WalletProfile.GENERIC,
