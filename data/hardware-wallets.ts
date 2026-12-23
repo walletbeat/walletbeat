@@ -11,6 +11,7 @@ import { fireflyWallet } from './hardware-wallets/firefly'
 import { gridplusWallet } from './hardware-wallets/gridplus'
 import { imkeyWallet } from './hardware-wallets/imkey'
 import { keycardShell } from './hardware-wallets/keycard-shell'
+import { keypalWallet } from './hardware-wallets/keypal'
 import { keystoneWallet } from './hardware-wallets/keystone'
 import { ledgerWallet } from './hardware-wallets/ledger'
 import { ngrave } from './hardware-wallets/ngrave'
@@ -54,6 +55,7 @@ export const hardwareWallets = {
 	gridplus: gridplusWallet,
 	imkey: imkeyWallet,
 	keycardShell,
+	keypal: keypalWallet,
 	keystone: keystoneWallet,
 	ledger: ledgerWallet,
 	ngrave,

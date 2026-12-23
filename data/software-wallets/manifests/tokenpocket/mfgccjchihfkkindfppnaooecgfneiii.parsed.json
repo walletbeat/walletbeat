@@ -1,0 +1,18 @@
+{
+	"contentScripts": "UNRESTRICTED",
+	"externallyConnectable": "NOT_DECLARED",
+	"hostPermissions": "UNRESTRICTED",
+	"permissions": [
+		"alarms",
+		"storage",
+		"unlimitedStorage",
+		"notifications",
+		"tabs",
+		"offscreen",
+		"activeTab",
+		"windows",
+		"sidePanel",
+		"scripting"
+	],
+	"webAccessibleResources": "HTTP_AND_HTTPS"
+}

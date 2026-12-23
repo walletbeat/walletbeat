@@ -441,6 +441,8 @@ const browserPermissionRatings: Record<BrowserExtensionPermission, Rating.FAIL |
 	[BrowserExtensionPermission.WEB_NAVIGATION]: Rating.PASS,
 	// Read-only access to HTTP/S request metadata, used to detect and warn about insecure RPC connections.
 	[BrowserExtensionPermission.WEB_REQUEST]: Rating.PASS,
+	// Grants nothing, as the chrome.windows API requires no permission.
+	[BrowserExtensionPermission.WINDOWS]: Rating.PASS,
 
 	// Dangerous permissions: not necessary for a wallet and introduce serious risks.
 	// Exposes the user's physical location, not required for any wallet function and enables persistent user tracking.

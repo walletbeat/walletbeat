@@ -37,6 +37,7 @@ import { rainbow } from './software-wallets/rainbow'
 import { safe } from './software-wallets/safe'
 import { shapeshift } from './software-wallets/shapeshift'
 import { taho } from './software-wallets/taho'
+import { tokenpocket } from './software-wallets/tokenpocket'
 import { trustWallet } from './software-wallets/trust-wallet'
 import { uniswapWallet } from './software-wallets/uniswap-wallet'
 import { unratedTemplate as unratedSoftwareTemplate } from './software-wallets/unrated.tmpl'
@@ -112,6 +113,7 @@ export const softwareWallets = {
 	safe,
 	shapeshift,
 	taho,
+	tokenpocket,
 	trustWallet,
 	uniswapWallet,
 	walletchan,

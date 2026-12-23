@@ -204,6 +204,9 @@ export enum BrowserExtensionPermission {
 
 	/** Block or modify HTTP/S requests synchronously. */
 	WEB_REQUEST_BLOCKING = 'webRequestBlocking',
+
+	/** Not defined by Chrome, which exposes the chrome.windows API to all extensions; declaring it has no effect. */
+	WINDOWS = 'windows',
 }
 
 /**
