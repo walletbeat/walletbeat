@@ -2,6 +2,7 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { fullyClosedSource, } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 
@@ -13,7 +14,7 @@ export const oneInch: SoftwareWallet = {
 		coinspectId: '1inch',
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-15',
+		lastUpdated: '2026-12-22',
 		urls: {
 			appstore: 'https://apps.apple.com/us/app/1inch-defi-crypto-wallet/id1546049391',
 			docs: ['https://help.1inch.com/en/collections/2897068-1inch-wallet'],
@@ -50,7 +51,7 @@ export const oneInch: SoftwareWallet = {
 				'6963': null,
 			},
 		},
-		licensing: null,
+		licensing: fullyClosedSource,
 		monetization: null,
 		multiAddress: null,
 		privacy: {
