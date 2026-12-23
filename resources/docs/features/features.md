@@ -3329,7 +3329,7 @@ ERC-7730 transaction decoding details for a single complex benchmark transaction
 
 ### Type: `SoftwareWalletErc7730`
 
-ERC-7730 support for software wallets. Tracks whether the wallet can show human-readable descriptions for each complex benchmark transaction.
+ERC-7730 support for software wallets. Tracks whether the wallet can show human-readable descriptions for each complex benchmark transaction. An entry is `null` when that transaction has not been tested. The transaction legibility attribute needs every entry to rate ERC-7730 support.
 
 ```typescript
 type SoftwareWalletErc7730 = Record<ComplexBenchmarkTransactions, Erc7730TransactionDetails | null>
