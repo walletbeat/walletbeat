@@ -1,3 +1,4 @@
+import { mattmatt } from '@/data/contributors/0xmattmatt'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import { ren2140 } from '@/data/contributors/ren2140'
 import { flashbots } from '@/data/entities/flashbots'
@@ -62,13 +63,18 @@ import {
 	notSupportedWithRef,
 	supported,
 } from '@/schema/features/support'
-import { FeeDisplayLevel, FeeType } from '@/schema/features/transparency/fee-display'
+import {
+	FeeDisplayLevel,
+	FeeType,
+	WalletServiceFeeDisplayUnit,
+} from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { type MustRef, type References, refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 import { parseBrowserExtensionManifest } from '@/tools/manifest-collector/browser-ext-manifest-parser'
 import { parseMobileManifestJson } from '@/tools/manifest-collector/mobile-manifest-parser'
 import { mdParagraph } from '@/types/content'
+import { nonEmptySet } from '@/types/utils/non-empty'
 
 import { uniswapCalibur } from '../wallet-contracts/uniswap-calibur'
 import uniswapAndroidParsed from './manifests/uniswapWallet/android.parsed.json'
@@ -192,9 +198,9 @@ export const uniswapWallet: SoftwareWallet = {
 		displayName: 'Uniswap Wallet',
 		tableName: 'Uniswap',
 		coinspectId: 'uniswap',
-		contributors: [ren2140, minimalsm],
+		contributors: [ren2140, minimalsm, mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-16',
+		lastUpdated: '2026-12-18',
 		urls: {
 			androidManifestXml:
 				'https://raw.githubusercontent.com/Uniswap/interface/main/apps/mobile/android/app/src/main/AndroidManifest.xml',
@@ -1235,7 +1241,110 @@ export const uniswapWallet: SoftwareWallet = {
 			},
 		},
 		transparency: {
-			operationFees: null,
+			operationFees: {
+				[Variant.BROWSER]: {
+					builtInErc20Swap: supported({
+						ref: [
+							{
+								explanation:
+									'The swap review screen shows the network cost in US dollars and a separate fee line that says the swap is free.',
+								file: 'public/references/wallets/uniswap-wallet/screenshots/2026-12-18-uniswap-browser-swap.png',
+								label: 'Uniswap extension swap review screen for ETH to USDC on Ethereum',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: true,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+					erc20L1Transfer: supported({
+						ref: [
+							{
+								explanation: 'The send review screen shows the network cost in US dollars.',
+								file: 'public/references/wallets/uniswap-wallet/screenshots/2026-12-18-uniswap-browser-erc20-send.png',
+								label: 'Uniswap extension review screen for a USDC send on Ethereum',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: false,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+					ethL1Transfer: supported({
+						ref: [
+							{
+								explanation: 'The send review screen shows the network cost in US dollars.',
+								file: 'public/references/wallets/uniswap-wallet/screenshots/2026-12-18-uniswap-browser-eth-send.png',
+								label: 'Uniswap extension review screen for an ETH send on Ethereum',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: false,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+					uniswapUSDCToEtherSwap: supported({
+						ref: [
+							{
+								explanation:
+									'The approval screen shows the network cost in US dollars. No wallet fee is added to transactions from Uniswap.',
+								file: 'public/references/wallets/uniswap-wallet/screenshots/2026-12-18-uniswap-browser-uniswap-swap.png',
+								label:
+									'Uniswap extension approval screen for a swap request from the Uniswap web app',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: true,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+				},
+				[Variant.MOBILE]: null,
+			},
 			orderflowPractices: null,
 			releaseTransparency: {
 				artifactSigning: notSupported,
