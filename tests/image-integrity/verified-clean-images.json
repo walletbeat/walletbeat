@@ -1927,6 +1927,34 @@
 		"hash": "57302d2fdb3e31ddd66a299cfd122972925ce0087e3dcc814c4b676d47906bed",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-erc20-send-default.png": {
+		"hash": "ea1548b6b3223aca1a2bb53b8bfb86f7a216ff90a40aca97c44d56a249f3a3e5",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-erc20-send.png": {
+		"hash": "52cee7b5f740d21d7850c322946c3b4eadff88f03f5afa50ad40caddd4cbf495",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-eth-send-default.png": {
+		"hash": "da0bf14dc60d9717620505e58966af8d67d12c28e6f4a3981d9a652b2a3c1f75",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-eth-send.png": {
+		"hash": "9a3f59a978a648168be533dfd0e2b60f001824eb0162030820b2d1834d510d74",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-swap-default.png": {
+		"hash": "cfd1b53894cb1f10f50c917139b5b0d897d650e258af7e3d3d3d7628e75c26d1",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-swap.png": {
+		"hash": "d3109cee739e6b52e29da5237f05b43603054c2c5dc4a17ddb3f53da0cb2e8b2",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/zerion/screenshots/2026-12-18-zerion-browser-uniswap-swap.png": {
+		"hash": "0c69b36c5d3c6286e885b237147708d08172576966ffd66050349ec25637b95f",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/robot.png": {
 		"hash": "e79045fb9ca786cffb763c8bedccabc94161f2534418f7826c31f2a3e4210ce7",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]

@@ -50,11 +50,22 @@ const intentionalPropagationDifferences = new Set([
 		path: 'accountSupport.eip7702.ref',
 	}),
 	// Fee transparency cites only the operations with the least comprehensive fee display.
-	// Zeus's is cross-chain bridging, so its built-in swap row is not cited.
+	// For Gem Wallet and Zeus, that is cross-chain bridging. For Zerion, it is the Uniswap
+	// swap. Each wallet's other operation rows are not cited.
 	propagationDifferenceKey({
 		attributeId: 'feeTransparency',
 		outcomeId: 'some_non_comprehensive_fees',
 		path: 'transparency.operationFees.builtInErc20Swap.ref',
+	}),
+	propagationDifferenceKey({
+		attributeId: 'feeTransparency',
+		outcomeId: 'some_non_comprehensive_fees',
+		path: 'transparency.operationFees.uniswapUSDCToEtherSwap.ref',
+	}),
+	propagationDifferenceKey({
+		attributeId: 'feeTransparency',
+		outcomeId: 'some_non_comprehensive_fees',
+		path: 'chainAbstraction.bridging.builtInBridging.ref',
 	}),
 	// WalletChan's is its built-in swap, which hides fees until one action. Its transfer and
 	// Uniswap rows show fees by default, so they are not cited.
