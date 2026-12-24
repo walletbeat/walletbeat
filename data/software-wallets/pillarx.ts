@@ -55,7 +55,12 @@ export const pillarx: SoftwareWallet = {
 				erc7828: notSupported,
 				erc7831: notSupported,
 			},
-			nonChainSpecificEnsResolution: null,
+			nameServices: {
+				ens: null,
+				gwei: null,
+				wei: null,
+				xns: null,
+			},
 		},
 		chainAbstraction: null,
 		chainConfigurability: null,

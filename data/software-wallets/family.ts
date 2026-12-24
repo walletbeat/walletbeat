@@ -50,7 +50,12 @@ export const family: SoftwareWallet = {
 				erc7828: null,
 				erc7831: null,
 			},
-			nonChainSpecificEnsResolution: null,
+			nameServices: {
+				ens: null,
+				gwei: null,
+				wei: null,
+				xns: null,
+			},
 		},
 		chainAbstraction: null,
 		chainConfigurability: null,
