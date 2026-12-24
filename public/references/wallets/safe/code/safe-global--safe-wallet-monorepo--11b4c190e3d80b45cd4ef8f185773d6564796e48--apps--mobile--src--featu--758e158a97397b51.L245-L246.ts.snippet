@@ -1,0 +1,35 @@
+{
+	"highlightRanges": [
+		{
+			"first": 245,
+			"last": 246
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const routeSessionRequest = async (ctx: RouteContext): Promise<RoutedResponse> => {"
+			],
+			"startLine": 97
+		},
+		{
+			"lines": [
+				"  if (method === 'eth_sendTransaction' || method === 'wallet_sendCalls') {"
+			],
+			"startLine": 202
+		},
+		{
+			"lines": [
+				"    }",
+				"    return { id, jsonrpc: '2.0', result: DEFERRED_RESULT } as unknown as RoutedResponse",
+				"  }",
+				"",
+				"  return unsupportedError(id)",
+				"}",
+				"",
+				"export const isDeferredResponse = (r: RoutedResponse): boolean => 'result' in r && r.result === DEFERRED_RESULT"
+			],
+			"startLine": 241
+		}
+	]
+}

@@ -1,0 +1,66 @@
+{
+	"highlightRanges": [
+		{
+			"first": 84,
+			"last": 108
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"class WalletConnectWallet {"
+			],
+			"startLine": 26
+		},
+		{
+			"lines": [
+				"  public async accountsChanged(topic: string, chainId: string, address: string) {"
+			],
+			"startLine": 71
+		},
+		{
+			"lines": [
+				"    return this.web3Wallet?.emitSessionEvent({"
+			],
+			"startLine": 74
+		},
+		{
+			"lines": [
+				"      chainId: eipChainId,",
+				"    })",
+				"  }",
+				"",
+				"  private getNamespaces(proposal: WalletKitTypes.SessionProposal, currentChainId: string, safeAddress: string) {",
+				"    // As workaround, we pretend to support all the required chains plus the current Safe's chain",
+				"    const requiredChains = proposal.params.requiredNamespaces[EIP155]?.chains || []",
+				"",
+				"    const supportedChainIds = [currentChainId].concat(requiredChains.map(stripEip155Prefix))",
+				"",
+				"    const eip155ChainIds = supportedChainIds.map(getEip155ChainId)",
+				"    const eip155Accounts = eip155ChainIds.map((eip155ChainId) => `${eip155ChainId}:${safeAddress}`)",
+				"",
+				"    // Don't include optionalNamespaces methods/events",
+				"    const methods = uniq((proposal.params.requiredNamespaces[EIP155]?.methods || []).concat(SAFE_COMPATIBLE_METHODS))",
+				"    const events = uniq((proposal.params.requiredNamespaces[EIP155]?.events || []).concat(SAFE_COMPATIBLE_EVENTS))",
+				"",
+				"    return buildApprovedNamespaces({",
+				"      proposal: proposal.params,",
+				"      supportedNamespaces: {",
+				"        [EIP155]: {",
+				"          chains: eip155ChainIds,",
+				"          accounts: eip155Accounts,",
+				"          methods,",
+				"          events,",
+				"        },",
+				"      },",
+				"    })",
+				"  }",
+				"",
+				"  public async approveSession(",
+				"    proposal: WalletKitTypes.SessionProposal,",
+				"    currentChainId: string,"
+			],
+			"startLine": 80
+		}
+	]
+}

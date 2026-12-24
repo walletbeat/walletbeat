@@ -1,0 +1,42 @@
+{
+	"highlightRanges": [
+		{
+			"first": 109,
+			"last": 114
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const WalletConnectProvider = ({ children }: { children: ReactNode }) => {"
+			],
+			"startLine": 63
+		},
+		{
+			"lines": [
+				"  useEffect(() => {",
+				"    walletConnectInstance"
+			],
+			"startLine": 102
+		},
+		{
+			"lines": [
+				"      .then(() => setWalletConnect(walletConnectInstance))",
+				"      .catch(setError)",
+				"  }, [])",
+				"",
+				"  // Update chainId/safeAddress",
+				"  useEffect(() => {",
+				"    if (!walletConnect || !chainId || !safeAddress) return",
+				"",
+				"    walletConnect.updateSessions(chainId, safeAddress).catch(setError)",
+				"  }, [walletConnect, chainId, safeAddress])",
+				"",
+				"  //",
+				"  // --- Subscribe to requests",
+				"  //"
+			],
+			"startLine": 105
+		}
+	]
+}
