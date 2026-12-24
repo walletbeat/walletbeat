@@ -1031,6 +1031,26 @@
 		"hash": "4b7877c0146d08ca3825fea28b7ff9e62af4c182b6fae1533cedc12dc33c1965",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/phantom/screenshots/2026-12-18-phantom-browser-erc20-send.png": {
+		"hash": "a3c9f590d2f147cd98aa495f17e3da549e87acf4e89edf3291c2be029b1a4833",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/phantom/screenshots/2026-12-18-phantom-browser-eth-send.png": {
+		"hash": "f75ba8662da7b938522f75e840d1134e35790daff9bd87d1c359ea072671f380",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/phantom/screenshots/2026-12-18-phantom-browser-swap-network-fee-hover.png": {
+		"hash": "788379f43931b7114c3bf357acb59e386b404acfa47e8bd361e3511a8b23a248",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/phantom/screenshots/2026-12-18-phantom-browser-swap.png": {
+		"hash": "8a66d1836e4325541892efa09affd33472f619d011e7ef17df198aa3e82a5548",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/phantom/screenshots/2026-12-18-phantom-browser-uniswap-swap.png": {
+		"hash": "302e93bb6d17b6e57ddfabc066c0b5d8bbad0bf901710702a2c250e88c88bfa6",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/rabby/screenshots/2026-02-27-transaction_legibility_1.png": {
 		"hash": "c96f27da5a7b2f8f4ca0c3255da0b422745bd20aa758c657c286bcd1b865afd7",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
