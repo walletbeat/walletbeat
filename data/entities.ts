@@ -25,6 +25,7 @@ import { sentry } from '@/data/entities/sentry'
 import { shapeshiftDao } from '@/data/entities/shapeshift'
 import { sonicLabs } from '@/data/entities/sonic-labs'
 import { thesis } from '@/data/entities/thesis'
+import { triamazikamno } from '@/data/entities/triamazikamno'
 import { trustWallet } from '@/data/entities/trust-wallet'
 import { uniswapLabs } from '@/data/entities/uniswap-labs'
 import { walletbeat } from '@/data/entities/walletbeat'
@@ -63,6 +64,7 @@ export const allEntities = {
 	shapeshift: shapeshiftDao,
 	sonicLabs,
 	thesis,
+	triamazikamno,
 	trustWallet,
 	uniswapLabs,
 	walletbeat,
