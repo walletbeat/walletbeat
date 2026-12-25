@@ -379,6 +379,10 @@
 		"hash": "afc65e5c6c0046a8002ed85875f39de07e7a2f41934870156704d57345337146",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/wallets/railoxide.png": {
+		"hash": "9f4c5059ce4ea411833371bc97cf1cef5ece25b15fc61f32783e2c5b5a409e8e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/images/wallets/rainbow.svg": {
 		"hash": "c050ab494ff611ed75e0ba88655b539ffcd831b1909c911839ebe8d31230998d",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
