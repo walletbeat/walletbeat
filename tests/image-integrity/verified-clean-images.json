@@ -2811,6 +2811,82 @@
 		"hash": "18284aa176975b5334607591857b153838707c01ec9430a5eedf22f013fdfbd3",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/ambire-hardware-wallet-support.png": {
+		"hash": "7c56963d85ab15cadc7dddb9934be72e5a4f50c7ee889cf6f94b9b94a9298be5",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/bitget-hardware-wallet-support.png": {
+		"hash": "cbf20a772e148820fb0ae31a89492601c98fe2513a504e97e22ae04fc12a70b3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/bridge-wallet-hardware-wallet-support.png": {
+		"hash": "5ae02a83c24e67b336ba5851b144cdfeed14e90a09046805c6feb3cc5d0cc4b3",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/coinbase-hardware-wallet-support.png": {
+		"hash": "6beb35fd9c73e75ac5ad922688aa529d4f27df784bd812a8195fde4187c55b61",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/gem-hardware-wallet-support.png": {
+		"hash": "957f7f71e0c748805973f58e4b388e0525c8fe1e490d7ee861e9c926adb29989",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/hardware-wallet-support-tier-list.png": {
+		"hash": "85e0442cba57d4f120ca670130cdb1def4879bec18fb158889c52756e5163075",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/imtoken-hardware-wallet-support.png": {
+		"hash": "92a83012690ab4b17c9467efe99f3c7afd3861fc765049041f560d29186adba6",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/metamask-hardware-wallet-support.png": {
+		"hash": "122c501da0c5a6ac571d557a227554818cd6875d90e84e0d4760767bf24855ee",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/nufi-hardware-wallet-support.png": {
+		"hash": "8ce633bc0a66104d33fbbd719f152410ae0f49cba2320cb66025e72054e1c4df",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/okx-hardware-wallet-support.png": {
+		"hash": "8a6823d8a94afc727340ab535a5edcceb2d27c75913fdb9062f403c1e80b2efa",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/phantom-hardware-wallet-support.png": {
+		"hash": "225376aaf5a446b24092cb965df3e0f886da88034d072c03f130b8039d2f52c5",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/pillarx-hardware-wallet-support.png": {
+		"hash": "fe036f4dd3ff9d4980b170e4de6fbe9afe089f5e458a5c38fbc83c613643176c",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/rabby-hardware-wallet-support.png": {
+		"hash": "a68aa1fcef0d6b964e9613128ce743b66b3a340ad92704e42c6919f69740788d",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/rainbow-hardware-wallet-support.png": {
+		"hash": "455eceee7246403ba19fc309872f47ee2b4ca8f92066bb9663af4c6a0cdb6e2a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/safe-hardware-wallet-support.png": {
+		"hash": "d621232a808e5515cdd49a4d59b25845c04b40d6e38cdcf375011971cc61d988",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/trust-hardware-wallet-support.png": {
+		"hash": "61b443dd62af115fbbb78311281b11b788aa30cfdadf3f98ddc4c6cb3ed65ccf",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/uniswap-hardware-wallet-support.png": {
+		"hash": "9ff9301fe1746960448953a8655dd471f65a3cafa9e156129a0f73cbdcb507dd",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/walletchan-hardware-wallet-support.png": {
+		"hash": "43620c3fb9797de19e652c76ded0964c1a7b973fdc73da9681c6df327cd7c26e",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/zerion-hardware-wallet-support.png": {
+		"hash": "78e2ab9f07e38445969eb8787c07af72f179a26a00f35138b6f804023ad7d3fc",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
