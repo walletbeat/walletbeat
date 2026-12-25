@@ -342,6 +342,8 @@ export const zerion: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -839,6 +841,8 @@ export const zerion: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: {
 				contractTransactionWarning: supported<WithRef<ContractTransactionWarning>>({

@@ -565,6 +565,8 @@ export const rainbow: SoftwareWallet = {
 					walletSponsored: featureSupported,
 				},
 			},
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -1507,6 +1509,8 @@ export const rainbow: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			// Mobile only. The leak fields come from the app's network traffic,
 			// captured through a local proxy to see which service performs each

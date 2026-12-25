@@ -192,6 +192,8 @@ export const phantom: SoftwareWallet = {
 		chainConfigurability: notSupported,
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -353,6 +355,8 @@ export const phantom: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: securityAudits,
 			scamAlerts: null,
 			securityBestPractices: {

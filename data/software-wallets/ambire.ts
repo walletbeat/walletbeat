@@ -457,6 +457,8 @@ export const ambire: SoftwareWallet = {
 					walletSponsored: featureSupported,
 				},
 			},
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -988,6 +990,8 @@ export const ambire: SoftwareWallet = {
 				}),
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: v2Audits,
 			scamAlerts: {
 				contractTransactionWarning: supported<WithRef<ContractTransactionWarning>>({

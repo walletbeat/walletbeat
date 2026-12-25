@@ -234,6 +234,8 @@ export const coinbaseWallet: SoftwareWallet = {
 		},
 		ecosystem: {
 			delegation: null,
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {
@@ -478,6 +480,8 @@ export const coinbaseWallet: SoftwareWallet = {
 			}),
 			// Audits cover the Coinbase Smart Wallet contracts that power Coinbase Wallet passkey-created accounts.
 			// Legacy 12-word-recovery-phrase accounts are EOAs and out of scope for these audits.
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [
 				{
 					ref: 'https://github.com/coinbase/smart-wallet/blob/0fe87f18488fa89b792896d79de3200242778a68/audits/Cantina-December-2023.pdf#binary-file',

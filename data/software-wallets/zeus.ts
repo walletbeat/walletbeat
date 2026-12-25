@@ -152,6 +152,8 @@ export const zeus: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: null,
+			frameTransactions: null,
+			postQuantumMigration: null,
 		},
 		integration: {
 			browser: 'NOT_A_BROWSER_WALLET',
@@ -246,6 +248,8 @@ export const zeus: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: {
 				contractTransactionWarning: notSupportedWithRef({
