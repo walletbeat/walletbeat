@@ -24,6 +24,7 @@ import { segment } from '@/data/entities/segment'
 import { sentry } from '@/data/entities/sentry'
 import { shapeshiftDao } from '@/data/entities/shapeshift'
 import { sonicLabs } from '@/data/entities/sonic-labs'
+import { tangem } from '@/data/entities/tangem'
 import { thesis } from '@/data/entities/thesis'
 import { trustWallet } from '@/data/entities/trust-wallet'
 import { uniswapLabs } from '@/data/entities/uniswap-labs'
@@ -62,6 +63,7 @@ export const allEntities = {
 	sentry,
 	shapeshift: shapeshiftDao,
 	sonicLabs,
+	tangem,
 	thesis,
 	trustWallet,
 	uniswapLabs,
