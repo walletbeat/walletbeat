@@ -1,0 +1,7 @@
+{
+	"contentScripts": "HTTP_AND_HTTPS",
+	"externallyConnectable": "NOT_DECLARED",
+	"hostPermissions": "HTTPS_ONLY",
+	"permissions": ["storage", "tabs", "scripting"],
+	"webAccessibleResources": "NONE"
+}
