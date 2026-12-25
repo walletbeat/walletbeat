@@ -151,6 +151,10 @@
 		"hash": "ee5b596b2a23463dbd6970a20787335788406cf4a3a2f072e2ae12d80d1bb128",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/liberty-swap.png": {
+		"hash": "fbba42b7a0c4fbae879236d46bcfa83d329a9daa94e1a7f4e866be1a42130ba5",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/images/entities/lifi.svg": {
 		"hash": "daad34d435e67e6694a11db27ac0a2eb440abe2fc757c40059d586a266ef0fac",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -418,6 +422,10 @@
 	"public/images/wallets/zeus.svg": {
 		"hash": "b12bbde397458f85030ae02e200b2807f0ba7c82c0381c0192715390362887b9",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/zkx-wallet.png": {
+		"hash": "3d4fbbf430469a7ee16140786a99ea0d3d8aeb351f8d233f4883ac1fb5004431",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/logo-dark.svg": {
 		"hash": "3afe0410d9d5940cc672131249f27807357687081ec7cefcd6a6d0e3f71a57ff",
