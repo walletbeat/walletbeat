@@ -119,7 +119,42 @@ export const exodus: SoftwareWallet = {
 		profile: WalletProfile.GENERIC,
 		security: {
 			accountRecovery: null,
-			bugBountyProgram: null,
+			bugBountyProgram: supported<BugBountyProgramImplementation>({
+				ref: [
+					{
+						explanation:
+							'Exodus runs a public bug bounty program on HackerOne. It launched in November 2020.',
+						label: 'Exodus bug bounty policy on HackerOne',
+						url: 'https://hackerone.com/exodus',
+					},
+					{
+						explanation:
+							'The desktop, Android, and iOS apps are in scope, along with Exodus libraries, APIs, domains, and smart contracts. Rewards for the apps range from $100 to $10,000.',
+						label: 'Exodus bug bounty scope and rewards on HackerOne',
+						url: 'https://hackerone.com/exodus/policy_scopes',
+					},
+				],
+				availability: BugBountyProgramAvailability.ACTIVE,
+				coverageBreadth: 'FULL_SCOPE',
+				dateStarted: '2020-11-04',
+				disclosure: notSupported,
+				legalProtections: supported({
+					type: LegalProtectionType.SAFE_HARBOR,
+					ref: {
+						explanation:
+							'The Safe Harbor section says Exodus will not initiate legal action over activities that follow the policy.',
+						label: 'Safe Harbor section of the Exodus bug bounty policy',
+						url: 'https://hackerone.com/exodus',
+					},
+				}),
+				platform: BugBountyPlatform.HACKER_ONE,
+				rewards: supported({
+					currency: 'USD',
+					maximum: 10000,
+					minimum: 100,
+				}),
+				upgradePathAvailable: true,
+			}),
 			duressResistance: null,
 			hardwareWalletSupport: null,
 			keysHandling: null,
@@ -127,7 +162,20 @@ export const exodus: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
-			publicSecurityAudits: null,
+			publicSecurityAudits: [
+				{
+					ref: {
+						explanation:
+							'Cure53 audited the source code of the Exodus iOS app and tested it in March 2019. It found one low severity issue, later marked as a false alert, and two informational issues.',
+						label: 'Cure53 security report on the Exodus iOS mobile app',
+						url: 'https://cure53.de/pentest-report_exodus.pdf',
+					},
+					auditDate: '2019-03-13',
+					auditor: cure53,
+					unpatchedFlaws: 'NONE_FOUND',
+					variantsScope: { [Variant.MOBILE]: true },
+				},
+			],
 			scamAlerts: null,
 			securityBestPractices: null,
 			transactionLegibility: null,
