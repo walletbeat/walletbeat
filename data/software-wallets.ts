@@ -43,6 +43,7 @@ import { unratedTemplate as unratedSoftwareTemplate } from './software-wallets/u
 import { walletchan } from './software-wallets/walletchan'
 import { zerion } from './software-wallets/zerion'
 import { zeus } from './software-wallets/zeus'
+import { zkxWallet } from './software-wallets/zkx-wallet'
 
 const softwareWalletAttributeGroupIds = [
 	AttributeGroupId.Security,
@@ -117,6 +118,7 @@ export const softwareWallets = {
 	walletchan,
 	zerion,
 	zeus,
+	zkxWallet,
 } as const satisfies Record<string, SoftwareWallet>
 
 /** Type predicate for software wallet names. */
