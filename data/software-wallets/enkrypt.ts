@@ -5,7 +5,6 @@ import {
 	BugBountyPlatform,
 	BugBountyProgramAvailability,
 	type BugBountyProgramImplementation,
-	CoverageBreadth,
 	LegalProtectionType,
 } from '@/schema/features/security/bug-bounty-program'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
@@ -13,7 +12,6 @@ import { notSupported, supported } from '@/schema/features/support'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
-import { nonEmptySet } from '@/types/utils/non-empty'
 
 export const enkrypt: SoftwareWallet = {
 	metadata: {
