@@ -33,6 +33,7 @@ import { okx } from './software-wallets/okx'
 import { phantom } from './software-wallets/phantom'
 import { pillarx } from './software-wallets/pillarx'
 import { rabby } from './software-wallets/rabby'
+import { railwayWallet } from './software-wallets/railway-wallet'
 import { rainbow } from './software-wallets/rainbow'
 import { safe } from './software-wallets/safe'
 import { shapeshift } from './software-wallets/shapeshift'
@@ -108,6 +109,7 @@ export const softwareWallets = {
 	phantom,
 	pillarx,
 	rabby,
+	railwayWallet,
 	rainbow,
 	safe,
 	shapeshift,
