@@ -1,7 +1,15 @@
 import { mattmatt } from '@/data/contributors/0xmattmatt'
+import { cure53 } from '@/data/entities/cure53'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
+import {
+	BugBountyPlatform,
+	BugBountyProgramAvailability,
+	type BugBountyProgramImplementation,
+	LegalProtectionType,
+} from '@/schema/features/security/bug-bounty-program'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { notSupported, supported } from '@/schema/features/support'
 import {
 	FOSSLicense,
 	LicensingType,
@@ -18,7 +26,7 @@ export const exodus: SoftwareWallet = {
 		coinspectId: 'exodus',
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-22',
+		lastUpdated: '2026-12-23',
 		urls: {
 			appstore: 'https://apps.apple.com/us/app/exodus-crypto-payments/id1414384820',
 			docs: ['https://www.exodus.com/support/en'],
@@ -104,7 +112,34 @@ export const exodus: SoftwareWallet = {
 				license: SourceNotAvailableLicense.PROPRIETARY,
 			},
 		},
-		monetization: null,
+		monetization: {
+			ref: [
+				{
+					explanation:
+						'Exodus reports its revenue by source, including swaps, fiat onboarding, staking, and consulting. Most of it comes from fees that API providers pay to Exodus.',
+					label: 'Exodus 2025 annual report',
+					url: 'https://investors.exodus.com/investors/sec-filings/all-sec-filings/content/0001821534-26-000009/0001821534-26-000009.pdf',
+				},
+				{
+					explanation:
+						'Exodus sold Class A common stock in a public offering that ended in May 2021. The net proceeds to the company were $52.5 million.',
+					label: 'Exodus Form 10 registration statement',
+					url: 'https://www.sec.gov/Archives/edgar/data/1821534/000114036124023544/ny20022043x2_1012ga.htm',
+				},
+			],
+			revenueBreakdownIsPublic: true,
+			strategies: {
+				donations: false,
+				ecosystemGrants: false,
+				governanceTokenLowFloat: false,
+				governanceTokenMostlyDistributed: false,
+				hiddenConvenienceFees: null,
+				publicOffering: true,
+				selfFunded: null,
+				transparentConvenienceFees: null,
+				ventureCapital: null,
+			},
+		},
 		multiAddress: null,
 		privacy: {
 			analytics: {
@@ -113,7 +148,7 @@ export const exodus: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
-			privacyPolicy: null,
+			privacyPolicy: 'https://www.exodus.com/privacy',
 			transactionPrivacy: null,
 		},
 		profile: WalletProfile.GENERIC,
