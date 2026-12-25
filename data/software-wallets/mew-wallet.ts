@@ -5,7 +5,6 @@ import {
 	BugBountyPlatform,
 	BugBountyProgramAvailability,
 	type BugBountyProgramImplementation,
-	CoverageBreadth,
 	LegalProtectionType,
 } from '@/schema/features/security/bug-bounty-program'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
