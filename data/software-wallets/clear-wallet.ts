@@ -2,6 +2,8 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { notSupported } from '@/schema/features/support'
+import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 
@@ -13,7 +15,7 @@ export const clearWallet: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [mattmatt],
 		iconExtension: 'png',
-		lastUpdated: '2026-12-15',
+		lastUpdated: '2026-12-23',
 		urls: {
 			docs: ['https://clear-wallet.flashsoft.eu/docs/'],
 			extensions: [
@@ -52,8 +54,56 @@ export const clearWallet: SoftwareWallet = {
 				'6963': null,
 			},
 		},
-		licensing: null,
-		monetization: null,
+		licensing: {
+			type: LicensingType.SINGLE_WALLET_REPO_AND_LICENSE,
+			walletAppLicense: {
+				ref: {
+					explanation: 'The Clear Wallet repository is licensed under the MIT license.',
+					label: 'Clear Wallet LICENSE file',
+					url: 'https://github.com/andrei0x309/clear-wallet/blob/044db6666801da7d3a52fe60ef3965665e0372c5/LICENSE#not-line-specific',
+				},
+				license: FOSSLicense.MIT,
+			},
+		},
+		monetization: {
+			ref: [
+				{
+					explanation:
+						'The Clear Wallet docs say the wallet has no revenue model, is made by a single developer and accepts donations.',
+					label: 'Clear Wallet docs: Introduction',
+					url: 'https://clear-wallet.flashsoft.eu/docs/#no-ads',
+				},
+				{
+					explanation:
+						'The settings screen says that Clear Wallet has no fees and no revenue model, and links to a donation page.',
+					label: 'Clear Wallet settings screen source',
+					url: 'https://github.com/andrei0x309/clear-wallet/blob/044db6666801da7d3a52fe60ef3965665e0372c5/src/views/SettingsTab.vue#L237-L243',
+				},
+				{
+					explanation: 'The developer accepts tips by card, PayPal, or crypto.',
+					label: 'Tip page of the developer',
+					url: 'https://blog.flashsoft.eu/tip-me',
+				},
+				{
+					explanation:
+						'Optimism Retro Funding results list Clear Wallet as not eligible, with a reward of 0 OP.',
+					label: 'Optimism Retro Funding Season 8 results',
+					url: 'https://github.com/ethereum-optimism/Retro-Funding/blob/24c3bad69a0d7a5714f03decaebf44c999b6598c/results/S8/M11/outputs/devtooling__results.json#L6933-L6938',
+				},
+			],
+			revenueBreakdownIsPublic: false,
+			strategies: {
+				donations: true,
+				ecosystemGrants: false,
+				governanceTokenLowFloat: false,
+				governanceTokenMostlyDistributed: false,
+				hiddenConvenienceFees: false,
+				publicOffering: false,
+				selfFunded: null,
+				transparentConvenienceFees: false,
+				ventureCapital: false,
+			},
+		},
 		multiAddress: null,
 		privacy: {
 			analytics: {
@@ -62,13 +112,13 @@ export const clearWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
-			privacyPolicy: null,
+			privacyPolicy: 'https://github.com/andrei0x309/clear-wallet/blob/main/PRIVACY_POLICY.md',
 			transactionPrivacy: null,
 		},
 		profile: WalletProfile.GENERIC,
 		security: {
 			accountRecovery: null,
-			bugBountyProgram: null,
+			bugBountyProgram: notSupported,
 			duressResistance: null,
 			hardwareWalletSupport: null,
 			keysHandling: null,
@@ -76,7 +126,7 @@ export const clearWallet: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
-			publicSecurityAudits: null,
+			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,
 			transactionLegibility: null,
