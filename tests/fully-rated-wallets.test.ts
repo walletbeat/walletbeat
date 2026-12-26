@@ -9,6 +9,7 @@ const expectedFullyRatedWallets: WalletName[] = [
 	'rabby',
 	'rainbow',
 	'uniswapWallet',
+	'walletchan',
 ]
 
 function unratedAttributeIds(walletName: WalletName): string[] {

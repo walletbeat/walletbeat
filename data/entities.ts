@@ -7,19 +7,24 @@ import { apple } from '@/data/entities/apple'
 import { buidlGuidl } from '@/data/entities/buidlguidl'
 import { cakeLabs } from '@/data/entities/cake-labs'
 import { citrea } from '@/data/entities/citrea'
+import { cloakedTechnologies } from '@/data/entities/cloaked'
 import { cloudflare } from '@/data/entities/cloudflare'
 import { cloudinary } from '@/data/entities/cloudinary'
+import { club48 } from '@/data/entities/club48'
+import { coingeckoService } from '@/data/entities/coingecko-service'
 import { consensys } from '@/data/entities/consensys'
 import { deBank } from '@/data/entities/debank'
 import { edgeEntity } from '@/data/entities/edge'
 import { exodusEntity } from '@/data/entities/exodus'
 import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
+import { gridplus } from '@/data/entities/gridplus'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
 import { monad } from '@/data/entities/monad'
 import { myEtherWallet } from '@/data/entities/myetherwallet'
 import { quicknode } from '@/data/entities/quicknode'
 import { rainbow } from '@/data/entities/rainbow'
+import { relayService } from '@/data/entities/relay-service'
 import { rightToPrivacyFoundation } from '@/data/entities/right-to-privacy-foundation'
 import { rudderstack } from '@/data/entities/rudderstack'
 import { segment } from '@/data/entities/segment'
@@ -31,6 +36,23 @@ import { triamazikamno } from '@/data/entities/triamazikamno'
 import { trustWallet } from '@/data/entities/trust-wallet'
 import { uniswapLabs } from '@/data/entities/uniswap-labs'
 import { walletbeat } from '@/data/entities/walletbeat'
+import {
+	walletchanConfiguredRpcProviders,
+	walletchanEntity,
+	walletchanPrivacyRelayers,
+} from '@/data/entities/walletchan'
+import {
+	bankrService,
+	ensLimoService,
+	fastRelayService,
+	fourbyteService,
+	gnsGatewayService,
+	privacyAssociationService,
+	reownService,
+	safeService,
+	sourcifyService,
+	web3GatewayService,
+} from '@/data/entities/walletchan-services'
 import { zerionEntity } from '@/data/entities/zerion'
 import type { Entity } from '@/schema/entity'
 
@@ -45,33 +67,51 @@ export const allEntities = {
 	ambire: ambireEntity,
 	andrei0x309,
 	apple,
+	bankrService,
 	buidlGuidl,
 	cakeLabs,
 	citrea,
+	cloakedTechnologies,
 	cloudflare,
 	cloudinary,
+	club48,
+	coingeckoService,
 	consensys,
 	debank: deBank,
 	edge: edgeEntity,
+	ensLimoService,
 	exodus: exodusEntity,
+	fastRelayService,
 	flashbots,
+	fourbyteService,
 	github,
+	gnsGatewayService,
+	gridplus,
 	hyperFoundation,
 	monad,
 	myEtherWallet,
+	privacyAssociationService,
 	quicknode,
 	rainbow,
+	relayService,
+	reownService,
 	rightToPrivacyFoundation,
 	rudderstack,
+	safeService,
 	segment,
 	sentry,
 	shapeshift: shapeshiftDao,
 	sonicLabs,
+	sourcifyService,
 	thesis,
 	triamazikamno,
 	trustWallet,
 	uniswapLabs,
 	walletbeat,
+	walletchan: walletchanEntity,
+	walletchanConfiguredRpcProviders,
+	walletchanPrivacyRelayers,
+	web3GatewayService,
 	zerion: zerionEntity,
 }
 

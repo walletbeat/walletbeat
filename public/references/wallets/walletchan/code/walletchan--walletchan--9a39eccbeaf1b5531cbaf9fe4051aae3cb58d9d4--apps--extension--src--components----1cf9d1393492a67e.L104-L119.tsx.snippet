@@ -1,0 +1,64 @@
+{
+	"highlightRanges": [
+		{
+			"first": 104,
+			"last": 119
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export default function Signing() {"
+			],
+			"startLine": 49
+		},
+		{
+			"lines": [
+				"  return <HardwareWalletSetupShell><AppScreen>"
+			],
+			"startLine": 86
+		},
+		{
+			"lines": [
+				"    <ScreenBody pt={4} sx={{ \"@media (max-height: 600px)\": { py: 2 } }}>",
+				"      <VStack"
+			],
+			"startLine": 88
+		},
+		{
+			"lines": [
+				"        sx={{"
+			],
+			"startLine": 96
+		},
+		{
+			"lines": [
+				"          },",
+				"        }}",
+				"      >",
+				"        {!request ? <Text role=\"status\">{ended || \"Preparing request…\"}</Text> : <>",
+				"          <SigningDetails {...request} />",
+				"          {reply ? <>",
+				"            <Text fontSize=\"sm\" py={2}>Show your Shell’s signature QR to the camera.</Text>",
+				"            {error && <Text role=\"alert\" color=\"status.error.emphasis\">{error}</Text>}",
+				"            <Scanner type=\"eth-signature\" label=\"Scan signature\" onRead={signature => { setError(\"\"); port.current?.postMessage({ signature }); }} />",
+				"            <Button variant=\"secondary\" w=\"full\" onClick={() => setReply(false)}>Show request again</Button>",
+				"          </> : <>",
+				"            <Text>",
+				"              {request.frames.length > 1",
+				"                ? `Scan all ${request.frames.length} frames with your Shell.`",
+				"                : \"Scan with your Shell to review and sign.\"}",
+				"            </Text>",
+				"            <Box p={6} bg=\"white\" borderRadius=\"lg\" maxW=\"min(100%, max(288px, 50dvh))\">",
+				"              <QRCodeSVG role=\"img\" aria-label=\"Signing request QR code\" value={request.frames[frame]} size={320} level=\"L\" style={{ maxWidth: \"100%\", height: \"auto\", display: \"block\" }} />",
+				"            </Box>",
+				"            <Button variant=\"brand\" w=\"full\" onClick={() => setReply(true)}>Scan signature</Button>",
+				"          </>}",
+				"        </>}",
+				"        <Button variant=\"ghost\" onClick={cancel}>{ended ? \"Close\" : \"Cancel\"}</Button>",
+				"      </VStack>"
+			],
+			"startLine": 100
+		}
+	]
+}

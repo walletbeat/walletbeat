@@ -1,0 +1,29 @@
+WalletChan v4.5.0 build verification
+Review date: 2026-12-26
+Source commit: 9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4
+https://github.com/walletchan/walletchan/releases/tag/v4.5.0
+
+Offline builds
+Extracted the tag with git archive and prepared cached dependencies with
+pnpm install --offline --frozen-lockfile on macOS arm64, Node.js 23.3.0
+and pnpm 9.0.0. Ran both commands from apps/extension:
+
+  sandbox-exec -p '(version 1)(allow default)(deny network*)' pnpm zip
+  sandbox-exec -p '(version 1)(allow default)(deny network*)' pnpm zip:firefox
+
+A Node.js TCP connection attempt returned EPERM under this policy.
+Both builds verified six pinned Privacy Pools artifacts and produced ZIPs.
+
+Release packaging
+The package scripts use zip -r. Set the built files' modification times to
+Unix timestamp 1700000000, then repeated zip -r from each output directory.
+Entry names, order and extracted contents matched. ZIP digests changed.
+These SHA-256 values compare local packaging runs of the same build output.
+They do not establish byte-for-byte reproduction of published assets.
+
+walletchan-v4.5.0 274 identical files
+zip/walletchan-v4.5.0.zip 8537059561d97883a16b9727de08bb9dd2cc224812c328794e4bc05748996884
+walletchan-v4.5.0-repacked.zip 108842cef40927a13ef12931c3aff5687dace1da1c226ef3e8854436291bbe7f
+walletchan-firefox-v4.5.0 269 identical files
+zip/walletchan-firefox-v4.5.0.zip 4dce2936a55ccca459a08e5c91ca8ce89adb7b1414d023db1931e0b0344625e7
+walletchan-firefox-v4.5.0-repacked.zip 72435aa5bbb45aaceb4eb2507970b260303c4f86f1a200e7edc9771643570b5a

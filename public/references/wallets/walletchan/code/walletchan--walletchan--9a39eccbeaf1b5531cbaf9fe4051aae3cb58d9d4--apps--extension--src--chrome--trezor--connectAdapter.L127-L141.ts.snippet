@@ -1,0 +1,51 @@
+{
+	"highlightRanges": [
+		{
+			"first": 127,
+			"last": 141
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export function createTrezorConnectAdapter(sdk: ConnectSdk) {"
+			],
+			"startLine": 63
+		},
+		{
+			"lines": [
+				"  async function signTrezorTransaction(",
+				"    deviceId: string,",
+				"    hdPath: string,",
+				"    transaction: TrezorTransaction,",
+				"    dispatch: TrezorDispatchStatus,",
+				"    operation: ConnectOperation,",
+				"  ): Promise<TrezorSignedTransaction> {",
+				"    validateDeviceIdentity(deviceId);",
+				"    validatePath(hdPath);",
+				"    validateTransaction(transaction);",
+				"",
+				"    // Suite selects the wallet for this single signing call. Callers in",
+				"    // signing.ts must recover the exact pinned account before any effect.",
+				"    return withDispatch(dispatch, operation, async () => {",
+				"      dispatch(\"signing\");",
+				"      const response = await invoke((common) =>",
+				"        sdk.ethereumSignTransaction({",
+				"          ...common,",
+				"          path: hdPath,",
+				"          transaction,",
+				"        }),",
+				"      );",
+				"      const payload = validateSignedTransaction(unwrapTrezorResponse(response));",
+				"      dispatch(\"success\");",
+				"      return payload;",
+				"    });",
+				"  }",
+				"",
+				"  async function signTrezorMessage(",
+				"    deviceId: string,"
+			],
+			"startLine": 116
+		}
+	]
+}
