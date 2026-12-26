@@ -1,21 +1,46 @@
 ---
+import {
+	getLocaleNativeName,
+	getLocalizedHomePath,
+	getLocaleSwitchHref,
+	type Locale,
+	LOCALE_METADATA,
+	m,
+	resolveLocale,
+	splitTemplateSlots,
+	SUPPORTED_LOCALES,
+} from '@/i18n'
 import FarcasterIcon from '@/icons/farcaster.svg?raw'
-import XIcon from '@/icons/x.svg?raw'
 import GitHubIcon from '@/icons/github.svg?raw'
+import XIcon from '@/icons/x.svg?raw'
+
+interface Props {
+	locale?: Locale
+	hasLocalizedVariants?: boolean
+}
+
+const { locale: explicitLocale, hasLocalizedVariants = false } = Astro.props
+
+const locale = explicitLocale ?? resolveLocale(Astro.currentLocale, Astro.url.pathname)
+const options = { locale }
+const contributorsHref = 'https://github.com/walletbeat/walletbeat/graphs/contributors?all=1'
+const madeBySegments = splitTemplateSlots(
+	m.footer_madeByTemplate({ contributors: '{contributors}' }, options),
+)
 
 const socialLinks = [
 	{
-		label: 'Walletbeat on GitHub',
+		label: m.footer_githubLabel({}, options),
 		href: 'https://github.com/walletbeat/walletbeat',
 		icon: GitHubIcon,
 	},
 	{
-		label: 'Walletbeat on X',
+		label: m.footer_xLabel({}, options),
 		href: 'https://x.com/walletbeat',
 		icon: XIcon,
 	},
 	{
-		label: 'Walletbeat on Farcaster',
+		label: m.footer_farcasterLabel({}, options),
 		href: 'https://farcaster.xyz/~/channel/walletbeat',
 		icon: FarcasterIcon,
 	},
@@ -24,10 +49,15 @@ const socialLinks = [
 
 <footer data-column='gap-4' data-scroll-item='inline-detached'>
 	<div data-row='center wrap align-center gap-6'>
-		<a href='/' data-link='camouflaged' data-row-item='wrap-center' aria-label='Walletbeat'>
+		<a
+			href={getLocalizedHomePath(locale)}
+			data-link='camouflaged'
+			data-row-item='wrap-center'
+			aria-label={m.footer_ariaWalletbeat({}, options)}
+		>
 			<img
 				src='/logo.svg'
-				alt='Walletbeat'
+				alt={m.nav_logoAlt({}, options)}
 				width='516'
 				height='126'
 				data-safari='invert-lightness'
@@ -35,17 +65,22 @@ const socialLinks = [
 		</a>
 
 		<p data-row-item='wrap-center basis-6'>
-			Made with 🌸 & 💗 by the{' '}
-			<a
-				href='https://github.com/walletbeat/walletbeat/graphs/contributors?all=1'
-				target='_blank'
-				rel='noreferrer'
-			>
-				Walletbeat contributors
-			</a>
+			{madeBySegments.map(segment =>
+				segment.kind === 'slot' ? (
+					<a href={contributorsHref} target='_blank' rel='noreferrer'>
+						{m.footer_contributors({}, options)}
+					</a>
+				) : (
+					segment.value
+				),
+			)}
 		</p>
 
-		<nav data-row='center' data-row-item='wrap-center' aria-label='Walletbeat links'>
+		<nav
+			data-row='center'
+			data-row-item='wrap-center'
+			aria-label={m.footer_ariaWalletbeatLinks({}, options)}
+		>
 			<ul data-list='unstyled' data-row='center'>
 				{socialLinks.map(link => (
 					<li>
@@ -65,11 +100,68 @@ const socialLinks = [
 		</nav>
 	</div>
 
-	<p class='disclaimer'>
-		Wallets listed on Walletbeat do not represent endorsements and are for informational purposes
-		only.
-	</p>
+	{hasLocalizedVariants && (
+		<nav
+			class='locale-switcher'
+			data-row='center wrap gap-2'
+			aria-label={m.nav_languageLabel({}, options)}
+		>
+			<ul data-list='unstyled' data-row='center wrap gap-2'>
+				{SUPPORTED_LOCALES.map(target => {
+					const meta = LOCALE_METADATA[target]
+					const href = getLocaleSwitchHref(Astro.url.pathname, locale, target)
+
+					return (
+						<li>
+							<a
+								href={href}
+								data-base-href={href}
+								hreflang={target}
+								lang={target}
+								dir={meta.dir}
+								data-badge={target === locale ? 'medium' : 'small'}
+								aria-current={target === locale ? 'page' : undefined}
+								data-astro-reload
+							>
+								{getLocaleNativeName(target)}
+							</a>
+						</li>
+					)
+				})}
+			</ul>
+		</nav>
+	)}
+
+	<p class='disclaimer'>{m.footer_disclaimer({}, options)}</p>
 </footer>
+
+{hasLocalizedVariants && <script>
+	document.addEventListener('click', event => {
+		const target = event.target
+
+		if (!(target instanceof Element)) {
+			return
+		}
+
+		const link = target.closest('.locale-switcher a[data-base-href]')
+
+		if (!(link instanceof HTMLAnchorElement)) {
+			return
+		}
+
+		const baseHref = link.dataset.baseHref
+
+		if (!baseHref) {
+			return
+		}
+
+		const suffix = `${window.location.search}${window.location.hash}`
+
+		if (suffix) {
+			link.href = `${baseHref}${suffix}`
+		}
+	})
+</script>}
 
 <style>
 	footer {
@@ -94,6 +186,15 @@ const socialLinks = [
 			color: var(--footer-mutedColor);
 			font-size: 0.8125rem;
 			line-height: 1.4;
+		}
+
+		.locale-switcher {
+			max-inline-size: 48rem;
+			margin-inline: auto;
+
+			a[aria-current="page"] {
+				font-weight: 600;
+			}
 		}
 
 		.disclaimer {

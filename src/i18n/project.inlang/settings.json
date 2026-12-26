@@ -1,0 +1,6 @@
+{
+	"$schema": "https://inlang.com/schema/project-settings",
+	"baseLocale": "en",
+	"locales": ["en", "zh-Hans", "hi", "es", "ar", "fr", "bn", "pt", "id", "ur", "ru", "de"],
+	"modules": ["./project.inlang/plugin.js"]
+}

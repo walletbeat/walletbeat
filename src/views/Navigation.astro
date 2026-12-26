@@ -1,31 +1,37 @@
 ---
-import type { NavigationItem } from '@/constants/navigation'
-import { getTopbarNavigationItems } from '@/constants/navigation'
-import NavigationItems from './NavigationItems.svelte'
 import LuMenu from 'lucide-static/icons/menu.svg?raw'
 import LuMoon from 'lucide-static/icons/moon.svg?raw'
 import LuSun from 'lucide-static/icons/sun.svg?raw'
 
+import type { NavigationItem } from '@/constants/navigation'
+import { getTopbarNavigationItems } from '@/constants/navigation'
+import { getLocalizedHomePath, type Locale, m, resolveLocale } from '@/i18n'
+
+import NavigationItems from './NavigationItems.svelte'
+
 interface Props {
 	navigationItems: NavigationItem[]
 	currentHref?: string
+	locale?: Locale
 }
 
-const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
+const { navigationItems, currentHref = Astro.url.pathname, locale: explicitLocale } = Astro.props
+
+const locale = explicitLocale ?? resolveLocale(Astro.currentLocale, Astro.url.pathname)
 ---
 
 <nav
 	id='nav'
-	aria-label='Site'
+	aria-label={m.shell_navAria({}, { locale })}
 	data-column='gap-0'
 	data-sticky='backdrop-none'
 	data-sticky-container
 >
 	<header data-sticky='backdrop-self backdrop-always' data-row>
-		<a href='/' class='logo'>
+		<a href={getLocalizedHomePath(locale)} class='logo'>
 			<img
 				src='/logo.svg'
-				alt='Walletbeat'
+				alt={m.nav_logoAlt({}, { locale })}
 				width='516'
 				height='126'
 				data-safari='invert-lightness'
@@ -37,7 +43,7 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 				<button
 					type='button'
 					id='menu-toggle'
-					aria-label='Open navigation menu'
+					aria-label={m.shell_openNav({}, { locale })}
 					data-icon='circle'
 					popovertarget='nav-menu'
 				>
@@ -46,8 +52,8 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 			</li>
 
 			<li>
-				<label data-icon='circle' data-stack title='Toggle color theme'>
-					<input type='checkbox' id='theme-toggle' aria-label='Use opposite color theme' />
+				<label data-icon='circle' data-stack title={m.shell_themeTitle({}, { locale })}>
+					<input type='checkbox' id='theme-toggle' aria-label={m.shell_themeAria({}, { locale })} />
 					<span aria-hidden='true' set:html={LuSun} />
 					<span aria-hidden='true' set:html={LuMoon} />
 				</label>
@@ -66,9 +72,10 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 	>
 		<NavigationItems
 			client:load
-			transition:persist
-			groups={[navigationItems, getTopbarNavigationItems(currentHref)]}
+			transition:persist={`nav-items-${locale}`}
+			groups={[navigationItems, getTopbarNavigationItems(currentHref, locale)]}
 			currentHref={currentHref}
+			{locale}
 		/>
 	</div>
 </nav>

@@ -1,5 +1,6 @@
 // @ts-check
 import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import spaceGroteskUnicode from '@fontsource/space-grotesk/unicode.json' with { type: 'json' }
 
@@ -11,6 +12,7 @@ import { defineConfig, fontProviders } from 'astro/config'
 
 import { assertNonEmptyArray, nonEmptyGet } from './src/types/utils/non-empty'
 
+import { ensureParaglideCompiled } from './src/i18n/compile.mjs'
 import { codeSnippetHighlight } from './src/utils/vite-plugin-code-snippet-highlight.mjs'
 import { crawlRepositoryIndex } from './src/utils/codebase'
 import {
@@ -18,9 +20,12 @@ import {
 	createUrlRewritePlugin,
 } from './src/utils/satteri-url-rewrite-plugin'
 
+const rootDir = fileURLToPath(new URL('.', import.meta.url))
+
+await ensureParaglideCompiled(rootDir)
+
 const repositoryIndex = await crawlRepositoryIndex()
 
-const rootDir = new URL('.', import.meta.url).pathname
 const modulePath = resolve(rootDir, 'src', 'generated', 'sriHashes.mjs')
 
 /** @typedef {NonNullable<Parameters<ReturnType<typeof fontProviders.local>['resolveFont']>[0]['options']>['variants'][number]} LocalFontVariant */
@@ -48,6 +53,13 @@ export default defineConfig({
 	base: process.env.BASE_URL ?? '/',
 	site: process.env.SITE_URL ?? 'https://walletbeat.eth.limo', // Set your production site URL here
 	output: 'static',
+	i18n: {
+		defaultLocale: 'en',
+		locales: ['en', 'zh-Hans', 'hi', 'es', 'ar', 'fr', 'bn', 'pt', 'id', 'ur', 'ru', 'de'],
+		routing: {
+			prefixDefaultLocale: false,
+		},
+	},
 	redirects: {
 		'/docs/impact/': '/about/impact/',
 		'/docs/social-proof/': '/about/social-proof/',

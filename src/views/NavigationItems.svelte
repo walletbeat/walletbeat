@@ -1,8 +1,8 @@
 <script lang="ts">
-	// Types
-	import type { NavigationItem } from '@/constants/navigation'
-	import { wbIconEmojiSequences, wbIconIDsByEmoji } from '@/styles/wbicons'
 	import type { Snippet } from 'svelte'
+	import type { NavigationItem } from '@/constants/navigation'
+	import { type Locale, m } from '@/i18n'
+	import { wbIconEmojiSequences, wbIconIDsByEmoji } from '@/styles/wbicons'
 
 	// Icons
 	import { lucideNavigationIcons as LUCIDE_ICONS } from '@/icons/lucide-navigation-icons'
@@ -12,6 +12,7 @@
 	let {
 		groups,
 		currentHref,
+		locale,
 		defaultOpen = false,
 		iconSnippet,
 		afterLabelSnippet,
@@ -22,6 +23,7 @@
 	}: {
 		groups: NavigationItem[][]
 		currentHref?: string
+		locale?: Locale
 		defaultOpen?: boolean
 		iconSnippet?: Snippet<[NavigationItem, number]>
 		afterLabelSnippet?: Snippet<[NavigationItem, number]>
@@ -115,9 +117,9 @@
 
 				<input
 					type="search"
-					aria-label="Search navigation"
+					aria-label={m.shell_searchNav({}, locale ? { locale } : undefined)}
 					bind:value={searchValue}
-					placeholder="Search..."
+					placeholder={m.nav_searchPlaceholder({}, locale ? { locale } : undefined)}
 					data-row-item="flexible"
 					{@attach (input: HTMLInputElement) => {
 						const abortController = new AbortController()

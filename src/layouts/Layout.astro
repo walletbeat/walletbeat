@@ -9,6 +9,12 @@ import type { ComponentProps } from 'astro/types'
 import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 
+// Components
+import Background from '@/components/Background.svelte'
+import { type Locale, LOCALE_METADATA, m, resolveLocale } from '@/i18n'
+import Metadata from '@/layouts/Metadata.astro'
+import Footer from '@/views/Footer.astro'
+
 type Props = {
 	metadata: ComponentProps<typeof Metadata>['metadata']
 
@@ -24,6 +30,8 @@ type Props = {
 	preloadComplexIcons?: boolean
 	/** Preload SP Monorium when it renders above the fold. */
 	isSpMonoriumPreloadEnabled?: boolean
+	locale?: Locale
+	hasLocalizedVariants?: boolean
 }
 
 const {
@@ -31,21 +39,21 @@ const {
 	rewriteUrlTo,
 	preloadComplexIcons = false,
 	isSpMonoriumPreloadEnabled = false,
+	locale: explicitLocale,
+	hasLocalizedVariants = false,
 } = Astro.props
 
-// Components
-import Metadata from '@/layouts/Metadata.astro'
-import Background from '@/components/Background.svelte'
-import Footer from '@/views/Footer.astro'
+const locale = explicitLocale ?? resolveLocale(Astro.currentLocale, Astro.url.pathname)
+const dir = LOCALE_METADATA[locale].dir
 ---
 
 <!doctype html>
-<html lang='en'>
+<html lang={locale} dir={dir}>
 	<head>
 		<meta charset='UTF-8' />
 		<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover' />
 		<meta name='color-scheme' content='light dark' />
-		<Metadata {metadata} />
+		<Metadata {metadata} {locale} {hasLocalizedVariants} />
 
 		<Font cssVariable='--fontFamily-spaceGrotesk' preload />
 		<Font cssVariable='--fontFamily-spMonorium' preload={isSpMonoriumPreloadEnabled} />
@@ -139,12 +147,12 @@ import Footer from '@/views/Footer.astro'
 		<div id='layout' data-scroll-container data-sticky-container>
 			<a class='skip-link' href='#content' data-astro-reload data-badge='large' data-row>
 				<span data-icon={String.fromCodePoint(0x21b5)}></span>
-				<span>Skip to main content</span>
+				<span>{m.shell_skipToMain({}, { locale })}</span>
 			</a>
 			<slot name='nav' />
 			<div id='content' tabindex='-1' data-column='gap-0' data-sticky-container>
 				<slot />
-				<Footer />
+				<Footer {locale} {hasLocalizedVariants} />
 			</div>
 		</div>
 	</body>

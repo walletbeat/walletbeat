@@ -4,6 +4,7 @@
 		ratedSoftwareWallets,
 		softwareWalletAttributeTree,
 	} from '@/data/software-wallets'
+	import type { Locale } from '@/i18n'
 	import { softwareLadders } from '@/schema/ladders'
 	import WalletTable from './WalletTable.svelte'
 
@@ -15,10 +16,12 @@
 		sectionId,
 		tableId,
 		title,
+		locale,
 	}: {
 		sectionId?: string
 		tableId?: string
 		title?: string
+		locale?: Locale
 	} = $props()
 </script>
 
@@ -26,6 +29,7 @@
 	{sectionId}
 	{tableId}
 	{title}
+	{locale}
 	ladders={softwareLadders}
 	{wallets}
 	attributeTree={softwareWalletAttributeTree}
