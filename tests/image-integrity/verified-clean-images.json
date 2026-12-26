@@ -444,7 +444,7 @@
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/logo.svg": {
-		"hash": "3afe0410d9d5940cc672131249f27807357687081ec7cefcd6a6d0e3f71a57ff",
+		"hash": "79b6a2e7abc92351863e9d90909c6e6294c4e2a3548c4097a167a06d74a3d632",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/references/wallets/ambire/screenshots/2026-06-11-transaction_legibility_1.png": {

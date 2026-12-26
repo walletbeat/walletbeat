@@ -5076,23 +5076,23 @@ details {
 	 * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-safari]`
 	 */
 	[data-safari] {
-		/* @media queries not yet supported in .svg files */
+		/* WebKit evaluates @media queries in external .svg files against the OS scheme, so logo.svg pins dark ink there. */
 		&[data-safari~='invert-lightness'] {
 			transition-property: filter, outline-color;
 
 			:root:is([style*="color-scheme: dark;"], :has(#theme-toggle:checked)) & {
-				filter: invert() hue-rotate(0.5turn);
+				filter: invert() hue-rotate(0.5turn) contrast(calc(1 / 1.125)) brightness(1.125);
 				outline-color: hsl(from var(--accent) calc(h + 0.5turn) s l);
 			}
 
 			@media (prefers-color-scheme: dark) {
+				:root:not([style*="color-scheme: light;"]) & {
+					filter: invert() hue-rotate(0.5turn) contrast(calc(1 / 1.125)) brightness(1.125);
+					outline-color: hsl(from var(--accent) calc(h + 0.5turn) s l);
+				}
 				:root:has(#theme-toggle:checked) & {
 					filter: none;
 					outline-color: inherit;
-				}
-				:root:not([style*="color-scheme: light;"]):not(:has(#theme-toggle:checked)) & {
-					filter: invert() hue-rotate(0.5turn);
-					outline-color: hsl(from var(--accent) calc(h + 0.5turn) s l);
 				}
 			}
 		}

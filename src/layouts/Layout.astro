@@ -33,10 +33,26 @@ const {
 	isSpMonoriumPreloadEnabled = false,
 } = Astro.props
 
+// Assets
+import flowerSvg from '../../resources/files/wbicons/wbicons-simple/flower.svg?raw'
+import logoSvg from '../../public/logo.svg?raw'
+
 // Components
 import Metadata from '@/layouts/Metadata.astro'
 import Background from '@/components/Background.svelte'
 import Footer from '@/views/Footer.astro'
+
+const svgMask = (viewBox: string, pathData: string) =>
+	`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"><path d="${pathData}"/></svg>`)}")`
+
+const flowerPath = flowerSvg.match(/d="([^"]+)"/)?.[1]?.split('Z')[0]
+const heartPath = logoSvg.match(/d="([^"]+)"/)?.[1]?.split('z')[0]
+
+if (!flowerPath || !heartPath) {
+	throw new Error('Missing theme portal SVG path')
+}
+
+const portalVarsCss = `:root{--theme-portal-flower:${svgMask('0.5 0.5 59 59', `${flowerPath}Z`)};--theme-portal-heart:${svgMask('-12 0 126 126', `${heartPath}z`)};}`
 ---
 
 <!doctype html>
@@ -54,10 +70,14 @@ import Footer from '@/views/Footer.astro'
 		<Font cssVariable='--fontFamily-avenir' preload />
 
 		<ClientRouter />
+		<style is:global set:html={portalVarsCss} />
 		<script is:inline>
 			;(() => {
 				const systemDark = matchMedia('(prefers-color-scheme: dark)')
+				const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 				let preference = null
+				let activeThemeTransition = null
+				let pendingCommit = null
 				try {
 					const stored = localStorage.getItem('theme')
 					if (stored === 'light' || stored === 'dark') {
@@ -82,15 +102,76 @@ import Footer from '@/views/Footer.astro'
 					if (!(target instanceof HTMLInputElement) || target.id !== 'theme-toggle') {
 						return
 					}
-					preference = target.checked !== systemDark.matches ? 'dark' : 'light'
-					try {
-						localStorage.setItem('theme', preference)
-					} catch {
-						/* Retain the choice in this document when storage is unavailable. */
+					if (pendingCommit) {
+						const flush = pendingCommit
+						pendingCommit = null
+						flush()
+					}
+					const initialScheme = document.documentElement.style.colorScheme
+					const nextPreference = initialScheme
+						? initialScheme === 'dark'
+							? 'light'
+							: 'dark'
+						: target.checked !== systemDark.matches
+							? 'dark'
+							: 'light'
+					const commitTheme = portal => {
+						if (portal) {
+							document.documentElement.setAttribute('data-theme-transition', portal)
+						}
+						preference = nextPreference
+						try {
+							localStorage.setItem('theme', preference)
+						} catch {
+							/* Retain the choice in this document when storage is unavailable. */
+						}
+						restoreTheme()
+					}
+					if (typeof document.startViewTransition === 'function' && !reducedMotion.matches) {
+						if (
+							document.activeViewTransition &&
+							document.activeViewTransition !== activeThemeTransition
+						) {
+							document.activeViewTransition.skipTransition()
+						}
+						const anchor = target.closest?.('label') ?? target
+						const rect = anchor.getBoundingClientRect?.()
+						const ox =
+							rect && (rect.width || rect.height) ? rect.left + rect.width / 2 : innerWidth / 2
+						const oy =
+							rect && (rect.width || rect.height) ? rect.top + rect.height / 2 : innerHeight / 2
+						const portal = Math.random() < 0.5 ? 'flower' : 'heart'
+						document.documentElement.style.setProperty('--theme-portal-x', `${ox.toFixed(1)}px`)
+						document.documentElement.style.setProperty('--theme-portal-y', `${oy.toFixed(1)}px`)
+						target.checked = !target.checked
+						pendingCommit = () => commitTheme(portal)
+						const vt = document.startViewTransition(() => {
+							if (pendingCommit) {
+								const run = pendingCommit
+								pendingCommit = null
+								run()
+							}
+						})
+						activeThemeTransition = vt
+						vt.finished.finally(() => {
+							if (activeThemeTransition === vt) {
+								activeThemeTransition = null
+								document.documentElement.removeAttribute('data-theme-transition')
+								document.documentElement.style.removeProperty('--theme-portal-x')
+								document.documentElement.style.removeProperty('--theme-portal-y')
+							}
+						})
+						return
+					}
+					document.activeViewTransition?.skipTransition()
+					commitTheme(null)
+				})
+				systemDark.addEventListener('change', () => {
+					if (!preference) {
+						document.activeViewTransition?.skipTransition()
 					}
 					restoreTheme()
 				})
-				systemDark.addEventListener('change', () => restoreTheme())
 				document.addEventListener('DOMContentLoaded', () => restoreTheme(), { once: true })
 				document.addEventListener('astro:before-swap', ({ newDocument }) =>
 					restoreTheme(newDocument),
