@@ -1,0 +1,44 @@
+{
+	"highlightRanges": [
+		{
+			"first": 24,
+			"last": 45
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"",
+				"async function requestSwap(",
+				"  ...[endpoint, params]: [\"price\", SwapPriceParams] | [\"quote\", SwapQuoteParams]",
+				"): Promise<SwapQuoteResponse> {",
+				"  const qs = new URLSearchParams({",
+				"    chainId: params.chainId.toString(),",
+				"    sellToken: params.sellToken,",
+				"    buyToken: params.buyToken,",
+				"    sellAmount: params.sellAmount,",
+				"  });",
+				"  if (endpoint === \"quote\") {",
+				"    qs.set(\"taker\", params.taker);",
+				"    if (params.recipient) qs.set(\"recipient\", params.recipient);",
+				"  } else if (params.taker) {",
+				"    qs.set(\"taker\", params.taker);",
+				"  }",
+				"  if (params.slippageBps !== undefined) {",
+				"    qs.set(\"slippageBps\", params.slippageBps.toString());",
+				"  }",
+				"",
+				"  const { response, data } = await fetchSwapJson<",
+				"    SwapQuoteResponse & { error?: unknown; reason?: unknown }",
+				"  >(`${SWAP_API_BASE}/${endpoint}?${qs}`, {",
+				"    timeoutMs: SWAP_REQUEST_TIMEOUT_MS,",
+				"    maxBytes: SWAP_QUOTE_RESPONSE_MAX_BYTES,",
+				"  });",
+				"  if (!response.ok) throw new Error(swapApiError(data, response.status));",
+				"  return data;",
+				"}"
+			],
+			"startLine": 20
+		}
+	]
+}

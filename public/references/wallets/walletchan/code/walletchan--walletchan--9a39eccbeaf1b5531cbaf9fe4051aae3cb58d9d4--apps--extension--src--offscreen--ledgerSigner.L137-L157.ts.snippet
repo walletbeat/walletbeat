@@ -1,0 +1,44 @@
+{
+	"highlightRanges": [
+		{
+			"first": 137,
+			"last": 157
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"interface SessionContext { dmk: DeviceManagementKit; sessionId: DeviceSessionId }",
+				"",
+				"async function withSession<T>(",
+				"  expectedDeviceId: string | undefined,",
+				"  dispatch: DispatchStatus,",
+				"  run: (context: SessionContext) => Promise<T>,",
+				"  preferredProductName?: string,",
+				"): Promise<T> {",
+				"  const dmk = new DeviceManagementKitBuilder().addTransport(webHidTransportFactory).build();",
+				"  let sessionId: DeviceSessionId | null = null;",
+				"  try {",
+				"    dispatch(\"connecting\");",
+				"    const discovered = await firstAvailableDevices(dmk);",
+				"    const devices = preferredProductName",
+				"      ? [...discovered].sort((left, right) =>",
+				"          Number(right.name === preferredProductName) - Number(left.name === preferredProductName))",
+				"      : discovered;",
+				"    for (const device of devices) {",
+				"      sessionId = await dmk.connect({ device });",
+				"      if (!expectedDeviceId) break;",
+				"      const identity = await getAddress(dmk, sessionId, CANONICAL_PATH);",
+				"      if (identity.address.toLowerCase() === expectedDeviceId.toLowerCase()) break;",
+				"      await dmk.disconnect({ sessionId });",
+				"      sessionId = null;",
+				"    }",
+				"    if (!sessionId) {",
+				"      throw new LedgerError(",
+				"        LedgerErrorCode.DEVICE_DISCONNECTED,",
+				"        \"Connect the Ledger used by this account and try again.\","
+			],
+			"startLine": 133
+		}
+	]
+}

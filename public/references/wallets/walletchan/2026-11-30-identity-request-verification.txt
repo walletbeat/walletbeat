@@ -1,0 +1,17 @@
+WalletChan identity request verification — 2026-11-30
+
+Source: f37baf63a7b64885f9b506587b6ee384c4aa782f
+Runner: apps/extension/scripts/identity-runtime-qa.ts, with receivedAt timestamps and the chain-specific request path added to its local capture callback.
+Environment: disposable Chromium extension profile and synthetic Alice/Bob identities. HTTPS traffic blocked. Ethereum, Base and MegaETH RPC settings pointed to separate chain-specific paths at one isolated local fixture server.
+
+Result: PASS. 56 RPC requests across reverse, two-surfaces, manual-refresh, base.eth, gwei, mega and wei phases. No request contained data for more than one fixture identity. Fresh cached identities caused no RPC requests. Concurrent extension surfaces shared per-account jobs.
+
+Timing: the initial reverse-resolution phase emitted 12 requests. The smallest gap between requests identifying different accounts was 1 ms on the Ethereum route, 3 ms on the Base route and 3 ms on the MegaETH route. The same browser connection origin and local RPC server were used for both accounts. This verifies payload separation, not protection against correlation through IP and timing. Production timing was not measured.
+
+Additional targeted tests: 11 passed, none skipped. This included the seed-picker browser test with a mocked portfolio API: one automatically requested address, five addresses only after clicking Check all balances, and maximum portfolio concurrency of one. Identity visibility, per-account resolution and queue tests also passed.
+
+Commands:
+pnpm --filter @walletchan/extension exec tsx /tmp/walletbeat-account-request-update/runtime-qa.ts
+pnpm --filter @walletchan/extension exec tsx --test tests/ui/identityQueue.test.ts tests/ui/ensMultichain.test.ts tests/preview/identityDemand.test.ts tests/preview/identityVisibility.test.ts
+
+Raw synthetic capture: retained locally outside the repository at /tmp/walletbeat-account-request-update/runtime/network.json.

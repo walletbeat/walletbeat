@@ -1,0 +1,33 @@
+{
+	"highlightRanges": [
+		{
+			"first": 30,
+			"last": 39
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"}",
+				"",
+				"export async function fetchPortfolio(",
+				"  address: string,",
+				"  signal?: AbortSignal,",
+				"  options: { forceRefresh?: boolean } = {},",
+				"): Promise<DecodedPortfolioResponse> {",
+				"  const url = `${WALLETCHAN_PORTFOLIO_API}?address=${encodeURIComponent(address)}${options.forceRefresh ? \"&refresh=1\" : \"\"}`;",
+				"",
+				"  const { response, text } = await fetchTextBounded(",
+				"    url,",
+				"    { method: \"GET\", signal },",
+				"    {",
+				"      timeoutMs: PORTFOLIO_TIMEOUT_MS,",
+				"      maxBytes: PORTFOLIO_RESPONSE_MAX_BYTES,",
+				"    },",
+				"  );",
+				""
+			],
+			"startLine": 26
+		}
+	]
+}

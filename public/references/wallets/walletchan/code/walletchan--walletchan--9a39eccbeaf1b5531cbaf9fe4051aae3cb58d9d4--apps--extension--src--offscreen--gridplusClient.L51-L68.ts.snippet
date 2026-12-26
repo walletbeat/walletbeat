@@ -1,0 +1,42 @@
+{
+	"highlightRanges": [
+		{
+			"first": 51,
+			"last": 68
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"async function runGridPlusOffscreenMessage(message: Record<string, unknown>) {",
+				"  if (!GRIDPLUS_BUILD_ENABLED || message.type !== \"offscreen:gridplus\" ||",
+				"      !Number.isSafeInteger(message.timeout) || (message.timeout as number) < 1 || (message.timeout as number) > 120_000) {",
+				"    throw new Error(\"Invalid GridPlus bridge request.\");",
+				"  }",
+				"  const baseUrl = normalizeGridPlusRelay(message.relayUrl) ?? GRIDPLUS_RELAY_URL;",
+				"  const stateData = message.stateData;",
+				"  const privateKey = message.privateKey;",
+				"  if ((stateData !== undefined && (typeof stateData !== \"string\" || stateData.length > 8192)) ||",
+				"      (stateData === undefined && (typeof privateKey !== \"string\" || !/^[0-9a-f]{64}$/.test(privateKey)))) {",
+				"    throw new Error(\"Invalid GridPlus bridge credential.\");",
+				"  }",
+				"  if (typeof stateData === \"string\") {",
+				"    const state = JSON.parse(stateData);",
+				"    if (state.name !== GRIDPLUS_APP_NAME || state.baseUrl !== baseUrl ||",
+				"        typeof state.deviceId !== \"string\" || !/^[a-zA-Z0-9]{6}$/.test(state.deviceId) ||",
+				"        typeof state.privKey !== \"string\" || !/^[0-9a-f]{64}$/.test(state.privKey)) {",
+				"      throw new Error(\"Invalid GridPlus bridge state.\");",
+				"    }",
+				"  }",
+				"  const client = new Client({ name: GRIDPLUS_APP_NAME, baseUrl,",
+				"    privKey: privateKey as string | undefined, stateData: stateData as string | undefined,",
+				"    timeout: message.timeout as number, retryCount: 0, skipRetryOnWrongWallet: true });",
+				"  // Restored SDK state may contain these options. Always reset the deadline.",
+				"  client.timeout = message.timeout as number;",
+				"  const params = message.params;",
+				"  let payload: unknown;"
+			],
+			"startLine": 46
+		}
+	]
+}
