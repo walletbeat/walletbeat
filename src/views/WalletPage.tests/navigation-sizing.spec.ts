@@ -1,6 +1,6 @@
 import { expect, test } from '../../../tests/browser/verified-test'
 
-for (const width of [390, 690, 1024, 1025, 1400]) {
+for (const width of [390, 690, 1024, 1025, 1400, 1664, 2560]) {
 	test(`wallet navigation leaves readable content across its layout boundary at ${width}px`, async ({
 		page,
 	}, info) => {
@@ -46,6 +46,7 @@ for (const width of [390, 690, 1024, 1025, 1400]) {
 					innerRight: bounds.right - number(style.borderRightWidth) - number(style.paddingRight),
 					rem: number(getComputedStyle(document.documentElement).fontSize),
 					horizontalOverflow: root.scrollWidth - root.clientWidth,
+					navigationOverflow: navigation.scrollWidth - navigation.clientWidth,
 					inFlow: matchMedia('(width <= 1024px)').matches,
 				}
 			})
@@ -62,7 +63,9 @@ for (const width of [390, 690, 1024, 1025, 1400]) {
 
 			expect(geometry.horizontalOverflow).toBeLessThanOrEqual(1)
 
-			expect(geometry.flower.width).toBeLessThanOrEqual(Math.min(20 * geometry.rem, 320) + 1)
+			const railWidth = Math.min(20 * geometry.rem, 320)
+
+			expect(geometry.flower.width).toBeLessThanOrEqual(railWidth + 1)
 
 			if (geometry.inFlow) {
 				expect(geometry.row).toEqual({ direction: 'row', wrap: 'wrap' })
@@ -76,7 +79,11 @@ for (const width of [390, 690, 1024, 1025, 1400]) {
 				)
 				expect(geometry.article.top).toBeGreaterThanOrEqual(geometry.navigation.bottom - 1)
 			} else {
-				expect(geometry.navigation.width).toBeLessThanOrEqual(Math.min(20 * geometry.rem, 320) + 1)
+				for (const box of [geometry.navigation, geometry.pie, geometry.toc]) {
+					expect(Math.abs(box.width - railWidth)).toBeLessThanOrEqual(1)
+				}
+
+				expect(geometry.navigationOverflow).toBeLessThanOrEqual(1)
 				expect(geometry.article.right).toBeLessThanOrEqual(geometry.navigation.left + 1)
 			}
 

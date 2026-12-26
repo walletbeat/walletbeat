@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import * as path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
-import { parse } from 'yaml'
+import { parse, parseAllDocuments } from 'yaml'
 
 import { getRepositoryRoot } from '@/utils/codebase'
 
@@ -44,14 +44,26 @@ function readPackageJson(file: string): Record<string, unknown> | null {
 	return null
 }
 
-function parseLockfile(): Record<string, unknown> {
-	const parsed: unknown = parse(fs.readFileSync(LOCKFILE_FILE, 'utf-8'))
+/**
+ * Parse every lockfile in `pnpm-lock.yaml`. Since pnpm 12.0.0, the file holds
+ * one YAML document per lockfile: the package manager's own, then the project's.
+ */
+function parseLockfiles(): Record<string, unknown>[] {
+	return parseAllDocuments(fs.readFileSync(LOCKFILE_FILE, 'utf-8')).map(document => {
+		const [error] = document.errors
 
-	if (isRecord(parsed)) {
-		return parsed
-	}
+		if (error !== undefined) {
+			throw error
+		}
 
-	throw new Error('pnpm-lock.yaml does not contain a YAML mapping at its root')
+		const parsed: unknown = document.toJS()
+
+		if (isRecord(parsed)) {
+			return parsed
+		}
+
+		throw new Error('pnpm-lock.yaml contains a document without a YAML mapping at its root')
+	})
 }
 
 /**
@@ -127,7 +139,6 @@ function findDependenciesWithBuildScripts(): string[] {
  * platform, so the set is platform-independent.
  */
 function findDependencyNamesFromLockfile(): Set<string> {
-	const lockfile = parseLockfile()
 	const names = new Set<string>()
 
 	const addDepsFrom = (container: unknown): void => {
@@ -148,23 +159,25 @@ function findDependencyNamesFromLockfile(): Set<string> {
 		}
 	}
 
-	const importers = lockfile.importers
+	for (const lockfile of parseLockfiles()) {
+		const importers = lockfile.importers
 
-	if (isRecord(importers)) {
-		for (const importer of Object.values(importers)) {
-			addDepsFrom(importer)
-		}
-	}
-
-	for (const section of ['packages', 'snapshots']) {
-		const entries = lockfile[section]
-
-		if (!isRecord(entries)) {
-			continue
+		if (isRecord(importers)) {
+			for (const importer of Object.values(importers)) {
+				addDepsFrom(importer)
+			}
 		}
 
-		for (const entry of Object.values(entries)) {
-			addDepsFrom(entry)
+		for (const section of ['packages', 'snapshots']) {
+			const entries = lockfile[section]
+
+			if (!isRecord(entries)) {
+				continue
+			}
+
+			for (const entry of Object.values(entries)) {
+				addDepsFrom(entry)
+			}
 		}
 	}
 
@@ -200,65 +213,66 @@ function matchesGitSource(value: string): boolean {
  * host (e.g. deprecation messages) are not misreported.
  */
 function findGitDependencies(): string[] {
-	const lockfile = parseLockfile()
 	const gitDeps: string[] = []
 
-	for (const section of ['packages', 'snapshots']) {
-		const entries = lockfile[section]
+	for (const lockfile of parseLockfiles()) {
+		for (const section of ['packages', 'snapshots']) {
+			const entries = lockfile[section]
 
-		if (!isRecord(entries)) {
-			continue
-		}
-
-		for (const [key, entry] of Object.entries(entries)) {
-			if (matchesGitSource(key)) {
-				gitDeps.push(key)
+			if (!isRecord(entries)) {
+				continue
 			}
 
-			// A resolution is either a string or a mapping (e.g. `{integrity}`,
-			// `{tarball}`, `{commit}`). Inspect every string value it contains.
-			if (isRecord(entry)) {
-				const resolution = entry.resolution
+			for (const [key, entry] of Object.entries(entries)) {
+				if (matchesGitSource(key)) {
+					gitDeps.push(key)
+				}
 
-				if (typeof resolution === 'string') {
-					if (matchesGitSource(resolution)) {
-						gitDeps.push(`${key} -> ${resolution}`)
-					}
-				} else if (isRecord(resolution)) {
-					for (const value of Object.values(resolution)) {
-						if (typeof value === 'string' && matchesGitSource(value)) {
-							gitDeps.push(`${key} -> ${value}`)
+				// A resolution is either a string or a mapping (e.g. `{integrity}`,
+				// `{tarball}`, `{commit}`). Inspect every string value it contains.
+				if (isRecord(entry)) {
+					const resolution = entry.resolution
+
+					if (typeof resolution === 'string') {
+						if (matchesGitSource(resolution)) {
+							gitDeps.push(`${key} -> ${resolution}`)
+						}
+					} else if (isRecord(resolution)) {
+						for (const value of Object.values(resolution)) {
+							if (typeof value === 'string' && matchesGitSource(value)) {
+								gitDeps.push(`${key} -> ${value}`)
+							}
 						}
 					}
 				}
 			}
 		}
-	}
 
-	const importers = lockfile.importers
+		const importers = lockfile.importers
 
-	if (isRecord(importers)) {
-		for (const importer of Object.values(importers)) {
-			if (!isRecord(importer)) {
-				continue
-			}
-
-			for (const section of DEPENDENCY_SECTIONS) {
-				const deps = importer[section]
-
-				if (!isRecord(deps)) {
+		if (isRecord(importers)) {
+			for (const importer of Object.values(importers)) {
+				if (!isRecord(importer)) {
 					continue
 				}
 
-				for (const [name, dep] of Object.entries(deps)) {
-					// A dependency specifier/version is a string, and may be a
-					// git source (e.g. `github:user/repo`).
-					if (isRecord(dep)) {
-						for (const field of ['specifier', 'version']) {
-							const value = dep[field]
+				for (const section of DEPENDENCY_SECTIONS) {
+					const deps = importer[section]
 
-							if (typeof value === 'string' && matchesGitSource(value)) {
-								gitDeps.push(`${name}: ${value}`)
+					if (!isRecord(deps)) {
+						continue
+					}
+
+					for (const [name, dep] of Object.entries(deps)) {
+						// A dependency specifier/version is a string, and may be a
+						// git source (e.g. `github:user/repo`).
+						if (isRecord(dep)) {
+							for (const field of ['specifier', 'version']) {
+								const value = dep[field]
+
+								if (typeof value === 'string' && matchesGitSource(value)) {
+									gitDeps.push(`${name}: ${value}`)
+								}
 							}
 						}
 					}

@@ -74,6 +74,25 @@ declare global {
 		'data-card'?: string | boolean
 
 		/**
+		 * ## [data-code-block]
+		 *
+		 * Block-level code presentation. Uses block layout, normal wrapping, contained overflow with a thin scrollbar, smaller type, and readable line height.
+		 *
+		 * ### Applied to
+		 * - `<pre>` containing `<code>`
+		 *
+		 * ### Examples
+		 * - Code block:
+		 *   ```html
+		 *   <pre data-code-block><code>const answer = 42</code></pre>
+		 *   ```
+		 *
+		 * ### Source
+		 * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-code-block]`
+		 */
+		'data-code-block'?: string | boolean
+
+		/**
 		 * ## [data-collapsible]
 		 *
 		 * Shared disclosure / accordion styling for native `<details>` and optional `[data-collapsible]` wrappers. Disclosure animation and summary chevron apply to `<details>`. `[data-collapsible]` documents the hook and can mark optional wrappers if you add them in markup.
@@ -83,6 +102,7 @@ declare global {
 		 *
 		 * ### CSS Variables
 		 * - `--collapsible-summaryPaddingBlock`: block-axis padding on the native summary of a card disclosure; configure on the summary, defaults to `--card-padding`; inline and body padding retain the card value
+		 * - `--collapsible-markerAxis`: axis of the disclosure chevron rotation, defaults to `x`; configure on the summary for an independently oriented marker.
 		 * - `--collapsible-markerInlineTimeline`: local marker measurement clock; inherited from the nearest identified disclosure or breadcrumb scope, with an explicit local override for repeated anonymous owners
 		 * - `--collapsible-markerMotion`: `clearance` enables caller-configured motion at the actual native marker owner and closed breadcrumb end clusters; open end clusters retain their arrival motion
 		 * - `--collapsible-markerClearanceRadius`, `--collapsible-markerClearanceCenterInline`, `--collapsible-markerClearanceCenterBlock`: obstacle ink radius and logical viewport center; the native marker owns its measured inline end and line height
@@ -527,6 +547,28 @@ declare global {
 		'data-pressable-targets'?: string | boolean
 
 		/**
+		 * ## [data-prose]
+		 *
+		 * Long-form prose typography. Sets readable line height and allows long unbroken words to wrap within the container.
+		 *
+		 * ### Applied to
+		 * - Containers of long-form text or rendered Markdown
+		 *
+		 * ### Examples
+		 * - Rendered article body:
+		 *   ```html
+		 *   <article data-prose>
+		 *     <p>First paragraph.</p>
+		 *     <p>Second paragraph.</p>
+		 *   </article>
+		 *   ```
+		 *
+		 * ### Source
+		 * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-prose]`
+		 */
+		'data-prose'?: string | boolean
+
+		/**
 		 * ## [data-row], [data-badge]
 		 * Flex row primitive: alignment, gap, and wrap on `[data-row]`, `[data-badge]`, and `<summary>` without an explicit `[data-column]`. Child `[data-row-item]` tokens are documented on the nested row-item rule below; badge size tokens stay on `[data-badge]`.
 		 *
@@ -535,7 +577,7 @@ declare global {
 		 *
 		 * ### Tokens
 		 * - container: `start`, `center`, `end`
-		 * - cross-axis: `align-start`, `align-center`, `align-end`
+		 * - cross-axis: `align-start`, `align-center`, `align-end`, `align-stretch`
 		 * - gap: `gap-0` … `gap-8`
 		 * - wrap: `wrap`, `wrap-first-last`
 		 *
@@ -888,6 +930,25 @@ declare global {
 		 * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-sticky-container]`
 		 */
 		'data-sticky-container'?: string | boolean
+
+		/**
+		 * ## [data-table]
+		 *
+		 * Tabular data presentation. Uses full inline width, collapsed cell borders, padded cells, emphasized non-wrapping header cells, and normal word wrapping in cell contents. The attribute styles the table only; it does not create a scrolling viewport.
+		 *
+		 * ### Applied to
+		 * - `<table>`
+		 *
+		 * ### Examples
+		 * - Table:
+		 *   ```html
+		 *   <table data-table><tr><th>Name</th><td>Value</td></tr></table>
+		 *   ```
+		 *
+		 * ### Source
+		 * @see [src/styles/css-attributes.css](./css-attributes.css) `[data-table]`
+		 */
+		'data-table'?: string | boolean
 
 		/**
 		 * ## [data-tag]

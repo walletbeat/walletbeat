@@ -28,6 +28,7 @@
 
 	// Props
 	let {
+		sectionId,
 		tableId,
 		title,
 		titleDisclaimer,
@@ -36,6 +37,7 @@
 		attributeTree,
 		summaryVisualization = SummaryVisualization.Stage,
 	}: {
+		sectionId?: string,
 		tableId?: string,
 		title?: string
 		titleDisclaimer?: string
@@ -407,6 +409,7 @@
 
 
 <section
+	id={sectionId}
 	data-sticky-container
 	data-column="gap-6"
 >
