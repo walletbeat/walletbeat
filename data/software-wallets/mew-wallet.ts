@@ -2,6 +2,7 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { LicensingType, SourceNotAvailableLicense } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 
@@ -13,7 +14,7 @@ export const mewWallet: SoftwareWallet = {
 		coinspectId: 'mew-wallet',
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-15',
+		lastUpdated: '2026-12-22',
 		urls: {
 			appstore: 'https://apps.apple.com/us/app/mew-wallet-trade-invest/id1464614025',
 			docs: ['https://help.myetherwallet.com/en/collections/3868766-mew-mobile-app'],
@@ -52,7 +53,19 @@ export const mewWallet: SoftwareWallet = {
 				'6963': null,
 			},
 		},
-		licensing: null,
+		licensing: {
+			type: LicensingType.SINGLE_WALLET_REPO_AND_LICENSE,
+			walletAppLicense: {
+				ref: [
+					{
+						explanation: 'The ethereum.org listing shows that MEW wallet is not open source.',
+						label: 'MEW wallet on ethereum.org',
+						url: 'https://ethereum.org/wallets/find-wallet/mew-wallet/',
+					},
+				],
+				license: SourceNotAvailableLicense.PROPRIETARY,
+			},
+		},
 		monetization: null,
 		multiAddress: null,
 		privacy: {
