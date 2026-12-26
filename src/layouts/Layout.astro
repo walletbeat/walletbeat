@@ -47,6 +47,7 @@ import Footer from '@/views/Footer.astro'
 		<meta name='color-scheme' content='light dark' />
 		<Metadata {metadata} />
 
+		<link rel='preload' href='/logo.svg' as='image' fetchpriority='high' />
 		<Font cssVariable='--fontFamily-spaceGrotesk' preload />
 		<Font cssVariable='--fontFamily-spMonorium' preload={isSpMonoriumPreloadEnabled} />
 		<Font cssVariable='--fontFamily-wbicons-complex' preload={preloadComplexIcons} />
@@ -141,6 +142,222 @@ import Footer from '@/views/Footer.astro'
 				<span data-icon={String.fromCodePoint(0x21b5)}></span>
 				<span>Skip to main content</span>
 			</a>
+			<script is:inline define:vars={{ isHome: Astro.routePattern === '/' }}>
+				const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+				const remaining = () => 500 - performance.now()
+				if (
+					document.readyState === 'loading' &&
+					!document.hidden &&
+					['navigate', 'reload'].includes(performance.getEntriesByType('navigation')[0]?.type) &&
+					!reduced.matches &&
+					!location.hash &&
+					remaining() > 0
+				) {
+					const layout = document.getElementById('layout')
+					const events = new AbortController()
+					const options = { signal: events.signal, passive: true, capture: true }
+					const animations = []
+					const backdrop = document.createElement('div')
+					backdrop.id = 'splash'
+					backdrop.inert = true
+
+					let done = false
+					function finish() {
+						if (done) {
+							return
+						}
+						done = true
+						events.abort()
+						observer.disconnect()
+						clearTimeout(deadline)
+						for (const animation of animations) {
+							animation.cancel()
+						}
+						backdrop.remove()
+					}
+					function start() {
+						const content = document.getElementById('content')
+						// Wait for the parser to close the heading before measuring its punctuation.
+						const words = content?.querySelector('h1 > .hero-words')
+						if (!content || (isHome && !words?.parentElement.nextElementSibling)) {
+							return
+						}
+						observer.disconnect()
+						const logo = layout.querySelector(
+							':is(#nav > header, #nav > header > .navigation-identity) > .logo > img',
+						)
+						const active = document.activeElement
+						if (
+							!logo?.animate ||
+							document.hidden ||
+							(active && active !== document.body && active !== document.documentElement) ||
+							remaining() <= 0
+						) {
+							finish()
+							return
+						}
+						try {
+							if (!isHome) {
+								const caption = document.createElement('span')
+								for (const word of ['Who', 'watches', 'the']) {
+									const part = document.createElement('span')
+									part.textContent = word
+									caption.append(part)
+								}
+								const last = document.createElement('span')
+								last.append('wallets')
+								const mark = document.createElement('span')
+								mark.textContent = '?'
+								last.append(mark)
+								caption.append(last)
+								backdrop.append(caption)
+							}
+							layout.before(backdrop)
+							const { innerWidth, innerHeight } = window
+							const style = getComputedStyle(backdrop)
+							const mark = logo.getBoundingClientRect()
+							const text = words?.getBoundingClientRect()
+							const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+							const width = parseFloat(style.gridTemplateColumns)
+							const padTop = parseFloat(style.paddingTop)
+							const centerX =
+								(innerWidth + parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)) / 2
+							const centerY = (innerHeight + padTop - parseFloat(style.paddingBottom)) / 2
+							const scale = width / mark.width
+							const offset = mark.height * scale + 1.5 * rem
+							// The question mark can hang outside the text box.
+							const right = words?.querySelector('svg')?.getBoundingClientRect().right
+							const wordScale = text ? width / (Math.max(text.right, right ?? 0) - text.left) : 1
+							const height = text
+								? text.height * wordScale
+								: backdrop.firstElementChild.offsetHeight
+							const line1Height = text
+								? (words.firstElementChild?.getBoundingClientRect().height ?? 0) * wordScale
+								: (backdrop.firstElementChild.firstElementChild?.offsetHeight ?? 0)
+							const top = centerY - (offset + height) / 2
+							if (
+								!mark.width ||
+								!mark.height ||
+								!width ||
+								!height ||
+								!Number.isFinite(scale) ||
+								!Number.isFinite(wordScale) ||
+								top < padTop ||
+								layout.scrollTop ||
+								window.scrollY ||
+								remaining() <= 0
+							) {
+								finish()
+								return
+							}
+							clearTimeout(deadline)
+							const easing = getComputedStyle(layout)
+								.getPropertyValue('--transition-easeOutExpo')
+								.trim()
+							const timing = {
+								duration: 900,
+								delay: 1450,
+								fill: 'backwards',
+								easing,
+							}
+							function move(element, rect, y, scale) {
+								const x = centerX - width / 2 - rect.left
+								const from = `translate(${x}px, ${y - rect.top}px) scale(${scale})`
+								animations.push(
+									element.animate(
+										{
+											transformOrigin: ['0 0', '0 0'],
+											transform: [from, 'none'],
+										},
+										timing,
+									),
+								)
+							}
+							move(logo, mark, top, scale)
+							// In logo.svg the mark occupies the first 105 of 516 units.
+							const dxMark = (width * (1 - 105 / 516)) / 2
+							const y0 = centerY - top - (mark.height * scale) / 2
+							const y1 = Math.max(0, (height - line1Height) / 2)
+							animations.push(
+								logo.animate(
+									[
+										{ translate: `${dxMark}px ${y0}px`, offset: 0 },
+										{ translate: `${dxMark}px ${y0}px`, offset: 240 / 1160, easing },
+										{ translate: `0px ${y0}px`, offset: 560 / 1160, easing },
+										{ translate: `0px ${y1}px`, offset: 840 / 1160, easing },
+										{ translate: 'none', offset: 1 },
+									],
+									{ duration: 1160, fill: 'backwards' },
+								),
+							)
+							const tagline = words ?? backdrop.firstElementChild
+							if (y1 > 0) {
+								animations.push(
+									tagline.animate(
+										{ translate: [`0px ${y1}px`, 'none'] },
+										{ duration: 320, delay: 840, fill: 'backwards', easing },
+									),
+								)
+							}
+							if (words) {
+								move(words, text, top + offset, wordScale)
+							} else {
+								backdrop.firstElementChild.style.marginBlockStart = `${offset}px`
+							}
+							window.addEventListener(
+								'resize',
+								() => {
+									if (window.innerWidth !== innerWidth || window.innerHeight !== innerHeight) {
+										finish()
+									}
+								},
+								options,
+							)
+							animations[0].finished.then(finish, finish)
+						} catch {
+							finish()
+						}
+					}
+
+					const observer = new MutationObserver(start)
+					const deadline = setTimeout(finish, remaining())
+					for (const name of [
+						'wheel',
+						'pointerdown',
+						'touchstart',
+						'keydown',
+						'focusin',
+						'hashchange',
+						'pagehide',
+						'astro:before-preparation',
+						'astro:after-swap',
+					]) {
+						window.addEventListener(name, finish, options)
+					}
+					window.addEventListener(
+						'pageshow',
+						event => {
+							if (event.persisted) {
+								finish()
+							}
+						},
+						options,
+					)
+					window.addEventListener(
+						'visibilitychange',
+						() => {
+							if (document.hidden) {
+								finish()
+							}
+						},
+						options,
+					)
+					window.addEventListener('scroll', finish, { ...options, capture: false })
+					layout.addEventListener('scroll', finish, { ...options, capture: false })
+					reduced.addEventListener('change', finish, options)
+					observer.observe(layout, { childList: true, subtree: true })
+				}
+			</script>
 			<slot name='nav' />
 			<div id='content' tabindex='-1' data-column='gap-0' data-sticky-container>
 				<slot />
@@ -241,6 +458,117 @@ import Footer from '@/views/Footer.astro'
 </style>
 
 <style is:global>
+	#splash {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		padding: var(--safeArea-insetTop) var(--safeArea-insetRight) var(--safeArea-insetBottom)
+			var(--safeArea-insetLeft);
+		display: grid;
+		place-content: center;
+		grid-template-columns: min(80vw, 24rem, 95svh);
+		background: linear-gradient(120deg, light-dark(#e4bdf3, #3f165e), light-dark(#d7a4eb, #60228b));
+		animation: splash-reveal 850ms 1450ms reverse forwards;
+
+		.background-blobs:has(+ &) > * {
+			display: none;
+		}
+
+		> span {
+			font-family: var(--fontFamily-spMonorium);
+			font-size: min(2.625rem, 8.5vw);
+			line-height: 1.1;
+			color: light-dark(#5f1167, #feaee3);
+			display: grid;
+			grid-template-columns: auto auto;
+			justify-content: center;
+			column-gap: 0.31em;
+			animation: splash-reveal 550ms 1450ms reverse forwards;
+
+			> :nth-child(odd) {
+				text-align: end;
+			}
+			> :nth-child(even) {
+				text-align: start;
+			}
+			> :last-child > span {
+				display: inline-block;
+			}
+		}
+
+		> span > span,
+		& + #layout .hero-line > :is(a, .muted) {
+			animation: splash-word 340ms var(--transition-easeOutExpo) calc(580ms + var(--t, 0ms))
+				backwards;
+		}
+
+		> span > :nth-child(2),
+		& + #layout .hero-line:first-child > .muted {
+			--t: 100ms;
+		}
+
+		> span > :nth-child(3),
+		& + #layout .hero-line:last-child > .muted {
+			--t: 280ms;
+		}
+
+		> span > :last-child,
+		& + #layout .hero-line:last-child > a {
+			--t: 380ms;
+		}
+
+		> span > :last-child > span,
+		& + #layout .hero-line:last-child > svg {
+			animation: splash-question 360ms cubic-bezier(0.22, 1.25, 0.36, 1) 1140ms backwards;
+		}
+
+		& + #layout #nav > header {
+			background: none;
+			backdrop-filter: none;
+			box-shadow: none;
+
+			.logo > img {
+				animation: splash-name 400ms var(--transition-easeOutExpo) 280ms backwards;
+			}
+		}
+
+		& + #layout #nav-menu,
+		& + #layout #nav > header > menu,
+		&:not(:empty) + #layout > #content,
+		&:empty + #layout > #content > :not(main),
+		&:empty + #layout #wallet-comparison,
+		&:empty + #layout > #content > main > header > :not(h1) {
+			animation: splash-reveal 850ms 1450ms backwards;
+		}
+	}
+	@keyframes splash-name {
+		from {
+			clip-path: inset(0 78% 0 0);
+		}
+		to {
+			clip-path: inset(0);
+		}
+	}
+	@keyframes splash-word {
+		from {
+			opacity: 0;
+			transform: translateY(0.14em);
+		}
+	}
+	@keyframes splash-question {
+		from {
+			opacity: 0;
+			transform: translateY(0.16em) scale(0.8) rotate(-8deg);
+		}
+	}
+	@keyframes splash-reveal {
+		0%,
+		50% {
+			opacity: 0;
+		}
+	}
+
 	@property --navigation-mobile-blockSize {
 		syntax: '<length>';
 		inherits: true;
