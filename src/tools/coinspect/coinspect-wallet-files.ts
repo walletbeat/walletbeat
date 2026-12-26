@@ -39,8 +39,11 @@ export function readCoinspectReports(): CoinspectReport[] {
 	})
 }
 
-function camelCase(id: string): string {
-	return id.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase())
+/** Import name for a report. The prefix keeps names valid for IDs that start with a digit, such as `1inch-ios`. */
+function importName(walletUID: string): string {
+	const name = walletUID.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase())
+
+	return /^\d/.test(name) ? `report${name}` : name
 }
 
 /**
@@ -85,7 +88,7 @@ export async function coinspectWalletFiles(): Promise<Map<string, string>> {
 		const filePath = coinspectWalletFilePath(id)
 		const imports = walletReports.map(
 			report =>
-				`import ${camelCase(report.walletUID)} from '@/data/coinspect/current-reports/${report.walletUID}/${report.walletUID}.json'`,
+				`import ${importName(report.walletUID)} from '@/data/coinspect/current-reports/${report.walletUID}/${report.walletUID}.json'`,
 		)
 		const grouped = coinspectVariantReports(walletReports)
 		const variantEntries = Object.values(Variant).flatMap(variant => {
@@ -94,7 +97,7 @@ export async function coinspectWalletFiles(): Promise<Map<string, string>> {
 			return variantReports === undefined
 				? []
 				: [
-						`[Variant.${variant}]: [${variantReports.map(report => camelCase(report.walletUID)).join(', ')}],`,
+						`[Variant.${variant}]: [${variantReports.map(report => importName(report.walletUID)).join(', ')}],`,
 					]
 		})
 		const source = [
