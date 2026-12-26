@@ -65,12 +65,6 @@ export const cakeWallet: SoftwareWallet = {
 						label: 'Cake Wallet license',
 						url: 'https://github.com/cake-tech/cake_wallet/blob/440431effa1df1252f6e16242b7a2d6448b58b10/LICENSE.md#not-line-specific',
 					},
-					{
-						explanation:
-							'The repository README describes Cake Wallet as an open-source wallet for Android, iOS, macOS, and Linux.',
-						label: 'Cake Wallet README',
-						url: 'https://github.com/cake-tech/cake_wallet/blob/440431effa1df1252f6e16242b7a2d6448b58b10/README.md?plain=1#L19',
-					},
 				],
 				license: FOSSLicense.MIT,
 			},
