@@ -1,4 +1,5 @@
 ---
+import { collectionCallToAction } from '@/constants/calls-to-action'
 import { render } from 'astro:content'
 import type { InferGetStaticPropsType } from 'astro'
 
@@ -26,7 +27,7 @@ const layoutMetadata = {
 }
 ---
 
-<Layout metadata={layoutMetadata}>
+<Layout metadata={layoutMetadata} callToAction={collectionCallToAction(page)}>
 	<Navigation slot='nav' navigationItems={defaultNavigationItems} />
 	<main
 		data-column-item='flexible'

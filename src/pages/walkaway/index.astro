@@ -1,4 +1,5 @@
 ---
+import { WalletType } from '@/schema/wallet-types'
 import { defaultNavigationItems } from '@/constants/navigation'
 import { ratedSoftwareWallets } from '@/data/software-wallets'
 import Layout from '@/layouts/Layout.astro'
@@ -31,6 +32,13 @@ const wallets = Object.values(ratedSoftwareWallets).flatMap((wallet): WalkawayPa
 ---
 
 <Layout
+	callToAction={{
+		heading: 'Beyond the walkaway test',
+		description:
+			'The walkaway test checks whether a wallet keeps working if its team and servers disappear. Read the stage criteria, or compare software wallets.',
+		actions: ['stages', WalletType.SOFTWARE],
+		shortcuts: ['results'],
+	}}
 	metadata={{
 		title: `${frontmatter.title} - Walletbeat`,
 		description: frontmatter.description,

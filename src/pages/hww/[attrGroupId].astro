@@ -1,5 +1,6 @@
 ---
 // Types/constants
+import { ratingsCallToAction } from '@/constants/calls-to-action'
 import { defaultNavigationItems } from '@/constants/navigation'
 import { hardwareWalletAttributeTree } from '@/data/hardware-wallets'
 import { representativeWalletForType } from '@/data/wallets'
@@ -37,6 +38,7 @@ import HardwareWalletTable from '@/views/HardwareWalletTable.svelte'
 ---
 
 <Layout
+	callToAction={ratingsCallToAction(WalletType.HARDWARE)}
 	metadata={{
 		title: `Ethereum Hardware Wallets ${attrGroup.displayName} - Walletbeat`,
 		description: `Learn how ${attrGroup.displayName} impacts your wallet experience.`,

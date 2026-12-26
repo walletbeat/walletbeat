@@ -1,0 +1,220 @@
+---
+import { actions, type CallToAction } from '@/constants/calls-to-action'
+import ArrowLeft from 'lucide-static/icons/arrow-left.svg?raw'
+import ArrowRight from 'lucide-static/icons/arrow-right.svg?raw'
+import ChevronDown from 'lucide-static/icons/chevron-down.svg?raw'
+import Flower from '../../resources/files/wbicons/wbicons-simple/flower.svg'
+import '@/styles/hero-actions.css'
+
+type Props = CallToAction
+const { heading, description, actions: links, shortcuts = [], wallets } = Astro.props
+const orders =
+	wallets?.flatMap(group =>
+		group.orders.map(order => ({ ...order, label: group.label + ' · ' + order.description })),
+	) ?? []
+const rows = [
+	{ id: undefined, label: undefined, links: links.map(link => actions[link]) },
+	{
+		id: undefined,
+		label: undefined,
+		links: shortcuts.map(link => (typeof link === 'string' ? actions[link] : link)),
+	},
+	...orders,
+]
+---
+
+<section aria-labelledby='next-steps' data-scroll-item='inline-detached' data-column='gap-5'>
+	<svg aria-hidden='true' viewBox='0 0 260 200'>
+		<Flower x='49' y='21' width='162' height='162' />
+		<g fill='none' stroke='currentColor' stroke-width='4'>
+			<circle cx='32' cy='54' r='8' />
+			<circle cx='213' cy='154' r='10' />
+			<path d='M211 11v26m-13-13h26M46 152v18m-9-9h18' />
+		</g>
+	</svg>
+	<h2 id='next-steps'>{heading}</h2>
+	<p>{description}</p>
+	<nav class='hero-actions' aria-label='Next steps' data-column='gap-3'>
+		{rows.map(
+			({ id, label, links }) =>
+				links.length > 0 && (
+					<div
+						class:list={{ sequence: id }}
+						id={id && `wallets-${id}`}
+						data-row='start gap-3 wrap'
+						tabindex={id ? -1 : undefined}
+					>
+						{id && (
+							<>
+								<span id={id} hidden></span>
+								<a data-input data-astro-reload href={`#choose-${id}`} class='selection'>
+									<span data-visually-hidden>Change order, currently </span>
+									{label}
+									<span data-icon aria-hidden='true' set:html={ChevronDown} />
+								</a>
+							</>
+						)}
+						<span data-row='start gap-3 wrap'>
+							{links.map(link => (
+								<a
+									data-input
+									href={link.href}
+									rel={'rel' in link ? link.rel : undefined}
+									data-astro-reload={id !== undefined || link.href.startsWith('#') || undefined}
+								>
+									{'icon' in link ? (
+										<span data-icon={`wbicons-simple ${link.icon}`} aria-hidden='true'></span>
+									) : (
+										<>
+											<span data-visually-hidden>{link.rel === 'prev' ? 'Previous' : 'Next'} </span>
+											<span
+												data-icon
+												aria-hidden='true'
+												set:html={link.rel === 'prev' ? ArrowLeft : ArrowRight}
+											/>
+										</>
+									)}
+									{link.label}
+								</a>
+							))}
+						</span>
+					</div>
+				),
+		)}
+		{wallets && wallets.length > 0 && (
+			<div class='orders' data-column='gap-3'>
+				{wallets.map(group => (
+					<div data-column='gap-2' role='group' aria-label={group.label}>
+						<strong>{group.label}</strong>
+						<div data-row='start gap-3 wrap'>
+							{group.orders.map(order => (
+								<a
+									data-input
+									data-astro-reload
+									id={`choose-${order.id}`}
+									href={`#wallets-${order.id}`}
+								>
+									<span data-visually-hidden class='current'>
+										Current order,{' '}
+									</span>
+									<span data-visually-hidden>{order.description}</span>
+									<span aria-hidden='true'>{order.label}</span>
+								</a>
+							))}
+						</div>
+					</div>
+				))}
+			</div>
+		)}
+	</nav>
+</section>
+
+<style>
+	/* The hidden fragment selects a sequence without scrolling a new report past its title.
+	   A local change targets the row instead, keeping the controls in reach. */
+	.sequence:not(:target, :has(:target)):not(#wallets-by-name),
+	nav:has(:target) #wallets-by-name:not(:target, :has(:target)),
+	.orders:not(:has(:target)),
+	.orders a:not(:target) .current {
+		display: none;
+	}
+
+	.orders strong {
+		font-size: 0.875em;
+	}
+
+	@container (inline-size <= 36em) {
+		.orders {
+			strong {
+				text-align: center;
+			}
+			[data-row] {
+				display: grid;
+				grid-auto-flow: column;
+				grid-template-rows: repeat(2, auto);
+				grid-auto-columns: minmax(0, 6em);
+			}
+			a {
+				justify-content: center;
+				padding-inline: 0.5em;
+			}
+		}
+	}
+
+	a[rel="next"] {
+		flex-direction: row-reverse;
+	}
+
+	:global(#layout):has(section a:focus-visible) {
+		scroll-behavior: auto;
+	}
+
+	section {
+		&[data-scroll-item] {
+			--scrollItem-inlineDetached-maxSize: 60.5rem;
+			--scrollItem-inlineDetached-paddingStart: clamp(
+				1.5rem,
+				0.04 * var(--scrollContainer-sizeInline),
+				3rem
+			);
+			--scrollItem-inlineDetached-paddingEnd: var(--scrollItem-inlineDetached-paddingStart);
+		}
+
+		container-type: inline-size;
+		font-size: medium;
+		padding-block: clamp(2em, 0.05 * var(--scrollContainer-sizeInline), 4em);
+		background: linear-gradient(120deg, light-dark(#e4bdf3, #3f165e), light-dark(#d7a4eb, #60228b));
+
+		> svg {
+			position: absolute;
+			pointer-events: none;
+			inset-inline-end: var(--scrollItem-paddingInlineEnd);
+			inset-block: 0;
+			margin-block: auto;
+			inline-size: min(30cqi, 18rem);
+			max-block-size: 90%;
+			color: light-dark(rgb(85 36 109 / 19.5%), rgb(255 255 255 / 10.5%));
+			fill: currentColor;
+		}
+
+		h2 {
+			font-family: var(--fontFamily-spMonorium);
+			font-weight: 400;
+			font-size: clamp(1.65em, 4.5cqi, 2.75em);
+			line-height: 1.1;
+			color: light-dark(#5f1167, #feaee3);
+		}
+
+		p {
+			font-size: clamp(0.875em, 1.9cqi, 1em);
+			line-height: 1.6;
+			text-wrap: balance;
+			max-inline-size: 36.5em;
+		}
+
+		@container (inline-size > 36em) {
+			h2,
+			p,
+			.hero-actions {
+				inline-size: 68%;
+			}
+		}
+
+		@container (inline-size <= 36em) {
+			> svg {
+				position: static;
+				inline-size: 5em;
+				margin-inline: auto;
+			}
+
+			h2,
+			p {
+				text-align: center;
+			}
+
+			[data-row] {
+				justify-content: center;
+			}
+		}
+	}
+</style>
