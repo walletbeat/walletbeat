@@ -19,7 +19,6 @@ const knownUnmappedCoinspect: ReadonlySet<string> = new Set([
 	'coin-98',
 	'coin-wallet',
 	'ctrl-wallet',
-	'fox',
 	'okto',
 	// Walletbeat tracks OneKey Pro (hardware), not the OneKey software wallet Coinspect rates.
 	'one-key',

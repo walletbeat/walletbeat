@@ -14,6 +14,7 @@ import { deBank } from '@/data/entities/debank'
 import { edgeEntity } from '@/data/entities/edge'
 import { exodusEntity } from '@/data/entities/exodus'
 import { flashbots } from '@/data/entities/flashbots'
+import { foxWalletEntity } from '@/data/entities/foxwallet'
 import { github } from '@/data/entities/github'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
 import { monad } from '@/data/entities/monad'
@@ -55,6 +56,7 @@ export const allEntities = {
 	edge: edgeEntity,
 	exodus: exodusEntity,
 	flashbots,
+	foxwallet: foxWalletEntity,
 	github,
 	hyperFoundation,
 	monad,

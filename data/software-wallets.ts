@@ -20,6 +20,7 @@ import { elytro } from './software-wallets/elytro'
 import { enkrypt } from './software-wallets/enkrypt'
 import { exodus } from './software-wallets/exodus'
 import { family } from './software-wallets/family'
+import { foxwallet } from './software-wallets/foxwallet'
 import { frame } from './software-wallets/frame'
 import { gemwallet } from './software-wallets/gemwallet'
 import { imtoken } from './software-wallets/imtoken'
@@ -98,6 +99,7 @@ export const softwareWallets = {
 	enkrypt,
 	exodus,
 	family,
+	foxwallet,
 	frame,
 	gemwallet,
 	imtoken,
