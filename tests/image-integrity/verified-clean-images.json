@@ -379,6 +379,10 @@
 		"hash": "afc65e5c6c0046a8002ed85875f39de07e7a2f41934870156704d57345337146",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/wallets/railway-wallet.png": {
+		"hash": "1f4a88f2958c86d06b4b95e364278dc4a284e2b5dd8b99560f8afed27b4f3a72",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/images/wallets/rainbow.svg": {
 		"hash": "c050ab494ff611ed75e0ba88655b539ffcd831b1909c911839ebe8d31230998d",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]

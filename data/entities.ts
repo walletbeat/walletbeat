@@ -19,6 +19,7 @@ import { monad } from '@/data/entities/monad'
 import { myEtherWallet } from '@/data/entities/myetherwallet'
 import { quicknode } from '@/data/entities/quicknode'
 import { rainbow } from '@/data/entities/rainbow'
+import { rightToPrivacyFoundation } from '@/data/entities/right-to-privacy-foundation'
 import { rudderstack } from '@/data/entities/rudderstack'
 import { segment } from '@/data/entities/segment'
 import { sentry } from '@/data/entities/sentry'
@@ -57,6 +58,7 @@ export const allEntities = {
 	myEtherWallet,
 	quicknode,
 	rainbow,
+	rightToPrivacyFoundation,
 	rudderstack,
 	segment,
 	sentry,
