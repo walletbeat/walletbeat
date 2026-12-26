@@ -1,0 +1,43 @@
+{
+	"update_url": "https://clients2.google.com/service/update2/crx",
+	"name": "ZKX Web3 Wallet",
+	"short_name": "ZKX",
+	"author": "https://www.zkxwallet.com",
+	"version": "0.0.68",
+	"manifest_version": 3,
+	"display": "standalone",
+	"permissions": [
+		"storage",
+		"tabs",
+		"unlimitedStorage",
+		"activeTab",
+		"notifications",
+		"scripting",
+		"alarms",
+		"system.display",
+		"offscreen"
+	],
+	"background": {
+		"service_worker": "background.js"
+	},
+	"icons": {
+		"16": "assets/images/xicon@16.png",
+		"48": "assets/images/xicon@48.png",
+		"96": "assets/images/xicon@96.png",
+		"128": "assets/images/xicon@128.png"
+	},
+	"action": {
+		"default_title": "ZKX",
+		"default_popup": "index.html"
+	},
+	"host_permissions": ["http://*/*", "https://*/*", "file://*/*", "wss://*/*"],
+	"externally_connectable": {
+		"ids": ["*"],
+		"matches": ["https://suite.trezor.io/*"]
+	},
+	"default_locale": "en",
+	"description": "__MSG_extDescription__",
+	"content_security_policy": {
+		"extension_pages": "frame-ancestors 'none'; script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+	}
+}
