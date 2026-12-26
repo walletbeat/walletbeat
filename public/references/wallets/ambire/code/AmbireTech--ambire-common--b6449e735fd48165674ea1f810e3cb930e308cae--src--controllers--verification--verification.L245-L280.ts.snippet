@@ -1,0 +1,71 @@
+{
+	"highlightRanges": [
+		{
+			"first": 245,
+			"last": 280
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export class VerificationController extends EventEmitter {"
+			],
+			"startLine": 48
+		},
+		{
+			"lines": [
+				"  async verifyPortfolio(params: VerifyPortfolioParams): Promise<PortfolioVerification> {"
+			],
+			"startLine": 152
+		},
+		{
+			"lines": [
+				"",
+				"    return this.#comparePortfolioBalances(rpcResult, verifiedResult)",
+				"  }",
+				"",
+				"  #comparePortfolioBalances(",
+				"    rpcResult: PortfolioLibGetResult,",
+				"    verifiedResult: PortfolioLibGetResult",
+				"  ): PortfolioVerification {",
+				"    const updatedAt = Date.now()",
+				"    const rpcTokenAmounts = new Map(",
+				"      rpcResult.tokens.map((token) => [",
+				"        token.address.toLowerCase(),",
+				"        token.latestAmount ?? token.amount",
+				"      ])",
+				"    )",
+				"    const verifiedTokenAmounts = new Map(",
+				"      verifiedResult.tokens.map((token) => [token.address.toLowerCase(), token.amount])",
+				"    )",
+				"    const mismatches: string[] = []",
+				"",
+				"    rpcTokenAmounts.forEach((rpcAmount, address) => {",
+				"      const verifiedAmount = verifiedTokenAmounts.get(address) ?? 0n",
+				"      if (rpcAmount !== verifiedAmount) mismatches.push(address)",
+				"    })",
+				"",
+				"    verifiedTokenAmounts.forEach((verifiedAmount, address) => {",
+				"      if (!rpcTokenAmounts.has(address) && verifiedAmount !== 0n) mismatches.push(address)",
+				"    })",
+				"",
+				"    if (mismatches.length) {",
+				"      return {",
+				"        provider: 'colibri',",
+				"        status: 'warning',",
+				"        error: `${mismatches.length} balance(s) differed from the Colibri verified result`,",
+				"        updatedAt",
+				"      }",
+				"    }",
+				"",
+				"    return { provider: 'colibri', status: 'success', updatedAt }",
+				"  }",
+				"",
+				"  updateNetworks(networks: Network[]) {",
+				"    networks.forEach((network) => {",
+				"      this.#syncNetwork(network)"
+			],
+			"startLine": 241
+		}
+	]
+}

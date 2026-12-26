@@ -24,6 +24,7 @@ import { frame } from './software-wallets/frame'
 import { gemwallet } from './software-wallets/gemwallet'
 import { imtoken } from './software-wallets/imtoken'
 import { infinex } from './software-wallets/infinex'
+import { instantWallet } from './software-wallets/instant-wallet'
 import { metamask } from './software-wallets/metamask'
 import { mewWallet } from './software-wallets/mew-wallet'
 import { mtpelerin } from './software-wallets/mtpelerin'
@@ -33,6 +34,8 @@ import { okx } from './software-wallets/okx'
 import { phantom } from './software-wallets/phantom'
 import { pillarx } from './software-wallets/pillarx'
 import { rabby } from './software-wallets/rabby'
+import { railoxide } from './software-wallets/railoxide'
+import { railwayWallet } from './software-wallets/railway-wallet'
 import { rainbow } from './software-wallets/rainbow'
 import { safe } from './software-wallets/safe'
 import { shapeshift } from './software-wallets/shapeshift'
@@ -99,6 +102,7 @@ export const softwareWallets = {
 	gemwallet,
 	imtoken,
 	infinex,
+	instantWallet,
 	metamask,
 	mewWallet,
 	mtpelerin,
@@ -108,6 +112,8 @@ export const softwareWallets = {
 	phantom,
 	pillarx,
 	rabby,
+	railoxide,
+	railwayWallet,
 	rainbow,
 	safe,
 	shapeshift,

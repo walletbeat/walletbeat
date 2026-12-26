@@ -1,0 +1,41 @@
+{
+	"highlightRanges": [
+		{
+			"first": 74,
+			"last": 77
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"<template>",
+				"  <div class=\"swap-best-offer-block\">"
+			],
+			"startLine": 1
+		},
+		{
+			"lines": [
+				"    <div class=\"swap-best-offer-block__info\">"
+			],
+			"startLine": 47
+		},
+		{
+			"lines": [
+				"      <p>",
+				"        Minimum received:",
+				"        {{ $filters.formatFloatingPointValue(toReadable).value }}",
+				"        {{ toToken.symbol.toUpperCase() }}",
+				"      </p>",
+				"      <p>",
+				"        Offer includes",
+				"        {{ pickedTrade.fee.toFixed(3) }}% Enkrypt fee",
+				"      </p>",
+				"      <p v-if=\"toReadableAdditionalFees !== '0'\">",
+				"        Offer includes",
+				"        {{ $filters.formatFloatingPointValue(toReadableAdditionalFees).value }}",
+				"        {{ network?.currencyName.toUpperCase() }}"
+			],
+			"startLine": 69
+		}
+	]
+}

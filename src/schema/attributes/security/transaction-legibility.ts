@@ -1323,7 +1323,7 @@ function evaluateSoftwareWalletTransactionLegibility(
 	const usdcApproveAaveSupplyBatch =
 		erc7730[ComplexBenchmarkTransactions.AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]
 
-	// Required entries must be populated; eoaBatch is optional (treated as passing if absent).
+	// All ERC-7730 benchmark entries must be populated, including the EOA batch.
 	if (
 		usdcEntry === null ||
 		aaveEntry === null ||

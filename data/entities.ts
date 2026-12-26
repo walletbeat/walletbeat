@@ -4,6 +4,7 @@ import { alphabet } from '@/data/entities/alphabet'
 import { ambireEntity } from '@/data/entities/ambire'
 import { andrei0x309 } from '@/data/entities/andrei0x309'
 import { apple } from '@/data/entities/apple'
+import { buidlGuidl } from '@/data/entities/buidlguidl'
 import { cakeLabs } from '@/data/entities/cake-labs'
 import { citrea } from '@/data/entities/citrea'
 import { cloudflare } from '@/data/entities/cloudflare'
@@ -19,12 +20,14 @@ import { monad } from '@/data/entities/monad'
 import { myEtherWallet } from '@/data/entities/myetherwallet'
 import { quicknode } from '@/data/entities/quicknode'
 import { rainbow } from '@/data/entities/rainbow'
+import { rightToPrivacyFoundation } from '@/data/entities/right-to-privacy-foundation'
 import { rudderstack } from '@/data/entities/rudderstack'
 import { segment } from '@/data/entities/segment'
 import { sentry } from '@/data/entities/sentry'
 import { shapeshiftDao } from '@/data/entities/shapeshift'
 import { sonicLabs } from '@/data/entities/sonic-labs'
 import { thesis } from '@/data/entities/thesis'
+import { triamazikamno } from '@/data/entities/triamazikamno'
 import { trustWallet } from '@/data/entities/trust-wallet'
 import { uniswapLabs } from '@/data/entities/uniswap-labs'
 import { walletbeat } from '@/data/entities/walletbeat'
@@ -42,6 +45,7 @@ export const allEntities = {
 	ambire: ambireEntity,
 	andrei0x309,
 	apple,
+	buidlGuidl,
 	cakeLabs,
 	citrea,
 	cloudflare,
@@ -57,12 +61,14 @@ export const allEntities = {
 	myEtherWallet,
 	quicknode,
 	rainbow,
+	rightToPrivacyFoundation,
 	rudderstack,
 	segment,
 	sentry,
 	shapeshift: shapeshiftDao,
 	sonicLabs,
 	thesis,
+	triamazikamno,
 	trustWallet,
 	uniswapLabs,
 	walletbeat,
