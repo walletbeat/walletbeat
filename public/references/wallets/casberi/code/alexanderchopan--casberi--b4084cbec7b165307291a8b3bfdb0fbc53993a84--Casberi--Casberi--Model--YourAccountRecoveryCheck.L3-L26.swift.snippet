@@ -1,0 +1,45 @@
+{
+	"highlightRanges": [
+		{
+			"first": 3,
+			"last": 26
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import Foundation",
+				"",
+				"/// **THE RECOVERY KEY IS CHECKED ONCE A MONTH (prd §1509 item 4, Phase 4 of",
+				"/// `docs/specs/signing-safety-spec.md`; user: \"every month if that is fine\").**",
+				"/// One row in the Wallet's Needs you thirty days after the last good check,",
+				"/// or after the key was made; never a notification, never a badge (§1490).",
+				"/// The check sends nothing and costs no fee: the device owner unlocks the",
+				"/// key, it signs a random challenge verified on this phone against its own",
+				"/// public half, and each network says whether the account still lists the",
+				"/// key's signer among its owners. It is NOT `isValidSignature` on chain:",
+				"/// with the spend limit the threshold is two keys (§1456), so one key alone",
+				"/// would read as a failure.",
+				"///",
+				"/// Pure (Foundation): the due rule, each network's standing and the",
+				"/// sentence, held by `recovery-check-selftest.sh`. The reads are",
+				"/// `YourAccountRecovery.check`'s.",
+				"enum YourAccountRecoveryCheck {",
+				"    static let interval: TimeInterval = 30 * 86_400",
+				"",
+				"    /// Due when thirty days have passed since the last good check, or since",
+				"    /// the key was made when it has never been checked; a key with neither",
+				"    /// date is due now.",
+				"    static func due(lastGood: Date?, made: Date?, now: Date) -> Bool {",
+				"        guard let since = lastGood ?? made else { return true }",
+				"        return now.timeIntervalSince(since) >= interval",
+				"    }",
+				"",
+				"    /// What one network says about the key.",
+				"    enum Standing: Equatable, Sendable {",
+				"        /// The account lists the key's signer among its owners."
+			],
+			"startLine": 1
+		}
+	]
+}
