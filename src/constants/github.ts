@@ -6,23 +6,16 @@ import { repositoryUrl } from '@/constants'
  */
 export const GITHUB_DEFAULT_BRANCH = 'master'
 
-function githubRepoUrl(kind: 'blob' | 'tree', repoRelativePath: string): string {
-	const pathWithoutQueryHash = repoRelativePath.split(/[?#]/)[0]
-
-	return `${repositoryUrl}/${kind}/${GITHUB_DEFAULT_BRANCH}${pathWithoutQueryHash}`
-}
+const githubRepoUrl = (kind: 'blob' | 'tree', repoRelativePath: string) =>
+	`${repositoryUrl}/${kind}/${GITHUB_DEFAULT_BRANCH}${repoRelativePath.split(/[?#]/, 1)[0]}`
 
 /**
  * Build a GitHub blob URL for a repo-root-relative path (leading `/`).
  * E.g. `/governance/foo/bar.sh` → `https://github.com/walletbeat/walletbeat/blob/master/governance/foo/bar.sh`.
  */
-export function githubBlobUrl(repoRelativePath: string): string {
-	return githubRepoUrl('blob', repoRelativePath)
-}
+export const githubBlobUrl = (repoRelativePath: string) => githubRepoUrl('blob', repoRelativePath)
 
 /**
  * Build a GitHub tree URL for a repo-root-relative directory path (leading `/`).
  */
-export function githubTreeUrl(repoRelativePath: string): string {
-	return githubRepoUrl('tree', repoRelativePath)
-}
+export const githubTreeUrl = (repoRelativePath: string) => githubRepoUrl('tree', repoRelativePath)
