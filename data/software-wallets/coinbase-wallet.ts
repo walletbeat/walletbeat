@@ -40,6 +40,15 @@ import {
 	SecureRngSource,
 } from '@/schema/features/security/security-best-practices'
 import {
+	BasicBenchmarkTransactions,
+	CallDataDisplay,
+	ComplexBenchmarkTransactions,
+	DataDisplayOptions,
+	MessageSigningDetails,
+	SimulationBenchmarkTransactions,
+	TransactionOutcome,
+} from '@/schema/features/security/transaction-legibility'
+import {
 	BuiltInSwapDefaultApprovalBehavior,
 	SpendingApprovalsControl,
 } from '@/schema/features/self-sovereignty/permissions-management'
@@ -69,7 +78,7 @@ export const coinbaseWallet: SoftwareWallet = {
 		coinspectId: 'coinbase-wallet',
 		contributors: [ren2140, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-11',
+		lastUpdated: '2026-12-17',
 		urls: {
 			docs: ['https://docs.base.org/get-started/base'],
 			extensions: [
@@ -568,7 +577,193 @@ export const coinbaseWallet: SoftwareWallet = {
 				desktop: 'NOT_A_DESKTOP_APP',
 				mobile: 'SOURCE_NOT_AVAILABLE',
 			},
-			transactionLegibility: null,
+			transactionLegibility: {
+				[Variant.BROWSER]: {
+					ref: [
+						{
+							explanation: "The extension doesn't show the nonce.",
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-eth-transfer-request.png',
+							label: 'Browser extension request from an app to send ETH',
+						},
+						{
+							explanation: "The extension doesn't show the nonce.",
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-fee-settings.png',
+							label: 'Browser extension custom fee settings for an ETH transfer',
+						},
+						{
+							explanation:
+								'The extension shows the amount and the recipient when sending an ERC-20 token.',
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-erc20-transfer.png',
+							label: 'Browser extension request for an ERC-20 transfer',
+						},
+						{
+							explanation:
+								'The extension shows a truncated NFT collection name and the recipient when sending an ERC-721 token.',
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-erc721-transfer.png',
+							label: 'Browser extension request for an ERC-721 transfer',
+						},
+						{
+							explanation:
+								"The extension shows an ERC-1155 token as unknown and doesn't show the amount sent.",
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-erc1155-transfer.png',
+							label: 'Browser extension request for an ERC-1155 transfer',
+						},
+						{
+							explanation:
+								"The extension shows the amount and the spender's address when approving USDC, but not the calldata or its digest.",
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-usdc-approval.png',
+							label: 'Browser extension request for a USDC approval',
+						},
+						{
+							explanation:
+								"The extension doesn't give you an explicit warning when a transaction will fail.",
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-failed-transaction.png',
+							label: 'Browser extension request for a failing transaction',
+						},
+						{
+							explanation:
+								"The extension doesn't warn you if a transaction result can change before it goes through.",
+							file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-nondeterministic-transaction.png',
+							label: 'Browser extension request for a nondeterministic transaction',
+						},
+					],
+					erc4361: notSupportedWithRef({
+						ref: [
+							{
+								explanation:
+									"The extension shows a sign-in request as plain text and doesn't warn when it's for a different website.",
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-siwe-domain-mismatch.png',
+								label: 'Browser extension sign-in request with a mismatched domain',
+							},
+						],
+					}),
+					erc7730: supported({
+						ref: [
+							{
+								explanation:
+									"The extension shows the amount and the spender's address when approving USDC, but not the calldata or its digest.",
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-usdc-approval.png',
+								label: 'Browser extension request for a USDC approval',
+							},
+							{
+								explanation: "The extension doesn't accept EIP-5792 batch requests.",
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-10-browser-eip5792-test.png',
+								label: 'Walletbeat EIP-5792 test results for the browser extension',
+							},
+							{
+								explanation:
+									"The extension doesn't show that USDC goes to Aave, or which address the deposit is credited to.",
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-17-browser-aave-supply.png',
+								label: 'Browser extension request for an Aave supply',
+							},
+							{
+								explanation: "The extension doesn't show what a Safe{Wallet} transaction does.",
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-17-browser-safe-aave-supply.png',
+								label: 'Browser extension request for a Safe{Wallet} Aave supply',
+							},
+							{
+								explanation: "The extension doesn't show what a Safe{Wallet} transaction does.",
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-17-browser-safe-multisend.png',
+								label: 'Browser extension request for a batched Safe{Wallet} Aave supply',
+							},
+						],
+						[ComplexBenchmarkTransactions.USDC_APPROVAL]: {
+							decoded: DataDisplayOptions.SHOWN_BY_DEFAULT,
+						},
+						[ComplexBenchmarkTransactions.AAVE_SUPPLY]: {
+							decoded: DataDisplayOptions.NOT_IN_UI,
+						},
+						[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_SUPPLY_NESTED]: {
+							decoded: DataDisplayOptions.NOT_IN_UI,
+						},
+						[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]:
+							{
+								decoded: DataDisplayOptions.NOT_IN_UI,
+							},
+						[ComplexBenchmarkTransactions.AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]: {
+							decoded: DataDisplayOptions.NOT_IN_UI,
+						},
+					}),
+					erc8213: supported({
+						ref: [
+							{
+								explanation:
+									'The extension shows an EIP-712 message as raw data, but not its hashes or digest.',
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-eip712-domain.png',
+								label: 'Browser extension EIP-712 signature request showing the domain',
+							},
+							{
+								explanation:
+									'The extension shows an EIP-712 message as raw data, but not its hashes or digest.',
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-eip712-message.png',
+								label: 'Browser extension EIP-712 signature request showing the message',
+							},
+							{
+								explanation:
+									"The extension shows the amount and the spender's address when approving USDC, but not the calldata or its digest.",
+								file: 'public/references/wallets/coinbase-wallet/screenshots/2026-12-16-browser-usdc-approval.png',
+								label: 'Browser extension request for a USDC approval',
+							},
+						],
+						calldataDisplay: {
+							[CallDataDisplay.RAW_HEX]: DataDisplayOptions.NOT_IN_UI,
+							[CallDataDisplay.COPY_HEX_TO_CLIPBOARD]: DataDisplayOptions.NOT_IN_UI,
+							[CallDataDisplay.FORMATTED]: DataDisplayOptions.NOT_IN_UI,
+							[CallDataDisplay.CALLDATA_DIGEST]: DataDisplayOptions.NOT_IN_UI,
+						},
+						messageSigningLegibility: {
+							[MessageSigningDetails.EIP712_STRUCT]: DataDisplayOptions.SHOWN_BY_DEFAULT,
+							[MessageSigningDetails.DOMAIN_HASH]: DataDisplayOptions.NOT_IN_UI,
+							[MessageSigningDetails.MESSAGE_HASH]: DataDisplayOptions.NOT_IN_UI,
+							[MessageSigningDetails.EIP712_DIGEST]: DataDisplayOptions.NOT_IN_UI,
+						},
+					}),
+					transactionDetailsDisplay: {
+						chain: DataDisplayOptions.SHOWN_BY_DEFAULT,
+						from: DataDisplayOptions.SHOWN_BY_DEFAULT,
+						gas: DataDisplayOptions.SHOWN_BY_DEFAULT,
+						nonce: DataDisplayOptions.NOT_IN_UI,
+						to: DataDisplayOptions.SHOWN_BY_DEFAULT,
+						value: DataDisplayOptions.SHOWN_BY_DEFAULT,
+					},
+					transactionSimulations: supported({
+						[BasicBenchmarkTransactions.ETH_TRANSFER]: {
+							transactionOutcome: TransactionOutcome.EXPLAINED,
+						},
+						[BasicBenchmarkTransactions.ZKSYNC_USDC_TRANSFER]: null,
+						[BasicBenchmarkTransactions.ERC_20_TRANSFER]: {
+							transactionOutcome: TransactionOutcome.EXPLAINED,
+						},
+						[BasicBenchmarkTransactions.ERC_721_TRANSFER]: {
+							transactionOutcome: TransactionOutcome.EXPLAINED,
+						},
+						[BasicBenchmarkTransactions.ERC_1155_TRANSFER]: {
+							transactionOutcome: TransactionOutcome.NOT_EXPLAINED,
+						},
+						[ComplexBenchmarkTransactions.USDC_APPROVAL]: {
+							transactionOutcome: TransactionOutcome.EXPLAINED,
+						},
+						[ComplexBenchmarkTransactions.AAVE_SUPPLY]: {
+							transactionOutcome: TransactionOutcome.NOT_EXPLAINED,
+						},
+						[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_SUPPLY_NESTED]: {
+							transactionOutcome: TransactionOutcome.NOT_EXPLAINED,
+						},
+						[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]:
+							{
+								transactionOutcome: TransactionOutcome.NOT_EXPLAINED,
+							},
+						[ComplexBenchmarkTransactions.AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]: null,
+						[SimulationBenchmarkTransactions.FAILED_TRANSACTION]: {
+							failure: 'NOT_DETECTED' as const,
+						},
+						[SimulationBenchmarkTransactions.NONDETERMINISTIC_TRANSACTION]: {
+							nondeterminism: 'STATIC_SINGLE_OUTCOME' as const,
+						},
+					}),
+				},
+				[Variant.MOBILE]: null,
+			},
 		},
 		selfSovereignty: {
 			permissionsManagement: {
