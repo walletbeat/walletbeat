@@ -1,0 +1,39 @@
+{
+	"highlightRanges": [
+		{
+			"first": 121,
+			"last": 132
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const assertValidAPIKey: (",
+				"  apiKey: string | undefined,",
+				") => asserts apiKey is string = (apiKey) => {",
+				"  if (typeof apiKey !== \"string\" || apiKey.trim() === \"\") {",
+				"    throw logger.buildError(\"Missing 0xSwap API key\")",
+				"  }",
+				"}",
+				"",
+				"function getGatedParameters(",
+				"  chainId: string,",
+				"): Pick<GetQuoteParams, \"swapFeeBps\" | \"swapFeeRecipient\"> {",
+				"  // Look up the community multisig address for a specific chain",
+				"  const address =",
+				"    COMMUNITY_MULTISIG_ADDRESS_BY_CHAINID[chainId] ??",
+				"    DEFAULT_COMMUNITY_MULTISIG_ADDRESS",
+				"  return {",
+				"    swapFeeRecipient: address,",
+				"    swapFeeBps: String(SWAP_FEE * 100),",
+				"  }",
+				"}",
+				"",
+				"/**",
+				" * 0xSwap uses special token addresses for handling base network asset swaps",
+				" */"
+			],
+			"startLine": 113
+		}
+	]
+}
