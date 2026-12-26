@@ -1,0 +1,45 @@
+{
+	"highlightRanges": [
+		{
+			"first": 92,
+			"last": 94
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum AccountsGuide {"
+			],
+			"startLine": 13
+		},
+		{
+			"lines": [
+				"    static func accounts(pools: ReceiveWords.Pools) -> [Account] {"
+			],
+			"startLine": 59
+		},
+		{
+			"lines": [
+				"        return ["
+			],
+			"startLine": 62
+		},
+		{
+			"lines": [
+				"            Account(id: \"railgun\", name: \"Railgun\", kind: .private,",
+				"                    parts: [",
+				"                        Part(title: receive,",
+				"                             paragraphs: [String(localized: \"Anyone on Ethereum can pay your Railgun address, in any token. It's usually yours to use within minutes. You can also move any token in from your public account. For ETH and USDC you pick Railgun or Privacy Pools, where they earn. A move in is private in about an hour, once Railgun checks it.\")],",
+				"                             goodToKnow: String(localized: \"any amount moves in. Railgun takes 0.25%.\")),",
+				"                        Part(title: send,",
+				"                             paragraphs: [String(localized: \"Send to anyone with Railgun, and it stays private: only they can see it. Or send to anyone on Ethereum: a Railgun broadcaster, or a one-time address of yours paying gas from your private ETH, sends it for you, so your public account never shows up. You see the cost before you send. You can also send back to your public account.\")],",
+				"                             goodToKnow: String(localized: \"Railgun takes 0.25% when money leaves Railgun. Sending to another Railgun user doesn't leave it.\")),",
+				"                        Part(title: swap,",
+				"                             paragraphs: [String(localized: \"Swap your Railgun tokens for DAI, USDT, WBTC, WETH, LINK, UNI or AAVE without leaving your private balance.\")],",
+				"                             goodToKnow: String(localized: \"the tokens go out to Uniswap and back in, in one transaction, so Railgun takes 0.25% each way, 0.5% in all.\")),",
+				"                        Part(title: earns, paragraphs: [String(localized: \"Nothing.\")]),"
+			],
+			"startLine": 87
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"highlightRanges": [
+		{
+			"first": 3,
+			"last": 13
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import Foundation",
+				"",
+				"/// **YOUR OWN NODE (prd §1509 item 5, Phase 5 of",
+				"/// `docs/specs/signing-safety-spec.md`).** Your account reads each network from",
+				"/// its two public nodes, through Tor (§1495). A network you give an address",
+				"/// reads from it instead, checked before it is used:",
+				"/// `eth_chainId` must be that network's, and `eth_blockNumber` must answer.",
+				"/// Then that network's reads go to your node and to nothing else (falling",
+				"/// back to the public nodes would send your address where you said not to), and",
+				"/// directly, not through Tor: a home node is on your own network, and Tor",
+				"/// does not hide your address from your own node. Bundlers stay public: a",
+				"/// node is not a bundler.",
+				"///",
+				"/// Pure (Foundation): the address rule, the check's verdict and its words,",
+				"/// held by `own-node-selftest.sh`. The store and the requests are the app's.",
+				"enum OwnNode {",
+				"    /// What is kept: each network's checked address. **No switch (prd"
+			],
+			"startLine": 1
+		}
+	]
+}

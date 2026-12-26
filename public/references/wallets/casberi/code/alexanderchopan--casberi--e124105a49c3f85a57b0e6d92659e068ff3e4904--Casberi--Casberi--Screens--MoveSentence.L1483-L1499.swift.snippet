@@ -1,0 +1,46 @@
+{
+	"highlightRanges": [
+		{
+			"first": 1483,
+			"last": 1499
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"struct MoveSentence: View, Equatable {"
+			],
+			"startLine": 25
+		},
+		{
+			"lines": [
+				"    private var exchangeCredit: [CreditLine] {",
+				"        // A price's order credits CoW Swap with its mark, in `foot` (prd §1673).",
+				"        if limiting { return [] }",
+				"        guard verb == .swap || verb == .sweep || tagConverts || tagCrosses else { return [] }",
+				"        // **\"THROUGH ACROSS · 0.06% FEE · ABOUT 10 SECONDS\" (prd §1555).**",
+				"        // A swap to another network: Across's fee, rounded as a pool's is,",
+				"        // and its time; under the pool's words when a token is swapped first.",
+				"        // \"Unwraps WETH · no fee\" (prd §1559): one for one through the",
+				"        // network's WETH, no pool and no fee but the network's.",
+				"        if signing.count == 1, case .swap(let s) = signing[0], let w = s.quote.wrap {",
+				"            return [CreditLine(marks: [], text: YourAccountSwap.words(w))]",
+				"        }",
+				"        for item in signing {",
+				"            guard case .swap(let s) = item, let leg = s.quote.across else { continue }",
+				"            let across = [YourAccountAcross.words(leg), YourAccountAcross.about(leg.seconds)].compactMap { $0 }.joined(separator: \" · \")",
+				"            // In the order it happens: the pools here, Across, the pools",
+				"            // there (prd §1566: \"On Uniswap · 0.05% pool fee on Ethereum\").",
+				"            var lines = s.quote.route.map { CreditLine.of([$0]) } ?? []",
+				"            lines.append(CreditLine(marks: [\"Across\"], text: across))",
+				"            if let words = YourAccountAcross.arrivalWords(leg), let there = leg.swap?.route {",
+				"                lines.append(CreditLine(marks: [there.venue.exchange], text: words))",
+				"            }",
+				"            return lines",
+				"        }",
+				"        let routes = signing.compactMap { item -> YourAccountSwap.Route? in"
+			],
+			"startLine": 1479
+		}
+	]
+}

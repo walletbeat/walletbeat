@@ -1,0 +1,44 @@
+{
+	"highlightRanges": [
+		{
+			"first": 92,
+			"last": 106
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"struct MoveDetails: View {"
+			],
+			"startLine": 11
+		},
+		{
+			"lines": [
+				"    }",
+				"",
+				"    // MARK: - A swap",
+				"",
+				"    @ViewBuilder private func swapRows(_ p: YourAccountChain.Preview) -> some View {",
+				"        if let leg = p.sold.compactMap(\\.across).first {",
+				"            // **TO ANOTHER NETWORK (prd §1555):** what arrives — exactly",
+				"            // what a relayer pays, so its least — Across's fee, rounded as a",
+				"            // pool's, and its time.",
+				"            // A swap on arrival (prd §1566): its minimum, of what it buys there.",
+				"            let dest = Op.networks.first { $0.chainId == leg.to } ?? p.network",
+				"            let token = leg.swap?.buy ?? YourAccountAcross.token(leg.asset, on: dest)",
+				"            let least = leg.swap?.minimum ?? leg.outputAmount",
+				"            row(String(localized: \"You get at least\"), \"\\(MoveSentence.figure(least, decimals: token.decimals)) \\(token.symbol)\")",
+				"            // The fee is the row's name, as Network fee's is (user, 2026-11-19).",
+				"            row(String(localized: \"Across fee\"), YourAccountSwap.percent(pips: leg.feePips))",
+				"            if let time = YourAccountAcross.time(leg.seconds) {",
+				"                row(String(localized: \"Expected time\"), time)",
+				"            }",
+				"        } else if case .returnsAtLeast(let units, let token) = p.checked {",
+				"            row(String(localized: \"You get at least\"), \"\\(MoveSentence.figure(units, decimals: token.decimals)) \\(token.symbol)\")",
+				"        }",
+				"        // Where each swap goes, once per distinct pool: \"On Uniswap · 0.05%"
+			],
+			"startLine": 88
+		}
+	]
+}
