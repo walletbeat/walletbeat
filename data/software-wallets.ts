@@ -24,6 +24,7 @@ import { frame } from './software-wallets/frame'
 import { gemwallet } from './software-wallets/gemwallet'
 import { imtoken } from './software-wallets/imtoken'
 import { infinex } from './software-wallets/infinex'
+import { instantWallet } from './software-wallets/instant-wallet'
 import { metamask } from './software-wallets/metamask'
 import { mewWallet } from './software-wallets/mew-wallet'
 import { mtpelerin } from './software-wallets/mtpelerin'
@@ -101,6 +102,7 @@ export const softwareWallets = {
 	gemwallet,
 	imtoken,
 	infinex,
+	instantWallet,
 	metamask,
 	mewWallet,
 	mtpelerin,

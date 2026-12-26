@@ -63,6 +63,10 @@
 		"hash": "12b2b1e267242e71ce389b0d22b7ab19031ef83d5fe6df18fd797c081b4e805d",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/buidlguidl.png": {
+		"hash": "3274a8f1fd65febc11bc73d6c287b63ebb5a8be84efa35c05235f4047e73c902",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/images/entities/cake-labs.svg": {
 		"hash": "8c4f898a372c98caaba9d8ac7e467380833fa13980065972572234c68bd4b841",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -322,6 +326,10 @@
 	"public/images/wallets/infinex.svg": {
 		"hash": "5a311c305646dfa835f6fea89b488b8952e358f82bd4eb4c852f850a6d9724a9",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/instant-wallet.png": {
+		"hash": "7888cf66d3e6068a72cab038f7324445b5b95a91d486830dfafc79a2704c4358",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/images/wallets/keycard-shell.svg": {
 		"hash": "358098d86167fb48947aa4edd8a994f2a2048d0f82df74096b074eadf16130a1",
