@@ -1,5 +1,6 @@
 import { mattmatt } from '@/data/contributors/0xmattmatt'
 import { AryaS } from '@/data/contributors/4ryas'
+import { apoorvLathey } from '@/data/contributors/apoorv-lathey'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
@@ -43,12 +44,13 @@ export const walletchan: SoftwareWallet = {
 		displayName: 'WalletChan',
 		tableName: 'WalletChan',
 		coinspectId: { type: 'NO_COINSPECT_ID' },
-		contributors: [minimalsm, AryaS, mattmatt],
+		contributors: [minimalsm, AryaS, mattmatt, apoorvLathey],
 		iconExtension: 'png',
-		lastUpdated: '2026-12-18',
+		lastUpdated: '2026-12-27',
 		urls: {
 			docs: ['https://docs.walletchan.com'],
 			others: [
+				{ label: 'Discord', url: 'https://walletchan.com/discord' },
 				{
 					label: 'Chrome Web Store',
 					url: 'https://chromewebstore.google.com/detail/walletchan/kofbkhbkfhiollbhjkbebajngppmpbgc',
