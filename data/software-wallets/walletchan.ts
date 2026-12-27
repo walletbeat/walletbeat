@@ -2,7 +2,48 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import { AryaS } from '@/data/contributors/4ryas'
 import { apoorvLathey } from '@/data/contributors/apoorv-lathey'
 import { minimalsm } from '@/data/contributors/minimalsm'
+import { binance } from '@/data/entities/binance'
+import { cloakedTechnologies } from '@/data/entities/cloaked'
+import { club48 } from '@/data/entities/club48'
+import { coinbase } from '@/data/entities/coinbase'
+import { coingeckoService } from '@/data/entities/coingecko-service'
+import { consensys } from '@/data/entities/consensys'
+import { flashbots } from '@/data/entities/flashbots'
+import { gridplus } from '@/data/entities/gridplus'
+import { hyperFoundation } from '@/data/entities/hyper-foundation'
+import { relayService } from '@/data/entities/relay-service'
+import { trezor } from '@/data/entities/trezor'
+import { uniswapLabs } from '@/data/entities/uniswap-labs'
+import { walletchanEntity } from '@/data/entities/walletchan'
+import {
+	bankrService,
+	ensLimoService,
+	fastRelayService,
+	fourbyteService,
+	gnsGatewayService,
+	privacyAssociationService,
+	reownService,
+	safeService,
+	sourcifyService,
+	walletchanConfiguredRpcProviders,
+	web3GatewayService,
+} from '@/data/entities/walletchan-services'
 import type { SoftwareWallet } from '@/data/software-wallets'
+import type { Entity } from '@/schema/entity'
+import {
+	CollectionPolicy,
+	type DataCollection,
+	type DataCollectionByEntity,
+	DataCollectionPurpose,
+	type EndpointCollection,
+	EntityRole,
+	type MultiAddressHandling,
+	MultiAddressPolicy,
+	PersonalInfo,
+	RegularEndpoint,
+	UserFlow,
+	WalletInfo,
+} from '@/schema/features/privacy/data-collection'
 import { WalletProfile } from '@/schema/features/profile'
 import {
 	BasicUnlockMechanism,
@@ -27,16 +68,675 @@ import {
 	RpcEndpointConfiguration,
 } from '@/schema/features/self-sovereignty/chain-configurability'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
-import { featureSupported, notSupported, supported } from '@/schema/features/support'
+import {
+	featureSupported,
+	notSupported,
+	notSupportedWithRef,
+	supported,
+} from '@/schema/features/support'
 import {
 	FeeDisplayLevel,
 	FeeType,
 	WalletServiceFeeDisplayUnit,
 } from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
-import { refTodo, type WithRef } from '@/schema/reference'
+import { type LooseReference, refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
-import { nonEmptySet } from '@/types/utils/non-empty'
+import { mdParagraph } from '@/types/content'
+import { type NonEmptyArray, nonEmptySet } from '@/types/utils/non-empty'
+
+const source =
+	'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/'
+const always = CollectionPolicy.ALWAYS
+const optIn = CollectionPolicy.OPT_IN
+const active = (): MultiAddressHandling => ({ type: MultiAddressPolicy.ACTIVE_ADDRESS_ONLY })
+const parallel = (): Extract<
+	MultiAddressHandling,
+	{ type: MultiAddressPolicy.SEPARATE_REQUEST_PER_ADDRESS }
+> => ({
+	type: MultiAddressPolicy.SEPARATE_REQUEST_PER_ADDRESS,
+	bestChain: null,
+	destination: 'SAME_FOR_ALL',
+	proxy: 'NONE',
+	timing: 'SIMULTANEOUS',
+})
+
+function code(path: string, label: string, explanation: string): LooseReference {
+	return { explanation, label, url: `${source}${path}` }
+}
+function row(
+	byEntity: Entity,
+	dataCollection: EndpointCollection,
+	purposes: NonEmptyArray<DataCollectionPurpose>,
+	ref: LooseReference | NonEmptyArray<LooseReference>,
+): WithRef<DataCollectionByEntity> {
+	return { ref, byEntity, dataCollection, purposes, role: EntityRole.OPERATOR }
+}
+
+const portfolioRef = (): LooseReference => ({
+	explanation:
+		'WalletChan automatically checks only the selected account. If you choose to check all balances, it queries one address at a time.',
+	label: 'WalletChan balance checks during seed import',
+	url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/SeedAddressPicker.tsx#not-line-specific',
+})
+const seedRef = (): LooseReference => ({
+	explanation: 'Portfolio discovery checks one address at a time and cancels obsolete requests.',
+	url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/hooks/useSeedAddressPortfolio.ts#not-line-specific',
+})
+const identityRef = (): LooseReference => ({
+	explanation:
+		'Identity lookups use one account per RPC payload. Visible accounts can still be queried close together from the same IP, with up to two identity jobs running at once.',
+	url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/lib/ensBatchIdentity.ts#not-line-specific',
+})
+const rpcRef = () =>
+	code(
+		'apps/extension/src/chrome/portfolio/onchainBalances.ts#not-line-specific',
+		'WalletChan direct RPC balance queries',
+		'Configured RPCs receive balance queries containing the account address and connection IP. Users can replace endpoints or hide networks.',
+	)
+const endpointsRef = () =>
+	code(
+		'apps/extension/src/constants/externalUrls.ts#not-line-specific',
+		'WalletChan default RPC endpoints',
+		'Each default RPC receives only its network queries. Hidden networks and user-configured replacements are excluded from these default-provider records.',
+	)
+
+const privateSwapRef = () =>
+	code(
+		'apps/extension/src/constants/swapSubmission.ts#L4-L27',
+		'Private swap submission',
+		'Eligible swaps and approvals use Flashbots on Ethereum or 48 Club on BNB Chain by default. The selected relay receives the signed transaction and sees the sender’s IP address. Users can choose their network RPC instead.',
+	)
+
+function firstPartyPortfolio(importing = false): WithRef<DataCollectionByEntity>[] {
+	const data: EndpointCollection = {
+		[PersonalInfo.IP_ADDRESS]: always,
+		[WalletInfo.ACCOUNT_ADDRESS]: always,
+		endpoint: RegularEndpoint,
+		multiAddress: active(),
+	}
+	const purposes: NonEmptyArray<DataCollectionPurpose> = [DataCollectionPurpose.CHAIN_DATA_LOOKUP]
+	const refs: NonEmptyArray<LooseReference> = [
+		portfolioRef(),
+		code(
+			'apps/extension/src/chrome/portfolio/api.ts#L30-L39',
+			'WalletChan portfolio requests',
+			'The extension sends the account address to the WalletChan API to retrieve portfolio balances.',
+		),
+	]
+
+	if (importing) {
+		refs.push(seedRef())
+	}
+
+	return [row(walletchanEntity, data, purposes, refs)]
+}
+
+function chainReads(transactions = false): WithRef<DataCollectionByEntity>[] {
+	const endpoints = ['Ethereum', 'Polygon', 'Base', 'MegaETH', 'other'] as const
+	const rows = endpoints.map(chain => {
+		const multiple = chain === 'Ethereum' || chain === 'Base' || chain === 'MegaETH'
+		const gapMs = chain === 'Ethereum' ? 1 : 3
+		const policy = chain === 'Ethereum' ? CollectionPolicy.BY_DEFAULT : always
+		const data: EndpointCollection = {
+			[PersonalInfo.IP_ADDRESS]: policy,
+			[WalletInfo.ACCOUNT_ADDRESS]: policy,
+			endpoint: RegularEndpoint,
+			multiAddress: multiple
+				? {
+						type: MultiAddressPolicy.SEPARATE_REQUEST_PER_ADDRESS,
+						bestChain: {
+							length: 1,
+							weakestEdge: { gapMs, kind: 'ipTime', strength: 1800000 - gapMs },
+						},
+						destination: 'SAME_FOR_ALL',
+						proxy: 'NONE',
+						timing: 'SIMULTANEOUS',
+					}
+				: active(),
+		}
+		const purposes: NonEmptyArray<DataCollectionPurpose> = [DataCollectionPurpose.CHAIN_DATA_LOOKUP]
+		const ref: NonEmptyArray<LooseReference> = [rpcRef(), endpointsRef()]
+
+		if (chain === 'other') {
+			ref.push(
+				code(
+					'apps/extension/src/constants/externalUrls.ts#L260-L286',
+					'Default network RPC providers',
+					'Each provider receives queries for its own networks. PublicNode is the default Ethereum endpoint. Providers include PublicNode, dRPC, Coinbase, MegaETH RPC, Arbitrum RPC, Avalanche RPC, Berachain RPC, Binance, Hyper Foundation, Ink RPC, Consensys, Optimism RPC, Monad, Plasma RPC, Robinhood Chain RPC, Tempo RPC, Uniswap Labs, World Chain RPC, ZKSync RPC.',
+				),
+			)
+
+			const policies = [
+				['Polygon', 'https://drpc.org/privacy-policy'],
+				['Base', coinbase.privacyPolicy],
+				['BNB Chain', binance.privacyPolicy],
+				['HyperEVM', hyperFoundation.privacyPolicy],
+				['Linea', consensys.privacyPolicy],
+				['Unichain', uniswapLabs.privacyPolicy],
+				['World Chain', 'https://www.alchemy.com/policies/privacy-policy'],
+			] as const
+
+			for (const [network, privacyPolicy] of policies) {
+				if (typeof privacyPolicy === 'string') {
+					ref.push({
+						explanation: 'These policies cover the default RPC providers for the listed networks.',
+						label: `${network} RPC privacy policy`,
+						url: privacyPolicy,
+					})
+				}
+			}
+		}
+
+		if (chain === 'Polygon') {
+			ref.push(
+				code(
+					'apps/extension/src/chrome/network/walletRpcReads.ts#not-line-specific',
+					'Ethereum read fallback',
+					'Besides serving Polygon, dRPC can receive eligible Ethereum reads when the primary RPC fails. Choosing a custom Ethereum RPC or disabling fallback prevents these retries.',
+				),
+			)
+		}
+
+		if (multiple) {
+			ref.push(
+				{ ...identityRef(), label: `${chain} RPC identity lookups` },
+				{
+					file: 'public/references/wallets/walletchan/2026-11-30-identity-request-verification.txt',
+					label: 'WalletChan identity request isolation test',
+				},
+			)
+		}
+
+		return row(walletchanConfiguredRpcProviders, data, purposes, ref)
+	})
+
+	if (transactions) {
+		rows.push(
+			row(
+				walletchanConfiguredRpcProviders,
+				{
+					[PersonalInfo.IP_ADDRESS]: always,
+					[WalletInfo.ACCOUNT_ADDRESS]: always,
+					[WalletInfo.MEMPOOL_TRANSACTIONS]: always,
+					endpoint: RegularEndpoint,
+					multiAddress: active(),
+				},
+				[
+					DataCollectionPurpose.TRANSACTION_SIMULATION,
+					DataCollectionPurpose.GAS_QUOTE,
+					DataCollectionPurpose.TRANSACTION_BROADCAST,
+				],
+				[
+					endpointsRef(),
+					privateSwapRef(),
+					code(
+						'apps/extension/src/chrome/simulation/client.ts#not-line-specific',
+						'Transaction routing through the configured RPC',
+						'The configured RPC receives simulation requests. Ethereum gas estimates and unsigned simulations may retry through dRPC. Signed broadcasts never use this fallback.',
+					),
+				],
+			),
+		)
+	}
+
+	return rows
+}
+
+function prices(): WithRef<DataCollectionByEntity>[] {
+	return [
+		row(
+			coingeckoService,
+			{
+				[PersonalInfo.IP_ADDRESS]: always,
+				[WalletInfo.ASSETS]: always,
+				endpoint: RegularEndpoint,
+				multiAddress: null,
+			},
+			[DataCollectionPurpose.TOKEN_PRICE_LOOKUP, DataCollectionPurpose.ASSET_METADATA],
+			code(
+				'apps/extension/src/chrome/portfolio/coingeckoErc20.ts#not-line-specific',
+				'WalletChan direct token price requests',
+				'Price fallbacks for missing cache entries expose token contracts, network, and IP to CoinGecko or GeckoTerminal. The account address is not included.',
+			),
+		),
+	]
+}
+
+const walletchanUsageAnalytics = notSupportedWithRef({
+	ref: [
+		{
+			explanation:
+				'WalletConnect telemetry is disabled. The pinned SDK patch blocks initialization analytics and event uploads and clears queued analytics locally.',
+			url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/patches/@walletconnect__core@2.23.9.patch#not-line-specific',
+		},
+		{
+			explanation:
+				'Production-mode tests verify the installed SDK sends no analytics when disabled. An enabled control sends an initialization event.',
+			url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/tests/walletConnect/telemetry.test.ts#not-line-specific',
+		},
+	],
+})
+
+function relay(): WithRef<DataCollectionByEntity>[] {
+	return [
+		row(
+			reownService,
+			{
+				[PersonalInfo.IP_ADDRESS]: always,
+				[PersonalInfo.TRACKING_IDENTIFIER]: always,
+				endpoint: RegularEndpoint,
+				multiAddress: null,
+			},
+			[DataCollectionPurpose.EXTERNAL_ACCOUNT_LINKING],
+			{
+				explanation:
+					'WalletConnect relay authentication exposes a client identifier and IP. Session payloads are encrypted, including requests to a paired signing wallet.',
+				url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/walletConnect/client.ts#not-line-specific',
+			},
+		),
+	]
+}
+
+function reputationUpdates(): WithRef<DataCollectionByEntity>[] {
+	return [
+		row(
+			walletchanEntity,
+			{
+				[PersonalInfo.IP_ADDRESS]: always,
+				endpoint: RegularEndpoint,
+				multiAddress: null,
+			},
+			[DataCollectionPurpose.SCAM_DETECTION],
+			{
+				explanation:
+					'Background updates download complete reputation lists from WalletChan. They expose the connection IP, without the visited domain or wallet address. Connection checks only read local snapshots.',
+				url: 'https://github.com/walletchan/walletchan/blob/0606edebdc0af45f8214ec9642b973ec4202c368/apps/extension/src/chrome/dapp/reputation/runtime.ts#not-line-specific',
+			},
+		),
+	]
+}
+
+function labels(): WithRef<DataCollectionByEntity>[] {
+	const ref = code(
+		'apps/extension/src/lib/ethShLabelsCache.ts#not-line-specific',
+		'WalletChan address label requests',
+		'Label lookups for missing cache entries expose the requested address and IP. The contact book is not uploaded.',
+	)
+	const data: EndpointCollection = {
+		[PersonalInfo.IP_ADDRESS]: always,
+		[WalletInfo.ACCOUNT_ADDRESS]: always,
+		endpoint: RegularEndpoint,
+		multiAddress: active(),
+	}
+
+	return [row(walletchanEntity, data, [DataCollectionPurpose.ASSET_METADATA], ref)]
+}
+
+function tokenGas(): WithRef<DataCollectionByEntity>[] {
+	const ref = code(
+		'apps/extension/src/chrome/feePayment/execution.ts#not-line-specific',
+		'WalletChan token gas payments',
+		'When users pay gas with tokens, the extension submits the user operation to the WalletChan API.',
+	)
+	const data: EndpointCollection = {
+		[PersonalInfo.IP_ADDRESS]: optIn,
+		[WalletInfo.ACCOUNT_ADDRESS]: optIn,
+		[WalletInfo.MEMPOOL_TRANSACTIONS]: optIn,
+		endpoint: RegularEndpoint,
+		multiAddress: active(),
+	}
+
+	return [
+		row(
+			walletchanEntity,
+			{ ...data },
+			[DataCollectionPurpose.GAS_QUOTE, DataCollectionPurpose.TRANSACTION_BROADCAST],
+			ref,
+		),
+	]
+}
+
+function bankr(importing = false): WithRef<DataCollectionByEntity>[] {
+	return [
+		row(
+			bankrService,
+			{
+				[PersonalInfo.IP_ADDRESS]: optIn,
+				[PersonalInfo.TRACKING_IDENTIFIER]: optIn,
+				[WalletInfo.ACCOUNT_ADDRESS]: optIn,
+				...(importing ? {} : { [WalletInfo.MEMPOOL_TRANSACTIONS]: optIn }),
+				endpoint: RegularEndpoint,
+				multiAddress: active(),
+			},
+			[
+				DataCollectionPurpose.EXTERNAL_ACCOUNT_LINKING,
+				...(importing ? [] : [DataCollectionPurpose.TRANSACTION_BROADCAST]),
+			],
+			code(
+				'apps/extension/src/chrome/bankr/signing.ts#not-line-specific',
+				'WalletChan optional Bankr account verification',
+				'Optional Bankr accounts expose an API credential and account-verification message. The credential links requests to the remote account.',
+			),
+		),
+	]
+}
+
+function swaps(): WithRef<DataCollectionByEntity>[] {
+	const ref = code(
+		'apps/extension/src/chrome/swap/quotes.ts#L24-L45',
+		'WalletChan native swap quote parameters',
+		'The extension sends the account, network, token pair and amount to the WalletChan API, along with any specified recipient and slippage. The request omits the visited app domain.',
+	)
+	const data: EndpointCollection = {
+		[PersonalInfo.IP_ADDRESS]: always,
+		[WalletInfo.ACCOUNT_ADDRESS]: always,
+		[WalletInfo.ASSETS]: always,
+		endpoint: RegularEndpoint,
+		multiAddress: active(),
+	}
+
+	return [row(walletchanEntity, data, [DataCollectionPurpose.SWAP_QUOTE], ref)]
+}
+
+function privateRoutes(rescue: boolean): WithRef<DataCollectionByEntity>[] {
+	const policy = rescue ? optIn : CollectionPolicy.BY_DEFAULT
+
+	return [flashbots, club48].map(entity =>
+		row(
+			entity,
+			{
+				[PersonalInfo.IP_ADDRESS]: policy,
+				[WalletInfo.ACCOUNT_ADDRESS]: policy,
+				[WalletInfo.MEMPOOL_TRANSACTIONS]: policy,
+				endpoint: RegularEndpoint,
+				multiAddress: rescue
+					? { type: MultiAddressPolicy.SINGLE_REQUEST_WITH_MULTIPLE_ADDRESSES }
+					: active(),
+			},
+			rescue
+				? [
+						DataCollectionPurpose.TRANSACTION_SIMULATION,
+						DataCollectionPurpose.TRANSACTION_BROADCAST,
+					]
+				: [DataCollectionPurpose.TRANSACTION_BROADCAST],
+			rescue
+				? code(
+						'apps/extension/src/chrome/rescue/relay.ts#not-line-specific',
+						'Private rescue submission',
+						'The selected private relay receives the signed rescue transaction for simulation and submission, linking the gas payer and rescued account.',
+					)
+				: entity === flashbots
+					? [
+							privateSwapRef(),
+							{
+								explanation: 'Flashbots handles private swap submissions on Ethereum.',
+								label: 'Ethereum private RPC privacy policy',
+								url: 'https://docs.flashbots.net/policies/privacy',
+							},
+						]
+					: privateSwapRef(),
+		),
+	)
+}
+
+function optionalServices(): WithRef<DataCollectionByEntity>[] {
+	const bridgeRef = code(
+		'apps/extension/src/chrome/bridge/client.ts#not-line-specific',
+		'WalletChan bridge quote requests',
+		'For bridge quotes, the extension sends the source and destination addresses, networks, tokens, amount, and any specified slippage to the WalletChan API.',
+	)
+	const bridgeData: EndpointCollection = {
+		[PersonalInfo.IP_ADDRESS]: optIn,
+		[WalletInfo.ACCOUNT_ADDRESS]: optIn,
+		[WalletInfo.ASSETS]: optIn,
+		endpoint: RegularEndpoint,
+		multiAddress: active(),
+	}
+	const safeRef = code(
+		'apps/extension/src/chrome/safe/serviceClient.ts#not-line-specific',
+		'WalletChan optional Safe service requests',
+		'Optional Safe discovery exposes owner and Safe addresses. Proposals additionally include the transaction, owner confirmation and origin.',
+	)
+	const safeData: EndpointCollection = {
+		[PersonalInfo.IP_ADDRESS]: optIn,
+		[WalletInfo.ACCOUNT_ADDRESS]: optIn,
+		[WalletInfo.MEMPOOL_TRANSACTIONS]: optIn,
+		[WalletInfo.WALLET_CONNECTED_DOMAINS]: optIn,
+		endpoint: RegularEndpoint,
+		multiAddress: parallel(),
+	}
+	const trezorRef = code(
+		'apps/extension/src/chrome/trezor/connectAdapter.ts#not-line-specific',
+		'WalletChan optional Trezor Suite requests',
+		'Optional Trezor discovery and signing expose public account/request data to Suite, with the connection IP for Suite Web. Device secrets are not sent.',
+	)
+	const poolRef = code(
+		'apps/extension/src/chrome/privacy/asp/client.ts#not-line-specific',
+		'WalletChan optional Privacy Pools association queries',
+		'Privacy Pools association queries expose public deposit labels and the connection IP when shielding is used.',
+	)
+	const relayerRef = code(
+		'apps/extension/src/chrome/privacy/relayer/client.ts#not-line-specific',
+		'WalletChan optional private withdrawal requests',
+		'Private withdrawals expose the recipient, amount, proof, public signals, and IP to the relayer, without establishing which deposit funded the withdrawal.',
+	)
+	const gatewayRef = code(
+		'apps/extension/src/chrome/ensBrowsing/gateway.ts#not-line-specific',
+		'WalletChan requested decentralized content',
+		'Hosted decentralized browsing exposes the requested name, path, and IP to the gateway. Users can select a local gateway instead.',
+	)
+	const metadataRef = code(
+		'apps/extension/src/lib/decoder/fetchAbi.ts#not-line-specific',
+		'WalletChan direct contract metadata requests',
+		'Contract metadata requests identify the selected contract and network to Sourcify. The direct connection reveals the IP address. The request does not include the wallet account address.',
+	)
+	const signaturesRef = code(
+		'apps/extension/src/chrome/transactions/displayMetadata.ts#not-line-specific',
+		'WalletChan public function signature lookups',
+		'Signature lookups expose the function selector and IP to Sourcify or the signature directory, without the account address or full transaction.',
+	)
+	const tankRef = code(
+		'apps/extension/src/chrome/gasTank/relay.ts#not-line-specific',
+		'Gas Tank refills',
+		'WalletChan receives the tank address, recipient, destination network and amount for a quote. Relay receives signed permits and status requests directly.',
+	)
+	const rows: WithRef<DataCollectionByEntity>[] = [
+		row(walletchanEntity, bridgeData, [DataCollectionPurpose.GAS_QUOTE], tankRef),
+		row(
+			relayService,
+			{ ...bridgeData, [WalletInfo.MEMPOOL_TRANSACTIONS]: optIn },
+			[DataCollectionPurpose.TRANSACTION_BROADCAST],
+			tankRef,
+		),
+		row(
+			gridplus,
+			{
+				[PersonalInfo.IP_ADDRESS]: optIn,
+				[PersonalInfo.TRACKING_IDENTIFIER]: optIn,
+				endpoint: RegularEndpoint,
+				multiAddress: null,
+			},
+			[DataCollectionPurpose.EXTERNAL_ACCOUNT_LINKING],
+			code(
+				'apps/extension/src/offscreen/gridplusClient.ts#L51-L76',
+				'GridPlus hosted relay',
+				'The relay sees the device routing identifier, IP, and request timing. Device payloads are encrypted.',
+			),
+		),
+		row(
+			walletchanEntity,
+			{
+				[PersonalInfo.IP_ADDRESS]: optIn,
+				[WalletInfo.ACCOUNT_ADDRESS]: optIn,
+				endpoint: RegularEndpoint,
+				multiAddress: parallel(),
+			},
+			[DataCollectionPurpose.CHAIN_DATA_LOOKUP],
+			code(
+				'apps/extension/src/components/Portfolio/Bundle/useBundlePortfolio.ts#not-line-specific',
+				'Portfolio Bundle refresh',
+				'Each member has a separate balance request. The service can correlate requests by IP and timing.',
+			),
+		),
+		row(
+			walletchanEntity,
+			{
+				[PersonalInfo.IP_ADDRESS]: optIn,
+				[WalletInfo.ACCOUNT_ADDRESS]: optIn,
+				endpoint: RegularEndpoint,
+				multiAddress: null,
+			},
+			[DataCollectionPurpose.CHAIN_DATA_LOOKUP],
+			seedRef(),
+		),
+		row(walletchanEntity, bridgeData, [DataCollectionPurpose.SWAP_QUOTE], bridgeRef),
+		row(
+			safeService,
+			safeData,
+			[DataCollectionPurpose.CHAIN_DATA_LOOKUP, DataCollectionPurpose.TRANSACTION_BROADCAST],
+			safeRef,
+		),
+		row(
+			trezor,
+			{
+				[PersonalInfo.IP_ADDRESS]: optIn,
+				[WalletInfo.ACCOUNT_ADDRESS]: optIn,
+				[WalletInfo.MEMPOOL_TRANSACTIONS]: optIn,
+				endpoint: RegularEndpoint,
+				multiAddress: active(),
+			},
+			[DataCollectionPurpose.EXTERNAL_ACCOUNT_LINKING, DataCollectionPurpose.TRANSACTION_BROADCAST],
+			trezorRef,
+		),
+		row(
+			privacyAssociationService,
+			{
+				[PersonalInfo.IP_ADDRESS]: optIn,
+				[PersonalInfo.TRACKING_IDENTIFIER]: optIn,
+				endpoint: RegularEndpoint,
+				multiAddress: null,
+			},
+			[DataCollectionPurpose.CHAIN_DATA_LOOKUP],
+			poolRef,
+		),
+		row(
+			sourcifyService,
+			{ [PersonalInfo.IP_ADDRESS]: always, endpoint: RegularEndpoint, multiAddress: null },
+			[DataCollectionPurpose.ASSET_METADATA],
+			[metadataRef, signaturesRef],
+		),
+		row(
+			fourbyteService,
+			{ [PersonalInfo.IP_ADDRESS]: always, endpoint: RegularEndpoint, multiAddress: null },
+			[DataCollectionPurpose.ASSET_METADATA],
+			signaturesRef,
+		),
+	]
+
+	for (const entity of [fastRelayService, cloakedTechnologies]) {
+		rows.push(
+			row(
+				entity,
+				{
+					[PersonalInfo.IP_ADDRESS]: optIn,
+					[WalletInfo.ACCOUNT_ADDRESS]: optIn,
+					[WalletInfo.MEMPOOL_TRANSACTIONS]: optIn,
+					endpoint: RegularEndpoint,
+					multiAddress: active(),
+				},
+				[DataCollectionPurpose.GAS_QUOTE, DataCollectionPurpose.TRANSACTION_BROADCAST],
+				relayerRef,
+			),
+		)
+	}
+
+	for (const entity of [ensLimoService, gnsGatewayService, web3GatewayService]) {
+		rows.push(
+			row(
+				entity,
+				{
+					[PersonalInfo.IP_ADDRESS]: optIn,
+					[PersonalInfo.BROWSING_HISTORY_URLS]: optIn,
+					endpoint: RegularEndpoint,
+					multiAddress: null,
+				},
+				[DataCollectionPurpose.STATIC_ASSETS],
+				gatewayRef,
+			),
+		)
+	}
+
+	return rows
+}
+
+const rpcReads = chainReads()
+const relayTraffic = relay()
+
+/** Source-reviewed standard wallet flows. Conditional services are identified in their references. */
+const walletchanSourceReviewedDataCollection: DataCollection = {
+	[UserFlow.UNCLASSIFIED]: {
+		collected: [
+			...firstPartyPortfolio(),
+			...rpcReads,
+			...prices(),
+			...reputationUpdates(),
+			...optionalServices(),
+			...privateRoutes(true),
+		],
+	},
+	[UserFlow.INSTALL]: { collected: [...relayTraffic, ...reputationUpdates()] },
+	[UserFlow.ONBOARDING_NEW]: {
+		collected: [...relayTraffic, ...firstPartyPortfolio(), ...rpcReads, ...prices()],
+		publishedOnchain: 'NO_DATA_PUBLISHED_ONCHAIN',
+	},
+	[UserFlow.ONBOARDING_IMPORT]: {
+		collected: [
+			...relayTraffic,
+			...firstPartyPortfolio(true),
+			...rpcReads,
+			...prices(),
+			...bankr(true),
+		],
+		publishedOnchain: 'NO_DATA_PUBLISHED_ONCHAIN',
+	},
+	[UserFlow.SEND_ETHER]: {
+		collected: [
+			...firstPartyPortfolio(),
+			...chainReads(true),
+			...prices(),
+			...labels(),
+			...tokenGas(),
+			...bankr(),
+		],
+	},
+	[UserFlow.SEND_USDC]: {
+		collected: [
+			...firstPartyPortfolio(),
+			...chainReads(true),
+			...prices(),
+			...labels(),
+			...tokenGas(),
+			...bankr(),
+		],
+	},
+	[UserFlow.NATIVE_SWAP]: {
+		collected: [
+			...firstPartyPortfolio(),
+			...chainReads(true),
+			...prices(),
+			...labels(),
+			...swaps(),
+			...privateRoutes(false),
+			...tokenGas(),
+			...bankr(),
+		],
+	},
+	[UserFlow.MAKE_TRANSACTION]: {
+		collected: [...chainReads(true), ...prices(), ...labels(), ...tokenGas(), ...bankr()],
+	},
+	[UserFlow.APP_CONNECTION]: { collected: [...rpcReads, ...relayTraffic] },
+}
 
 export const walletchan: SoftwareWallet = {
 	metadata: {
@@ -252,13 +952,19 @@ export const walletchan: SoftwareWallet = {
 		}),
 		privacy: {
 			analytics: {
-				crashReports: null,
-				usage: null,
+				crashReports: notSupportedWithRef({
+					ref: {
+						explanation: 'The extension has no crash reporting client configured.',
+						label: 'WalletChan extension dependencies',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/package.json#not-line-specific',
+					},
+				}),
+				usage: walletchanUsageAnalytics,
 			},
 			appIsolation: null,
-			dataCollection: null,
+			dataCollection: walletchanSourceReviewedDataCollection,
 			privacyPolicy:
-				'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/PRIVACY_POLICY.md',
+				'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/PRIVACY_POLICY.md#L36-L76',
 			transactionPrivacy: null,
 		},
 		profile: WalletProfile.GENERIC,
@@ -710,6 +1416,17 @@ export const walletchan: SoftwareWallet = {
 			],
 			atomicMultiTransactions: featureSupported,
 		}),
+	},
+	overrides: {
+		attributes: {
+			privacy: {
+				multiAddressCorrelation: {
+					note: mdParagraph(
+						'WalletChan looks up each visible account separately. An RPC provider can still link requests made close together from the same IP address. During seed phrase import, WalletChan checks only the selected address unless you choose Check all balances.',
+					),
+				},
+			},
+		},
 	},
 	variants: {
 		[Variant.BROWSER]: true,
