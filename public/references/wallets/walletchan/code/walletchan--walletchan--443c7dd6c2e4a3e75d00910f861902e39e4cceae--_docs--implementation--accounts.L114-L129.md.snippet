@@ -1,0 +1,39 @@
+{
+	"highlightRanges": [
+		{
+			"first": 114,
+			"last": 129
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"| Key Storage           | Private key encrypted locally       | Mnemonic + derived keys encrypted     | Keys remain on device; public metadata only | No secrets stored               | No Safe secret; verified public metadata | API key encrypted locally  |",
+				"| Setup                 | Private key import or generate      | 12-word BIP39 import or generate      | Chrome WebHID pairing + address scan   | Address only                         | Discover or import an existing Safe       | API key + wallet address   |",
+				"| Use Case              | Agent wallets, bots, standard usage | HD wallets, multiple derived accounts | Hardware-backed daily signing          | Viewing portfolio/dApps              | Shared-control multisig workflows         | Optional remote signing    |",
+				"",
+				"### Keycard Shell over QR",
+				"",
+				"Chromium supports air-gapped Ethereum import during onboarding and Add account.",
+				"Scan the Ethereum account export. Hover over an address or copy it to compare",
+				"the full address and path with Shell. The picker derives standard `/0/i` children or `/i` for the",
+				"explicit Ledger Legacy wildcard. The private account channel carries",
+				"`addKeycardShellAccounts` to the worker after master initialization.",
+				"See [storage](../STORAGE.md#keycard-shell).",
+				"",
+				"The shared hardware confirmation handlers dispatch to the Shell exchange for",
+				"personal messages, EIP-712, legacy and EIP-1559 transactions. Scan the displayed",
+				"request with Shell, review on the device, then scan its signature with the",
+				"computer camera. Cancelling on Shell alone cannot notify WalletChan. Use Cancel",
+				"in the signing tab as well. Sequential calls require separate approvals.",
+				"Raw signing, delegation, batches, token gas and sponsored transfers are disabled.",
+				"Firefox does not support Keycard Shell import or signing.",
+				"",
+				"See [the host and browser tests](../../apps/extension/scripts/keycard-shell/README.md)",
+				"and [signature checks](../security/signatures.md#keycard-shell).",
+				""
+			],
+			"startLine": 110
+		}
+	]
+}

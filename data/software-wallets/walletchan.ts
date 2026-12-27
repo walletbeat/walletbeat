@@ -300,14 +300,41 @@ export const walletchan: SoftwareWallet = {
 				ref: [
 					{
 						explanation:
-							'WalletChan works with Ledger devices in Chrome and other Chromium browsers. The Firefox version does not offer Ledger.',
+							'WalletChan connects to Ledger via WebHID in Chrome 124+ and compatible Chromium browsers. Firefox does not support this integration.',
 						label: 'WalletChan Ledger support',
-						url: 'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/_docs/LEDGER.md#L1-L3',
+						url: 'https://github.com/walletchan/walletchan/blob/443c7dd6c2e4a3e75d00910f861902e39e4cceae/_docs/LEDGER.md#L1-L3',
+					},
+					{
+						explanation:
+							'In Chromium browsers, Trezor Suite handles device selection and approval. Trezor is unavailable in Firefox.',
+						label: 'WalletChan Trezor support',
+						url: 'https://github.com/walletchan/walletchan/blob/443c7dd6c2e4a3e75d00910f861902e39e4cceae/_docs/TREZOR.md#L1-L6',
+					},
+					{
+						explanation:
+							'In Chromium browsers, WalletChan pairs with Lattice1 through the default GridPlus relay or a custom relay. Firefox does not support pairing or signing.',
+						label: 'WalletChan GridPlus Lattice1 support',
+						url: 'https://github.com/walletchan/walletchan/blob/443c7dd6c2e4a3e75d00910f861902e39e4cceae/_docs/GRIDPLUS.md#L1-L4',
+					},
+					{
+						explanation:
+							'WalletChan exchanges signing requests and signatures with Keycard Shell via QR codes in Chromium browsers. This feature is unavailable in Firefox.',
+						label: 'WalletChan Keycard Shell support',
+						url: 'https://github.com/walletchan/walletchan/blob/443c7dd6c2e4a3e75d00910f861902e39e4cceae/_docs/implementation/accounts.md#L114-L129',
 					},
 				],
 				wallets: {
+					[HardwareWalletType.TREZOR]: supported<SupportedHardwareWallet>({
+						connectionTypes: [HardwareWalletConnection.USB, HardwareWalletConnection.webUSB],
+					}),
 					[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
 						connectionTypes: [HardwareWalletConnection.webHID],
+					}),
+					[HardwareWalletType.GRIDPLUS]: supported<SupportedHardwareWallet>({
+						connectionTypes: [HardwareWalletConnection.webUSB],
+					}),
+					[HardwareWalletType.KEYCARD]: supported<SupportedHardwareWallet>({
+						connectionTypes: [HardwareWalletConnection.QR],
 					}),
 				},
 			},
