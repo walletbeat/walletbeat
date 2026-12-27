@@ -19,6 +19,7 @@ import {
 	DataDisplayOptions,
 	MessageSigningDetails,
 	SimulationBenchmarkTransactions,
+	type SoftwareWalletErc7730,
 	TransactionOutcome,
 } from '@/schema/features/security/transaction-legibility'
 import {
@@ -323,89 +324,101 @@ export const walletchan: SoftwareWallet = {
 				ref: [
 					{
 						explanation:
-							'The transaction request shows the sender, recipient, network, value, and gas fee by default. The address nonce is under Advanced details.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-eth-transfer-details.png',
-						label:
-							'WalletChan transaction request for an Ether transfer with Advanced details open',
-						lastRetrieved: '2026-11-07',
+							'WalletChan shows each call of an EIP-5792 batch that approves USDC and supplies it to Aave.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-batch.png',
+						label: 'WalletChan batch request for a USDC approval and an Aave supply',
 					},
 					{
 						explanation:
 							'WalletChan shows the token amount that leaves the account for an ERC-20 transfer.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-erc20-transfer.png',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-transfer-1-funded.png',
 						label: 'WalletChan transaction request for an ERC-20 transfer',
-						lastRetrieved: '2026-11-07',
+						lastRetrieved: '2026-12-27',
 					},
 					{
 						explanation:
-							'WalletChan shows the NFT that leaves the account for an ERC-721 transfer.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-erc721-transfer.png',
-						label: 'WalletChan transaction request for an ERC-721 transfer',
-						lastRetrieved: '2026-11-07',
+							'ZKSync USDC transfers show the outgoing amount and recipient. Captured with a local USDC fixture on chain ID 324 and sample prices.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-zksync-usdc.png',
+						label: 'WalletChan USDC transfer review on ZKSync Era',
+						lastRetrieved: '2026-12-27',
 					},
 					{
 						explanation:
-							'For an ERC-1155 transfer of a token that the account holds, WalletChan shows no asset change and only the function name.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-erc1155-transfer.png',
-						label: 'WalletChan transaction request for an ERC-1155 transfer',
-						lastRetrieved: '2026-11-07',
-					},
-					{
-						explanation:
-							'WalletChan simulates a transaction that always reverts and warns that it is likely to fail onchain.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-failing-transaction.png',
-						label: 'WalletChan transaction request for a transaction that always fails',
-						lastRetrieved: '2026-11-07',
-					},
-					{
-						explanation:
-							'For a transaction that mints or burns tokens depending on the block number, WalletChan shows one simulated outcome and no warning. It does not simulate the transaction again while the request is open.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-volatile-outcome.png',
+							'The transaction request shows the sender, recipient, network, value, and gas fee by default. The address nonce is under Advanced details.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-eth-details.png',
 						label:
-							'WalletChan transaction request for a transaction with a block-dependent outcome',
-						lastRetrieved: '2026-11-07',
+							'WalletChan transaction request for an Ether transfer with Advanced details open',
+						lastRetrieved: '2026-12-27',
+					},
+					{
+						explanation: 'WalletChan shows the NFT collection and quantity leaving the account.',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/simulation/tokenEnrichment.ts#not-line-specific',
+					},
+					{
+						explanation: 'ERC-1155 simulation shows outgoing token IDs and quantities.',
+						url: 'https://github.com/walletchan/walletchan/blob/0606edebdc0af45f8214ec9642b973ec4202c368/apps/extension/src/chrome/simulation/erc1155Enrichment.ts#not-line-specific',
+					},
+					{
+						explanation:
+							'Verified single, batch and nested transfers with the shipped simulator on a local Anvil chain.',
+						url: 'https://github.com/walletchan/walletchan/blob/0606edebdc0af45f8214ec9642b973ec4202c368/apps/extension/tests/simulation/erc1155Simulation.integration.test.ts#not-line-specific',
+					},
+					{
+						explanation:
+							'WalletChan warns that the Walletbeat test transaction is likely to fail onchain. The test used a function that always reverts and a local signature lookup.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-failure.png',
+						label: 'WalletChan transaction request for a transaction that always fails',
+						lastRetrieved: '2026-12-27',
+					},
+					{
+						explanation:
+							'Block-dependent transactions show one simulated outcome, without refresh or a nondeterminism warning.',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/AssetChanges/useAssetChangesSimulation.ts#not-line-specific',
 					},
 				],
 				erc4361: supported({
 					ref: {
 						explanation:
-							'WalletChan shows Sign-In with Ethereum requests as a sign-in screen with the URI, issue time, expiration, and nonce. It also warns about problems in the message. The warnings in this screenshot are about the test message.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-siwe-sign-in.png',
+							'Sign-In with Ethereum review shows the URI, issue time, expiration, and nonce. It confirms that the site, chain, and account match.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-siwe.png',
 						label: 'WalletChan sign-in screen for an ERC-4361 request',
 					},
 				}),
-				erc7730: supported({
+				erc7730: supported<WithRef<SoftwareWalletErc7730>>({
 					ref: [
 						{
 							explanation:
 								'WalletChan shows a USDC approval with the token, the amount, and the spender.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-usdc-approval-calldata.png',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-approve-1-details.png',
 							label: 'WalletChan token approval request for USDC',
 						},
 						{
 							explanation:
 								'WalletChan uses the ERC-7730 descriptor for Aave to show the supplied amount and the collateral recipient.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-aave-supply.png',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-supply-1-funded.png',
 							label: 'WalletChan transaction request for an Aave supply',
 						},
 						{
 							explanation:
-								'WalletChan shows each call of an EIP-5792 batch that approves USDC and supplies it to Aave.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-eoa-batch-approve-supply.png',
-							label: 'WalletChan batch request for a USDC approval and an Aave supply',
-						},
-						{
-							explanation:
-								'For a Safe{Wallet} transaction that supplies to Aave, WalletChan shows only the "Exec Transaction" action. The inner call is available only as generic decoded calldata under Advanced details.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-safe-nested-aave-supply.png',
+								'A Safe{Wallet} execution shows the nested Aave action, amount, and collateral recipient by default. Tested with Safe 1.4.1 on a local Ethereum test network.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-safe-supply.png',
 							label: 'WalletChan transaction request for a Safe{Wallet} Aave supply',
 						},
 						{
 							explanation:
-								'For a Safe{Wallet} MultiSend that approves USDC and supplies it to Aave, WalletChan shows only the "Exec Transaction" action. The inner calls are available only as generic decoded calldata under Advanced details.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-safe-multisend-approve-supply.png',
+								'Safe{Wallet} MultiSend review shows the nested approval and supply details by default. Safe balance changes are not shown in the asset-change panel.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-safe-multisend.png',
 							label:
 								'WalletChan transaction request for a Safe{Wallet} batched approval and supply',
+						},
+						{
+							explanation:
+								'Safe proxy lookup falls back to the singleton descriptor. Nested calldata is then rendered recursively, with a local descriptor that unpacks each Safe MultiSend call.',
+							url: [
+								'https://github.com/walletchan/walletchan/blob/2ae14a166caf2fe0bf8eb96cc38725d89ecddd44/apps/extension/src/chrome/clearSigning/descriptorResolver.ts#not-line-specific',
+								'https://github.com/walletchan/walletchan/blob/2ae14a166caf2fe0bf8eb96cc38725d89ecddd44/apps/extension/src/components/ClearSigning/renderers/NestedCalldata.tsx#not-line-specific',
+								'https://github.com/walletchan/walletchan/blob/2ae14a166caf2fe0bf8eb96cc38725d89ecddd44/apps/extension/src/lib/clearSigning/builtinDescriptors.ts#not-line-specific',
+							],
 						},
 					],
 					[ComplexBenchmarkTransactions.USDC_APPROVAL]: {
@@ -415,11 +428,11 @@ export const walletchan: SoftwareWallet = {
 						decoded: DataDisplayOptions.SHOWN_BY_DEFAULT,
 					},
 					[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_SUPPLY_NESTED]: {
-						decoded: DataDisplayOptions.NOT_IN_UI,
+						decoded: DataDisplayOptions.SHOWN_BY_DEFAULT,
 					},
 					[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]:
 						{
-							decoded: DataDisplayOptions.NOT_IN_UI,
+							decoded: DataDisplayOptions.SHOWN_BY_DEFAULT,
 						},
 					[ComplexBenchmarkTransactions.AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]: {
 						decoded: DataDisplayOptions.SHOWN_BY_DEFAULT,
@@ -430,13 +443,13 @@ export const walletchan: SoftwareWallet = {
 						{
 							explanation:
 								'Under Advanced details, WalletChan shows the calldata as decoded fields or raw hex with a copy button. It also shows the calldata digest.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-usdc-approval-calldata.png',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-approve-1-details.png',
 							label: 'WalletChan raw calldata and calldata digest for a USDC approval',
 						},
 						{
 							explanation:
-								'WalletChan shows the EIP-712 fields by default. Under Advanced details, it shows the EIP-712 digest, the domain hash, and the message hash.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-eip712-struct-and-digests.png',
+								'WalletChan shows the EIP-712 fields by default. Under Advanced details, it offers the EIP-712 digest and a Hash details control for the domain and message hashes.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-typed-details.png',
 							label: 'WalletChan EIP-712 signature request with digests',
 						},
 					],
@@ -472,9 +485,11 @@ export const walletchan: SoftwareWallet = {
 						transactionOutcome: TransactionOutcome.EXPLAINED,
 					},
 					[BasicBenchmarkTransactions.ERC_1155_TRANSFER]: {
-						transactionOutcome: TransactionOutcome.NOT_EXPLAINED,
+						transactionOutcome: TransactionOutcome.EXPLAINED,
 					},
-					[BasicBenchmarkTransactions.ZKSYNC_USDC_TRANSFER]: null,
+					[BasicBenchmarkTransactions.ZKSYNC_USDC_TRANSFER]: {
+						transactionOutcome: TransactionOutcome.EXPLAINED,
+					},
 					[ComplexBenchmarkTransactions.USDC_APPROVAL]: {
 						transactionOutcome: TransactionOutcome.EXPLAINED,
 					},
@@ -482,11 +497,11 @@ export const walletchan: SoftwareWallet = {
 						transactionOutcome: TransactionOutcome.EXPLAINED,
 					},
 					[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_SUPPLY_NESTED]: {
-						transactionOutcome: TransactionOutcome.NOT_EXPLAINED,
+						transactionOutcome: TransactionOutcome.EXPLAINED,
 					},
 					[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]:
 						{
-							transactionOutcome: TransactionOutcome.NOT_EXPLAINED,
+							transactionOutcome: TransactionOutcome.EXPLAINED,
 						},
 					[ComplexBenchmarkTransactions.AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]: {
 						transactionOutcome: TransactionOutcome.EXPLAINED,
