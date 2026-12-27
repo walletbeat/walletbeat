@@ -1,8 +1,8 @@
 {
 	"highlightRanges": [
 		{
-			"first": 70,
-			"last": 74
+			"first": 86,
+			"last": 90
 		}
 	],
 	"segments": [
@@ -13,7 +13,7 @@
 				"  options: LoadPortfolioTokenCatalogOptions = {},",
 				"): Promise<PortfolioTokenCatalog> {"
 			],
-			"startLine": 38
+			"startLine": 53
 		},
 		{
 			"lines": [
@@ -26,14 +26,14 @@
 				"  ] =",
 				"    await Promise.all(["
 			],
-			"startLine": 50
+			"startLine": 65
 		},
 		{
 			"lines": [
-				"      getRecentReceivedTokens(),",
 				"      getHiddenPortfolioTokenKeys(),",
 				"    ]);",
 				"",
+				"  const excludedKeys = options.includeHidden ? new Set<string>() : hiddenTokenKeys;",
 				"  const apiUnavailable = !portfolioResult.ok;",
 				"  if (apiUnavailable && options.signal?.aborted) throw portfolioResult.err;",
 				"  if (apiUnavailable) {",
@@ -44,7 +44,7 @@
 				"    : {",
 				"        tokens: [],"
 			],
-			"startLine": 66
+			"startLine": 82
 		}
 	]
 }
