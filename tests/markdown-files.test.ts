@@ -16,7 +16,7 @@ import {
 	normalizePath,
 } from '@/utils/codebase'
 import { extractMarkdownLinks } from '@/utils/markdown-utils'
-import { githubInRepoPath, rewriteUrl } from '@/utils/satteri-url-rewrite-plugin'
+import { githubInRepoPath, rewriteRepositoryUrl } from '@/utils/satteri-url-rewrite-plugin'
 
 import { redirects } from './postbuild/redirects-map'
 import { grammarLint, grammarLintMessages } from './utils/grammar'
@@ -37,6 +37,13 @@ const RENDERED_MARKDOWN_DIRS = Object.values(MARKDOWN_ASTRO_COLLECTIONS).map(c =
  * rules, but their links are maintained like every other Markdown file.
  */
 const EXTERNAL_RECORD_MARKDOWN_DIRS = ['governance/grants', 'governance/minutes'] as const
+
+// A nested Markdown file shares its directory's route. Only these moved files
+// are valid references in frozen records, not arbitrary filenames on that route.
+const MOVED_MARKDOWN_SOURCES = new Set([
+	'resources/docs/impact/impact.md',
+	'resources/docs/social-proof/social-proof.md',
+])
 
 const isExternalRecordMarkdownFile = (filePath: string): boolean =>
 	EXTERNAL_RECORD_MARKDOWN_DIRS.some(dir => filePath.startsWith(dir + '/'))
@@ -97,6 +104,9 @@ const GRAMMAR_CHECK_WHITELIST: Set<string> = new Set([
 
 describe('markdown files', async () => {
 	const repositoryIndex = await crawlRepositoryIndex()
+	const isMovedSource = (repoPath: string) =>
+		MOVED_MARKDOWN_SOURCES.has(repoPath) &&
+		Object.hasOwn(redirects, rewriteRepositoryUrl('/' + repoPath, '/', repositoryIndex).url)
 	const allMarkdownFiles: string[] = []
 
 	await crawlCodebase({
@@ -150,7 +160,7 @@ describe('markdown files', async () => {
 								error instanceof Error &&
 								'code' in error &&
 								error.code === 'ENOENT' &&
-								Object.hasOwn(redirects, rewriteUrl('/' + resolvedPath, '/', repositoryIndex).url),
+								isMovedSource(resolvedPath),
 						)
 
 					expect(exists).toSatisfy(
@@ -179,11 +189,7 @@ describe('markdown files', async () => {
 					const githubPath = githubInRepoPath(url, repositoryIndex)
 					const repoPath = githubPath?.replace(/^\//, '').split(/[?#]/, 1)[0] ?? null
 
-					if (
-						repoPath !== null &&
-						isRenderedMarkdownPath(repoPath) &&
-						!Object.hasOwn(redirects, rewriteUrl('/' + repoPath, '/', repositoryIndex).url)
-					) {
+					if (repoPath !== null && isRenderedMarkdownPath(repoPath) && !isMovedSource(repoPath)) {
 						violations.push(
 							`${filePath}:${line} links to ${url} (a rendered markdown file) via GitHub; use a repo-root-relative link instead (e.g. /${repoPath})`,
 						)

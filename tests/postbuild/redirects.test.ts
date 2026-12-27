@@ -214,7 +214,7 @@ describe('static redirect stubs', () => {
 })
 
 describe('internal link termination', () => {
-	it('resolves every internal href to a real document directly or through exactly one redirect', () => {
+	it('resolves every internal href to a real document without a redirect hop', () => {
 		const failures: string[] = []
 		let internalHrefCount = 0
 		let redirectHopCount = 0
@@ -270,10 +270,9 @@ describe('internal link termination', () => {
 
 		// Guards against a scan that silently degenerated to matching nothing.
 		expect(internalHrefCount).toBeGreaterThan(0)
-		// External-record documents intentionally link through redirects. A zero
-		// hop count means either the scan degenerated or redirect-reliant content
-		// was dropped; missing-document failures above report the latter.
-		expect(redirectHopCount).toBeGreaterThan(0)
+		// Generation resolves declared redirects, so a published page must not
+		// link to a redirect source.
+		expect(redirectHopCount).toBe(0)
 		expect(failures).toEqual([])
 	})
 })

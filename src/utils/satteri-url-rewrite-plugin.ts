@@ -5,6 +5,7 @@ import { defineHastPlugin } from 'satteri'
 
 import { repositoryUrl } from '@/constants'
 import { githubBlobUrl, githubTreeUrl } from '@/constants/github'
+import { siteRedirects } from '@/constants/redirects'
 import {
 	markdownPageSlug,
 	NON_SERVED_EXTENSIONS,
@@ -87,7 +88,7 @@ const markdownPagePath = (path: string) =>
  * (pass-through); the caller is responsible for flagging any such path that
  * is not actually published by the site.
  */
-export const rewriteUrl = (
+export const rewriteRepositoryUrl = (
 	url: string,
 	sourceDir: string,
 	index: RepositoryIndex,
@@ -141,7 +142,8 @@ export const rewriteUrl = (
 		// classification below.
 		if (relativePath !== '' || mapping.kind === 'collection') {
 			// Markdown pages map to their index routes syntactically, including
-			// moved or renamed pages, so that redirects carry old links.
+			// moved or renamed pages. Declared redirects then resolve to the
+			// destination during generation.
 			if (mapping.kind === 'collection' && relativePath.endsWith('.md')) {
 				return { url: mapIt(relativePath), matched: true }
 			}
@@ -162,7 +164,7 @@ export const rewriteUrl = (
 				}
 
 				// Nonexistent collection content passes through unmatched, except
-				// Markdown pages (handled above) whose redirects must keep working.
+				// Markdown pages (handled above), which still map to a route.
 				return passThrough
 			}
 
@@ -199,6 +201,22 @@ export const rewriteUrl = (
 	}
 
 	return passThrough
+}
+
+const redirects = new Map<string, string>(Object.entries(siteRedirects))
+
+/**
+ * Rewrite a repository path to its published pathname, retaining an authored
+ * section link, then resolve a declared redirect to its destination.
+ */
+export const rewriteUrl = (url: string, sourceDir: string, index: RepositoryIndex) => {
+	const rewritten = rewriteRepositoryUrl(url, sourceDir, index)
+	const pathname = rewritten.url.split(/[?#]/, 1)[0]
+	const destination = redirects.get(pathname)
+
+	return destination === undefined
+		? rewritten
+		: { url: destination + rewritten.url.slice(pathname.length), matched: true }
 }
 
 export const createUrlRewritePlugin = (index: RepositoryIndex) =>

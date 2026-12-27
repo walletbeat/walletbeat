@@ -32,6 +32,17 @@ describe('rewriteUrl', () => {
 			'/images/entities/alphabet.svg',
 		],
 		['a collection source root to its index route', '/resources/docs', '/docs/'],
+		[
+			'a moved Markdown path to its redirect destination',
+			'/resources/docs/impact/impact.md',
+			'/about/impact/',
+		],
+		[
+			'a moved Markdown path with a fragment',
+			'/resources/docs/impact/impact.md#log',
+			'/about/impact/#log',
+		],
+		['an old site path to its redirect destination', '/docs/impact/', '/about/impact/'],
 		['a directory without an extension unchanged', GRANT_ROUND, GRANT_ROUND],
 		[
 			'a served file type at its site URL',
