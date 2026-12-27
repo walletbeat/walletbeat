@@ -48,6 +48,7 @@ import {
 	safeService,
 	sourcifyService,
 	walletchanConfiguredRpcProviders,
+	walletchanPrivacyRelayers,
 	web3GatewayService,
 } from '@/data/entities/walletchan-services'
 import { zerionEntity } from '@/data/entities/zerion'
@@ -107,6 +108,7 @@ export const allEntities = {
 	walletbeat,
 	walletchan: walletchanEntity,
 	walletchanConfiguredRpcProviders,
+	walletchanPrivacyRelayers,
 	web3GatewayService,
 	zerion: zerionEntity,
 }

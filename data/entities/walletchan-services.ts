@@ -83,6 +83,13 @@ export const sourcifyService = service(
 )
 export const web3GatewayService = service('web3GatewayService', 'w3eth.io', 'https://w3eth.io')
 
+// Walletbeat accepts one default relayer. WalletChan chooses between these two by quote.
+export const walletchanPrivacyRelayers = service(
+	'walletchanPrivacyRelayers',
+	'Fast Relay and Cloaked Relay',
+	'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/privacy/deployment/mainnetManifest.ts#L50-L62',
+)
+
 export const walletchanConfiguredRpcProviders: Entity = {
 	id: 'walletchanConfiguredRpcProviders',
 	name: 'Configured RPC providers',

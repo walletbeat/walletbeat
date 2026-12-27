@@ -26,6 +26,7 @@ import {
 	safeService,
 	sourcifyService,
 	walletchanConfiguredRpcProviders,
+	walletchanPrivacyRelayers,
 	web3GatewayService,
 } from '@/data/entities/walletchan-services'
 import type { SoftwareWallet } from '@/data/software-wallets'
@@ -44,6 +45,10 @@ import {
 	UserFlow,
 	WalletInfo,
 } from '@/schema/features/privacy/data-collection'
+import {
+	PrivateTransferTechnology,
+	type TransactionPrivacy,
+} from '@/schema/features/privacy/transaction-privacy'
 import { WalletProfile } from '@/schema/features/profile'
 import {
 	BasicUnlockMechanism,
@@ -738,6 +743,84 @@ const walletchanSourceReviewedDataCollection: DataCollection = {
 	[UserFlow.APP_CONNECTION]: { collected: [...rpcReads, ...relayTraffic] },
 }
 
+const walletchanTransactionPrivacy: TransactionPrivacy = {
+	defaultFungibleTokenTransferMode: 'PUBLIC',
+	[PrivateTransferTechnology.STEALTH_ADDRESSES]: notSupported,
+	[PrivateTransferTechnology.TORNADO_CASH_NOVA]: notSupported,
+	[PrivateTransferTechnology.RAILGUN]: notSupported,
+	[PrivateTransferTechnology.PRIVACY_POOLS]: supported({
+		ref: [
+			code(
+				'apps/extension/src/chrome/privacy/deployment/mainnetManifest.ts#not-line-specific',
+				'WalletChan Privacy Pools v1 mainnet deployment',
+				'Privacy Pools v1 supports the Ethereum mainnet ETH pool. No USDC pool is integrated.',
+			),
+			code(
+				'apps/extension/src/app/home/walletHomeMode.ts#not-line-specific',
+				'WalletChan default public mode',
+				'Public mode is the default. Chromium users can switch to private mode for shielding and withdrawals. The Firefox build disables private mode.',
+			),
+			code(
+				'apps/extension/src/components/Shield/WithdrawalMethodSheet.tsx#not-line-specific',
+				'WalletChan withdrawal methods',
+				'Users can withdraw through a relay or pay gas from the receiving account. A public exit (ragequit) withdraws the whole deposit and reveals the depositor.',
+			),
+			code(
+				'apps/extension/src/chrome/privacy/repository.ts#not-line-specific',
+				'WalletChan local privacy vault',
+				'The encrypted privacy vault is stored in local browser extension storage. Recovery secrets are not stored with a remote custodian.',
+			),
+			code(
+				'apps/extension/src/chrome/privacy/recovery/operations.ts#not-line-specific',
+				'WalletChan privacy recovery phrase export',
+				'The master password authorizes export of the separate Shield recovery phrase. Local recovery data is encrypted.',
+			),
+			code(
+				'apps/extension/src/components/Settings/PrivacyRecovery/PrivacyRecoverySettings.tsx#not-line-specific',
+				'WalletChan privacy recovery phrase import',
+				'Users can restore deposits with a compatible 12-word Shield recovery phrase and scan the chain again.',
+			),
+			code(
+				'apps/extension/src/chrome/privacy/protocol/primitives.ts#not-line-specific',
+				'WalletChan standard Privacy Pools key derivation',
+				'Recovery uses the official Privacy Pools SDK key derivation.',
+			),
+			code(
+				'apps/extension/src/chrome/privacy/commitments/rescan.ts#not-line-specific',
+				'WalletChan recovery deposit discovery',
+				'Recovery derives deposit secrets locally and reconstructs commitments from pool events.',
+			),
+			code(
+				'apps/extension/src/chrome/privacy/relayer/client.ts#not-line-specific',
+				'WalletChan automatic relay selection',
+				'The cheapest valid Fast Relay or Cloaked Relay quote is selected. Relayer URLs are fixed and direct requests expose the browser IP.',
+			),
+			code(
+				'apps/extension/src/components/Shield/UnshieldReview.tsx#not-line-specific',
+				'WalletChan withdrawal correlation notice',
+				'Receiver-paid withdrawals show a general warning about timing, amounts, and account activity. This is not a warning triggered by multiple pool operations in quick succession.',
+			),
+		],
+		capabilities: {
+			etherL1Pool: featureSupported,
+			importDeposits: featureSupported,
+			ragequit: featureSupported,
+			usdcL1Pool: notSupported,
+			warnAboutSuccessiveOperations: notSupported,
+			withdrawalWithoutRelayer: featureSupported,
+			withdrawalWithRelayer: supported({
+				customizableRelayer: notSupported,
+				defaultRelayer: walletchanPrivacyRelayers,
+				relayerLearnsUserIpAddress: true,
+			}),
+		},
+		depositData: {
+			type: 'LOCAL_ONLY',
+			exportable: featureSupported,
+		},
+	}),
+}
+
 export const walletchan: SoftwareWallet = {
 	metadata: {
 		id: 'walletchan',
@@ -965,7 +1048,7 @@ export const walletchan: SoftwareWallet = {
 			dataCollection: walletchanSourceReviewedDataCollection,
 			privacyPolicy:
 				'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/PRIVACY_POLICY.md#L36-L76',
-			transactionPrivacy: null,
+			transactionPrivacy: walletchanTransactionPrivacy,
 		},
 		profile: WalletProfile.GENERIC,
 		security: {
