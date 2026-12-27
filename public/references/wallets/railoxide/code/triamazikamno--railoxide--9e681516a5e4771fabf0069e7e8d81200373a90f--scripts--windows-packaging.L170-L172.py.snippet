@@ -1,0 +1,33 @@
+{
+	"highlightRanges": [
+		{
+			"first": 170,
+			"last": 172
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"def build_wallet(cargo, env, roots):",
+				"    native_env = {"
+			],
+			"startLine": 159
+		},
+		{
+			"lines": [
+				"        'CARGO_ENCODED_RUSTFLAGS': '\\x1f'.join([env['CARGO_ENCODED_RUSTFLAGS'], '-C', 'target-feature=+crt-static']),",
+				"    }",
+				"    # With an explicit target, Rust flags apply to target crates only. Pass",
+				"    # /Brepro separately so it reaches just the final wallet link.",
+				"    native_args = ['rustc', '--release', '--locked', '-p', 'wallet', '--bin', 'wallet',",
+				"                   '--features', 'hardware', '--target', TARGET, '--', '-C', 'link-arg=/Brepro']",
+				"    run(cargo + native_args, env=native_env)",
+				"    if env.get('RAILOXIDE_BUILD_INPUTS'):",
+				"        run([sys.executable, ROOT / 'scripts/collect_build.py', 'capture', TARGET, *native_args], env=native_env)",
+				"",
+				""
+			],
+			"startLine": 166
+		}
+	]
+}

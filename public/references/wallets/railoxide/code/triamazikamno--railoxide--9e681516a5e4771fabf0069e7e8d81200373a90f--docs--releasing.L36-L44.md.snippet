@@ -1,0 +1,32 @@
+{
+	"highlightRanges": [
+		{
+			"first": 36,
+			"last": 44
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"",
+				"Find the files for your platform on the [Releases page](https://github.com/triamazikamno/railoxide/releases).",
+				"Replace `<TAG>` with the release tag, including the leading `v`.",
+				"",
+				"| Platform | Assets |",
+				"| --- | --- |",
+				"| Flatpak | `RailOxide-<TAG>-x86_64.flatpak`, `RailOxide-<TAG>-no-hardware-x86_64.flatpak`, `RailOxide-<TAG>-aarch64.flatpak`, `RailOxide-<TAG>-no-hardware-aarch64.flatpak`, `RailOxide-<TAG>-build-provenance.tar.gz`, `SHA256SUMS`, `SHA256SUMS.asc` |",
+				"| macOS | `RailOxide-<TAG>-macos-arm64.dmg`, `RailOxide-<TAG>-macos-SHA256SUMS`, `RailOxide-<TAG>-macos-SHA256SUMS.asc`, `RailOxide-<TAG>-macos-build-provenance.json` and its `.asc` |",
+				"| Windows | `RailOxide-<TAG>-windows-x64.zip`, `RailOxide-<TAG>-windows-SHA256SUMS`, `RailOxide-<TAG>-windows-SHA256SUMS.asc`, `RailOxide-<TAG>-windows-build-provenance.json` and its `.asc` |",
+				"",
+				"Each native checksum file lists one package. The build record has a separate",
+				"detached signature from the same key. Flatpak's signed checksums cover all",
+				"four bundles and the archive containing their records and source manifests.",
+				"",
+				"## Verify the download",
+				"",
+				"Use a fresh checkout of the exact release tag. Keep downloads outside the"
+			],
+			"startLine": 32
+		}
+	]
+}

@@ -1,0 +1,52 @@
+{
+	"highlightRanges": [
+		{
+			"first": 39,
+			"last": 43
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"modules:"
+			],
+			"startLine": 17
+		},
+		{
+			"lines": [
+				"  - name: railoxide"
+			],
+			"startLine": 21
+		},
+		{
+			"lines": [
+				"    build-options:"
+			],
+			"startLine": 23
+		},
+		{
+			"lines": [
+				"      env:"
+			],
+			"startLine": 25
+		},
+		{
+			"lines": [
+				"        RAILOXIDE_BUILD_GIT_SHORT_HASH: \"@GIT_SHORT_HASH@\"",
+				"        RAILOXIDE_RELEASE_DATE: \"@RELEASE_DATE@\"",
+				"        RAILOXIDE_RELEASE_TYPE: \"@RELEASE_TYPE@\"",
+				"        RAILOXIDE_RELEASE_VERSION: \"@RELEASE_VERSION@\"",
+				"    build-commands:",
+				"      - SOURCE_DATE_EPOCH=@SOURCE_DATE_EPOCH@ bins/wallet/packaging/flatpak/run-cached-build scripts/build-browser-extension",
+				"      - python3 scripts/zip_timestamp.py @SOURCE_DATE_EPOCH@ target/browser-extension.zip",
+				"      - bins/wallet/packaging/flatpak/run-cached-build cargo build --frozen --release -p wallet --features hardware",
+				"      - python3 scripts/verify-browser-extension.py target/release/wallet target/browser-extension.zip",
+				"      - install -Dm0755 target/release/wallet ${FLATPAK_DEST}/bin/io.github.triamazikamno.RailOxide",
+				"      - install -Dm0644 LICENSE ${FLATPAK_DEST}/share/licenses/io.github.triamazikamno.RailOxide/LICENSE",
+				"      - install -Dm0644 bins/wallet/packaging/flatpak/io.github.triamazikamno.RailOxide.desktop ${FLATPAK_DEST}/share/applications/io.github.triamazikamno.RailOxide.desktop",
+				"      - install -d ${FLATPAK_DEST}/share/metainfo"
+			],
+			"startLine": 35
+		}
+	]
+}
