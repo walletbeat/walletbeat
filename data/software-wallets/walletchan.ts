@@ -2,7 +2,14 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import { AryaS } from '@/data/contributors/4ryas'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import type { SoftwareWallet } from '@/data/software-wallets'
+import { ExposedAccountsBehavior } from '@/schema/features/privacy/app-isolation'
 import { WalletProfile } from '@/schema/features/profile'
+import {
+	BugBountyPlatform,
+	BugBountyProgramAvailability,
+	type BugBountyProgramImplementation,
+	CoverageBreadth,
+} from '@/schema/features/security/bug-bounty-program'
 import {
 	BasicUnlockMechanism,
 	BasicUnlockMechanismSupport,
@@ -12,6 +19,14 @@ import {
 	HardwareWalletType,
 	type SupportedHardwareWallet,
 } from '@/schema/features/security/hardware-wallet-support'
+import {
+	BrowserExtensionPermission,
+	ExternalExtensionIdScope,
+	HostPermissionScope,
+	KeyStorageMechanism,
+	SecureRngSource,
+	WebAccessibleResourcesScope,
+} from '@/schema/features/security/security-best-practices'
 import {
 	BasicBenchmarkTransactions,
 	CallDataDisplay,
@@ -26,7 +41,12 @@ import {
 	RpcEndpointConfiguration,
 } from '@/schema/features/self-sovereignty/chain-configurability'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
-import { featureSupported, notSupported, supported } from '@/schema/features/support'
+import {
+	featureSupported,
+	notSupported,
+	notSupportedWithRef,
+	supported,
+} from '@/schema/features/support'
 import {
 	FeeDisplayLevel,
 	FeeType,
@@ -253,7 +273,33 @@ export const walletchan: SoftwareWallet = {
 				crashReports: null,
 				usage: null,
 			},
-			appIsolation: null,
+			appIsolation: {
+				createInAppConnectionFlow: notSupportedWithRef({
+					ref: {
+						explanation: 'The connection picker offers existing accounts only.',
+						label: 'WalletChan connection account picker',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/DappConnectionAccountSelector.tsx#not-line-specific',
+					},
+				}),
+				erc7846WalletConnect: notSupported,
+				ethAccounts: supported({
+					ref: {
+						explanation:
+							'The active account is selected by default. Users can share additional accounts with each app.',
+						label: 'WalletChan connected account selection',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/DappConnectionConfirmation.tsx#not-line-specific',
+					},
+					defaultBehavior: ExposedAccountsBehavior.ACTIVE_ACCOUNT_ONLY,
+				}),
+				useAppSpecificLastConnectedAddresses: notSupportedWithRef({
+					ref: {
+						explanation:
+							'WalletChan remembers the approved accounts per site until the user disconnects. Disconnecting deletes that selection.',
+						label: 'WalletChan site permissions',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/requests/dappPermissionStorage.ts#not-line-specific',
+					},
+				}),
+			},
 			dataCollection: null,
 			privacyPolicy:
 				'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/PRIVACY_POLICY.md',
@@ -262,7 +308,22 @@ export const walletchan: SoftwareWallet = {
 		profile: WalletProfile.GENERIC,
 		security: {
 			accountRecovery: null,
-			bugBountyProgram: null,
+			bugBountyProgram: supported<BugBountyProgramImplementation>({
+				ref: {
+					explanation:
+						'WalletChan accepts private vulnerability reports for the browser extension and coordinates disclosure with researchers. There is no fixed deadline. Any reward requires a separate written agreement.',
+					label: 'WalletChan security disclosure policy',
+					url: 'https://docs.walletchan.com/security/disclosure',
+				},
+				availability: BugBountyProgramAvailability.ACTIVE,
+				coverageBreadth: nonEmptySet(CoverageBreadth.APP_ONLY),
+				dateStarted: '2026-12-05',
+				disclosure: notSupported,
+				legalProtections: notSupported,
+				platform: BugBountyPlatform.SELF_HOSTED,
+				rewards: notSupported,
+				upgradePathAvailable: true,
+			}),
 			duressResistance: {
 				[Variant.BROWSER]: {
 					basicUnlock: {
@@ -318,7 +379,54 @@ export const walletchan: SoftwareWallet = {
 			passkeyVerification: null,
 			publicSecurityAudits: [],
 			scamAlerts: null,
-			securityBestPractices: null,
+			securityBestPractices: {
+				browser: {
+					ref: [
+						{
+							explanation:
+								'The manifest permits HTTP and HTTPS hosts and injects into local files. Local secrets use password-derived authenticated encryption. The extension uses the operating system random source.',
+							label: 'WalletChan Chromium manifest',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/public/manifest.json#not-line-specific',
+						},
+						{
+							explanation:
+								'Local private keys and seed phrases use AES-256-GCM and PBKDF2-SHA-256 with 600000 iterations.',
+							label: 'WalletChan encrypted local secrets',
+							url: 'https://docs.walletchan.com/security/overview',
+						},
+						{
+							explanation: 'The wallet generates a 128-bit mnemonic with the scure BIP39 library.',
+							label: 'WalletChan mnemonic generation',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/mnemonic/derivation.ts#not-line-specific',
+						},
+					],
+					browserExtensionHardening: {
+						contentScripts: HostPermissionScope.UNRESTRICTED,
+						externallyConnectable: {
+							extensionIds: ExternalExtensionIdScope.NONE,
+							pageMatches: HostPermissionScope.HTTPS_ONLY,
+						},
+						hostPermissions: HostPermissionScope.HTTP_AND_HTTPS,
+						permissions: [
+							BrowserExtensionPermission.ACTIVE_TAB,
+							BrowserExtensionPermission.ALARMS,
+							BrowserExtensionPermission.FAVICON,
+							BrowserExtensionPermission.STORAGE,
+							BrowserExtensionPermission.SIDE_PANEL,
+							BrowserExtensionPermission.OFFSCREEN,
+							BrowserExtensionPermission.NOTIFICATIONS,
+							BrowserExtensionPermission.TABS,
+							BrowserExtensionPermission.DECLARATIVE_NET_REQUEST_WITH_HOST_ACCESS,
+							BrowserExtensionPermission.UNLIMITED_STORAGE,
+						],
+						webAccessibleResources: WebAccessibleResourcesScope.UNRESTRICTED,
+					},
+					keyStorageMechanism: KeyStorageMechanism.ENCRYPTED_WITH_USER_SECRET_STANDARDIZED_KDF,
+					secureRng: SecureRngSource.OS_CSPRNG,
+				},
+				desktop: 'NOT_A_DESKTOP_APP',
+				mobile: 'NOT_A_MOBILE_APP',
+			},
 			transactionLegibility: {
 				ref: [
 					{
