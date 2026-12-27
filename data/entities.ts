@@ -16,6 +16,7 @@ import { exodusEntity } from '@/data/entities/exodus'
 import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
+import { libertySwap } from '@/data/entities/liberty-swap'
 import { monad } from '@/data/entities/monad'
 import { myEtherWallet } from '@/data/entities/myetherwallet'
 import { quicknode } from '@/data/entities/quicknode'
@@ -57,6 +58,7 @@ export const allEntities = {
 	flashbots,
 	github,
 	hyperFoundation,
+	libertySwap,
 	monad,
 	myEtherWallet,
 	quicknode,
