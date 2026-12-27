@@ -1775,6 +1775,26 @@
 		"hash": "16e0bae6b9a916ec73e5d761895035e1104d27d17737fb1bee6deb2371357d19",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-scam-pink-drainer.png": {
+		"hash": "20d9fb0388e10c6b2e88f4a8014f63c3a125c7058699bb6ba521dfa6dd2abb04",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-scam-public-eoa.png": {
+		"hash": "856cba89b052605f071a8df1e08d064451697fe5a0564034c6c4777516bac29c",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-scam-recent-contract.png": {
+		"hash": "d3b3f370528c5b482b3f775bca5cd3ea68baa78740d685407256f6d833d58d9f",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-scam-uniswap-router.png": {
+		"hash": "1f38465559e39d066d24e45891b1a33bdb7b51c0ff9bc89fb354059a0eb05980",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-scam-unseen-contract.png": {
+		"hash": "ac24aeb9399e2e1b7ed8e716c9ebb20b5c86db6259c18363a0b2ca9f6e5915f9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/zerion/screenshots/2026-07-24-zerion-address-book.png": {
 		"hash": "03a48150f2c60c65cfc016de36fdcb827fe9ad32ce128b3eff4fe053f40a0d9c",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
