@@ -15,7 +15,7 @@ export const libertySwap: CorporateEntity & WalletDeveloper = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: true,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: {
 		extension: 'png',
@@ -23,7 +23,7 @@ export const libertySwap: CorporateEntity & WalletDeveloper = {
 		width: 192,
 	},
 	jurisdiction: 'Saint Vincent and the Grenadines',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: { type: 'VERIFIED_NO_LINKEDIN_URL_EXISTS' },
 	privacyPolicy: 'https://docs.libertyswap.finance/zkx-wallet-coming-soon/privacy-policy',
 	repoUrl: 'https://github.com/LibertySwap-Finance',
 	twitter: 'https://x.com/LibertySwapFi',

@@ -29,7 +29,7 @@ export const deBank: ChainDataProvider &
 		extension: 'svg',
 	},
 	jurisdiction: 'Singapore',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/debank',
 	privacyPolicy: 'https://rabby.io/docs/privacy/',
 	repoUrl: 'https://github.com/DeBankDeFi',
 	twitter: 'https://x.com/DebankDeFi',

@@ -19,7 +19,7 @@ export const hyperFoundation: CorporateEntity & Exchange = {
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: 'NO_ICON',
 	jurisdiction: 'Cayman Islands',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/hyperliquid',
 	privacyPolicy: 'https://hyperfoundation.org/privacyPolicy',
 	repoUrl: 'https://github.com/hyperliquid-dex',
 	twitter: 'https://x.com/hyperliquidX',

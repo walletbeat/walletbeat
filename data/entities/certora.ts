@@ -23,7 +23,7 @@ export const certora: CorporateEntity & SecurityAuditor = {
 		width: 200,
 	},
 	jurisdiction: 'Israel',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/certora',
 	privacyPolicy: 'https://www.certora.com/privacy',
 	repoUrl: 'https://github.com/Certora',
 	twitter: 'https://x.com/CertoraInc',

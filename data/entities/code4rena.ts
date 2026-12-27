@@ -23,7 +23,7 @@ export const code4rena: CorporateEntity & SecurityAuditor = {
 		width: 200,
 	},
 	jurisdiction: 'United States',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/code4rena',
 	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
 	repoUrl: 'https://github.com/code-423n4',
 	twitter: 'https://x.com/code4rena',
