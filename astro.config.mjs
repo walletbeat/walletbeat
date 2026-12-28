@@ -9,6 +9,7 @@ import svelte from '@astrojs/svelte'
 import { shield } from '@kindspells/astro-shield'
 import { defineConfig, fontProviders } from 'astro/config'
 
+import { today } from './src/types/date'
 import { assertNonEmptyArray, nonEmptyGet } from './src/types/utils/non-empty'
 
 import { codeSnippetHighlight } from './src/utils/vite-plugin-code-snippet-highlight.mjs'
@@ -71,6 +72,9 @@ export default defineConfig({
 				],
 	),
 	vite: {
+		define: {
+			WALLETBEAT_RATING_DATE: JSON.stringify(today()),
+		},
 		cacheDir: process.env.WALLETBEAT_DEV === 'true' ? '.astro/vite-dev' : '.astro/vite',
 		build: {
 			// Both bundled CSS compressors currently drop valid named-range keyframes or

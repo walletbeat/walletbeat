@@ -46,7 +46,7 @@
 	// Functions
 	import { variants, variantToName, variantToRunsOn } from '@/constants/variants'
 	import type { NavigationItem } from '@/constants/navigation'
-	import { allHardwareModels } from '@/data/hardware-wallets'
+	import type { hardwareModelsForBrands } from '@/data/hardware-wallets'
 	import {
 		type AttributeGroup,
 		calculateAttributeGroupScore,
@@ -69,6 +69,8 @@
 		ladders,
 		attributeTree,
 		walletIcon,
+		hardwareModels: allHardwareModels,
+		walletNews,
 		wallet,
 		showStage = true,
 		showScores = false,
@@ -76,6 +78,8 @@
 		ladders: Ladders<_AttributeGroupId>
 		attributeTree: AttributeTree<_AttributeGroupId>
 		walletIcon: ImageMetadata
+		hardwareModels: ReturnType<typeof hardwareModelsForBrands>
+		walletNews: WalletSecurityNews[]
 		wallet: RatedWallet<_AttributeGroupId>
 		showStage?: boolean
 		showScores?: boolean
@@ -86,9 +90,8 @@
 	import '@/styles/wallet-toc-fallback.css'
 	import { SvelteURLSearchParams } from 'svelte/reactivity'
 	import { getUrl } from '@/schema/url'
-	import { IncidentStatus } from '@/types/content/news'
+	import { IncidentStatus, type WalletSecurityNews } from '@/types/content/news'
 	import { daysSince } from '@/types/date'
-	import { getNewsForWallet } from '@/data/news'
 
 	let tocClosing = $state<symbol | null>(null)
 
@@ -367,9 +370,6 @@
 			}
 		}
 	})
-
-	// (Derived)
-	const walletNews = $derived.by(() => getNewsForWallet(wallet.metadata.id))
 
 	// News section behavior: determine prominence based on recency and resolution status
 	const allNewsResolved = $derived(

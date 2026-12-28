@@ -1,9 +1,8 @@
-import type { AttributeTree } from '@/schema/attribute-groups'
-import { AttributeGroupId, attributeTreeForIds } from '@/schema/attribute-tree'
 import type { WalletHardwareFeatures } from '@/schema/features'
 import { hardwareLadders } from '@/schema/ladders'
 import type { Variant } from '@/schema/variants'
 import { type BaseWallet, type RatedWallet, rateWallet } from '@/schema/wallet'
+import { type HardwareAttributeGroupId, hardwareWalletAttributeTree } from '@/schema/wallet-rating'
 
 import { bitboxWallet } from './hardware-wallets/bitbox'
 import { cypherockWallet } from './hardware-wallets/cypherock'
@@ -18,20 +17,7 @@ import { onekeyWallet } from './hardware-wallets/onekey'
 import { trezorWallet } from './hardware-wallets/trezor'
 import { unratedHardwareTemplate } from './hardware-wallets/unrated.tmpl'
 
-const hardwareWalletAttributeGroupIds = [
-	AttributeGroupId.Security,
-	AttributeGroupId.Privacy,
-	AttributeGroupId.SelfSovereignty,
-	AttributeGroupId.Transparency,
-	AttributeGroupId.Ecosystem,
-	AttributeGroupId.Maintenance,
-] as const
-
-export type HardwareAttributeGroupId = (typeof hardwareWalletAttributeGroupIds)[number]
-
-export const hardwareWalletAttributeTree = attributeTreeForIds(
-	hardwareWalletAttributeGroupIds,
-) satisfies AttributeTree<HardwareAttributeGroupId>
+export { type HardwareAttributeGroupId, hardwareWalletAttributeTree } from '@/schema/wallet-rating'
 
 /**
  * The interface used to describe hardware wallets.
@@ -101,3 +87,10 @@ export const allHardwareModels = Object.values(hardwareWallets)
 			(b.isFlagship ? 1 : 0) - (a.isFlagship ? 1 : 0) ||
 			a.modelName.localeCompare(b.modelName),
 	)
+
+/** Model choices and links in catalog order for one wallet report. */
+export function hardwareModelsForBrands(brands: ReadonlySet<string>) {
+	return allHardwareModels
+		.filter(model => brands.has(model.brandId))
+		.map(({ id: _id, isFlagship: _flagship, url: _url, ...model }) => model)
+}

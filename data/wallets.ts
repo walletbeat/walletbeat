@@ -1,17 +1,16 @@
 import { type AttributeGroupId } from '@/schema/attribute-tree'
 import { type BaseWallet, type RatedWallet, type WalletMetadata } from '@/schema/wallet'
+import { walletRatingInputs } from '@/schema/wallet-rating'
 import { WalletType } from '@/schema/wallet-types'
 
 import {
 	type EmbeddedAttributeGroupId,
-	embeddedWalletAttributeTree,
 	embeddedWallets,
 	ratedEmbeddedWallets,
 	unratedEmbeddedWallet,
 } from './embedded-wallets'
 import {
 	type HardwareAttributeGroupId,
-	hardwareWalletAttributeTree,
 	hardwareWallets,
 	isValidHardwareWalletName,
 	ratedHardwareWallets,
@@ -21,7 +20,6 @@ import {
 	isValidSoftwareWalletName,
 	ratedSoftwareWallets,
 	type SoftwareAttributeGroupId,
-	softwareWalletAttributeTree,
 	softwareWallets,
 	unratedSoftwareWallet,
 } from './software-wallets'
@@ -102,19 +100,7 @@ export function isEmbeddedRatedWallet(
 }
 
 export function attributeTreeForWallet(wallet: RatedWallet<string>) {
-	if (isSoftwareRatedWallet(wallet)) {
-		return softwareWalletAttributeTree
-	}
-
-	if (isHardwareRatedWallet(wallet)) {
-		return hardwareWalletAttributeTree
-	}
-
-	if (isEmbeddedRatedWallet(wallet)) {
-		return embeddedWalletAttributeTree
-	}
-
-	throw new Error('Wallet has no valid type')
+	return walletRatingInputs(wallet.types).attributeTree
 }
 
 /**

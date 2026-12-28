@@ -26,7 +26,7 @@ import { type AtLeastOneVariant } from '@/schema/variants'
 import { verifiabilityRequiresAtLeastOneReference } from '@/schema/verifiability'
 import { markdown, mdSentence, paragraph, type Sentence, sentence } from '@/types/content'
 import { securityAuditsDetailsContent } from '@/types/content/security-audits-details'
-import { daysSince } from '@/types/date'
+import { type CalendarDate, daysBetween, today } from '@/types/date'
 import { isNonEmptyArray, type NonEmptyArray, nonEmptySet, setItems } from '@/types/utils/non-empty'
 import { commaListFormat, trimWhitespacePrefix } from '@/types/utils/text'
 
@@ -56,9 +56,14 @@ type SecurityAuditsSubResult = {
 	hasUnaddressedFlaws: boolean
 }
 
+// Reports use the same UTC date during static generation and hydration.
+declare const WALLETBEAT_RATING_DATE: CalendarDate
+
 /** Whether at least one of the given audits was performed within the last year. */
 export function isAuditedInLastYear(audits: readonly SecurityAudit[]): boolean {
-	return audits.some(audit => daysSince(audit.auditDate) <= 366)
+	const asOf = typeof WALLETBEAT_RATING_DATE === 'undefined' ? today() : WALLETBEAT_RATING_DATE
+
+	return audits.some(audit => daysBetween(audit.auditDate, asOf) <= 366)
 }
 
 function noAudits(): SecurityAuditsSubResult {
