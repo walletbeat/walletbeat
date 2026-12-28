@@ -2891,6 +2891,10 @@
 		"hash": "18284aa176975b5334607591857b153838707c01ec9430a5eedf22f013fdfbd3",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"resources/files/social-media/threads/2026-12-29 - December Monthly Update/december_cover.png": {
+		"hash": "c76a9d1c19ceff6a7a2d265577d0b9fe90b32329b9c405eff4911510311cf255",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"resources/files/wbicons/wbicons-complex/about.svg": {
 		"hash": "93582a5f64674f1e25972f4751f1e8acb14272d7f209c70bd038dccb075a860d",
 		"passedTests": ["file-format", "svg-vector", "wbicon-square"]
