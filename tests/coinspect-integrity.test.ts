@@ -26,7 +26,6 @@ const knownUnmappedCoinspect: ReadonlySet<string> = new Set([
 	'token-pocket',
 	'tomo',
 	'unstoppable-wallet',
-	'zengo',
 ])
 
 const CURRENT_REPORTS_DIR = 'data/coinspect/current-reports'
