@@ -2,7 +2,11 @@ import { alexanderchopan } from '@/data/contributors/alexanderchopan'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import type { AddressResolutionData } from '@/schema/features/privacy/address-resolution'
 import { WalletProfile } from '@/schema/features/profile'
-import { EthereumL1LightClient } from '@/schema/features/security/light-client'
+import {
+	ChainDataVerification,
+	EthereumL1ChainData,
+	EthereumL1LightClient,
+} from '@/schema/features/security/light-client'
 import {
 	type ChainConfigurability,
 	RpcEndpointConfiguration,
@@ -189,7 +193,7 @@ export const casberi: SoftwareWallet = {
 					ref: [
 						{
 							explanation:
-								"Helios runs in the app and proves the account's Ethereum reads (balance, nonce, code, storage and `eth_call`, such as the Safe's owners and threshold) against the beacon chain before they are used. It asks the user's own node for proofs when one is set, otherwise a public node through Tor. A read that cannot be proven falls back to the node, and the Nodes page says 'Not verified'. Base and Robinhood Chain are not verified.",
+								"Helios runs in the app and proves the account's Ethereum reads (balance, nonce, code, storage and `eth_call`, such as the Safe's owners and threshold) against the beacon chain before they are used. It asks the user's own node for proofs when one is set, otherwise a public node through Tor. A read that cannot be proven falls back to the node, and the Nodes page says 'Not verified'. Base and Robinhood Chain are not verified. Home's first total is a quick read that is not proven. The balance that a send or Earn uses is proven. ENS names, transaction history, simulations, and token details come from nodes without proof, and prices and quotes come from offchain services.",
 							label: 'Chain verification with Helios',
 							url: `${chainSource}/Casberi/Casberi/Model/ChainVerify.swift#L3-L45`,
 						},
@@ -199,7 +203,14 @@ export const casberi: SoftwareWallet = {
 							url: `${chainSource}/Casberi/Casberi/Model/YourAccountChain.swift#L55-L68`,
 						},
 					],
-					[EthereumL1LightClient.helios]: featureSupported,
+					[EthereumL1LightClient.helios]: supported({
+						[EthereumL1ChainData.balances]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.nameResolution]: ChainDataVerification.NEVER_VERIFIED,
+						[EthereumL1ChainData.transactionHistory]: ChainDataVerification.NEVER_VERIFIED,
+						[EthereumL1ChainData.transactionSimulation]: ChainDataVerification.NEVER_VERIFIED,
+						[EthereumL1ChainData.tokenMetadata]: ChainDataVerification.NEVER_VERIFIED,
+						[EthereumL1ChainData.quotes]: ChainDataVerification.NOT_READ_FROM_CHAIN,
+					}),
 				}),
 			},
 			passkeyVerification: null,
