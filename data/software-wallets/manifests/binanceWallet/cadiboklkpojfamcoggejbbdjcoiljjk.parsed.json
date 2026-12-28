@@ -1,0 +1,16 @@
+{
+	"contentScripts": "HTTP_AND_HTTPS",
+	"externallyConnectable": "NOT_DECLARED",
+	"hostPermissions": "HTTP_AND_HTTPS",
+	"permissions": [
+		"activeTab",
+		"alarms",
+		"clipboardWrite",
+		"scripting",
+		"storage",
+		"unlimitedStorage",
+		"tabs",
+		"sidePanel"
+	],
+	"webAccessibleResources": "UNRESTRICTED"
+}
