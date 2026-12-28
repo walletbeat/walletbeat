@@ -255,6 +255,10 @@
 		"hash": "f33d87558479be61e91b70a06ac9322bc592c05b52c39d10e61efb3318354549",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/wallets/brave-wallet.svg": {
+		"hash": "9c500f0c3ac0f75776de7399a67f38b31d969e5a2ef332caa696435d70d9fcae",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/wallets/cake-wallet.svg": {
 		"hash": "2170dc9f6746eec28c5e254e29cf8532408c4ba0d32ddb3871b8a8fa99e83a6a",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]

@@ -9,6 +9,7 @@ import { oneInch } from './software-wallets/1inch'
 import { ambire } from './software-wallets/ambire'
 import { anonWallet } from './software-wallets/anon-wallet'
 import { bitget } from './software-wallets/bitget'
+import { braveWallet } from './software-wallets/brave-wallet'
 import { cakeWallet } from './software-wallets/cake-wallet'
 import { casberi } from './software-wallets/casberi'
 import { clearWallet } from './software-wallets/clear-wallet'
@@ -88,6 +89,7 @@ export const softwareWallets = {
 	ambire,
 	anonWallet,
 	bitget,
+	braveWallet,
 	cakeWallet,
 	casberi,
 	clearWallet,
