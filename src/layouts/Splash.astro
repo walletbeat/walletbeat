@@ -1,0 +1,199 @@
+<link rel='preload' href='/logo.svg' as='image' fetchpriority='high' />
+
+<script is:inline>
+	;(() => {
+		const skip = doc => doc.documentElement.setAttribute('data-skip-intro', '')
+		document.addEventListener('astro:before-swap', ({ newDocument }) => skip(newDocument))
+
+		const motion = matchMedia('(prefers-reduced-motion: reduce)')
+		if (
+			motion.matches ||
+			document.hidden ||
+			location.hash ||
+			performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
+		) {
+			skip(document)
+			return
+		}
+
+		const events = new AbortController()
+		const options = { capture: true, passive: true, signal: events.signal }
+		const finish = () => {
+			events.abort()
+			skip(document)
+		}
+		for (const type of [
+			'astro:before-preparation',
+			'focusin',
+			'hashchange',
+			'keydown',
+			'pagehide',
+			'pointerdown',
+			'resize',
+			'touchstart',
+			'visibilitychange',
+			'wheel',
+		]) {
+			window.addEventListener(type, finish, options)
+		}
+		motion.addEventListener('change', finish, options)
+		window.addEventListener(
+			'scroll',
+			({ target }) => {
+				if (target === document || target.id === 'layout') {
+					finish()
+				}
+			},
+			options,
+		)
+		window.addEventListener(
+			'transitionend',
+			({ propertyName, target }) => {
+				if (propertyName === '---intro-offset' && target.matches('#nav .logo img')) {
+					finish()
+				}
+			},
+			options,
+		)
+	})()
+</script>
+
+<style is:global>
+	/* Keep the lift in the logo transform so WebKit preserves its scale during the name reveal. */
+	@property ---intro-lift {
+		syntax: '<length>';
+		inherits: true;
+		initial-value: 0px;
+	}
+
+	@property ---intro-offset {
+		syntax: '<number>';
+		inherits: false;
+		initial-value: 0;
+	}
+
+	@media screen and (prefers-reduced-motion: no-preference) and (min-height: 18em) {
+		@supports (scale: tan(atan2(1px, 1px))) {
+			:where(:root:not([data-skip-intro]) body):has(> #layout > #nav .logo) {
+				/* Keep the measurements stable when a link gains or loses focus. */
+				#layout {
+					---logo-viewBoxWidth: 516.23;
+					---logo-viewBoxHeight: 126.12;
+					---intro-inline: calc(100dvw - var(--safeArea-insetLeft) - var(--safeArea-insetRight));
+					---intro-block: calc(100dvh - var(--safeArea-insetTop) - var(--safeArea-insetBottom));
+					---intro-width: min(
+						0.76 * var(---intro-inline),
+						0.76 * var(---intro-block),
+						25rem,
+						400px
+					);
+					---intro-height: calc(
+						var(---intro-width) * var(---logo-viewBoxHeight) / var(---logo-viewBoxWidth)
+					);
+				}
+
+				.background-blobs::after {
+					content: '';
+					position: absolute;
+					inset: 0;
+					background: var(---hero-background);
+					opacity: 0;
+				}
+
+				&:where(:not(:has(:target, :focus, :active, :popover-open))) {
+					---intro-travel: ---intro-offset 900ms var(--transition-easeOutExpo) 1450ms;
+					/* Let the heading clear the page text before it fades in. */
+					---intro-fade: 450ms 1900ms;
+
+					.background-blobs::after {
+						transition: opacity var(---intro-fade);
+						@starting-style {
+							opacity: 1;
+						}
+					}
+
+					/* The logo and heading share one clock and have different destinations. */
+					#nav > header > .logo > img,
+					#content .hero-words {
+						transform: translate(
+								calc(var(---intro-offset) * var(---inlineDirection) * var(---intro-x)),
+								calc(var(---intro-offset) * var(---intro-y))
+							)
+							scale(calc(1 + var(---intro-offset) * (var(---intro-scale) - 1)));
+						@starting-style {
+							---intro-offset: 1;
+						}
+					}
+
+					#nav > header {
+						transition:
+							background-color var(---intro-fade),
+							background-image var(---intro-fade) step-end allow-discrete,
+							backdrop-filter var(---intro-fade),
+							box-shadow var(---intro-fade);
+						@starting-style {
+							background: transparent;
+							backdrop-filter: none;
+							box-shadow: none;
+						}
+
+						> .logo > img {
+							---intro-name: 400ms var(--transition-easeOutExpo) 280ms;
+							transition:
+								var(---intro-travel),
+								clip-path var(---intro-name),
+								object-position var(---intro-name),
+								---intro-lift var(---intro-name);
+							/* Leave the top and bottom strokes clear of the horizontal mask. */
+							clip-path: inset(-2px 0);
+
+							@starting-style {
+								/* The wallet mark occupies the first 105 units of the viewBox. */
+								---intro-crop: calc((var(---logo-viewBoxWidth) - 105) / 2);
+								clip-path: inset(-2px calc(100% * var(---intro-crop) / var(---logo-viewBoxWidth)));
+								object-position: calc(
+										var(---navigation-logoHeight) * var(---intro-crop) / var(---logo-viewBoxHeight)
+									)
+									center;
+								---intro-lift: 0px;
+							}
+						}
+					}
+
+					#nav-menu,
+					#nav > header > menu,
+					#content:not(:has(.hero-words)),
+					#content:has(.hero-words) > :not(main),
+					#content > main > header:has(.hero-words) > :not(h1) {
+						transition: opacity var(---intro-fade);
+						@starting-style {
+							opacity: 0;
+						}
+					}
+
+					#content:has(.hero-words) {
+						.hero-words {
+							---intro-reveal: opacity, transform;
+							---intro-firstWord: 570ms;
+							transition: var(---intro-travel);
+						}
+
+						/* Defer client:visible without changing the static table’s scroll range. */
+						#wallet-comparison {
+							---intro-fade: 200ms 2150ms;
+							transition:
+								opacity var(---intro-fade),
+								translate var(---intro-fade) step-start;
+							@starting-style {
+								opacity: 0;
+								@media (scripting: enabled) {
+									translate: calc((-100dvw - 100%) * var(---inlineDirection));
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+</style>

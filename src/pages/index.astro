@@ -213,6 +213,30 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 </Layout>
 
 <style>
+	/* Resolve the header padding before the heading changes the font and query container. */
+	@property ---heading-inset {
+		syntax: '<length>';
+		inherits: true;
+		initial-value: 0px;
+	}
+
+	@media screen and (prefers-reduced-motion: no-preference) and (min-height: 18em) {
+		:global(#layout) {
+			---intro-lift: min(0.08 * var(---intro-width) + 24px, 53px);
+		}
+
+		/* Start both elements together when the navigation arrives in an earlier HTML chunk. */
+		:global(:root:not([data-skip-intro]) body:not(:has(.hero-words svg, footer, :focus))) {
+			:global(#layout) {
+				display: none;
+			}
+
+			:global(.background-blobs::after) {
+				opacity: 1;
+			}
+		}
+	}
+
 	:global(#content),
 	main[data-sticky-container] {
 		--scrollItem-inlineDetached-maxSize: 60.5rem;
@@ -239,9 +263,10 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 				(0.8 + var(---leading)) * var(---question-scale) * 46 / 80 + var(---question-gap)
 			);
 			---heading-width: calc(var(---phrase-width) + var(---question-width));
+			---heading-inset: var(---band);
 			container-type: inline-size;
 			font-size: medium;
-			padding-block: var(---band);
+			padding-block: var(---heading-inset) var(---band);
 
 			@media (width <= 40rem) {
 				---copy-size: clamp(0.8125em, 3.8cqi, 0.875em);
@@ -255,7 +280,7 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 						12em
 					)
 				);
-				padding-block-start: calc(1em + var(---mobile-mark) * 0.81);
+				---heading-inset: calc(1em + var(---mobile-mark) * 0.81);
 				text-align: center;
 
 				h1,
@@ -275,11 +300,7 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 				pointer-events: none;
 				container-type: size;
 				mask-image: linear-gradient(black calc(100% - 1.25 * var(---overhang)), transparent);
-				background: linear-gradient(
-					120deg,
-					light-dark(#e4bdf3, #3f165e),
-					light-dark(#d7a4eb, #60228b)
-				);
+				background: var(---hero-background);
 				color: light-dark(rgb(85 36 109 / 19.5%), rgb(255 255 255 / 10.5%));
 				@media (width > 40rem) {
 					font-size: var(---heading-size);
@@ -373,13 +394,41 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 				}
 
 				.hero-words {
+					---question-overhang: 0px;
+					---heading-indent: 0px;
+					---intro-measure: var(---heading-width);
+
+					/* Center the full heading, including the question mark outside its line box. */
+					---intro-shift: calc(
+						50cqi - 50% - var(---heading-indent) - var(---question-overhang) / 2
+					);
+					---intro-x: calc(
+						var(---intro-shift) + (var(--sticky-insetInlineEnd) - var(--sticky-insetInlineStart)) /
+							2
+					);
+					---intro-y: calc(
+						(var(---intro-block) + var(---intro-height)) / 2 + var(---intro-lift) -
+							var(---intro-bar, 0px) - var(---heading-inset) - 100%
+					);
+					---intro-scale: tan(atan2(0.9 * var(---intro-width), var(---intro-measure) * 1em));
+					transform-origin: calc(50% + var(---inlineDirection) * var(---question-overhang) / 2)
+						bottom;
 					font-size: min(1em, 100cqi / var(---heading-width));
 					gap: calc(1lh - 1cap) 0.31em;
 					position: relative;
 
+					@media (width <= 40rem) {
+						---intro-shift: 0px;
+					}
+
 					.hero-line {
+						---intro-word: var(---intro-firstWord);
 						column-gap: inherit;
 						white-space: nowrap;
+
+						& + .hero-line {
+							---intro-word: calc(var(---intro-firstWord) + 240ms);
+						}
 
 						a {
 							color: light-dark(#5f1167, #feaee3);
@@ -397,12 +446,39 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 							inline-size: auto;
 							overflow: visible;
 						}
+
+						> :is(a, .muted) {
+							transition-property: var(---intro-reveal, none);
+							transition-duration: 340ms;
+							transition-delay: var(---intro-word);
+							transition-timing-function: var(--transition-easeOutExpo);
+							&:nth-child(2) {
+								transition-delay: calc(var(---intro-word) + 100ms);
+							}
+							@starting-style {
+								opacity: 0;
+							}
+						}
+
+						> svg > path {
+							transition-property: var(---intro-reveal, none);
+							transition-duration: 380ms;
+							transition-delay: calc(var(---intro-word) + 250ms);
+							transition-timing-function: cubic-bezier(0.22, 1.25, 0.36, 1);
+							transform-origin: center;
+							@starting-style {
+								opacity: 0;
+								transform: scale(0.35) rotate(-8deg);
+							}
+						}
 					}
 
 					@supports (text-box: trim-both cap alphabetic) {
-						margin-inline-start: -0.09em;
+						---heading-indent: -0.09em;
+						---question-overhang: calc(var(---question-width) * 1em);
+						margin-inline-start: var(---heading-indent);
 						@media (width <= 40rem) {
-							margin-inline: 0 calc(var(---question-width) * 1em);
+							margin-inline: 0 var(---question-overhang);
 						}
 
 						.hero-line {
@@ -433,13 +509,19 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 						}
 
 						@container (inline-size >= 16.11em) {
+							---intro-measure: 16.11;
+							---link-scale: 1.12;
+							---question-overhang: calc(
+								var(---link-scale) * 1cap * var(---question-scale) * 46 / 80 +
+									var(---question-gap) * 1em
+							);
 							column-gap: 0.18em;
 							---question-scale: 1.28;
 							---question-gap: 0.16;
 							.hero-line {
 								column-gap: 0.27em;
 								a {
-									font-size: 1.12em;
+									font-size: calc(var(---link-scale) * 1em);
 								}
 								.muted {
 									font-size: 0.89em;
