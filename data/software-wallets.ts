@@ -31,6 +31,7 @@ import { mtpelerin } from './software-wallets/mtpelerin'
 import { nufi } from './software-wallets/nufi'
 import { oath } from './software-wallets/oath'
 import { okx } from './software-wallets/okx'
+import { onekeyApp } from './software-wallets/onekey-app'
 import { phantom } from './software-wallets/phantom'
 import { pillarx } from './software-wallets/pillarx'
 import { rabby } from './software-wallets/rabby'
@@ -110,6 +111,7 @@ export const softwareWallets = {
 	nufi,
 	oath,
 	okx,
+	onekeyApp,
 	phantom,
 	pillarx,
 	rabby,

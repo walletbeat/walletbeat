@@ -1,0 +1,95 @@
+{
+	"update_url": "https://clients2.google.com/service/update2/crx",
+	"manifest_version": 3,
+	"version": "6.8.0",
+	"name": "OneKey: Secure Crypto Wallet",
+	"description": "Anti-scam crypto wallet for every chain. Supports major blockchains like Bitcoin, Ethereum, Solana, Tron and more.",
+	"icons": {
+		"128": "icon-128.png"
+	},
+	"web_accessible_resources": [
+		{
+			"resources": ["icon-128.png"],
+			"matches": []
+		},
+		{
+			"resources": ["icon-128-disable.png"],
+			"matches": []
+		},
+		{
+			"resources": ["injected.js"],
+			"matches": ["<all_urls>"]
+		}
+	],
+	"minimum_chrome_version": "111",
+	"commands": {
+		"_execute_action": {
+			"suggested_key": {
+				"default": "Alt+Shift+O",
+				"mac": "Alt+Shift+O",
+				"windows": "Alt+Shift+O",
+				"chromeos": "Alt+Shift+O",
+				"linux": "Alt+Shift+O"
+			}
+		}
+	},
+	"author": "https://www.onekey.so",
+	"action": {
+		"default_icon": {
+			"48": "icon-48.png",
+			"128": "icon-128.png"
+		},
+		"default_title": "OneKey",
+		"default_popup": "ui-popup.html"
+	},
+	"background": {
+		"service_worker": "background.bootstrap.js"
+	},
+	"content_security_policy": {
+		"extension_pages": "    script-src 'self' 'wasm-unsafe-eval'   ;    object-src 'self';        "
+	},
+	"content_scripts": [
+		{
+			"matches": ["http://*/*", "https://*/*", "<all_urls>"],
+			"exclude_matches": [],
+			"js": [
+				"release-meta.js",
+				"content-script-runtime.bundle.js",
+				"content-script-vendor.bundle.js",
+				"content-script.bundle.js"
+			],
+			"run_at": "document_start",
+			"all_frames": true,
+			"injectImmediate": true,
+			"injectInto": "content"
+		},
+		{
+			"world": "MAIN",
+			"matches": ["http://*/*", "https://*/*", "<all_urls>"],
+			"exclude_matches": [],
+			"js": ["injected.js"],
+			"run_at": "document_start",
+			"all_frames": true
+		}
+	],
+	"side_panel": {
+		"default_path": "ui-side-panel.html"
+	},
+	"permissions": [
+		"offscreen",
+		"identity",
+		"activeTab",
+		"storage",
+		"unlimitedStorage",
+		"notifications",
+		"idle",
+		"sidePanel",
+		"contextMenus"
+	],
+	"host_permissions": [
+		"https://app.onekey.so/*",
+		"https://app.onekeytest.com/*",
+		"https://1key.so/*"
+	],
+	"optional_host_permissions": ["http://*/*", "https://*/*"]
+}

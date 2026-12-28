@@ -379,6 +379,10 @@
 		"hash": "e3ef3ce95edcdb45222cee38d0808d2ec0af59d8d51ef2401a211975e8ee8dd3",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/images/wallets/onekey-app.svg": {
+		"hash": "f38235d605eb9ae057ac8a796957df3412d4df3c80fa03f0708ddd000cdeff76",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/wallets/onekey.svg": {
 		"hash": "f38235d605eb9ae057ac8a796957df3412d4df3c80fa03f0708ddd000cdeff76",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
