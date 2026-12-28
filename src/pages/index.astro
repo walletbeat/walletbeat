@@ -10,6 +10,14 @@ import Layout from '../layouts/Layout.astro'
 import Flower from '../../resources/files/wbicons/wbicons-simple/flower.svg'
 import Navigation from '@/views/Navigation.astro'
 import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
+
+const heroLogo = {
+	src: '/logo.svg',
+	alt: '',
+	width: 516,
+	height: 126,
+	'data-safari': 'invert-lightness',
+} as const
 ---
 
 <Layout
@@ -126,7 +134,38 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 						<use href='#hero-cluster' x='94%' y='5%' width='4.5%' height='68%' />
 					</svg>
 				</div>
-				<img src='/logo.svg' alt='' width='516' height='126' data-safari='invert-lightness' />
+				<div class='hero-mark'>
+					<img {...heroLogo} />
+					<div class='hero-lens'>
+						<img {...heroLogo} />
+					</div>
+					<svg viewBox='-228 -152 456 532'>
+						<circle r='100.28' fill='white' opacity='0.12' />
+						<path
+							d='M-84 -27 A88 88 0 0 1 -34 -81'
+							fill='none'
+							stroke='white'
+							stroke-width='6'
+							stroke-linecap='round'
+							opacity='0.62'
+						/>
+						<!-- The magnifier path from WBIcons wallet_address_privacy.svg. -->
+						<g class='hero-magnifier-glass'>
+							<path
+								transform='translate(-261.14 -210.69)'
+								d='M454.67,447.16c-15.16-4.24-27.24-17.78-36.82-28.17l-79.63-86.36c-62.74,39.15-142.6,26.55-189.76-33.38s-38.91-143.5,14.95-194.42c53.42-50.5,135.41-50.6,188.62-6.01,56.17,47.06,68.65,124.86,31.07,188.55l98.15,92.2c12.52,11.76,20.91,28.91,14.83,43.48-6,14.38-21.21,29.76-41.4,24.11ZM361.42,210.69c0-55.38-44.9-100.28-100.28-100.28s-100.28,44.9-100.28,100.28,44.9,100.28,100.28,100.28,100.28-44.9,100.28-100.28Z'
+							/>
+							<path
+								d='M-76 -109 A133 133 0 0 0 -132 16 M102 131 198 229'
+								fill='none'
+								stroke='white'
+								stroke-width='5'
+								stroke-linecap='round'
+								opacity='0.32'
+							/>
+						</g>
+					</svg>
+				</div>
 			</div>
 
 			<h1 data-row aria-label='Who watches the wallets?'>
@@ -137,17 +176,17 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 					</span>{' '}
 					<span class='hero-line' data-row>
 						<span class='muted'>the</span> <a href='#wallet-comparison'>wallets</a>
-						<span data-visually-hidden>?</span>
-						<svg
-							aria-hidden='true'
-							viewBox='0 0 46 80'
-							fill='none'
-							stroke='currentColor'
-							stroke-width='11'
-							stroke-linecap='round'
-							stroke-linejoin='round'
-						>
-							<path d='M5 17 8 10 22 5 36 11 41 24 37 34 22 41 16 40 11 52 M7 69 5 72.5' />
+						<svg aria-hidden='true' viewBox='0 0 46 80' class='hero-question'>
+							<text
+								x='19'
+								y='82'
+								text-anchor='middle'
+								font-size='100'
+								transform='scale(.89 1)'
+								fill='currentColor'
+							>
+								?
+							</text>
 						</svg>
 					</span>
 				</span>
@@ -235,6 +274,7 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 			---leading: 1.1;
 			---question-gap: 0.21;
 			---question-scale: 1.08;
+			---question-rotate: 19deg;
 			---question-width: calc(
 				(0.8 + var(---leading)) * var(---question-scale) * 46 / 80 + var(---question-gap)
 			);
@@ -324,18 +364,22 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 					}
 				}
 
-				img {
+				.hero-mark {
+					/* Use the glass's viewBox units to place the heart at the lens center. */
+					---unit: calc(100cqi / 456);
+					---lens-y: calc(152 * var(---unit));
+					---heart-x: calc(150 * var(---unit));
+					---heart-y: calc(80 * var(---unit));
+					---heart: var(---heart-x) var(---heart-y);
+					container-type: inline-size;
 					position: absolute;
 					aspect-ratio: 6/7;
 					block-size: auto;
-					object-fit: cover;
-					object-position: left;
-					opacity: 0.2;
 					@media (width <= 40rem) {
 						margin-inline: auto;
 						inline-size: var(---mobile-mark);
 						inset: 1em 0 auto;
-						mask-image: linear-gradient(black 38%, transparent 100%);
+						mask-image: linear-gradient(black 48%, transparent 78%);
 					}
 					@media (width > 40rem) {
 						---available: calc(100cqi + var(--scrollItem-paddingInlineEnd));
@@ -349,7 +393,7 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 						inline-size: var(---size);
 						inset-inline-end: 2cqi;
 						inset-block-start: max(var(---band) + 1em, 100% - var(---size) * 7 / 6);
-						mask-image: var(---copy-mask), linear-gradient(transparent 40%, black 100%);
+						mask-image: var(---copy-mask), linear-gradient(transparent 65%, black 100%);
 						@container (inline-size < 16.11em) {
 							inline-size: min(var(---available) - var(---heading-width) * 1em, 80cqb);
 							inset-block-start: 6cqb;
@@ -357,6 +401,53 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 								var(---copy-mask),
 								linear-gradient(black, transparent 34cqb, transparent 72cqb, black);
 						}
+					}
+
+					> svg,
+					.hero-lens {
+						position: absolute;
+						inset: 0;
+						inline-size: 100%;
+					}
+
+					img {
+						position: absolute;
+						left: calc(50% - var(---heart-x));
+						top: calc(var(---lens-y) - var(---heart-y));
+						inline-size: calc(360 * var(---unit));
+						block-size: auto;
+						aspect-ratio: 6/7;
+						object-fit: cover;
+						object-position: left;
+					}
+
+					> img {
+						opacity: 0.24;
+						mask-image: radial-gradient(
+							circle at var(---heart),
+							transparent calc(144 * var(---unit)),
+							black 0
+						);
+					}
+
+					.hero-lens {
+						clip-path: circle(calc(100.28 * var(---unit)) at 50% var(---lens-y));
+
+						img {
+							transform-origin: var(---heart);
+							opacity: 0.45;
+							scale: 1.32;
+
+							@media (prefers-reduced-motion: no-preference) {
+								animation: hero-magnifier-focus 1.6s ease-out;
+							}
+						}
+					}
+
+					.hero-magnifier-glass {
+						fill: light-dark(rgb(85 36 109 / 50%), rgb(255 255 255 / 40%));
+						/* The icon handle starts 45 degrees clockwise from the horizontal. */
+						rotate: calc(45deg + var(---question-rotate));
 					}
 				}
 			}
@@ -391,11 +482,13 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 							translate: 0 0.03em;
 						}
 
-						svg {
+						.hero-question {
 							opacity: 0.72;
 							block-size: 1.18cap;
 							inline-size: auto;
 							overflow: visible;
+							letter-spacing: normal;
+							rotate: var(---question-rotate);
 						}
 					}
 
@@ -409,7 +502,8 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 							> * {
 								text-box: trim-both cap alphabetic;
 							}
-							svg {
+
+							.hero-question {
 								position: absolute;
 								inset-inline-start: calc(100% + var(---question-gap) * 1em);
 								inset-block-start: 50%;
@@ -511,6 +605,13 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 					}
 				}
 			}
+		}
+	}
+
+	@keyframes hero-magnifier-focus {
+		from {
+			scale: 1.16;
+			opacity: 0.4;
 		}
 	}
 </style>
