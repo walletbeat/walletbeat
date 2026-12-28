@@ -15,11 +15,11 @@ export const walletchanEntity: WalletDeveloper = {
 		transactionBroadcastProvider: true,
 		walletDeveloper: true,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: 'NO_ICON',
 	jurisdiction: { type: 'UNKNOWN' },
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/in/apoorvlathey/',
 	privacyPolicy:
 		'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/PRIVACY_POLICY.md#L36-L76',
 	repoUrl: 'https://github.com/walletchan/walletchan',
