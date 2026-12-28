@@ -57,11 +57,11 @@ export const railoxide: SoftwareWallet = {
 				ref: [
 					{
 						label: 'RailOxide license',
-						url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/LICENSE#L1-L21',
+						url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/LICENSE#not-line-specific',
 					},
 					{
 						label: 'Railgun Rust library license',
-						url: 'https://github.com/triamazikamno/railgun-rust/blob/567b148795ae95d5ca4adf9fce755a17bf1eb816/LICENSE#L1-L21',
+						url: 'https://github.com/triamazikamno/railgun-rust/blob/567b148795ae95d5ca4adf9fce755a17bf1eb816/LICENSE#not-line-specific',
 					},
 				],
 				license: FOSSLicense.MIT,
@@ -156,12 +156,36 @@ export const railoxide: SoftwareWallet = {
 					},
 				}),
 				hermeticBuilds: supported({
-					ref: {
-						explanation:
-							'RailOxide fetches and verifies dependencies before compiling the wallet and browser extension offline. On Windows, the system DNS Client can still resolve names on behalf of the restricted build account.',
-						label: 'Offline release builds',
-						url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/docs/releasing.md#L17-L29',
-					},
+					ref: [
+						{
+							explanation:
+								'RailOxide fetches and verifies dependencies before compiling the wallet and browser extension offline. On Windows, the system DNS Client can still resolve names on behalf of the restricted build account.',
+							label: 'Offline release builds',
+							url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/docs/releasing.md#L17-L29',
+						},
+						{
+							label: 'macOS build sandbox and network check',
+							url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/.github/workflows/macos-release.yml#L176-L199',
+						},
+						{
+							explanation:
+								'The `Invoke-IsolatedBuild` function blocks outbound traffic for a temporary Windows account and checks the firewall rule before and after the build.',
+							label: 'Windows firewall rules and network checks',
+							url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/dev/release/windows-offline.ps1#not-line-specific',
+						},
+						{
+							label: 'Windows release workflow',
+							url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/.github/workflows/windows-release.yml#L160-L169',
+						},
+						{
+							label: 'Flatpak build in an isolated network namespace',
+							url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/scripts/build-wallet-flatpak#L423-L437',
+						},
+						{
+							label: 'Network isolation for both Flatpak release variants',
+							url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/.github/workflows/flatpak-release.yml#L140-L158',
+						},
+					],
 				}),
 				repositoryChangeControls: null,
 				reproducibleBuilds: null,
