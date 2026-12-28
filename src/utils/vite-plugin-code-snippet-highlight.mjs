@@ -7,7 +7,7 @@ import * as shiki from 'shiki'
  * Vite plugin turning `.snippet` file imports (stored code snippets, see
  * src/tools/code-snippet-collector/) into modules whose default export is an
  * array of `SnippetRow`s (see src/schema/code-snippets.ts): one per code line
- * plus a `{ type: 'gap' }` divider between non-adjacent segments, each line
+ * plus a `['gap']` divider between non-adjacent segments, each line
  * syntax-highlighted with Shiki at build time. Highlighting at build time
  * keeps Shiki (and its grammars) out of the client bundle while producing
  * identical output for server-side rendering and client hydration.
@@ -23,7 +23,12 @@ import * as shiki from 'shiki'
  */
 const themes = { light: 'github-light', dark: 'github-dark' }
 
-/** Snippet source file extension → Shiki language identifier. */
+/** @typedef {import('shiki').BundledLanguage | 'text'} SnippetLanguage */
+
+/**
+ * Snippet source file extension → Shiki language identifier.
+ * @satisfies {Record<string, SnippetLanguage>}
+ */
 const extensionToLanguage = {
 	c: 'c',
 	cjs: 'javascript',
@@ -57,23 +62,38 @@ const extensionToLanguage = {
 	yml: 'yaml',
 }
 
-/** @type {Promise<import('shiki').Highlighter> | undefined} */
-let highlighterPromise
+const paletteId = 'virtual:code-snippet-colors.css'
 
-/** @returns {Promise<import('shiki').Highlighter>} */
-function getHighlighter() {
-	if (highlighterPromise === undefined) {
-		highlighterPromise = shiki.createHighlighter({
-			langs: [],
-			themes: Object.values(themes),
-		})
-	}
+/** @param {ReadonlySet<SnippetLanguage>} languages */
+async function createSnippetHighlighter(languages) {
+	const highlighter = await shiki.createHighlighter({
+		langs: [...languages].sort(),
+		themes: Object.values(themes),
+	})
+	const light = highlighter.getTheme(themes.light)
+	const dark = highlighter.getTheme(themes.dark)
 
-	return highlighterPromise
+	// Derive stable class names before Vite loads any snippets. The GitHub
+	// themes list corresponding rules in the same order. Only exact color
+	// pairs use a class, so unmatched rules can still render inline.
+	const palette = new Map([[`${light.fg},${dark.fg}`.toUpperCase(), 'syntax']])
+
+	light.settings.forEach(({ settings }, i) => {
+		const other = dark.settings[i]?.settings.foreground
+
+		if (settings.foreground === undefined || other === undefined) {
+			return
+		}
+
+		const pair = `${settings.foreground},${other}`.toUpperCase()
+
+		if (!palette.has(pair)) {
+			palette.set(pair, `s${palette.size}`)
+		}
+	})
+
+	return { highlighter, palette }
 }
-
-/** @type {Set<string>} */
-const loadedLanguages = new Set()
 
 /**
  * @param {string} text
@@ -100,7 +120,7 @@ const snippetFileNameSuffix =
  * shouldn't be highlighted).
  *
  * @param {string} filePath
- * @returns {string}
+ * @returns {SnippetLanguage}
  */
 export function snippetLanguage(filePath) {
 	const match = snippetFileNameSuffix.exec(path.basename(filePath))
@@ -125,21 +145,42 @@ export function snippetLanguage(filePath) {
 }
 
 /**
- * The Vite plugin. Typed through Astro's re-exported Vite config types since
- * Vite is not a direct dependency of this project.
- *
- * @returns {NonNullable<NonNullable<import('astro').AstroUserConfig['vite']>['plugins']>[number]}
+ * @param {ReadonlySet<string>} files
  */
-export function codeSnippetHighlight() {
-	return {
+export function codeSnippetHighlight(files) {
+	// Embedded grammars can change how another language is tokenized. Load
+	// the languages used by the repository before highlighting the first file
+	// so Vite's import order cannot change the colors inside Markdown.
+	const loadedLanguages = new Set(
+		[...files].filter(file => file.endsWith('.snippet')).map(snippetLanguage),
+	)
+	/** @type {ReturnType<typeof createSnippetHighlighter> | undefined} */
+	let highlighterPromise
+	const getHighlighter = () => (highlighterPromise ??= createSnippetHighlighter(loadedLanguages))
+
+	// Vite is a transitive dependency, so use the plugin type exported by Astro.
+	/** @satisfies {NonNullable<NonNullable<import('astro').AstroUserConfig['vite']>['plugins']>[number]} */
+	const plugin = {
 		name: 'walletbeat:code-snippet-highlight',
 		enforce: 'pre',
+		/** @param {string} id */
+		resolveId(id) {
+			return id === paletteId ? `\0${paletteId}` : null
+		},
 		/**
 		 * @param {string} id
 		 * @returns {Promise<string | null>}
 		 */
 		async load(id) {
 			const [filePath] = id.split('?')
+
+			if (filePath === `\0${paletteId}`) {
+				const { palette } = await getHighlighter()
+
+				return [...palette]
+					.map(([pair, name]) => `.code-snippet .${name}{color:light-dark(${pair})}`)
+					.join('\n')
+			}
 
 			if (!filePath.endsWith('.snippet')) {
 				return null
@@ -149,12 +190,11 @@ export function codeSnippetHighlight() {
 			// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
 			const content = JSON.parse(await fs.readFile(filePath, 'utf8'))
 			const language = snippetLanguage(filePath)
-			const highlighter = await getHighlighter()
+			const { highlighter, palette } = await getHighlighter()
 
+			// A new snippet can introduce a language while the dev server is running.
 			if (!loadedLanguages.has(language)) {
-				await highlighter.loadLanguage(
-					/** @type {import('shiki').BundledLanguage | 'text'} */ (language),
-				)
+				await highlighter.loadLanguage(language)
 				loadedLanguages.add(language)
 			}
 
@@ -163,11 +203,11 @@ export function codeSnippetHighlight() {
 
 			content.segments.forEach((segment, segmentIndex) => {
 				if (segmentIndex > 0) {
-					rows.push({ type: 'gap' })
+					rows.push(['gap'])
 				}
 
 				const tokenLines = highlighter.codeToTokensWithThemes(segment.lines.join('\n'), {
-					lang: /** @type {import('shiki').BundledLanguage | 'text'} */ (language),
+					lang: language,
 					themes,
 					tokenizeTimeLimit: 0,
 				})
@@ -179,24 +219,33 @@ export function codeSnippetHighlight() {
 							const light = token.variants.light?.color
 							const dark = token.variants.dark?.color
 
-							return light === undefined && dark === undefined
-								? escapeHtml(token.content)
-								: `<span style="color:light-dark(${light ?? 'inherit'},${dark ?? 'inherit'})">${escapeHtml(token.content)}</span>`
+							const text = escapeHtml(token.content)
+							const pair = `${light ?? 'inherit'},${dark ?? 'inherit'}`
+							const name = palette.get(pair)
+
+							if (name === 'syntax' || (light === undefined && dark === undefined)) {
+								return text
+							}
+
+							// Generated class names are alphanumeric. Omitting the quotes
+							// avoids escaping them in both JSON and the island's HTML.
+							return name === undefined
+								? `<span style="color:light-dark(${pair})">${text}</span>`
+								: `<span class=${name}>${text}</span>`
 						})
 						.join('')
 
-					rows.push({
-						highlighted: content.highlightRanges.some(
-							range => lineNumber >= range.first && lineNumber <= range.last,
-						),
-						html,
-						number: lineNumber,
-						type: 'line',
-					})
+					const highlighted = content.highlightRanges.some(
+						range => lineNumber >= range.first && lineNumber <= range.last,
+					)
+
+					rows.push([language === 'text' ? 'text' : 'code', lineNumber, highlighted, html])
 				})
 			})
 
 			return `export default ${JSON.stringify(rows)}\n`
 		},
 	}
+
+	return plugin
 }

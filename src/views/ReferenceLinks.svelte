@@ -1,4 +1,6 @@
 <script lang="ts">
+	import 'virtual:code-snippet-colors.css'
+
 	// Types/constants
 	import { getUrlLabel, isRepoImageUrl, type LabeledUrl } from '@/schema/url'
 	import { getCodeSnippetLookup, type ResolvedCodeSnippet } from '@/utils/code-snippet-index'
@@ -255,7 +257,7 @@
 								tabindex="0"
 								role="group"
 								aria-label={`Code: ${url.label}`}
-							><code>{#each snippet.rows as row, rowIndex (rowIndex)}{#if row.type === 'gap'}<span class="row gap"><span class="line-number">...</span><span class="line-content"></span></span>{:else}<span class="row line" class:highlighted={row.highlighted}><span class="line-number">{row.number}</span><span class="line-content">{@html row.html}</span></span>{/if}{/each}</code></pre>
+							><code>{#each snippet.rows as [type, lineNumber, highlighted, html], rowIndex (rowIndex)}{#if type === 'gap'}<span class="row gap"><span class="line-number">...</span><span class="line-content"></span></span>{:else}<span class="row line" class:highlighted><span class="line-number">{lineNumber}</span><span class="line-content" class:syntax={type === 'code'}>{@html html}</span></span>{/if}{/each}</code></pre>
 						</figure>
 					{/each}
 
