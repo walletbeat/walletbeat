@@ -171,7 +171,7 @@ export const railoxide: SoftwareWallet = {
 							explanation:
 								'The `Invoke-IsolatedBuild` function blocks outbound traffic for a temporary Windows account and checks the firewall rule before and after the build.',
 							label: 'Windows firewall rules and network checks',
-							url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/dev/release/windows-offline.ps1#not-line-specific',
+							url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/dev/release/windows-offline.ps1#L208-L220,L234-L240,L245',
 						},
 						{
 							label: 'Windows release workflow',
