@@ -207,6 +207,10 @@
 		"hash": "4b4f52035d676442baa7a3ed72751238ad6cd307088bcb442e8d46d5e2719074",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/zengo.png": {
+		"hash": "cd0070e44275c411e4d0c237380d78983a449408cc29bc1cd21e236858744c11",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/images/entities/zerion.svg": {
 		"hash": "8117a299080eb4b793d51bb4bd7c5788978d9a812cc788e4186fcb54245c7d62",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
