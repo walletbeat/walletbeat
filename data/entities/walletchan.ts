@@ -19,7 +19,7 @@ export const walletchanEntity: WalletDeveloper = {
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: 'NO_ICON',
 	jurisdiction: { type: 'UNKNOWN' },
-	linkedin: 'https://www.linkedin.com/in/apoorvlathey/',
+	linkedin: { type: 'VERIFIED_NO_LINKEDIN_URL_EXISTS' },
 	privacyPolicy:
 		'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/PRIVACY_POLICY.md#L36-L76',
 	repoUrl: 'https://github.com/walletchan/walletchan',
