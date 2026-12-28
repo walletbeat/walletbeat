@@ -63,6 +63,10 @@
 		"hash": "12b2b1e267242e71ce389b0d22b7ab19031ef83d5fe6df18fd797c081b4e805d",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/brave-software.svg": {
+		"hash": "9c500f0c3ac0f75776de7399a67f38b31d969e5a2ef332caa696435d70d9fcae",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/buidlguidl.png": {
 		"hash": "3274a8f1fd65febc11bc73d6c287b63ebb5a8be84efa35c05235f4047e73c902",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
