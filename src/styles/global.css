@@ -140,11 +140,30 @@
 	text-size-adjust: 100%;
 
 	color-scheme: light dark;
-	&:has(#theme-toggle:checked) {
+	---theme-dark: 0;
+	@media (prefers-color-scheme: dark) {
+		---theme-dark: 1;
+	}
+	&:where(:has(#theme-toggle:checked)) {
 		color-scheme: dark;
+		---theme-dark: 1;
 		@media (prefers-color-scheme: dark) {
 			color-scheme: light;
+			---theme-dark: 0;
 		}
+	}
+	/* The checked control inverts the page's starting theme, including during parsing. */
+	&:where([data-theme-base='light']:not(:has(#theme-toggle:checked))),
+	&:where([data-theme-base='dark']:has(#theme-toggle:checked)),
+	&[data-theme-from='light'] {
+		color-scheme: light;
+		---theme-dark: 0;
+	}
+	&:where([data-theme-base='dark']:not(:has(#theme-toggle:checked))),
+	&:where([data-theme-base='light']:has(#theme-toggle:checked)),
+	&[data-theme-from='dark'] {
+		color-scheme: dark;
+		---theme-dark: 1;
 	}
 	color: var(--text-primary);
 	background-color: var(--background-primary);
@@ -154,6 +173,56 @@
 
 	/* Block panning the root (content scrolls in `[data-scroll-container]`), but keep pinch zoom */
 	touch-action: pinch-zoom;
+
+	&[data-theme-transition] {
+		&[data-theme-transition='flower'] {
+			---theme-portalMask: var(--theme-portal-flower);
+		}
+		&[data-theme-transition='heart'] {
+			---theme-portalMask: var(--theme-portal-heart);
+		}
+
+		/* Keep the new page interactive while the old snapshot recedes. */
+		&:not([data-theme-from]) {
+			view-transition-name: none;
+		}
+
+		&::view-transition {
+			pointer-events: none;
+		}
+
+		&::view-transition-old(root) {
+			mask:
+				linear-gradient(black, black) exclude,
+				var(---theme-portalMask) no-repeat
+					calc(var(--theme-portal-x) - var(---theme-portalSize) / 2)
+					calc(var(--theme-portal-y) - var(---theme-portalSize) / 2) /
+					var(---theme-portalSize) var(---theme-portalSize);
+			animation: theme-portal-wipe 0.7s var(--transition-easeInOutExpo) both;
+		}
+
+		&,
+		& *,
+		& *::before,
+		& *::after {
+			transition-duration: 0s !important;
+		}
+	}
+}
+
+@property ---theme-portalSize {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@keyframes theme-portal-wipe {
+	from {
+		---theme-portalSize: 0px;
+	}
+	to {
+		---theme-portalSize: 600vmax;
+	}
 }
 
 :not(pre) > code {
