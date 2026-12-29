@@ -1,4 +1,4 @@
-import type { MustRef, WithRef } from '@/schema/reference'
+import type { MustRef } from '@/schema/reference'
 
 import type { Support } from '../support'
 

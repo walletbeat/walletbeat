@@ -148,7 +148,8 @@ export const postQuantumMigration: Attribute = {
 		to disable the old ECDSA key, because this key has no authority over the
 		new account. Wallets that keep the address but leave the ECDSA key active
 		fail, because the account stays exposed. Wallets without any account
-		controlled by an ECDSA key at the protocol level are exempt.
+		controlled by an ECDSA key at the protocol level are exempt, and so are
+		wallets whose accounts have always been post-quantum accounts.
 
 		Wallets are rated as if [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851)
 		and [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) were live on
@@ -225,6 +226,15 @@ export const postQuantumMigration: Attribute = {
 
 		if (ctx.features.ecosystem.postQuantumMigration === null) {
 			return unrated(ctx)
+		}
+
+		if (ctx.features.ecosystem.postQuantumMigration === 'ALWAYS_POST_QUANTUM') {
+			return exempt(
+				ctx,
+				sentence(
+					'All {{WALLET_NAME}} accounts have always been post-quantum accounts, so there is nothing to migrate.',
+				),
+			)
 		}
 
 		return evaluateMigration(ctx, ctx.features.ecosystem.postQuantumMigration)

@@ -179,7 +179,9 @@ type WalletSoftwareFeatures = WalletBaseFeatures & {
 		frameTransactions: VariantFeature<FrameTransactionSupport>
 
 		/** Migration of existing EOAs to post-quantum accounts. */
-		postQuantumMigration: VariantFeature<Support<WithRef<PostQuantumMigration>>>
+		postQuantumMigration: VariantFeature<
+			Support<WithRef<PostQuantumMigration>> | 'ALWAYS_POST_QUANTUM'
+		>
 	}
 
 	/** Level of configurability for chains. */
@@ -336,7 +338,7 @@ A set of features about a specific wallet variant. All features are resolved to 
     - `reproducibleBuilds` (`ResolvedFeature<ReproducibleBuilds>`)
 - `ecosystem` (object)
   - `frameTransactions` (`ResolvedFeature<FrameTransactionSupport>`)
-  - `postQuantumMigration` (`ResolvedFeature<Support<WithRef<PostQuantumMigration>>>`)
+  - `postQuantumMigration` (`ResolvedFeature< Support<WithRef<PostQuantumMigration>> | 'ALWAYS_POST_QUANTUM' >`)
 - `chainAbstraction` (`ResolvedFeature<ChainAbstraction>`)
 - `chainConfigurability` (`ResolvedFeature<Support<WithRef<ChainConfigurability>>>`)
 - `accountSupport` (`ResolvedFeature<AccountSupport>`)
@@ -2623,7 +2625,7 @@ To test: create a new account in the wallet, look up the code that the account r
 
   To test: look up the code of the account. An account with an EIP-7702 delegation indicator starting with `0xef0100` still has an active ECDSA key. One starting with `0xef0101` (EIP-7851) does not.
 
-- `formalVerification` (`WithRef<Support>`): Has the account's signature verification code been formally verified? The reference should point to the proofs or to the verification report.
+- `formalVerification` (`MustRef<Support>`): Has the account's signature verification code been formally verified? The reference should point to the proofs or to the verification report.
 
 ---
 

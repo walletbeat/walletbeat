@@ -261,7 +261,9 @@ export type WalletSoftwareFeatures = WalletBaseFeatures & {
 		frameTransactions: VariantFeature<FrameTransactionSupport>
 
 		/** Migration of existing EOAs to post-quantum accounts. */
-		postQuantumMigration: VariantFeature<Support<WithRef<PostQuantumMigration>>>
+		postQuantumMigration: VariantFeature<
+			Support<WithRef<PostQuantumMigration>> | 'ALWAYS_POST_QUANTUM'
+		>
 	}
 
 	/** Level of configurability for chains. */
@@ -465,7 +467,9 @@ export interface ResolvedFeatures {
 	}
 	ecosystem: {
 		frameTransactions: ResolvedFeature<FrameTransactionSupport>
-		postQuantumMigration: ResolvedFeature<Support<WithRef<PostQuantumMigration>>>
+		postQuantumMigration: ResolvedFeature<
+			Support<WithRef<PostQuantumMigration>> | 'ALWAYS_POST_QUANTUM'
+		>
 	}
 	chainAbstraction: ResolvedFeature<ChainAbstraction>
 	chainConfigurability: ResolvedFeature<Support<WithRef<ChainConfigurability>>>
