@@ -1468,7 +1468,7 @@ RPC requests reveal the user's addresses and IP address. An attacker can record 
 To test: install the wallet fresh, create an account, and record network traffic. Look for JSON-RPC requests about Ethereum L1, such as `eth_getBalance`.
 
 - `endpoints` (`NonEmptyArray<DefaultL1RpcEndpoint>`): All default endpoints, including the ones used as fallback.
-- `offersPostQuantumTls` (`Support | null`): Does the wallet itself support post-quantum key exchange? Both the wallet and the endpoint must support it for it to be used. Use `null` if this was not tested.
+- `offersPostQuantumTls` (`Support`): Does the wallet itself support post-quantum key exchange? Both the wallet and the endpoint must support it for it to be used.
 
 ---
 
