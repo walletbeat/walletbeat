@@ -681,7 +681,7 @@ export const walletchan: SoftwareWallet = {
 					ref: {
 						explanation: 'The release workflow installs dependencies with a frozen lockfile.',
 						label: 'WalletChan locked release dependencies',
-						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/.github/workflows/release.yml#not-line-specific',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/.github/workflows/release.yml#L61-L62',
 					},
 				}),
 				dependencySandboxing: notSupported,
