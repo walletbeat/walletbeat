@@ -26,12 +26,17 @@ No wallet passes yet.
 
 https://walletbeat.eth.limo/walkaway/
 
+![Walkaway Test](./walkaway-test.png)
+
 ---
 
 Walletbeat also got a new homepage and a donation page, where you can give with ETH or stablecoins straight to the treasury.
 
 https://walletbeat.eth.limo/
 https://walletbeat.eth.limo/donate/
+
+![New Homepage](./new-home.png)
+![Donation Page](./donation-page.png)
 
 ---
 
