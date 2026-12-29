@@ -1,0 +1,25 @@
+{
+	"highlightRanges": [
+		{
+			"first": 1,
+			"last": 6
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"# Trezor integration",
+				"",
+				"Trezor accounts use exact-pinned `@trezor/connect-web@10.0.1` in the Chromium",
+				"background worker. Trezor Suite Web or Suite Desktop owns device selection,",
+				"PIN/passphrase entry and device approval. Desktop installation is optional.",
+				"Firefox does not expose or bundle the Trezor transport.",
+				"",
+				"## Architecture and security",
+				"",
+				"- `chrome/trezor/connectSdk.ts` is the sole runtime SDK import."
+			],
+			"startLine": 1
+		}
+	]
+}

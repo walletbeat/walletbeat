@@ -23,7 +23,7 @@ export const shapeshiftDao: ChainDataProvider & TransactionBroadcastProvider & W
 	farcaster: 'https://farcaster.xyz/shapeshift',
 	icon: { extension: 'svg' },
 	jurisdiction: { type: 'GLOBAL' },
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: { type: 'VERIFIED_NO_LINKEDIN_URL_EXISTS' },
 	privacyPolicy: 'https://shapeshift.com/privacy-policy',
 	repoUrl: 'https://github.com/shapeshift',
 	twitter: 'https://x.com/shapeshift',

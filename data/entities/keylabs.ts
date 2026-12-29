@@ -15,7 +15,7 @@ export const keylabs: CorporateEntity & SecurityAuditor = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: false,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: { extension: 'svg' },
 	jurisdiction: 'United States',
