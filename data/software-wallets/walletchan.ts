@@ -20,12 +20,8 @@ import {
 	type SupportedHardwareWallet,
 } from '@/schema/features/security/hardware-wallet-support'
 import {
-	BrowserExtensionPermission,
-	ExternalExtensionIdScope,
-	HostPermissionScope,
 	KeyStorageMechanism,
 	SecureRngSource,
-	WebAccessibleResourcesScope,
 } from '@/schema/features/security/security-best-practices'
 import {
 	BasicBenchmarkTransactions,
@@ -55,7 +51,10 @@ import {
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { parseBrowserExtensionManifest } from '@/tools/manifest-collector/browser-ext-manifest-parser'
 import { nonEmptySet } from '@/types/utils/non-empty'
+
+import walletchanRawExtManifest from './manifests/walletchan/kofbkhbkfhiollbhjkbebajngppmpbgc.manifest.json'
 
 export const walletchan: SoftwareWallet = {
 	metadata: {
@@ -68,11 +67,10 @@ export const walletchan: SoftwareWallet = {
 		lastUpdated: '2026-12-18',
 		urls: {
 			docs: ['https://docs.walletchan.com'],
+			extensions: [
+				'https://chromewebstore.google.com/detail/walletchan/kofbkhbkfhiollbhjkbebajngppmpbgc',
+			],
 			others: [
-				{
-					label: 'Chrome Web Store',
-					url: 'https://chromewebstore.google.com/detail/walletchan/kofbkhbkfhiollbhjkbebajngppmpbgc',
-				},
 				{
 					label: 'Firefox Add-ons',
 					url: 'https://addons.mozilla.org/en-US/firefox/addon/walletchan/',
@@ -400,27 +398,7 @@ export const walletchan: SoftwareWallet = {
 							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/mnemonic/derivation.ts#not-line-specific',
 						},
 					],
-					browserExtensionHardening: {
-						contentScripts: HostPermissionScope.UNRESTRICTED,
-						externallyConnectable: {
-							extensionIds: ExternalExtensionIdScope.NONE,
-							pageMatches: HostPermissionScope.HTTPS_ONLY,
-						},
-						hostPermissions: HostPermissionScope.HTTP_AND_HTTPS,
-						permissions: [
-							BrowserExtensionPermission.ACTIVE_TAB,
-							BrowserExtensionPermission.ALARMS,
-							BrowserExtensionPermission.FAVICON,
-							BrowserExtensionPermission.STORAGE,
-							BrowserExtensionPermission.SIDE_PANEL,
-							BrowserExtensionPermission.OFFSCREEN,
-							BrowserExtensionPermission.NOTIFICATIONS,
-							BrowserExtensionPermission.TABS,
-							BrowserExtensionPermission.DECLARATIVE_NET_REQUEST_WITH_HOST_ACCESS,
-							BrowserExtensionPermission.UNLIMITED_STORAGE,
-						],
-						webAccessibleResources: WebAccessibleResourcesScope.UNRESTRICTED,
-					},
+					browserExtensionHardening: parseBrowserExtensionManifest(walletchanRawExtManifest),
 					keyStorageMechanism: KeyStorageMechanism.ENCRYPTED_WITH_USER_SECRET_STANDARDIZED_KDF,
 					secureRng: SecureRngSource.OS_CSPRNG,
 				},
