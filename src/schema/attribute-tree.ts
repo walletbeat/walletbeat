@@ -105,14 +105,6 @@ const attributeGroupDefinitions = [
 				attribute: duressResistance,
 				weight: 1.0,
 			},
-			{
-				attribute: postQuantumAccount,
-				weight: 1.0,
-			},
-			{
-				attribute: postQuantumRiskWarnings,
-				weight: 1.0,
-			},
 		],
 		icon: 'security',
 		perWalletQuestion: sentence('How secure is {{WALLET_NAME}}?'),
@@ -239,14 +231,6 @@ const attributeGroupDefinitions = [
 			},
 			{
 				attribute: transactionBatching,
-				weight: 1.0,
-			},
-			{
-				attribute: frameTransactions,
-				weight: 1.0,
-			},
-			{
-				attribute: postQuantumMigration,
 				weight: 1.0,
 			},
 			{
