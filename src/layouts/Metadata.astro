@@ -63,10 +63,9 @@ const toAbsolute = (url: string): string => {
 type Props = {
 	metadata: MetadataConfig
 	locale?: Locale
-	hasLocalizedVariants?: boolean
 }
 
-const { metadata: rawMetadata, locale: explicitLocale, hasLocalizedVariants = false } = Astro.props
+const { metadata: rawMetadata, locale: explicitLocale } = Astro.props
 
 const locale = explicitLocale ?? resolveLocale(Astro.currentLocale, Astro.url.pathname)
 const siteDescription = m.metadata_siteDescription({}, { locale })
@@ -116,22 +115,18 @@ const ogImageUrl = toAbsolute(metadata.openGraph.image.url)
 	<link rel='icon' href={icon.url} sizes={icon.sizes} />
 ))}
 
-{hasLocalizedVariants && (
-	<>
-		{SUPPORTED_LOCALES.map(target => (
-			<link
-				rel='alternate'
-				hreflang={target}
-				href={toAbsolute(getLocaleSwitchHref(Astro.url.pathname, locale, target))}
-			/>
-		))}
-		<link
-			rel='alternate'
-			hreflang='x-default'
-			href={toAbsolute(getLocaleSwitchHref(Astro.url.pathname, locale, DEFAULT_LOCALE))}
-		/>
-	</>
-)}
+{SUPPORTED_LOCALES.map(target => (
+	<link
+		rel='alternate'
+		hreflang={target}
+		href={toAbsolute(getLocaleSwitchHref(Astro.url.pathname, locale, target))}
+	/>
+))}
+<link
+	rel='alternate'
+	hreflang='x-default'
+	href={toAbsolute(getLocaleSwitchHref(Astro.url.pathname, locale, DEFAULT_LOCALE))}
+/>
 
 {/* Open Graph — Facebook, LinkedIn, Slack, Discord */}
 <meta property='og:type' content={metadata.openGraph.type} />

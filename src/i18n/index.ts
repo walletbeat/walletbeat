@@ -20,6 +20,15 @@ export const NON_DEFAULT_LOCALES = SUPPORTED_LOCALES.filter(
 	(locale): locale is Exclude<Locale, 'en'> => locale !== DEFAULT_LOCALE,
 )
 
+export const LOCALE_STORAGE_KEY = 'walletbeat-locale'
+
+/** Whether the pathname starts with one of the translated locale prefixes. */
+export function hasLocalePrefix(pathname: string): boolean {
+	const firstSegment = pathname.split('/').find(segment => segment.length > 0)
+
+	return isLocale(firstSegment) && firstSegment !== DEFAULT_LOCALE
+}
+
 export interface LocaleInfo {
 	readonly code: Locale
 	readonly dir: 'ltr' | 'rtl'
@@ -155,6 +164,10 @@ export function getLocaleSwitchHref(
 		} else if (remainder.startsWith(`${prefix}/`)) {
 			remainder = remainder.slice(prefix.length)
 		}
+	}
+
+	if (/^\/404(?:\.html|\/index\.html|\/)?$/.test(remainder)) {
+		return targetLocale === DEFAULT_LOCALE ? '/404.html' : `/${targetLocale}/404/`
 	}
 
 	if (targetLocale === DEFAULT_LOCALE) {

@@ -1,7 +1,6 @@
 ---
 // Constants
 import { repositoryUrl } from '@/constants'
-import { getDefaultNavigationItems } from '@/constants/navigation'
 import { getHeroStylization, type Locale, m, resolveLocale, splitTemplateSlots } from '@/i18n'
 // Layouts
 import Layout from '@/layouts/Layout.astro'
@@ -91,14 +90,13 @@ const intro2Segments = splitTemplateSlots(
 
 <Layout
 	isSpMonoriumPreloadEnabled={hero.useSpMark}
-	hasLocalizedVariants
 	{locale}
 	metadata={{
 		title: m.hero_title({}, options),
 	}}
 >
 	<style slot='head' is:inline set:html={heroLayout} />
-	<Navigation slot='nav' navigationItems={getDefaultNavigationItems(locale)} {locale} />
+	<Navigation slot='nav' {locale} />
 
 	<main data-column-item='flexible' data-sticky-container data-column='gap-6'>
 		<header

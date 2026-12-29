@@ -1,5 +1,4 @@
 ---
-import { getDefaultNavigationItems } from '@/constants/navigation'
 import { getLocalizedHomePath, type Locale, m, resolveLocale } from '@/i18n'
 import Layout from '@/layouts/Layout.astro'
 import Navigation from '@/views/Navigation.astro'
@@ -14,12 +13,13 @@ const options = { locale }
 ---
 
 <Layout
+	isNotFound
 	{locale}
 	metadata={{
 		title: m.notFound_title({}, options),
 	}}
 >
-	<Navigation slot='nav' navigationItems={getDefaultNavigationItems(locale)} {locale} />
+	<Navigation slot='nav' {locale} />
 
 	<main data-column-item='flexible' data-sticky-container data-column='gap-4'>
 		<h1>{m.notFound_heading({}, options)}</h1>

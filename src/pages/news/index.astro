@@ -1,6 +1,5 @@
 ---
 // Types/constants
-import { defaultNavigationItems } from '@/constants/navigation'
 import { allWalletSecurityNews } from '@/data/news'
 import { getWalletMetadataById } from '@/data/wallets'
 import { impactCategories, incidentStatuses, newsTypes, severities } from '@/types/content/news'
@@ -23,7 +22,7 @@ import ExternalLinkIcon from 'lucide-static/icons/external-link.svg?raw'
 		keywordsAfter: ['news', 'security', 'incidents'],
 	}}
 >
-	<Navigation slot='nav' navigationItems={defaultNavigationItems} />
+	<Navigation slot='nav' />
 
 	<main
 		data-column-item='flexible'

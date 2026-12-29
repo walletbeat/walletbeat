@@ -47,18 +47,37 @@ function refreshTarget(content: string): string | null {
 		.replace(/^(['"])(.*)\1$/, '$2')
 }
 
-/** Hast tree cache, keyed by dist-relative HTML file path. */
-const hastCache = new Map<string, HastNode>()
+type PageFacts = {
+	redirectTarget: string | null
+	internalLinks: string[]
+	scriptCount: number
+}
 
-const parseHtml = (distRelativePath: string): HastNode => {
-	let tree = hastCache.get(distRelativePath)
+/** Parsed link/redirect facts, keyed by dist-relative HTML file path. */
+const pageFactsCache = new Map<string, PageFacts>()
 
-	if (tree === undefined) {
-		tree = htmlToHast(readFileSync(join(dist, distRelativePath), 'utf8'))
-		hastCache.set(distRelativePath, tree)
+const pageFacts = (distRelativePath: string): PageFacts => {
+	let facts = pageFactsCache.get(distRelativePath)
+
+	if (facts === undefined) {
+		const tree = htmlToHast(readFileSync(join(dist, distRelativePath), 'utf8'))
+
+		facts = {
+			redirectTarget: documentRedirectTarget(tree),
+			internalLinks: elements(tree)
+				.map(node => node.properties.href)
+				.filter(
+					(href): href is string =>
+						typeof href === 'string' && href.startsWith('/') && !href.startsWith('//'),
+				)
+				.map(stripSuffix)
+				.filter(pathname => pathname !== ''),
+			scriptCount: elements(tree, 'script').length,
+		}
+		pageFactsCache.set(distRelativePath, facts)
 	}
 
-	return tree
+	return facts
 }
 
 /**
@@ -127,7 +146,7 @@ function resolvePathname(pathname: string): Resolution {
 			return { kind: 'found', file }
 		}
 
-		const target = documentRedirectTarget(parseHtml(file))
+		const target = pageFacts(file).redirectTarget
 
 		if (target !== null) {
 			return { kind: 'redirect', file, target }
@@ -152,15 +171,15 @@ describe('static redirect stubs', () => {
 
 			expect(existsSync(join(dist, file)), `${source} has no built document`).toBe(true)
 
-			const tree = parseHtml(file)
+			const facts = pageFacts(file)
 
 			// The meta refresh tag is the redirect: a static deployment sends no
 			// Location header, so it must forward to the declared target.
-			expect(documentRedirectTarget(tree), `${source} meta refresh target`).toBe(target)
+			expect(facts.redirectTarget, `${source} meta refresh target`).toBe(target)
 
 			// A static deployment forwards through the meta refresh tag alone; any
 			// script would mean the redirect is resolved at runtime.
-			expect(elements(tree, 'script'), `${source} must not contain scripts`).toHaveLength(0)
+			expect(facts.scriptCount, `${source} must not contain scripts`).toBe(0)
 		}
 	})
 
@@ -204,7 +223,7 @@ describe('static redirect stubs', () => {
 		const stray: string[] = []
 
 		for (const file of htmlFiles) {
-			if (documentRedirectTarget(parseHtml(file)) !== null && !declaredStubs.has(file)) {
+			if (pageFacts(file).redirectTarget !== null && !declaredStubs.has(file)) {
 				stray.push(file)
 			}
 		}
@@ -220,26 +239,9 @@ describe('internal link termination', () => {
 		let redirectHopCount = 0
 
 		for (const file of htmlFiles) {
-			const tree = parseHtml(file)
 			const route = '/' + file
 
-			for (const node of elements(tree)) {
-				const href = node.properties.href
-
-				if (typeof href !== 'string') {
-					continue
-				}
-
-				if (!href.startsWith('/') || href.startsWith('//')) {
-					continue
-				}
-
-				const pathname = stripSuffix(href)
-
-				if (pathname === '') {
-					continue
-				}
-
+			for (const pathname of pageFacts(file).internalLinks) {
 				internalHrefCount++
 				const resolution = resolvePathname(pathname)
 

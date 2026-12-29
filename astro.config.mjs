@@ -13,6 +13,7 @@ import { defineConfig, fontProviders } from 'astro/config'
 import { assertNonEmptyArray, nonEmptyGet } from './src/types/utils/non-empty'
 
 import { ensureParaglideCompiled } from './src/i18n/compile.mjs'
+import { localizedRoutes } from './src/i18n/localized-routes.mjs'
 import { codeSnippetHighlight } from './src/utils/vite-plugin-code-snippet-highlight.mjs'
 import { crawlRepositoryIndex } from './src/utils/codebase'
 import {
@@ -65,7 +66,7 @@ export default defineConfig({
 		'/docs/social-proof/': '/about/social-proof/',
 		'/faq/': '/about/faq/',
 	},
-	integrations: [svelte()].concat(
+	integrations: [svelte(), localizedRoutes()].concat(
 		process.env.WALLETBEAT_DEV === 'true'
 			? []
 			: [

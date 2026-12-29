@@ -61,6 +61,16 @@ describe('i18n locale contract', () => {
 		expect(getLocaleSwitchHref('/ar/metamask/', 'ar', 'en')).toBe('/metamask/')
 	})
 
+	it('uses the special error document only at the locale root', () => {
+		for (const locale of NON_DEFAULT_LOCALES) {
+			expect(getLocaleSwitchHref('/404.html', 'en', locale)).toBe(`/${locale}/404/`)
+			expect(getLocaleSwitchHref(`/${locale}/404/`, locale, 'en')).toBe('/404.html')
+			expect(getLocaleSwitchHref(`/${locale}/wallet/eip/404/`, locale, 'en')).toBe(
+				'/wallet/eip/404/',
+			)
+		}
+	})
+
 	it('has no prefix collision with any wallet ID', () => {
 		const walletIds = new Set(Object.values(allWallets).map(wallet => wallet.metadata.id))
 

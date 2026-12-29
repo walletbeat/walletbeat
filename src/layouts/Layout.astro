@@ -11,9 +11,18 @@ import { ClientRouter } from 'astro:transitions'
 
 // Components
 import Background from '@/components/Background.svelte'
-import { type Locale, LOCALE_METADATA, m, resolveLocale } from '@/i18n'
+import {
+	DEFAULT_LOCALE,
+	type Locale,
+	LOCALE_METADATA,
+	LOCALE_STORAGE_KEY,
+	m,
+	resolveLocale,
+	SUPPORTED_LOCALES,
+} from '@/i18n'
 import Metadata from '@/layouts/Metadata.astro'
 import Footer from '@/views/Footer.astro'
+import LanguageLinks from '@/views/LanguageLinks.astro'
 
 type Props = {
 	metadata: ComponentProps<typeof Metadata>['metadata']
@@ -31,7 +40,7 @@ type Props = {
 	/** Preload SP Monorium when it renders above the fold. */
 	isSpMonoriumPreloadEnabled?: boolean
 	locale?: Locale
-	hasLocalizedVariants?: boolean
+	isNotFound?: boolean
 }
 
 const {
@@ -40,20 +49,21 @@ const {
 	preloadComplexIcons = false,
 	isSpMonoriumPreloadEnabled = false,
 	locale: explicitLocale,
-	hasLocalizedVariants = false,
+	isNotFound = false,
 } = Astro.props
 
 const locale = explicitLocale ?? resolveLocale(Astro.currentLocale, Astro.url.pathname)
 const dir = LOCALE_METADATA[locale].dir
+const isLegacyUnprefixedRoute = locale === DEFAULT_LOCALE && !isNotFound
 ---
 
 <!doctype html>
-<html lang={locale} dir={dir}>
+<html lang={locale} dir={dir} data-not-found={isNotFound || undefined}>
 	<head>
 		<meta charset='UTF-8' />
 		<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover' />
 		<meta name='color-scheme' content='light dark' />
-		<Metadata {metadata} {locale} {hasLocalizedVariants} />
+		<Metadata {metadata} {locale} />
 
 		<Font cssVariable='--fontFamily-spaceGrotesk' preload />
 		<Font cssVariable='--fontFamily-spMonorium' preload={isSpMonoriumPreloadEnabled} />
@@ -61,6 +71,57 @@ const dir = LOCALE_METADATA[locale].dir
 		<Font cssVariable='--fontFamily-wbicons-simple' preload />
 		<Font cssVariable='--fontFamily-avenir' preload />
 
+		{isLegacyUnprefixedRoute && <script
+			is:inline
+			define:vars={{
+				supportedLocales: SUPPORTED_LOCALES,
+				defaultLocale: DEFAULT_LOCALE,
+				storageKey: LOCALE_STORAGE_KEY,
+			}}
+		>
+			;(() => {
+				const { pathname, search, hash } = window.location
+				const explicitChoice = `?${storageKey}=${defaultLocale}`
+
+				if (search === explicitChoice || search.startsWith(`${explicitChoice}&`)) {
+					const query = search.slice(explicitChoice.length + 1)
+
+					history.replaceState(history.state, '', pathname + (query ? '?' + query : '') + hash)
+					return
+				}
+
+				let preferred
+
+				try {
+					preferred = localStorage.getItem(storageKey)
+				} catch {
+					// Browser preferences still work when storage is disabled.
+				}
+
+				if (!supportedLocales.includes(preferred)) {
+					const languages = navigator.languages?.length ? navigator.languages : [navigator.language]
+
+					for (const tag of languages) {
+						const language = tag.toLowerCase().split('-')[0]
+
+						preferred = supportedLocales.find(
+							locale => locale.toLowerCase().split('-')[0] === language,
+						)
+						if (preferred) {
+							break
+						}
+					}
+				}
+
+				if (preferred && preferred !== defaultLocale) {
+					const alternate = document.querySelector(`link[rel="alternate"][hreflang="${preferred}"]`)
+
+					if (alternate) {
+						window.location.replace(new URL(alternate.href).pathname + search + hash)
+					}
+				}
+			})()
+		</script>}
 		<ClientRouter />
 		<script is:inline>
 			;(() => {
@@ -152,8 +213,20 @@ const dir = LOCALE_METADATA[locale].dir
 			</a>
 			<slot name='nav' />
 			<div id='content' tabindex='-1' data-column='gap-0' data-sticky-container>
+				{isLegacyUnprefixedRoute && (
+					<noscript>
+						<nav
+							id='legacy-locale-menu'
+							aria-label={m.nav_languageLabel({}, { locale })}
+							data-row='center wrap gap-2'
+						>
+							<strong>{metadata.title}</strong>
+							<LanguageLinks {locale} />
+						</nav>
+					</noscript>
+				)}
 				<slot />
-				<Footer {locale} {hasLocalizedVariants} />
+				<Footer {locale} />
 			</div>
 		</div>
 	</body>
@@ -165,6 +238,25 @@ const dir = LOCALE_METADATA[locale].dir
 		direction: ltr;
 		body:dir(rtl) {
 			direction: rtl;
+		}
+	}
+
+	#legacy-locale-menu {
+		padding: 0.75rem 1rem;
+		border-block-end: var(--separator-width) solid var(--border-color);
+		background-color: var(--background-secondary);
+		font-size: 0.875rem;
+		justify-content: center;
+
+		:global(a[data-badge]) {
+			font-size: 0.875rem;
+			min-block-size: 2rem;
+			align-items: center;
+
+			&[aria-current="page"] {
+				background-color: var(--text-primary);
+				color: var(--background-primary);
+			}
 		}
 	}
 

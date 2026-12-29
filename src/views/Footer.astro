@@ -1,25 +1,16 @@
 ---
-import {
-	getLocaleNativeName,
-	getLocalizedHomePath,
-	getLocaleSwitchHref,
-	type Locale,
-	LOCALE_METADATA,
-	m,
-	resolveLocale,
-	splitTemplateSlots,
-	SUPPORTED_LOCALES,
-} from '@/i18n'
+import { getLocalizedHomePath, type Locale, m, resolveLocale, splitTemplateSlots } from '@/i18n'
 import FarcasterIcon from '@/icons/farcaster.svg?raw'
 import GitHubIcon from '@/icons/github.svg?raw'
 import XIcon from '@/icons/x.svg?raw'
 
+import LanguageLinks from './LanguageLinks.astro'
+
 interface Props {
 	locale?: Locale
-	hasLocalizedVariants?: boolean
 }
 
-const { locale: explicitLocale, hasLocalizedVariants = false } = Astro.props
+const { locale: explicitLocale } = Astro.props
 
 const locale = explicitLocale ?? resolveLocale(Astro.currentLocale, Astro.url.pathname)
 const options = { locale }
@@ -100,68 +91,18 @@ const socialLinks = [
 		</nav>
 	</div>
 
-	{hasLocalizedVariants && (
-		<nav
-			id='languages'
-			tabindex='-1'
-			class='locale-switcher'
-			data-row='center wrap gap-2'
-			aria-label={m.nav_languageLabel({}, options)}
-		>
-			<ul data-list='unstyled' data-row='center wrap gap-2'>
-				{SUPPORTED_LOCALES.map(target => {
-					const meta = LOCALE_METADATA[target]
-					const href = getLocaleSwitchHref(Astro.url.pathname, locale, target)
-
-					return (
-						<li>
-							<a
-								href={href}
-								data-base-href={href}
-								hreflang={target}
-								lang={target}
-								dir={meta.dir}
-								data-badge='medium'
-								aria-current={target === locale ? 'page' : undefined}
-								data-astro-reload
-							>
-								{getLocaleNativeName(target)}
-							</a>
-						</li>
-					)
-				})}
-			</ul>
-		</nav>
-	)}
+	<nav
+		id='languages'
+		tabindex='-1'
+		class='locale-switcher'
+		data-row='center wrap gap-2'
+		aria-label={m.nav_languageLabel({}, options)}
+	>
+		<LanguageLinks {locale} />
+	</nav>
 
 	<p class='disclaimer'>{m.footer_disclaimer({}, options)}</p>
 </footer>
-
-{hasLocalizedVariants && <script>
-	document.addEventListener('click', event => {
-		const target = event.target
-
-		if (!(target instanceof Element)) {
-			return
-		}
-
-		const link = target.closest('.locale-switcher a[data-base-href]')
-
-		if (!(link instanceof HTMLAnchorElement)) {
-			return
-		}
-
-		const baseHref = link.dataset.baseHref
-
-		if (!baseHref) {
-			return
-		}
-
-		const { search, hash } = window.location
-
-		link.href = baseHref + search + (hash === '#languages' ? '' : hash)
-	})
-</script>}
 
 <style>
 	footer {
@@ -192,7 +133,7 @@ const socialLinks = [
 			max-inline-size: 48rem;
 			margin-inline: auto;
 
-			a[data-badge] {
+			:global(a[data-badge]) {
 				font-size: max(0.875rem, 13px);
 				min-block-size: 2rem;
 				align-items: center;

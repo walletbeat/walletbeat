@@ -20,6 +20,7 @@
 		showSearch = true,
 		showLabels = true,
 		destinationState,
+		hrefPrefix = '',
 	}: {
 		groups: NavigationItem[][]
 		currentHref?: string
@@ -31,6 +32,7 @@
 		showSearch?: boolean
 		showLabels?: boolean
 		destinationState?: (href: string | undefined, link?: boolean) => Record<string, string>
+		hrefPrefix?: string
 	} = $props()
 
 	// State
@@ -233,7 +235,7 @@
 	{#if item.href}
 		<a
 			{...destinationState?.(item.href, true)}
-			href={item.href}
+			href={hrefPrefix && item.href?.startsWith('/') ? `${hrefPrefix}${item.href}` : item.href}
 			title={item.sliceStyle ? `${Object.entries(wbIconEmojiSequences).find(([id]) => id === item.icon)?.[1] ?? ''} ${item.title}`.trim() : undefined}
 			data-link="camouflaged"
 			{...currentHref === item.href && { 'aria-current': 'page' }}

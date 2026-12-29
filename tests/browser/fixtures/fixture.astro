@@ -7,7 +7,6 @@ import Layout from '@/layouts/Layout.astro'
 import Navigation from '@/views/Navigation.astro'
 import { allWallets } from '@/data/wallets'
 import { codeSnippetsForWallet } from '@/utils/code-snippet-store'
-import { defaultNavigationItems } from '@/constants/navigation'
 import WalletFixture from './WalletFixture.svelte'
 import { isWalletFixture, walletFixtures } from './wallet-fixtures'
 
@@ -34,7 +33,7 @@ const codeSnippets = rawEntry ? codeSnippetsForWallet(rawEntry[0], rawEntry[1]) 
 ---
 
 <Layout metadata={{ title: `WalletPage fixture: ${fixture}` }} preloadComplexIcons>
-	<Navigation slot='nav' navigationItems={defaultNavigationItems} />
+	<Navigation slot='nav' />
 	<main data-column-item='flexible'>
 		<WalletFixture {walletIcon} name={fixture} {codeSnippets} client:idle />
 	</main>
