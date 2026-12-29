@@ -15,7 +15,7 @@ export const firefly: CorporateEntity & WalletDeveloper = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: true,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: 'https://warpcast.com/firefly',
 	icon: {
 		extension: 'jpg',
@@ -23,7 +23,7 @@ export const firefly: CorporateEntity & WalletDeveloper = {
 		width: 400,
 	},
 	jurisdiction: { type: 'UNKNOWN' },
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: { type: 'VERIFIED_NO_LINKEDIN_URL_EXISTS' },
 	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
 	repoUrl: 'https://github.com/firefly',
 	twitter: 'https://x.com/FireflyPocket',

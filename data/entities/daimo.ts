@@ -21,7 +21,7 @@ export const daimoInc: CorporateEntity & WalletDeveloper = {
 		extension: 'svg',
 	},
 	jurisdiction: 'United States',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/daimo-pay',
 	privacyPolicy: 'https://daimo.com/privacy',
 	repoUrl: 'https://github.com/daimo-eth',
 	twitter: 'https://x.com/daimo_eth',

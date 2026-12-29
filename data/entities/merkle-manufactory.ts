@@ -19,7 +19,7 @@ export const merkleManufactory: CorporateEntity = {
 	farcaster: 'https://warpcast.com/farcaster',
 	icon: 'NO_ICON',
 	jurisdiction: 'Los Angeles, California, United States',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/farcaster',
 	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
 	repoUrl: 'https://github.com/farcasterxyz',
 	twitter: 'https://x.com/farcaster_xyz',

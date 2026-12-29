@@ -21,7 +21,7 @@ export const binance: CorporateEntity & Exchange = {
 		extension: 'svg',
 	},
 	jurisdiction: 'Malta',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/binance',
 	privacyPolicy: 'https://www.binance.com/en/about-legal/privacy-portal',
 	repoUrl: 'https://github.com/binance',
 	twitter: 'https://x.com/binance',

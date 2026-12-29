@@ -42,6 +42,7 @@ const extensionToLanguage = {
 	lock: 'text',
 	md: 'markdown',
 	mjs: 'javascript',
+	ps1: 'powershell',
 	py: 'python',
 	rb: 'ruby',
 	rs: 'rust',
