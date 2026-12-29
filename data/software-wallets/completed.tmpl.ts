@@ -36,6 +36,7 @@ import {
 	UserFlow,
 	WalletInfo,
 } from '@/schema/features/privacy/data-collection'
+import { TlsCertificateKeyType, TlsKeyExchange } from '@/schema/features/privacy/default-l1-rpc'
 import {
 	PrivateTransferTechnology,
 	StealthAddressUnlabeledBehavior,
@@ -532,6 +533,18 @@ export const completedTemplate: SoftwareWallet = {
 					],
 				},
 			},
+			defaultL1Rpc: {
+				ref: refTodo,
+				endpoints: [
+					{
+						host: 'rpc.example.com',
+						tls: {
+							certificateKeyType: TlsCertificateKeyType.ECDSA,
+							keyExchange: TlsKeyExchange.X25519_ML_KEM_768,
+						},
+					},
+				],
+			},
 			privacyPolicy: 'https://example.com/privacy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: PrivateTransferTechnology.STEALTH_ADDRESSES,
@@ -717,7 +730,7 @@ export const completedTemplate: SoftwareWallet = {
 				ref: refTodo,
 				defaultForNewAccounts: true,
 				ecdsaAuthority: EcdsaAuthority.NEVER_EXISTED,
-				formalVerification: supported({ ref: refTodo }),
+				formalVerification: supported({ ref: 'https://example.com' }),
 				signatureScheme: PostQuantumSignatureScheme.LEAN_SPHINCS,
 			}),
 			postQuantumRiskWarnings: supported({

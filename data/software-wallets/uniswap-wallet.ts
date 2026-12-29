@@ -743,6 +743,7 @@ export const uniswapWallet: SoftwareWallet = {
 					publishedOnchain: 'NO_DATA_PUBLISHED_ONCHAIN',
 				},
 			},
+			defaultL1Rpc: null,
 			privacyPolicy:
 				'https://support.uniswap.org/hc/en-us/articles/30934457771405-Uniswap-Labs-Privacy-Policy',
 			transactionPrivacy: {

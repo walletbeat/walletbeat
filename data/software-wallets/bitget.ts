@@ -179,6 +179,7 @@ export const bitget: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://web3.bitget.com/resource/policy.html',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',

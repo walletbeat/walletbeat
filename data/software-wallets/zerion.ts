@@ -636,6 +636,7 @@ export const zerion: SoftwareWallet = {
 				},
 			},
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: null,
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',

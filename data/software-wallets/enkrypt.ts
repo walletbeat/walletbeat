@@ -146,6 +146,7 @@ export const enkrypt: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://www.myetherwallet.com/privacy-policy',
 			transactionPrivacy: null,
 		},

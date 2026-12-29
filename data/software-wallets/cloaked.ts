@@ -115,6 +115,7 @@ export const cloaked: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://clkd.xyz/docs/privacy',
 			transactionPrivacy: null,
 		},

@@ -1213,6 +1213,7 @@ export const rabby: SoftwareWallet = {
 					publishedOnchain: 'NO_DATA_PUBLISHED_ONCHAIN',
 				},
 			},
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://rabby.io/docs/privacy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',

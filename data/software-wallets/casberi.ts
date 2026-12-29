@@ -110,6 +110,7 @@ export const casberi: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://casberi.app/privacy.html',
 			transactionPrivacy: null,
 		},

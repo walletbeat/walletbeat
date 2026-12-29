@@ -133,6 +133,7 @@ export const edgeWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://edge.app/terms-of-service-privacy-policy/?pg=pp',
 			transactionPrivacy: null,
 		},

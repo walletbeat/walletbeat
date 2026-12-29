@@ -787,6 +787,7 @@ export const ambire: SoftwareWallet = {
 					],
 				},
 			},
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://www.ambire.com/Ambire%20ToS%20and%20PP%20(26%20November%202021).pdf',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',

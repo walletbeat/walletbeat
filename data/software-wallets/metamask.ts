@@ -1122,6 +1122,7 @@ export const metamask: SoftwareWallet = {
 					],
 				},
 			},
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://consensys.io/privacy-notice/',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',

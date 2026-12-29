@@ -128,6 +128,7 @@ export const oneInch: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://1inch.com/assets/1inch_wallet_privacy_policy',
 			transactionPrivacy: null,
 		},

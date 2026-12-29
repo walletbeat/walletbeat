@@ -378,6 +378,7 @@ export const daimo: SoftwareWallet = {
 					],
 				},
 			},
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://daimo.com/privacy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',

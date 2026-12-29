@@ -520,6 +520,7 @@
 		"Noir",
 		"noninteractive",
 		"nonsticky",
+		"noout",
 		"nostdin",
 		"Noto",
 		"npmjs",

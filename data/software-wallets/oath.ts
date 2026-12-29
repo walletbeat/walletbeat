@@ -60,6 +60,7 @@ export const oath: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://oathwallet.org/privacy',
 			transactionPrivacy: null,
 		},

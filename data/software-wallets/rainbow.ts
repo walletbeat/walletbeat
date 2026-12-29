@@ -1265,6 +1265,7 @@ export const rainbow: SoftwareWallet = {
 					publishedOnchain: 'NO_DATA_PUBLISHED_ONCHAIN',
 				},
 			},
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://rainbow.me/privacy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',

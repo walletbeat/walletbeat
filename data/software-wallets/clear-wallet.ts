@@ -114,6 +114,7 @@ export const clearWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://github.com/andrei0x309/clear-wallet/blob/main/PRIVACY_POLICY.md',
 			transactionPrivacy: null,
 		},

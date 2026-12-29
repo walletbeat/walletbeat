@@ -133,6 +133,7 @@ export const anonWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://anon.inc/privacy',
 			transactionPrivacy: null,
 		},

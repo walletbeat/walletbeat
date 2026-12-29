@@ -263,6 +263,7 @@ export const phantom: SoftwareWallet = {
 				[Variant.DESKTOP]: null,
 			},
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://phantom.com/privacy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',

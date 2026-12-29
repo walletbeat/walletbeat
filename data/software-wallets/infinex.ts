@@ -92,6 +92,7 @@ export const infinex: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://infinex.xyz/legals/privacy-policy',
 			transactionPrivacy: null,
 		},

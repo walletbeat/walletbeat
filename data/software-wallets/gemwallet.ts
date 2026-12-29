@@ -439,6 +439,7 @@ export const gemwallet: SoftwareWallet = {
 				}),
 			},
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://gemwallet.com/privacy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',

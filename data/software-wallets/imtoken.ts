@@ -248,6 +248,7 @@ export const imtoken: SoftwareWallet = {
 				},
 				[UserFlow.ONBOARDING_IMPORT]: null,
 			},
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://token.im/tos-en.html',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',

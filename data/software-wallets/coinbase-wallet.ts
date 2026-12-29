@@ -363,6 +363,7 @@ export const coinbaseWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: {
 				[Variant.BROWSER]: 'https://wallet.coinbase.com/privacy-policy',
 				[Variant.MOBILE]: 'https://wallet.coinbase.com/dapp-privacy-policy',

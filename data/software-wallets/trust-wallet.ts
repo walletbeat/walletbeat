@@ -189,6 +189,7 @@ export const trustWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://trustwallet.com/privacy-notice',
 			transactionPrivacy: null,
 		},
