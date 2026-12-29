@@ -369,6 +369,106 @@ test('stage accent mixes retain their authored color while their base surface be
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {
+	for (const wallet of ['metamask', 'bitget']) {
+		test(`actual wallet surface samples ${wallet} ${colorScheme}`, async ({
+			page,
+			browserName,
+		}) => {
+			test.skip(
+				browserName !== 'chromium',
+				'Consumer captures supplement the cross-engine role matrix',
+			)
+			await page.setViewportSize({ width: 1280, height: 900 })
+			const osScheme =
+				wallet === 'bitget' ? (colorScheme === 'dark' ? 'light' : 'dark') : colorScheme
+
+			await page.emulateMedia({ colorScheme: osScheme, reducedMotion: 'reduce' })
+
+			if (wallet === 'bitget' && colorScheme === 'dark') {
+				await page.addInitScript(() => localStorage.setItem('theme', 'dark'))
+			}
+
+			await page.goto(`/${wallet}/`)
+			await waitForWalletHydration(page)
+
+			if (wallet === 'bitget') {
+				const toggle = page.locator('#theme-toggle')
+
+				if (colorScheme === 'light') {
+					await toggle.press('Space')
+				}
+
+				await expect(toggle).toBeChecked({ checked: colorScheme === 'light' })
+			}
+
+			const card = page.locator('#stages section[data-card]').first()
+
+			await expect(card).toHaveCSS('color-scheme', wallet === 'bitget' ? colorScheme : 'light dark')
+			await expect(card).toHaveCSS('---theme-dark', colorScheme === 'dark' ? '1' : '0')
+
+			const details = card.locator(':scope > details')
+
+			if (
+				(await details.count()) > 0 &&
+				(await details.evaluate(element => element.hasAttribute('open')))
+			) {
+				await details.locator(':scope > summary > header').click({ timeout: 10000 })
+				expect(await details.getAttribute('open')).toBeNull()
+			}
+
+			await card.scrollIntoViewIfNeeded()
+
+			for (const time of [0, 20000, 40000]) {
+				await page.locator('.background-blobs').evaluate(
+					(background, time) =>
+						background.getAnimations({ subtree: true }).forEach(animation => {
+							animation.pause()
+							animation.currentTime = time
+						}),
+					time,
+				)
+				const { pixel, width } = await screenshotPixels(await card.screenshot({ scale: 'css' }))
+				const foreground = await card.evaluate(element => {
+					const canvas = document.createElement('canvas')
+
+					canvas.width = canvas.height = 1
+					const context = canvas.getContext('2d')
+
+					if (context === null) {
+						throw new Error('Missing color context')
+					}
+
+					context.fillStyle = getComputedStyle(element).color
+					context.fillRect(0, 0, 1, 1)
+
+					return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3)
+				})
+				const text = luminance(foreground)
+
+				for (const fraction of [0.1, 0.5, 0.9]) {
+					const x = Math.floor((width - 8) * fraction)
+					const pixels: number[][] = []
+
+					for (let y = 12; y < 20; y++) {
+						for (let column = x; column < x + 8; column++) {
+							pixels.push(pixel(column, y))
+						}
+					}
+
+					const median = [0, 1, 2].map(channel => {
+						const values = pixels.map(rgb => rgb[channel]).sort((a, b) => a - b)
+
+						return (values[31] + values[32]) / 2
+					})
+
+					expect(contrast(text, luminance(median))).toBeGreaterThanOrEqual(4.5)
+				}
+			}
+		})
+	}
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
 	test(`logo peak preserves readable text roles in ${colorScheme}`, async ({
 		page,
 		browserName,
