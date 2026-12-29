@@ -1,0 +1,51 @@
+{
+	"highlightRanges": [
+		{
+			"first": 226,
+			"last": 235
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"}: AddChainProps) {"
+			],
+			"startLine": 46
+		},
+		{
+			"lines": [
+				"  const addChain = async () => {"
+			],
+			"startLine": 175
+		},
+		{
+			"lines": [
+				"    } catch (error) {"
+			],
+			"startLine": 217
+		},
+		{
+			"lines": [
+				"      setIsBtnLoading(false);",
+				"      return;",
+				"    }",
+				"",
+				"    const detectedId = await probeRpcChainId(rpcToSave, rpcProbeOptions);",
+				"    if (detectedId === null) {",
+				"      setRpcWarning(\"Could not verify RPC — endpoint may be down. Chain saved anyway.\");",
+				"      setTechnicalOpen(true);",
+				"    } else if (detectedId !== parseInt(chainId)) {",
+				"      setRpcWarning(`RPC returned chain ID ${detectedId}, but you entered ${chainId}. Please verify.`);",
+				"      setTechnicalOpen(true);",
+				"      setIsBtnLoading(false);",
+				"      return;",
+				"    }",
+				"",
+				"    if (mode === \"dapp\" && initialRequest) {",
+				"      const result = await new Promise<{",
+				"        success: boolean;"
+			],
+			"startLine": 222
+		}
+	]
+}

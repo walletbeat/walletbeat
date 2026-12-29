@@ -3,6 +3,9 @@ import { AryaS } from '@/data/contributors/4ryas'
 import { apoorvLathey } from '@/data/contributors/apoorv-lathey'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import type { SoftwareWallet } from '@/data/software-wallets'
+import { metamask7702DelegatorContract } from '@/data/wallet-contracts/metamask-7702-delegator'
+import { AccountType, TransactionGenerationCapability } from '@/schema/features/account-support'
+import type { AddressResolutionData } from '@/schema/features/privacy/address-resolution'
 import { WalletProfile } from '@/schema/features/profile'
 import {
 	BasicUnlockMechanism,
@@ -14,26 +17,45 @@ import {
 	type SupportedHardwareWallet,
 } from '@/schema/features/security/hardware-wallet-support'
 import {
+	KeyGenerationLocation,
+	MultiPartyKeyReconstruction,
+} from '@/schema/features/security/keys-handling'
+import {
 	BasicBenchmarkTransactions,
 	CallDataDisplay,
 	ComplexBenchmarkTransactions,
 	DataDisplayOptions,
 	MessageSigningDetails,
 	SimulationBenchmarkTransactions,
+	type SoftwareWalletErc7730,
 	TransactionOutcome,
 } from '@/schema/features/security/transaction-legibility'
 import {
 	type ChainConfigurability,
 	RpcEndpointConfiguration,
 } from '@/schema/features/self-sovereignty/chain-configurability'
-import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
-import { featureSupported, notSupported, supported } from '@/schema/features/support'
+import {
+	BuiltInSwapDefaultApprovalBehavior,
+	SpendingApprovalsControl,
+} from '@/schema/features/self-sovereignty/permissions-management'
+import {
+	TransactionSubmissionL2Support,
+	TransactionSubmissionL2Type,
+} from '@/schema/features/self-sovereignty/transaction-submission'
+import {
+	featureSupported,
+	notSupported,
+	notSupportedWithRef,
+	supported,
+} from '@/schema/features/support'
 import {
 	FeeDisplayLevel,
 	FeeType,
+	type OperationFeeDisplay,
 	WalletServiceFeeDisplayUnit,
 } from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
+import { OrderflowDisclosureLevel } from '@/schema/features/transparency/orderflow'
 import { refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 import { nonEmptySet } from '@/types/utils/non-empty'
@@ -68,102 +90,282 @@ export const walletchan: SoftwareWallet = {
 		},
 	},
 	features: {
-		accountSupport: null,
-		addressResolution: {
-			ref: refTodo,
-			chainSpecificAddressing: {
-				erc7828: null,
-				erc7831: null,
-			},
-			nonChainSpecificEnsResolution: null,
+		accountSupport: {
+			defaultAccountType: AccountType.eoa,
+			eip7702: supported({
+				ref: [
+					{
+						explanation:
+							'Eligible local and GridPlus accounts can delegate to the MetaMask stateless account contract.',
+						label: 'WalletChan default delegation contract',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/constants/chainRegistry.ts#not-line-specific',
+					},
+					{
+						explanation:
+							'Local accounts can use USDC on Base to fund gas for a batch that includes the first delegation.',
+						label: 'Gas Tank delegation funding',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/gasTank/preSigned.ts#not-line-specific',
+					},
+				],
+				contract: metamask7702DelegatorContract,
+			}),
+			eoa: supported({
+				ref: {
+					explanation:
+						'Local seed accounts use BIP39 phrases and BIP44 derivation. Local secrets can be revealed with master authorization.',
+					label: 'WalletChan seed derivation',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/mnemonic/derivation.ts#not-line-specific',
+				},
+				canExportPrivateKey: true,
+				keyDerivation: {
+					type: 'BIP32',
+					canExportSeedPhrase: true,
+					derivationPath: 'BIP44',
+					seedPhrase: 'BIP39',
+				},
+			}),
+			mpc: notSupported,
+			rawErc4337: notSupported,
+			safe: supported({
+				ref: [
+					{
+						explanation:
+							'Imported multisig accounts use their existing owners and threshold. Safe Bunkers also allow new Safe deployment from a source phrase.',
+						label: 'WalletChan Safe accounts',
+						url: 'https://docs.walletchan.com/accounts/safe',
+					},
+					{
+						explanation:
+							'A source phrase controls a newly deployed single-owner Safe. Bunker transactions rotate its owner.',
+						label: 'WalletChan Safe Bunker deployment',
+						url: 'https://docs.walletchan.com/accounts/safe-bunker',
+					},
+				],
+				canDeployNew: true,
+				controllingSharesInSelfCustodyByDefault: 'USER_MAKES_EXPLICIT_CHOICE',
+				keyRotationTransactionGeneration:
+					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
+				supportedOwners: 'ANY_NUMBER_OF_SIGNERS',
+				tokenTransferTransactionGeneration:
+					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
+			}),
 		},
-		chainAbstraction: null,
+		addressResolution: {
+			ref: [
+				{
+					explanation: 'ENS resolution uses the selected Ethereum RPC endpoint.',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/lib/ensUtils.ts#not-line-specific',
+				},
+				{
+					explanation:
+						'Send accepts ERC-7828 recipients. Chain labels and ENS addresses resolve through the configured Ethereum RPC.',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/lib/erc7828Resolution.ts#not-line-specific',
+				},
+				{
+					explanation:
+						'Verified with local Ethereum and Base fixtures. Review is blocked until the selected network matches the recipient network.',
+					file: 'public/references/wallets/walletchan/screenshots/2026-12-27-erc7828-recipient.png',
+					label: 'WalletChan ERC-7828 recipient resolved on Base',
+					lastRetrieved: '2026-12-27',
+				},
+			],
+			chainSpecificAddressing: {
+				erc7828: supported<AddressResolutionData>({ medium: 'CHAIN_CLIENT' }),
+				erc7831: notSupported,
+			},
+			nonChainSpecificEnsResolution: supported<AddressResolutionData>({ medium: 'CHAIN_CLIENT' }),
+		},
+		chainAbstraction: {
+			bridging: {
+				builtInBridging: supported({
+					ref: [
+						{
+							explanation:
+								'One quote expansion shows the wallet fee percentage, route, protocol fee, and available gas estimate before confirmation.',
+							label: 'WalletChan bridge quote details',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Swap/BridgeQuoteDisplay.tsx#not-line-specific',
+						},
+						{
+							explanation:
+								'The confirmation displays the bridge fee in native tokens and fiat when available. It does not explain the trust assumptions of the bridge.',
+							label: 'WalletChan bridge confirmation fee',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Swap/SwapConfirmation.tsx#not-line-specific',
+						},
+						{
+							explanation:
+								'The confirmation displays network gas fees, complementing the wallet and protocol fees disclosed on the quote screen.',
+							label: 'WalletChan bridge network fees',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Swap/SwapDecisionSummary.tsx#not-line-specific',
+						},
+					],
+					feesLargerThan1bps: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: true,
+							[FeeType.WALLET_FEE]: true,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.PERCENTAGE,
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.AGGREGATED,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.PERCENTAGE,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+					},
+					risksExplained: 'NOT_IN_UI',
+				}),
+				suggestedBridging: notSupportedWithRef({
+					ref: [
+						{
+							explanation: 'Insufficient Send balances do not trigger bridge suggestions.',
+							label: 'WalletChan insufficient Send balance',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Transfer/AmountSection.tsx#not-line-specific',
+						},
+						{
+							explanation:
+								'Users select bridge networks manually. Insufficient balances block review.',
+							label: 'WalletChan insufficient swap balance',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Swap/SwapView.tsx#not-line-specific',
+						},
+					],
+				}),
+			},
+			crossChainBalances: {
+				ref: {
+					explanation:
+						'The portfolio supports all-network and per-network views. Unify balances groups canonical ETH and USDC across networks.',
+					label: 'WalletChan portfolio views',
+					url: 'https://docs.walletchan.com/wallet/home-and-portfolio',
+				},
+				ether: {
+					crossChainSumView: featureSupported,
+					perChainBalanceViewAcrossMultipleChains: featureSupported,
+				},
+				globalAccountValue: featureSupported,
+				perChainAccountValue: featureSupported,
+				usdc: {
+					crossChainSumView: featureSupported,
+					perChainBalanceViewAcrossMultipleChains: featureSupported,
+				},
+			},
+		},
 		chainConfigurability: supported<WithRef<ChainConfigurability>>({
 			ref: [
 				{
-					explanation:
-						'Ethereum uses drpc.org as its default RPC endpoint. When the wallet opens for the first time, it asks this endpoint and the default endpoints of the other networks for the balances of the new account. This happens before the user can open the RPC settings, because there are no settings during setup.',
-					label: 'WalletChan default Ethereum RPC endpoint',
-					url: 'https://github.com/walletchan/walletchan/blob/7f33e0f3b47516c59cfe682b11ff19d8f44704dc/apps/extension/src/constants/chainRegistry.ts#L184-L190',
+					file: 'public/references/wallets/walletchan/screenshots/2026-12-27-onboarding-ethereum-rpc.png',
+					label: 'WalletChan Ethereum RPC configuration before account setup',
+					lastRetrieved: '2026-12-27',
 				},
 				{
-					file: 'public/references/wallets/walletchan/screenshots/2026-11-06-walletchan-onboarding-without-rpc-settings.png',
-					label: 'WalletChan setup screen with no network settings',
-					lastRetrieved: '2026-11-06',
+					explanation:
+						'WalletChan used the local Ethereum RPC selected before seed creation and private key import. The proxy recorded no requests to the default Ethereum providers during setup.',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/pages/onboarding/EthereumRpcSetupStep.tsx#not-line-specific',
+				},
+				{
+					explanation:
+						'Validation probes only the chosen endpoint and requires Ethereum mainnet. The saved RPC remains in use through setup and wallet reload.',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/pages/onboarding/useOnboardingEthereumRpc.ts#not-line-specific',
 				},
 				{
 					explanation:
 						'The settings let the user add an RPC endpoint to each network, including Ethereum and L2 networks, and select it as the endpoint in use.',
 					label: 'WalletChan RPC endpoint settings code',
-					url: 'https://github.com/walletchan/walletchan/blob/7f33e0f3b47516c59cfe682b11ff19d8f44704dc/apps/extension/src/components/Settings/RpcEndpointManager.tsx#L316-L325',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Settings/RpcEndpointManager.tsx#L341-L350',
 				},
 				{
-					file: 'public/references/wallets/walletchan/screenshots/2026-11-06-walletchan-add-ethereum-rpc-endpoint.png',
+					file: 'public/references/wallets/walletchan/screenshots/2026-12-27-add-ethereum-rpc-endpoint.png',
 					label: 'WalletChan form to add an Ethereum RPC endpoint',
-					lastRetrieved: '2026-11-06',
+					lastRetrieved: '2026-12-27',
 				},
 				{
-					file: 'public/references/wallets/walletchan/screenshots/2026-11-06-walletchan-ethereum-self-hosted-rpc-in-use.png',
+					file: 'public/references/wallets/walletchan/screenshots/2026-12-27-ethereum-self-hosted-rpc-in-use.png',
 					label: 'WalletChan with a self-hosted Ethereum RPC endpoint in use',
-					lastRetrieved: '2026-11-06',
+					lastRetrieved: '2026-12-27',
 				},
 				{
-					file: 'public/references/wallets/walletchan/screenshots/2026-11-06-walletchan-base-rpc-endpoints.png',
+					file: 'public/references/wallets/walletchan/screenshots/2026-12-27-base-rpc-endpoints.png',
 					label: 'WalletChan RPC endpoint list for Base',
-					lastRetrieved: '2026-11-06',
+					lastRetrieved: '2026-12-27',
 				},
 				{
 					explanation:
-						'The user can add a custom EVM network with its own RPC endpoint. WalletChan checks the chain ID of the endpoint before it saves the network.',
+						'Users can add a custom EVM network and RPC. WalletChan blocks a mismatched chain ID and warns if the endpoint cannot be verified.',
 					label: 'WalletChan add network code',
-					url: 'https://github.com/walletchan/walletchan/blob/7f33e0f3b47516c59cfe682b11ff19d8f44704dc/apps/extension/src/components/Settings/AddChain.tsx#L393-L401',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Settings/AddChain.tsx#L226-L235',
 				},
 				{
-					file: 'public/references/wallets/walletchan/screenshots/2026-11-06-walletchan-add-custom-network.png',
+					file: 'public/references/wallets/walletchan/screenshots/2026-12-27-add-custom-network.png',
 					label: 'WalletChan form to add a custom network',
-					lastRetrieved: '2026-11-06',
+					lastRetrieved: '2026-12-27',
 				},
 				{
 					explanation:
 						'When the WalletChan portfolio service is not available, the wallet reads balances from the RPC endpoint of each network.',
 					label: 'WalletChan portfolio fallback code',
-					url: 'https://github.com/walletchan/walletchan/blob/7f33e0f3b47516c59cfe682b11ff19d8f44704dc/apps/extension/src/chrome/portfolio/tokenCatalog.ts#L70-L74',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/portfolio/tokenCatalog.ts#L86-L90',
 				},
 				{
 					explanation:
-						'WalletChan reads the Ether balance and ERC-20 balances in one multicall contract call to the RPC endpoint of the network.',
+						'WalletChan batches ETH and ERC-20 balance requests through Multicall on the network RPC.',
 					label: 'WalletChan onchain balance code',
-					url: 'https://github.com/walletchan/walletchan/blob/7f33e0f3b47516c59cfe682b11ff19d8f44704dc/apps/extension/src/chrome/portfolio/onchainBalances.ts#L114-L141',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/portfolio/onchainBalances.ts#L115-L149',
 				},
 				{
 					explanation:
-						'With network access only to a self-hosted Ethereum node, the wallet shows the Ether balance and the balance of USDC added by its contract address. The balances are after a 10 USDC send. The RPC warning is about the other networks, which had no network access during the test.',
-					file: 'public/references/wallets/walletchan/screenshots/2026-11-06-walletchan-balances-from-self-hosted-node.png',
-					label: 'WalletChan balances read from a self-hosted node',
-					lastRetrieved: '2026-11-06',
-				},
-				{
-					file: 'public/references/wallets/walletchan/screenshots/2026-11-06-walletchan-send-token-picker-usdc-balance.png',
-					label: 'WalletChan send screen with the USDC balance of an imported account',
-					lastRetrieved: '2026-11-06',
+						'The token picker shows 100 test USDC and 2.49989 ETH on a local development node with chain ID 1. The local cache contained token metadata and a bundled USDC logo. The wallet read balances from the node.',
+					file: 'public/references/wallets/walletchan/screenshots/2026-12-27-l1-token-balance-before.png',
+					label: 'Balances before the local ERC-20 transfer',
+					lastRetrieved: '2026-12-27',
 				},
 				{
 					explanation:
 						'WalletChan sends signed transactions to the RPC endpoint of the network with standard Ethereum RPC methods.',
 					label: 'WalletChan transaction broadcast code',
-					url: 'https://github.com/walletchan/walletchan/blob/7f33e0f3b47516c59cfe682b11ff19d8f44704dc/apps/extension/src/chrome/localSigning/transactionBroadcast.ts#L24-L75',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/localSigning/transactionBroadcast.ts#L72-L81',
 				},
 				{
 					explanation:
-						'With network access only to a self-hosted Ethereum node, the wallet prepares a send of 10 USDC to another address. After confirmation, the node shows the transfer in the USDC balances of both addresses.',
-					file: 'public/references/wallets/walletchan/screenshots/2026-11-06-walletchan-usdc-send-review.png',
-					label: 'WalletChan USDC send review with a self-hosted node',
-					lastRetrieved: '2026-11-06',
+						'WalletChan confirmed a transfer of 10 test USDC through the configured RPC. The local node reported 90 tokens for the sender and 10 for the recipient.',
+					file: 'public/references/wallets/walletchan/screenshots/2026-12-27-l1-send-confirmed.png',
+					label: 'Confirmed local ERC-20 transfer',
+					lastRetrieved: '2026-12-27',
 				},
 			],
 			customChainRpcEndpoint: featureSupported,
 			l1: supported({
-				rpcEndpointConfiguration: RpcEndpointConfiguration.YES_AFTER_OTHER_REQUESTS,
+				ref: [
+					{
+						explanation:
+							'Seed creation and private key import each reached this screen in separate fresh Chromium profiles with external services blocked.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-l1-setup-success.png',
+						label: 'Account setup with external services blocked',
+						lastRetrieved: '2026-12-27',
+					},
+					{
+						explanation:
+							'WalletChan sent 10 test USDC between disposable accounts on a local development node with chain ID 1. The browser proxy allowed only the Ethereum RPC methods listed by Walletbeat and blocked all other destinations.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-l1-send-review.png',
+						label: 'ERC-20 transfer using only the configured RPC',
+						lastRetrieved: '2026-12-27',
+					},
+					{
+						explanation:
+							'The token balance fell from 100 to 90. The Ether balance fell from 2.49989 to 2.49978 to cover gas.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-l1-token-balance-after.png',
+						label: 'Balances after the local ERC-20 transfer',
+						lastRetrieved: '2026-12-27',
+					},
+				],
+				rpcEndpointConfiguration: RpcEndpointConfiguration.YES_BEFORE_ANY_REQUEST,
 				withNoConnectivityExceptL1RPCEndpoint: {
 					accountCreation: featureSupported,
 					accountImport: featureSupported,
@@ -177,7 +379,15 @@ export const walletchan: SoftwareWallet = {
 			}),
 		}),
 		ecosystem: {
-			delegation: null,
+			delegation: {
+				duringEOACreation: 'NO',
+				duringEOAImport: 'NO',
+				duringFirst7702Operation: supported({
+					type: 'DELEGATION_BUNDLED_WITH_OTHER_OPERATIONS',
+					nonDelegationTransactionDetailsIdenticalToNormalFlow: true,
+				}),
+				fee: { crossChainGas: featureSupported, walletSponsored: notSupported },
+			},
 		},
 		integration: {
 			browser: {
@@ -240,13 +450,13 @@ export const walletchan: SoftwareWallet = {
 					explanation:
 						"The account switcher lists the user's accounts and lets the user pick one or add another.",
 					label: 'WalletChan account switcher code',
-					url: 'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/apps/extension/src/components/AccountSwitcher.tsx#L15-L26',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/AccountSwitcher.tsx#L186-L196',
 				},
 				{
 					explanation:
-						'WalletChan holds many accounts of different types, such as private key, seed phrase, Ledger, and Safe accounts.',
+						'WalletChan supports local, hardware, Safe, Bankr and WalletConnect accounts.',
 					label: 'WalletChan account types',
-					url: 'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/_docs/IMPLEMENTATION.md#L5-L17',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/hardware/accountCapabilities.ts#not-line-specific',
 				},
 			],
 		}),
@@ -263,12 +473,35 @@ export const walletchan: SoftwareWallet = {
 		},
 		profile: WalletProfile.GENERIC,
 		security: {
-			accountRecovery: null,
+			accountRecovery: {
+				drills: notSupportedWithRef({
+					ref: {
+						explanation:
+							'WalletChan keeps a backup reminder visible until the user confirms saving their seed phrase. After confirmation, it does not periodically prompt users to re-verify access to that backup.',
+						label: 'WalletChan recovery phrase acknowledgment',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/SeedBackup/SeedBackupConfirmation.tsx#not-line-specific',
+					},
+				}),
+				guardianRecovery: notSupportedWithRef({
+					ref: {
+						explanation:
+							'Recovery uses account secrets or the existing hardware and multisig recovery process.',
+						label: 'WalletChan recovery methods',
+						url: 'https://docs.walletchan.com/security/backups',
+					},
+				}),
+			},
 			bugBountyProgram: null,
 			duressResistance: {
 				[Variant.BROWSER]: {
 					basicUnlock: {
 						ref: [
+							{
+								explanation:
+									'Password setup is required. Device-local biometric unlock is optional. An agent password limits secret access and is not a decoy wallet.',
+								label: 'WalletChan unlock factors',
+								url: 'https://docs.walletchan.com/security/passwords',
+							},
 							{
 								explanation:
 									'The browser extension asks for a password to unlock and offers to set up biometric unlock.',
@@ -340,11 +573,46 @@ export const walletchan: SoftwareWallet = {
 					}),
 				},
 			},
-			keysHandling: null,
-			lightClient: {
-				ethereumL1: null,
+			keysHandling: {
+				ref: [
+					{
+						explanation:
+							'Local seed and private key accounts generate and hold keys on the user device. Hardware, WalletConnect and Bankr accounts use separate signing paths.',
+						label: 'WalletChan local seed generation and derivation',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/mnemonic/derivation.ts#not-line-specific',
+					},
+					{
+						explanation:
+							'New private keys are generated locally using browser cryptographic randomness. Imported private keys are supplied by the user and used locally.',
+						label: 'WalletChan local private key generation',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/utils/privateKeyUtils.ts#not-line-specific',
+					},
+					{
+						explanation:
+							'The local transaction signer creates a signing account from the complete private key on the user device. Signing does not use an MPC protocol or remote key shares.',
+						label: 'WalletChan local transaction signing account',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/localSigning/client.ts#not-line-specific',
+					},
+					{
+						explanation: 'Personal messages are signed locally using the complete private key.',
+						label: 'WalletChan local message signing',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/localSigning/messageSigner.ts#not-line-specific',
+					},
+				],
+				keyGeneration: KeyGenerationLocation.FULLY_ON_USER_DEVICE,
+				multipartyKeyReconstruction: MultiPartyKeyReconstruction.NON_MULTIPARTY,
 			},
-			passkeyVerification: null,
+			lightClient: {
+				ethereumL1: notSupported,
+			},
+			passkeyVerification: notSupportedWithRef({
+				ref: {
+					explanation:
+						'WebAuthn unlocks local encrypted capabilities. It is not an onchain passkey signature verifier.',
+					label: 'WalletChan local biometric unlock',
+					url: 'https://docs.walletchan.com/security/biometric-unlock',
+				},
+			}),
 			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,
@@ -352,89 +620,101 @@ export const walletchan: SoftwareWallet = {
 				ref: [
 					{
 						explanation:
-							'The transaction request shows the sender, recipient, network, value, and gas fee by default. The address nonce is under Advanced details.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-eth-transfer-details.png',
-						label:
-							'WalletChan transaction request for an Ether transfer with Advanced details open',
-						lastRetrieved: '2026-11-07',
+							'WalletChan shows each call of an EIP-5792 batch that approves USDC and supplies it to Aave.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-batch.png',
+						label: 'WalletChan batch request for a USDC approval and an Aave supply',
 					},
 					{
 						explanation:
 							'WalletChan shows the token amount that leaves the account for an ERC-20 transfer.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-erc20-transfer.png',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-transfer-1-funded.png',
 						label: 'WalletChan transaction request for an ERC-20 transfer',
-						lastRetrieved: '2026-11-07',
+						lastRetrieved: '2026-12-27',
 					},
 					{
 						explanation:
-							'WalletChan shows the NFT that leaves the account for an ERC-721 transfer.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-erc721-transfer.png',
-						label: 'WalletChan transaction request for an ERC-721 transfer',
-						lastRetrieved: '2026-11-07',
+							'ZKSync USDC transfers show the outgoing amount and recipient. Captured with a local USDC fixture on chain ID 324 and sample prices.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-zksync-usdc.png',
+						label: 'WalletChan USDC transfer review on ZKSync Era',
+						lastRetrieved: '2026-12-27',
 					},
 					{
 						explanation:
-							'For an ERC-1155 transfer of a token that the account holds, WalletChan shows no asset change and only the function name.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-erc1155-transfer.png',
-						label: 'WalletChan transaction request for an ERC-1155 transfer',
-						lastRetrieved: '2026-11-07',
-					},
-					{
-						explanation:
-							'WalletChan simulates a transaction that always reverts and warns that it is likely to fail onchain.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-failing-transaction.png',
-						label: 'WalletChan transaction request for a transaction that always fails',
-						lastRetrieved: '2026-11-07',
-					},
-					{
-						explanation:
-							'For a transaction that mints or burns tokens depending on the block number, WalletChan shows one simulated outcome and no warning. It does not simulate the transaction again while the request is open.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-volatile-outcome.png',
+							'The transaction request shows the sender, recipient, network, value, and gas fee by default. The address nonce is under Advanced details.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-eth-details.png',
 						label:
-							'WalletChan transaction request for a transaction with a block-dependent outcome',
-						lastRetrieved: '2026-11-07',
+							'WalletChan transaction request for an Ether transfer with Advanced details open',
+						lastRetrieved: '2026-12-27',
+					},
+					{
+						explanation: 'WalletChan shows the NFT collection and quantity leaving the account.',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/simulation/tokenEnrichment.ts#not-line-specific',
+					},
+					{
+						explanation: 'ERC-1155 simulation shows outgoing token IDs and quantities.',
+						url: 'https://github.com/walletchan/walletchan/blob/0606edebdc0af45f8214ec9642b973ec4202c368/apps/extension/src/chrome/simulation/erc1155Enrichment.ts#not-line-specific',
+					},
+					{
+						explanation:
+							'Verified single, batch and nested transfers with the shipped simulator on a local Anvil chain.',
+						url: 'https://github.com/walletchan/walletchan/blob/0606edebdc0af45f8214ec9642b973ec4202c368/apps/extension/tests/simulation/erc1155Simulation.integration.test.ts#not-line-specific',
+					},
+					{
+						explanation:
+							'WalletChan warns that the Walletbeat test transaction is likely to fail onchain. The test used a function that always reverts and a local signature lookup.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-failure.png',
+						label: 'WalletChan transaction request for a transaction that always fails',
+						lastRetrieved: '2026-12-27',
+					},
+					{
+						explanation:
+							'Block-dependent transactions show one simulated outcome, without refresh or a nondeterminism warning.',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/AssetChanges/useAssetChangesSimulation.ts#not-line-specific',
 					},
 				],
 				erc4361: supported({
 					ref: {
 						explanation:
-							'WalletChan shows Sign-In with Ethereum requests as a sign-in screen with the URI, issue time, expiration, and nonce. It also warns about problems in the message. The warnings in this screenshot are about the test message.',
-						file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-siwe-sign-in.png',
+							'Sign-In with Ethereum review shows the URI, issue time, expiration, and nonce. It confirms that the site, chain, and account match.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-siwe.png',
 						label: 'WalletChan sign-in screen for an ERC-4361 request',
 					},
 				}),
-				erc7730: supported({
+				erc7730: supported<WithRef<SoftwareWalletErc7730>>({
 					ref: [
 						{
 							explanation:
 								'WalletChan shows a USDC approval with the token, the amount, and the spender.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-usdc-approval-calldata.png',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-approve-1-details.png',
 							label: 'WalletChan token approval request for USDC',
 						},
 						{
 							explanation:
 								'WalletChan uses the ERC-7730 descriptor for Aave to show the supplied amount and the collateral recipient.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-aave-supply.png',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-supply-1-funded.png',
 							label: 'WalletChan transaction request for an Aave supply',
 						},
 						{
 							explanation:
-								'WalletChan shows each call of an EIP-5792 batch that approves USDC and supplies it to Aave.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-eoa-batch-approve-supply.png',
-							label: 'WalletChan batch request for a USDC approval and an Aave supply',
-						},
-						{
-							explanation:
-								'For a Safe{Wallet} transaction that supplies to Aave, WalletChan shows only the "Exec Transaction" action. The inner call is available only as generic decoded calldata under Advanced details.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-safe-nested-aave-supply.png',
+								'A Safe{Wallet} execution shows the nested Aave action, amount, and collateral recipient by default. Tested with Safe 1.4.1 on a local Ethereum test network.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-safe-supply.png',
 							label: 'WalletChan transaction request for a Safe{Wallet} Aave supply',
 						},
 						{
 							explanation:
-								'For a Safe{Wallet} MultiSend that approves USDC and supplies it to Aave, WalletChan shows only the "Exec Transaction" action. The inner calls are available only as generic decoded calldata under Advanced details.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-safe-multisend-approve-supply.png',
+								'Safe{Wallet} MultiSend review shows the nested approval and supply details by default. Safe balance changes are not shown in the asset-change panel.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-safe-multisend.png',
 							label:
 								'WalletChan transaction request for a Safe{Wallet} batched approval and supply',
+						},
+						{
+							explanation:
+								'Safe proxy lookup falls back to the singleton descriptor. Nested calldata is then rendered recursively, with a local descriptor that unpacks each Safe MultiSend call.',
+							url: [
+								'https://github.com/walletchan/walletchan/blob/2ae14a166caf2fe0bf8eb96cc38725d89ecddd44/apps/extension/src/chrome/clearSigning/descriptorResolver.ts#not-line-specific',
+								'https://github.com/walletchan/walletchan/blob/2ae14a166caf2fe0bf8eb96cc38725d89ecddd44/apps/extension/src/components/ClearSigning/renderers/NestedCalldata.tsx#not-line-specific',
+								'https://github.com/walletchan/walletchan/blob/2ae14a166caf2fe0bf8eb96cc38725d89ecddd44/apps/extension/src/lib/clearSigning/builtinDescriptors.ts#not-line-specific',
+							],
 						},
 					],
 					[ComplexBenchmarkTransactions.USDC_APPROVAL]: {
@@ -444,11 +724,11 @@ export const walletchan: SoftwareWallet = {
 						decoded: DataDisplayOptions.SHOWN_BY_DEFAULT,
 					},
 					[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_SUPPLY_NESTED]: {
-						decoded: DataDisplayOptions.NOT_IN_UI,
+						decoded: DataDisplayOptions.SHOWN_BY_DEFAULT,
 					},
 					[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]:
 						{
-							decoded: DataDisplayOptions.NOT_IN_UI,
+							decoded: DataDisplayOptions.SHOWN_BY_DEFAULT,
 						},
 					[ComplexBenchmarkTransactions.AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]: {
 						decoded: DataDisplayOptions.SHOWN_BY_DEFAULT,
@@ -459,13 +739,13 @@ export const walletchan: SoftwareWallet = {
 						{
 							explanation:
 								'Under Advanced details, WalletChan shows the calldata as decoded fields or raw hex with a copy button. It also shows the calldata digest.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-usdc-approval-calldata.png',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-approve-1-details.png',
 							label: 'WalletChan raw calldata and calldata digest for a USDC approval',
 						},
 						{
 							explanation:
-								'WalletChan shows the EIP-712 fields by default. Under Advanced details, it shows the EIP-712 digest, the domain hash, and the message hash.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-eip712-struct-and-digests.png',
+								'WalletChan shows the EIP-712 fields by default. Under Advanced details, it offers the EIP-712 digest and a Hash details control for the domain and message hashes.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-typed-details.png',
 							label: 'WalletChan EIP-712 signature request with digests',
 						},
 					],
@@ -501,9 +781,11 @@ export const walletchan: SoftwareWallet = {
 						transactionOutcome: TransactionOutcome.EXPLAINED,
 					},
 					[BasicBenchmarkTransactions.ERC_1155_TRANSFER]: {
-						transactionOutcome: TransactionOutcome.NOT_EXPLAINED,
+						transactionOutcome: TransactionOutcome.EXPLAINED,
 					},
-					[BasicBenchmarkTransactions.ZKSYNC_USDC_TRANSFER]: null,
+					[BasicBenchmarkTransactions.ZKSYNC_USDC_TRANSFER]: {
+						transactionOutcome: TransactionOutcome.EXPLAINED,
+					},
 					[ComplexBenchmarkTransactions.USDC_APPROVAL]: {
 						transactionOutcome: TransactionOutcome.EXPLAINED,
 					},
@@ -511,11 +793,11 @@ export const walletchan: SoftwareWallet = {
 						transactionOutcome: TransactionOutcome.EXPLAINED,
 					},
 					[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_SUPPLY_NESTED]: {
-						transactionOutcome: TransactionOutcome.NOT_EXPLAINED,
+						transactionOutcome: TransactionOutcome.EXPLAINED,
 					},
 					[ComplexBenchmarkTransactions.SAFEWALLET_AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]:
 						{
-							transactionOutcome: TransactionOutcome.NOT_EXPLAINED,
+							transactionOutcome: TransactionOutcome.EXPLAINED,
 						},
 					[ComplexBenchmarkTransactions.AAVE_USDC_APPROVE_SUPPLY_BATCH_NESTED_MULTISEND]: {
 						transactionOutcome: TransactionOutcome.EXPLAINED,
@@ -530,17 +812,58 @@ export const walletchan: SoftwareWallet = {
 			},
 		},
 		selfSovereignty: {
-			permissionsManagement: null,
+			permissionsManagement: {
+				ref: [
+					{
+						explanation:
+							'Transaction review can inspect and revoke residual ERC-20 allowances. There is no wallet-wide inventory or equivalent NFT approval management.',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/approvalCleanup/detection.ts#not-line-specific',
+					},
+					{
+						explanation:
+							'The review of an Aave supply shows the remaining USDC allowance and a Revoke action. This request was tested on a local Ethereum test network and rejected without signing.',
+						file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-supply-1-funded.png',
+						label: 'WalletChan transaction review with residual approval cleanup',
+						lastRetrieved: '2026-12-27',
+					},
+					{
+						explanation:
+							'Same-chain swaps approve the input amount. Bridges use the approval amount specified by the route.',
+						url: [
+							'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Swap/prepareSameChainSwap.ts#not-line-specific',
+							'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Swap/prepareBridgeSwap.ts#not-line-specific',
+						],
+					},
+				],
+				approvalsManagement: supported({
+					erc1155Approvals: SpendingApprovalsControl.CANNOT_INSPECT,
+					erc20Approvals: SpendingApprovalsControl.CAN_INSPECT_AND_REVOKE,
+					erc721Approvals: SpendingApprovalsControl.CANNOT_INSPECT,
+				}),
+				builtInSwapApprovals: BuiltInSwapDefaultApprovalBehavior.MINIMAL_AMOUNT,
+			},
 			transactionSubmission: {
 				l1: {
-					ref: refTodo,
-					selfBroadcastViaDirectGossip: null,
-					selfBroadcastViaSelfHostedNode: null,
+					ref: {
+						explanation:
+							'Standard transfers use the configured RPC. Eligible Ethereum swaps default to Flashbots.',
+						label: 'WalletChan raw transaction submission',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/localSigning/transactionBroadcast.ts#not-line-specific',
+					},
+					selfBroadcastViaDirectGossip: notSupported,
+					selfBroadcastViaSelfHostedNode: featureSupported,
 				},
 				l2: {
-					[TransactionSubmissionL2Type.arbitrum]: null,
-					[TransactionSubmissionL2Type.opStack]: null,
-					ref: refTodo,
+					[TransactionSubmissionL2Type.arbitrum]:
+						TransactionSubmissionL2Support.SUPPORTED_WITH_FORCE_INCLUSION_OF_ARBITRARY_TRANSACTIONS,
+					[TransactionSubmissionL2Type.opStack]:
+						TransactionSubmissionL2Support.SUPPORTED_WITH_FORCE_INCLUSION_OF_ARBITRARY_TRANSACTIONS,
+					ref: {
+						explanation:
+							'WalletChan supports force inclusion through OP Stack portals and Arbitrum delayed inboxes. Ledger and Trezor can sign eligible single transactions.',
+						label: 'WalletChan force inclusion',
+						url: 'https://docs.walletchan.com/transactions/force-inclusion',
+					},
 				},
 			},
 		},
@@ -580,7 +903,7 @@ export const walletchan: SoftwareWallet = {
 						},
 					},
 				}),
-				erc20L1Transfer: supported({
+				erc20L1Transfer: supported<OperationFeeDisplay>({
 					ref: [
 						{
 							explanation:
@@ -588,6 +911,18 @@ export const walletchan: SoftwareWallet = {
 							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-erc20-send.png',
 							label: 'WalletChan transaction request screen for a USDC send on Ethereum',
 						},
+						{
+							explanation:
+								'USDC transfers show gas in ETH and fiat, with no wallet fee. Ethereum review screenshots use a local test network and sample prices.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-transfer-1-funded.png',
+							label: 'WalletChan USDC transfer review with gas fees',
+							lastRetrieved: '2026-12-27',
+						},
+						{
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-transfer-1-funded-fee.png',
+							label: 'WalletChan USDC transfer with gas fee details open',
+							lastRetrieved: '2026-12-27',
+						},
 					],
 					fees: {
 						feesInvolved: {
@@ -611,7 +946,7 @@ export const walletchan: SoftwareWallet = {
 						},
 					},
 				}),
-				ethL1Transfer: supported({
+				ethL1Transfer: supported<OperationFeeDisplay>({
 					ref: [
 						{
 							explanation:
@@ -619,6 +954,12 @@ export const walletchan: SoftwareWallet = {
 							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-eth-send.png',
 							label: 'WalletChan transaction request screen for an ETH send on Ethereum',
 						},
+						{
+							explanation: 'ETH transfers show gas in ETH and fiat by default, with no wallet fee.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-review-eth.png',
+							label: 'WalletChan ETH transfer review with gas fees',
+							lastRetrieved: '2026-12-27',
+						},
 					],
 					fees: {
 						feesInvolved: {
@@ -642,13 +983,18 @@ export const walletchan: SoftwareWallet = {
 						},
 					},
 				}),
-				uniswapUSDCToEtherSwap: supported({
+				uniswapUSDCToEtherSwap: supported<OperationFeeDisplay>({
 					ref: [
 						{
 							explanation:
 								'The transaction request screen shows the gas fee in US dollars and in ETH. No wallet fee is added to transactions from Uniswap.',
 							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-uniswap-swap.png',
 							label: 'WalletChan transaction request screen for a Uniswap swap of ETH to USDC',
+						},
+						{
+							explanation:
+								'External swap review shows gas separately and protocol fees within the simulated output, with no wallet fee. Source-reviewed, without a full Uniswap frontend retest.',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/GasEstimate/GasFeeTrigger.tsx#not-line-specific',
 						},
 					],
 					fees: {
@@ -674,7 +1020,30 @@ export const walletchan: SoftwareWallet = {
 					},
 				}),
 			},
-			orderflowPractices: null,
+			orderflowPractices: {
+				disclosure: {
+					ref: {
+						explanation: 'Eligible same-chain swaps show Private or Public during review.',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Swap/SwapSubmissionRoute.tsx#not-line-specific',
+					},
+					afterSingleAction: OrderflowDisclosureLevel.MENTIONED,
+					byDefault: OrderflowDisclosureLevel.MENTIONED,
+				},
+				practicesPage: notSupportedWithRef({
+					ref: {
+						explanation:
+							'The privacy policy lists service providers, but does not provide a dated orderflow practices page with auction defaults, controls and onchain verification instructions.',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/PRIVACY_POLICY.md#not-line-specific',
+					},
+				}),
+				userCanRemoveAuctioning: supported({
+					ref: {
+						explanation:
+							'Users can bypass private swap submission by selecting their own RPC per network. The provider controls subsequent routing.',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/constants/swapSubmission.ts#not-line-specific',
+					},
+				}),
+			},
 			releaseTransparency: {
 				artifactSigning: null,
 				dependencyAgeGate: null,
@@ -697,15 +1066,15 @@ export const walletchan: SoftwareWallet = {
 			ref: [
 				{
 					explanation:
-						'Private key and seed phrase accounts report atomic batch support on each network where WalletChan can run the batch as a single transaction.',
+						'Local and GridPlus accounts support atomic batches on eligible networks. GridPlus users can opt out per account. WalletConnect accounts report the connected wallet’s capabilities.',
 					label: 'WalletChan batch capability code',
-					url: 'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/apps/extension/src/chrome/batch/batchCapabilities.ts#L61-L105',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/batch/batchCapabilities.ts#not-line-specific',
 				},
 				{
 					explanation:
 						'On networks with EIP-7702, such as Ethereum, WalletChan upgrades the account with a default smart account contract if it has none.',
 					label: 'WalletChan smart account selection code',
-					url: 'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/apps/extension/src/utils/delegationResolution.ts#L11-L17',
+					url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/utils/delegationResolution.ts#L11-L17',
 				},
 			],
 			atomicMultiTransactions: featureSupported,

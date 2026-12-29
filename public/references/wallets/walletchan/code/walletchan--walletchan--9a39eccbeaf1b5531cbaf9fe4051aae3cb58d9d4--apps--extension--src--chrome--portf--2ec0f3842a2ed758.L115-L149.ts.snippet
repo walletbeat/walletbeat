@@ -1,8 +1,8 @@
 {
 	"highlightRanges": [
 		{
-			"first": 114,
-			"last": 141
+			"first": 115,
+			"last": 149
 		}
 	],
 	"segments": [
@@ -10,7 +10,7 @@
 			"lines": [
 				"}> {"
 			],
-			"startLine": 73
+			"startLine": 75
 		},
 		{
 			"lines": [
@@ -21,12 +21,10 @@
 				"    ],",
 				"  ) => {"
 			],
-			"startLine": 97
+			"startLine": 96
 		},
 		{
 			"lines": [
-				"      }",
-				"",
 				"      const addr = address as Address;",
 				"      let successfulBalanceReads = 0;",
 				"      let failedBalanceReads = 0;",
@@ -36,14 +34,10 @@
 				"      const calls: OnchainBalanceCall[] = [];",
 				"",
 				"      for (const entry of entries) {",
-				"        const isNative =",
-				"          entry.token.contractAddress === \"native\" ||",
-				"          entry.token.contractAddress === \"0x0000000000000000000000000000000000000000\";",
-				"",
 				"        calls.push({",
 				"          entryIndex: entry.index,",
 				"          token: entry.token,",
-				"          contract: isNative",
+				"          contract: isNativeToken(entry.token)",
 				"            ? {",
 				"                address: MULTICALL3_ADDRESS,",
 				"                abi: multicall3Abi,",
@@ -59,10 +53,23 @@
 				"        });",
 				"      }",
 				"",
-				"      if (calls.length === 0) return;",
-				"      checkedChainIds.add(chainId);"
+				"      checkedChainIds.add(chainId);",
+				"",
+				"      // Process in chunks to avoid oversized RPC requests",
+				"      for (let i = 0; i < calls.length; i += MULTICALL_BATCH_SIZE) {",
+				"        if (!(await getClient(chainId))) return;",
+				"        const chunk = calls.slice(i, i + MULTICALL_BATCH_SIZE);",
+				"        try {",
+				"          const results = await client.multicall({",
+				"            contracts: chunk.map((c) => c.contract),",
+				"            multicallAddress: MULTICALL3_ADDRESS,",
+				"          });",
+				"",
+				"          await Promise.all(results.map(async (result: any, j: number) => {",
+				"            if (result.status === \"success\") {",
+				"              successfulBalanceReads += 1;"
 			],
-			"startLine": 110
+			"startLine": 111
 		}
 	]
 }
