@@ -109,7 +109,7 @@ Deeper data across @CoinbaseWallet's browser extension, @safe, @zerion, @Rabby_i
 
 Wallet security news:
 
-Ledger confirmed a signing flaw that can let an attacker derive a private key from enough signatures. It affects Taproot accounts that sent bitcoin with a Bitcoin app older than 2.6.0, plus seven other apps. Recovery phrases are not affected.
+Ledger confirmed a signing flaw that can let an attacker derive a private key from enough signatures. It affects Taproot accounts that sent bitcoin with an outdated Bitcoin app, and keys used with a few other device apps. Recovery phrases are not affected.
 
 Update, then move your funds, following Ledger's steps.
 
