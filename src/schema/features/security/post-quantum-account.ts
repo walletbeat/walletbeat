@@ -17,12 +17,18 @@ export enum PostQuantumSignatureScheme {
 	FN_DSA = 'FN_DSA',
 }
 
-/** Human-readable names of post-quantum signature schemes. */
-export const postQuantumSignatureSchemeNames: Record<PostQuantumSignatureScheme, string> = {
-	[PostQuantumSignatureScheme.LEAN_SPHINCS]: 'leanSPHINCS',
-	[PostQuantumSignatureScheme.SLH_DSA]: 'SLH-DSA',
-	[PostQuantumSignatureScheme.ML_DSA]: 'ML-DSA',
-	[PostQuantumSignatureScheme.FN_DSA]: 'FN-DSA',
+/** Human-readable name of a post-quantum signature scheme. */
+export function postQuantumSignatureSchemeName(scheme: PostQuantumSignatureScheme): string {
+	switch (scheme) {
+		case PostQuantumSignatureScheme.LEAN_SPHINCS:
+			return 'leanSPHINCS'
+		case PostQuantumSignatureScheme.SLH_DSA:
+			return 'SLH-DSA'
+		case PostQuantumSignatureScheme.ML_DSA:
+			return 'ML-DSA'
+		case PostQuantumSignatureScheme.FN_DSA:
+			return 'FN-DSA'
+	}
 }
 
 /**

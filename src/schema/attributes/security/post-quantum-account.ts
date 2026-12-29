@@ -10,7 +10,7 @@ import {
 	EcdsaAuthority,
 	type PostQuantumAccount,
 	PostQuantumSignatureScheme,
-	postQuantumSignatureSchemeNames,
+	postQuantumSignatureSchemeName,
 } from '@/schema/features/security/post-quantum-account'
 import { isSupported, notSupported, type Support, supported } from '@/schema/features/support'
 import { refNotNecessary, type WithRef } from '@/schema/reference'
@@ -46,7 +46,7 @@ function evaluatePostQuantumAccount(
 
 	ctx.addRef(account.formalVerification)
 
-	const schemeName = postQuantumSignatureSchemeNames[account.signatureScheme]
+	const schemeName = postQuantumSignatureSchemeName(account.signatureScheme)
 
 	if (account.ecdsaAuthority === EcdsaAuthority.ACTIVE) {
 		return ctx.build({
