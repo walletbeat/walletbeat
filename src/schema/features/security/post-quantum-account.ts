@@ -1,4 +1,4 @@
-import type { WithRef } from '@/schema/reference'
+import type { MustRef, WithRef } from '@/schema/reference'
 
 import type { Support } from '../support'
 
@@ -74,5 +74,5 @@ export interface PostQuantumAccount {
 	 * Has the account's signature verification code been formally verified?
 	 * The reference should point to the proofs or to the verification report.
 	 */
-	formalVerification: WithRef<Support>
+	formalVerification: MustRef<Support>
 }
