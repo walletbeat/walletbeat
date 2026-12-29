@@ -14,7 +14,7 @@ export const mewWallet: SoftwareWallet = {
 		coinspectId: 'mew-wallet',
 		contributors: [mattmatt],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-22',
+		lastUpdated: '2026-12-29',
 		urls: {
 			appstore: 'https://apps.apple.com/us/app/mew-wallet-trade-invest/id1464614025',
 			docs: ['https://help.myetherwallet.com/en/collections/3868766-mew-mobile-app'],
@@ -58,9 +58,10 @@ export const mewWallet: SoftwareWallet = {
 			walletAppLicense: {
 				ref: [
 					{
-						explanation: 'The ethereum.org listing shows that MEW wallet is not open source.',
-						label: 'MEW wallet on ethereum.org',
-						url: 'https://ethereum.org/wallets/find-wallet/mew-wallet/',
+						explanation:
+							'The MEW wallet GitHub organization publishes libraries, but not the source code of the wallet app. Some of the repositories use the MIT license, and most have no license file.',
+						label: 'MEW wallet GitHub organization',
+						url: 'https://github.com/mewwallet',
 					},
 				],
 				license: SourceNotAvailableLicense.PROPRIETARY,
