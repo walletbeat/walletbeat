@@ -1,0 +1,47 @@
+---
+import { defaultNavigationItems } from '@/constants/navigation'
+import { ratedSoftwareWallets } from '@/data/software-wallets'
+import Layout from '@/layouts/Layout.astro'
+import { evaluateWalletOnFlatTest } from '@/schema/flat-test'
+import { softwareWalletPqaiTest } from '@/schema/pqai/software-wallet-pqai'
+import { getWalletUrl } from '@/utils/urls'
+import Navigation from '@/views/Navigation.astro'
+import FlatTestPage, { type FlatTestPageWallet } from '@/views/FlatTestPage.svelte'
+
+import { Content, frontmatter } from './pqai.md'
+
+const wallets = Object.values(ratedSoftwareWallets).flatMap((wallet): FlatTestPageWallet[] => {
+	const evaluation = evaluateWalletOnFlatTest(wallet, softwareWalletPqaiTest)
+
+	if (evaluation === 'NOT_APPLICABLE') {
+		return []
+	}
+
+	return [
+		{
+			id: wallet.metadata.id,
+			displayName: wallet.metadata.displayName,
+			href: getWalletUrl(wallet),
+			iconSrc: `/images/wallets/${wallet.metadata.id}.${wallet.metadata.iconExtension}`,
+			result: evaluation.result,
+			criteria: evaluation.criteria,
+		},
+	]
+})
+---
+
+<Layout
+	metadata={{
+		title: `${frontmatter.title} - Walletbeat`,
+		description: frontmatter.description,
+		keywordsAfter: ['PQAI', 'post-quantum', 'criteria', 'evaluation'],
+	}}
+>
+	<Navigation slot='nav' navigationItems={defaultNavigationItems} />
+
+	<main data-column-item='flexible' data-sticky-container>
+		<FlatTestPage test={softwareWalletPqaiTest} {wallets}>
+			<Content />
+		</FlatTestPage>
+	</main>
+</Layout>

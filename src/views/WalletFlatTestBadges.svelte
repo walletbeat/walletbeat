@@ -1,6 +1,8 @@
 <script lang="ts">
 	// Types/constants
+	import { lucideNavigationIcons } from '@/icons/lucide-navigation-icons'
 	import walkawayTestIcon from '../../resources/files/wbicons/wbicons-complex/walkaway_test.svg?raw'
+	import { getWalletPqaiEvaluation } from '@/schema/pqai/software-wallet-pqai'
 	import { StageCriterionRating, stageCriterionRatings } from '@/schema/stages'
 	import { getWalletWalkawayEvaluation } from '@/schema/walkaway/software-wallet-walkaway'
 	import type { RatedWalletStageSlice } from '@/utils/stage'
@@ -28,6 +30,11 @@
 				evaluation: getWalletWalkawayEvaluation(wallet),
 				href: '/walkaway/',
 				icon: walkawayTestIcon,
+			},
+			{
+				evaluation: getWalletPqaiEvaluation(wallet),
+				href: '/pqai/',
+				icon: lucideNavigationIcons.ICON_ATOM,
 			},
 		].flatMap(({ evaluation, ...display }) =>
 			evaluation !== 'NOT_APPLICABLE' && evaluation.result === StageCriterionRating.PASS
