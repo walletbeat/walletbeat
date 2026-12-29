@@ -12,7 +12,13 @@ import {
 	PostQuantumSignatureScheme,
 	postQuantumSignatureSchemeName,
 } from '@/schema/features/security/post-quantum-account'
-import { isSupported, notSupported, type Support, supported } from '@/schema/features/support'
+import {
+	isSupported,
+	notSupported,
+	notSupportedWith,
+	type Support,
+	supported,
+} from '@/schema/features/support'
 import { refNotNecessary, type WithRef } from '@/schema/reference'
 import { verifiabilityRequiresAtLeastOneReference } from '@/schema/verifiability'
 import { WalletType } from '@/schema/wallet-types'
@@ -118,7 +124,7 @@ const exampleAccount: PostQuantumAccount = {
 	signatureScheme: PostQuantumSignatureScheme.LEAN_SPHINCS,
 	defaultForNewAccounts: true,
 	ecdsaAuthority: EcdsaAuthority.NEVER_EXISTED,
-	formalVerification: supported({ ref: refNotNecessary }),
+	formalVerification: supported({ ref: 'https://example.com/formal-verification' }),
 }
 
 export const postQuantumAccount: Attribute = {
@@ -187,7 +193,9 @@ export const postQuantumAccount: Attribute = {
 					EvaluationContext.forTest(() => postQuantumAccount),
 					supported({
 						...exampleAccount,
-						formalVerification: { ...notSupported, ref: refNotNecessary },
+						formalVerification: notSupportedWith({
+							ref: 'https://example.com/formal-verification',
+						}),
 						ref: refNotNecessary,
 					}),
 				),

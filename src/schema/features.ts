@@ -16,6 +16,7 @@ import type { PostQuantumMigration } from './features/ecosystem/post-quantum-mig
 import type { AddressResolution } from './features/privacy/address-resolution'
 import type { AppIsolation as AppIsolation } from './features/privacy/app-isolation'
 import type { CollectionPolicy, DataCollection } from './features/privacy/data-collection'
+import type { DefaultL1RpcConfiguration } from './features/privacy/default-l1-rpc'
 import type { HardwarePrivacySupport } from './features/privacy/hardware-privacy'
 import type { TransactionPrivacy } from './features/privacy/transaction-privacy'
 import type { WalletProfile } from './features/profile'
@@ -243,6 +244,9 @@ export type WalletSoftwareFeatures = WalletBaseFeatures & {
 	privacy: WalletBaseFeatures['privacy'] & {
 		/** Does the wallet isolate data between apps? */
 		appIsolation: VariantFeature<Nullable<AppIsolation>>
+
+		/** The RPC endpoints that the wallet uses for Ethereum L1 by default. */
+		defaultL1Rpc: VariantFeature<DefaultL1RpcConfiguration>
 	}
 
 	/** Self-sovereignty features. */
@@ -442,6 +446,7 @@ export interface ResolvedFeatures {
 		hardwarePrivacy: ResolvedFeature<HardwarePrivacySupport>
 		transactionPrivacy: ResolvedFeature<TransactionPrivacy>
 		appIsolation: ResolvedFeature<AppIsolation>
+		defaultL1Rpc: ResolvedFeature<DefaultL1RpcConfiguration>
 	}
 	selfSovereignty: {
 		transactionSubmission: ResolvedFeature<TransactionSubmission>
@@ -639,6 +644,7 @@ export function resolveFeatures(
 			appIsolation: nullable(
 				softwareFeat('privacy.appIsolation', features => features.privacy.appIsolation),
 			),
+			defaultL1Rpc: softwareFeat('privacy.defaultL1Rpc', features => features.privacy.defaultL1Rpc),
 		},
 		selfSovereignty: {
 			transactionSubmission: nullable(

@@ -34,6 +34,7 @@ _Auto-generated from TypeScript source. Run `pnpm fix` to regenerate._
 - [`src/schema/features/privacy/address-resolution.ts`](#srcschemafeaturesprivacyaddress-resolutionts)
 - [`src/schema/features/privacy/app-isolation.ts`](#srcschemafeaturesprivacyapp-isolationts)
 - [`src/schema/features/privacy/data-collection.ts`](#srcschemafeaturesprivacydata-collectionts)
+- [`src/schema/features/privacy/default-l1-rpc.ts`](#srcschemafeaturesprivacydefault-l1-rpcts)
 - [`src/schema/features/privacy/hardware-privacy.ts`](#srcschemafeaturesprivacyhardware-privacyts)
 - [`src/schema/features/privacy/transaction-privacy.ts`](#srcschemafeaturesprivacytransaction-privacyts)
 - [`src/schema/features/profile.ts`](#srcschemafeaturesprofilets)
@@ -161,6 +162,9 @@ type WalletSoftwareFeatures = WalletBaseFeatures & {
 	privacy: WalletBaseFeatures['privacy'] & {
 		/** Does the wallet isolate data between apps? */
 		appIsolation: VariantFeature<Nullable<AppIsolation>>
+
+		/** The RPC endpoints that the wallet uses for Ethereum L1 by default. */
+		defaultL1Rpc: VariantFeature<DefaultL1RpcConfiguration>
 	}
 
 	/** Self-sovereignty features. */
@@ -317,6 +321,7 @@ A set of features about a specific wallet variant. All features are resolved to 
   - `hardwarePrivacy` (`ResolvedFeature<HardwarePrivacySupport>`)
   - `transactionPrivacy` (`ResolvedFeature<TransactionPrivacy>`)
   - `appIsolation` (`ResolvedFeature<AppIsolation>`)
+  - `defaultL1Rpc` (`ResolvedFeature<DefaultL1RpcConfiguration>`)
 - `selfSovereignty` (object)
   - `transactionSubmission` (`ResolvedFeature<TransactionSubmission>`)
   - `interoperability` (`ResolvedFeature<InteroperabilitySupport>`)
@@ -1408,6 +1413,74 @@ A collection of data that a wallet collects. See `resources/docs/wallet-testing/
 - `[UserFlow.MAKE_TRANSACTION]` (`DataCollectionForUserFlowOrUnsupported`): What data is collected during the transaction review/signing flow?
 - `[UserFlow.APP_CONNECTION]` (`DataCollectionForUserFlowOrUnsupported`): What data is collected when connecting to an app?
 - `[UserFlow.UNCLASSIFIED]` (`DataCollectionForFlow`, optional): What other data is collected but not covered in the other flows, if any?
+
+---
+
+## `src/schema/features/privacy/default-l1-rpc.ts`
+
+### Enum: `TlsKeyExchange`
+
+Key exchange that a TLS connection uses to agree on its encryption key.
+
+- `X25519_ML_KEM_768` = `'X25519_ML_KEM_768'`: Hybrid of X25519 and ML-KEM-768 (TLS group `0x11ec`).
+- `P256_ML_KEM_768` = `'P256_ML_KEM_768'`: Hybrid of P-256 and ML-KEM-768 (TLS group `0x11eb`).
+- `P384_ML_KEM_1024` = `'P384_ML_KEM_1024'`: Hybrid of P-384 and ML-KEM-1024 (TLS group `0x11ed`).
+- `CLASSICAL` = `'CLASSICAL'`: Any key exchange without a post-quantum component, such as X25519 alone.
+
+---
+
+### Enum: `TlsCertificateKeyType`
+
+Type of the public key in a TLS certificate.
+
+- `ECDSA` = `'ECDSA'`: Elliptic-curve key, which a quantum computer can break.
+- `RSA` = `'RSA'`: RSA key, which a quantum computer can break.
+- `ML_DSA` = `'ML_DSA'`: Post-quantum lattice-based key, standardized as FIPS 204.
+
+---
+
+### Interface: `TlsConnection`
+
+Properties of the TLS connection between the wallet and an RPC endpoint.
+
+- `keyExchange` (`TlsKeyExchange`): The key exchange that the wallet and the endpoint agree on. This determines whether traffic recorded today can be decrypted later.
+
+  To test: capture the wallet's own connection to the endpoint with Wireshark, and look at the `key_share` group in the Server Hello message. Both sides must support a post-quantum group for it to be used, so testing the endpoint with another client is not enough.
+
+- `certificateKeyType` (`TlsCertificateKeyType`): The type of public key in the endpoint's certificate. This determines whether a quantum computer could impersonate the endpoint. It has no effect on traffic recorded before such a computer exists.
+
+  To test: run `openssl s_client -connect <host>:443 -servername <host> </dev/null | openssl x509 -noout -text` and look at "Public Key Algorithm".
+
+---
+
+### Interface: `DefaultL1RpcEndpoint`
+
+An Ethereum L1 RPC endpoint that the wallet uses by default.
+
+- `host` (`string`): Host name of the endpoint, without protocol, path, or API key. If the wallet reaches an RPC provider through a proxy, this is the host name of the proxy.
+- `tls` (`TlsConnection | 'NO_TLS'`): The TLS connection to the endpoint, or `NO_TLS` if it is not encrypted.
+
+---
+
+### Interface: `DefaultL1Rpc`
+
+The RPC endpoints that the wallet uses for Ethereum L1 (chain ID 1) when the user has not changed any setting.
+
+RPC requests reveal the user's addresses and IP address. An attacker can record this traffic today, and decrypt it once a quantum computer exists.
+
+To test: install the wallet fresh, create an account, and record network traffic. Look for JSON-RPC requests about Ethereum L1, such as `eth_getBalance`.
+
+- `endpoints` (`NonEmptyArray<DefaultL1RpcEndpoint>`): All default endpoints, including the ones used as fallback.
+
+---
+
+### Type: `DefaultL1RpcConfiguration`
+
+Default Ethereum L1 RPC configuration. `NO_DEFAULT_L1_RPC` means that the wallet makes no L1 RPC request until the user chooses an endpoint.
+
+```typescript
+type DefaultL1RpcConfiguration = WithRef<DefaultL1Rpc> | 'NO_DEFAULT_L1_RPC'
+```
 
 ---
 
