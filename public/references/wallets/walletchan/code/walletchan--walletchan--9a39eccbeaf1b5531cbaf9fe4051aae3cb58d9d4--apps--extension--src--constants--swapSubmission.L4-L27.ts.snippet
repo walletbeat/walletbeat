@@ -1,0 +1,46 @@
+{
+	"highlightRanges": [
+		{
+			"first": 4,
+			"last": 27
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import { PRIVATE_SWAP_RPCS } from \"./externalUrls\";",
+				"import type { SwapTxEntry } from \"../chrome/transactions/swaps/types\";",
+				"",
+				"/** The same decision covers the review, approvals and the final swap. */",
+				"export function privateSwapRpc(chainId: number, entries: readonly SwapTxEntry[]) {",
+				"  if (!entries.some(entry => entry.swapMeta) ||",
+				"      entries.some(entry => entry.bridge || entry.rescueOutput || entry.tx.chainId !== chainId)) return;",
+				"  return PRIVATE_SWAP_RPCS[chainId];",
+				"}",
+				"",
+				"export type SwapRoute = \"private\" | { rpcUrl: string };",
+				"type Network = { rpcUrl?: string; swapUseRpc?: boolean };",
+				"",
+				"export function reviewedSwapEntries<T extends SwapTxEntry>(entries: T[], chainId: number, network?: Network): T[] {",
+				"  if (!network?.swapUseRpc || !privateSwapRpc(chainId, entries)) return entries;",
+				"  return [{ ...entries[0], reviewedSwapRpc: network.rpcUrl }, ...entries.slice(1)];",
+				"}",
+				"",
+				"/** Only a saved, exact match may override private submission. */",
+				"export function resolveSwapRoute(chainId: number, entries: readonly SwapTxEntry[], network?: Network): SwapRoute | undefined {",
+				"  if (!privateSwapRpc(chainId, entries)) return;",
+				"  const reviewed = entries[0].reviewedSwapRpc;",
+				"  if (reviewed === undefined) return \"private\";",
+				"  const route = { rpcUrl: reviewed };",
+				"  assertSwapRpcCurrent(route, network);",
+				"  return route;",
+				"}",
+				"",
+				"export function assertSwapRpcCurrent(route: { rpcUrl: string }, network?: Network) {",
+				"  if (!network?.swapUseRpc || !network.rpcUrl || network.rpcUrl !== route.rpcUrl)",
+				"    throw Error(\"Swap RPC changed. Review the swap again.\");"
+			],
+			"startLine": 1
+		}
+	]
+}
