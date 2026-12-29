@@ -21,6 +21,7 @@ import {
 	exampleSecurityAuditor,
 	exampleWalletDevelopmentCompany,
 } from '@/data/entities/example'
+import exampleRpc from '@/data/rpcs/example.rpc.com.json'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { AccountType, TransactionGenerationCapability } from '@/schema/features/account-support'
 import type { AddressResolutionData } from '@/schema/features/privacy/address-resolution'
@@ -36,7 +37,6 @@ import {
 	UserFlow,
 	WalletInfo,
 } from '@/schema/features/privacy/data-collection'
-import { TlsCertificateKeyType, TlsKeyExchange } from '@/schema/features/privacy/default-l1-rpc'
 import {
 	PrivateTransferTechnology,
 	StealthAddressUnlabeledBehavior,
@@ -132,6 +132,7 @@ import {
 } from '@/schema/features/transparency/release-transparency'
 import { type MustRef, type References, refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { parseRpcs } from '@/tools/rpc-collector/rpc-parser'
 import type { NonEmptyArray } from '@/types/utils/non-empty'
 import { nonEmptySet } from '@/types/utils/non-empty'
 
@@ -535,15 +536,8 @@ export const completedTemplate: SoftwareWallet = {
 			},
 			defaultL1Rpc: {
 				ref: refTodo,
-				endpoints: [
-					{
-						host: 'rpc.example.com',
-						tls: {
-							certificateKeyType: TlsCertificateKeyType.ECDSA,
-							keyExchange: TlsKeyExchange.X25519_ML_KEM_768,
-						},
-					},
-				],
+				endpoints: parseRpcs(exampleRpc),
+				offersPostQuantumTls: featureSupported,
 			},
 			privacyPolicy: 'https://example.com/privacy',
 			transactionPrivacy: {

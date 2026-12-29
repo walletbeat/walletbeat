@@ -15,6 +15,9 @@ import { getRepositoryRoot } from '@/utils/codebase'
 
 const rpcsDir = path.join(getRepositoryRoot(), 'data', 'rpcs')
 
+/** Used by the wallet template. There is no such server. */
+const exampleHost = 'example.rpc.com'
+
 const timeoutMs = 10_000
 
 /** Post-quantum key exchanges by their TLS group name, which spells ML-KEM as MLKEM. */
@@ -96,8 +99,9 @@ cli.command('<host>', 'Collect one RPC, such as mainnet.infura.io').action(colle
 
 cli.command('all', 'Collect every RPC in data/rpcs again').action(async () => {
 	const files = await readdir(rpcsDir)
+	const hosts = files.map(file => path.basename(file, '.json')).filter(host => host !== exampleHost)
 
-	await Promise.all(files.map(async file => await collect(path.basename(file, '.json'))))
+	await Promise.all(hosts.map(collect))
 })
 
 cli.help()

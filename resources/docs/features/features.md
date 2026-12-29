@@ -1441,12 +1441,9 @@ Type of the public key in a TLS certificate.
 
 ### Interface: `TlsConnection`
 
-Properties of the TLS connection between the wallet and an RPC endpoint.
+TLS setup of an RPC endpoint, as collected by `pnpm collect:rpc <host>`.
 
-- `keyExchange` (`TlsKeyExchange`): The key exchange that the wallet and the endpoint agree on. This determines whether traffic recorded today can be decrypted later.
-
-  To test: capture the wallet's own connection to the endpoint with Wireshark, and look at the `key_share` group in the Server Hello message. Both sides must support a post-quantum group for it to be used, so testing the endpoint with another client is not enough.
-
+- `keyExchange` (`TlsKeyExchange`): The key exchange that the endpoint picks for clients that support all of them. This determines whether traffic recorded today can be decrypted later.
 - `certificateKeyType` (`TlsCertificateKeyType`): The type of public key in the endpoint's certificate. This determines whether a quantum computer could impersonate the endpoint. It has no effect on traffic recorded before such a computer exists.
 
   To test: run `openssl s_client -connect <host>:443 -servername <host> </dev/null | openssl x509 -noout -text` and look at "Public Key Algorithm".
@@ -1471,6 +1468,7 @@ RPC requests reveal the user's addresses and IP address. An attacker can record 
 To test: install the wallet fresh, create an account, and record network traffic. Look for JSON-RPC requests about Ethereum L1, such as `eth_getBalance`.
 
 - `endpoints` (`NonEmptyArray<DefaultL1RpcEndpoint>`): All default endpoints, including the ones used as fallback.
+- `offersPostQuantumTls` (`Support | null`): Does the wallet itself support post-quantum key exchange? Both the wallet and the endpoint must support it for it to be used. Use `null` if this was not tested.
 
 ---
 

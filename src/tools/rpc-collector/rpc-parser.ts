@@ -3,6 +3,7 @@ import {
 	TlsCertificateKeyType,
 	TlsKeyExchange,
 } from '@/schema/features/privacy/default-l1-rpc'
+import { type NonEmptyArray, nonEmptyMap } from '@/types/utils/non-empty'
 import { Enum } from '@/utils/enum'
 
 const tlsKeyExchanges = new Enum<TlsKeyExchange>({
@@ -27,8 +28,7 @@ export interface RawRpc {
 	}
 }
 
-/** Parse a `data/rpcs/<host>.json` file, as written by `pnpm collect:rpc`. */
-export function parseRpc(raw: RawRpc): DefaultL1RpcEndpoint {
+function parseRpc(raw: RawRpc): DefaultL1RpcEndpoint {
 	return {
 		host: raw.host,
 		tls: {
@@ -36,4 +36,9 @@ export function parseRpc(raw: RawRpc): DefaultL1RpcEndpoint {
 			keyExchange: tlsKeyExchanges.assert(raw.tls.keyExchange),
 		},
 	}
+}
+
+/** Parse one or more `data/rpcs/<host>.json` files, as written by `pnpm collect:rpc`. */
+export function parseRpcs(...rpcs: NonEmptyArray<RawRpc>): NonEmptyArray<DefaultL1RpcEndpoint> {
+	return nonEmptyMap(rpcs, parseRpc)
 }

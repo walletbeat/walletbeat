@@ -1,6 +1,7 @@
 import type { NonEmptyArray } from '@/types/utils/non-empty'
 
 import type { WithRef } from '../../reference'
+import type { Support } from '../support'
 
 /** Key exchange that a TLS connection uses to agree on its encryption key. */
 export enum TlsKeyExchange {
@@ -44,16 +45,12 @@ export enum TlsCertificateKeyType {
 	ML_DSA = 'ML_DSA',
 }
 
-/** Properties of the TLS connection between the wallet and an RPC endpoint. */
+/** TLS setup of an RPC endpoint, as collected by `pnpm collect:rpc <host>`. */
 export interface TlsConnection {
 	/**
-	 * The key exchange that the wallet and the endpoint agree on.
-	 * This determines whether traffic recorded today can be decrypted later.
-	 *
-	 * To test: capture the wallet's own connection to the endpoint with
-	 * Wireshark, and look at the `key_share` group in the Server Hello message.
-	 * Both sides must support a post-quantum group for it to be used, so testing
-	 * the endpoint with another client is not enough.
+	 * The key exchange that the endpoint picks for clients that support all of
+	 * them. This determines whether traffic recorded today can be decrypted
+	 * later.
 	 */
 	keyExchange: TlsKeyExchange
 
@@ -96,6 +93,12 @@ export interface DefaultL1RpcEndpoint {
 export interface DefaultL1Rpc {
 	/** All default endpoints, including the ones used as fallback. */
 	endpoints: NonEmptyArray<DefaultL1RpcEndpoint>
+
+	/**
+	 * Does the wallet itself support post-quantum key exchange?
+	 * Both the wallet and the endpoint must support it for it to be used.
+	 */
+	offersPostQuantumTls: Support
 }
 
 /**

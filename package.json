@@ -52,6 +52,7 @@
 		"helios:wrap": "deploy/helios/helios-wrap.sh",
 		"coinspect:update": "deploy/coinspect/coinspect-update.sh",
 		"collect:manifests": "tsx src/tools/manifest-collector/manifest-collector.ts",
+		"collect:rpc": "tsx src/tools/rpc-collector/rpc-collector.ts",
 		"collect:snippets": "tsx src/tools/code-snippet-collector/code-snippet-collector.ts",
 		"collect:donations": "tsx src/tools/donations-snapshot/donations-snapshot.ts",
 		"collect:address-records": "tsx src/tools/address-records/address-records.ts",
