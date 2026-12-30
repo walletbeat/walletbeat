@@ -1461,6 +1461,14 @@ export const metamask: SoftwareWallet = {
 						url: 'https://github.com/MetaMask/metamask-extension/blob/590c4e96293baf990aefd4922bf648dfc7d4f427/ui/pages/confirmations/components/confirm/info/shared/advanced-details/advanced-details.tsx#L92-L112',
 					},
 					{
+						file: 'public/references/wallets/metamask/screenshots/2026-12-11-metamask-advanced-details-off.png',
+						label: 'MetaMask Aave supply request with advanced details off by default',
+					},
+					{
+						file: 'public/references/wallets/metamask/screenshots/2026-12-11-metamask-advanced-details-on.png',
+						label: 'MetaMask Aave supply request with advanced details toggled on',
+					},
+					{
 						explanation:
 							'MetaMask simulates a transaction that reverts and warns that it is likely to fail.',
 						file: 'public/references/wallets/metamask/screenshots/2026-02-23-transaction_legibility_6.png',

@@ -15,9 +15,7 @@ export const rudderstack: CorporateEntity & OffchainDataProvider = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: false,
 	},
-	crunchbase: {
-		type: 'NO_CRUNCHBASE_URL',
-	},
+	crunchbase: 'https://www.crunchbase.com/organization/rudderstack',
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: 'NO_ICON',
 	jurisdiction: 'San Francisco, California, United States',

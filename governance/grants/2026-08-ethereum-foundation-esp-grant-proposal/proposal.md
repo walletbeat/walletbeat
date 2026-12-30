@@ -162,7 +162,7 @@ Walletbeat pushes wallet teams to adopt ecosystem initiatives like clear signing
 and many others.
 
 See the
-[impact log](/resources/docs/impact/impact.md).
+[impact log](/src/content/about/impact/impact.md).
 
 ## Measured impact
 
@@ -197,8 +197,7 @@ _Depending on the stage of this project, provide metrics for the project's curre
   workshop on ERC-7730 and ERC-8213. We also ran a Brew workshop teaching attendees to
   capture wallet network traffic and find privacy leaks. Recordings and slides are public:
   <https://github.com/walletbeat/walletbeat/tree/beta/resources/talks>
-- Social proof log:
-  <https://github.com/walletbeat/walletbeat/blob/beta/resources/docs/social-proof/social-proof.md>
+- [Social proof log](/src/content/about/social-proof/social-proof.md)
 
 ## Success metrics
 
@@ -223,8 +222,8 @@ aligned values.
 
 _What domain expert or community feedback have you received for this project?_
 
-- [Impact log](/resources/docs/impact/impact.md)
-- [Social proof log](/resources/docs/social-proof/social-proof.md)
+- [Impact log](/src/content/about/impact/impact.md)
+- [Social proof log](/src/content/about/social-proof/social-proof.md)
 
 ## Open source license
 

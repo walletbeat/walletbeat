@@ -15,11 +15,11 @@ export const walletbeat: Entity = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: false,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: 'http://farcaster.xyz/walletbeat',
 	icon: 'NO_ICON',
 	jurisdiction: 'Ethereum',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: { type: 'VERIFIED_NO_LINKEDIN_URL_EXISTS' },
 	privacyPolicy: { type: 'NO_PRIVACY_POLICY' }, // No data collection
 	repoUrl: 'https://github.com/walletbeat/walletbeat',
 	twitter: 'http://x.com/walletbeat',

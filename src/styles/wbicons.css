@@ -127,6 +127,10 @@
 		--icon-content: '💸';
 	}
 
+	&[data-icon~='flower'] {
+		--icon-content: '✿';
+	}
+
 	&[data-icon~='free_and_open_source_license'] {
 		--icon-content: '❤️';
 	}
@@ -393,6 +397,10 @@
 
 	&[data-icon~='fee_transparency'] {
 		--icon-content: '💸';
+	}
+
+	&[data-icon~='flower'] {
+		--icon-content: '✿';
 	}
 
 	&[data-icon~='free_and_open_source_license'] {
@@ -785,6 +793,15 @@
 	---icon-ink-maxX-complex: 0.999;
 	---icon-ink-height-complex: 0.974;
 	---icon-ink-top-complex: 0.013;
+	---icon-ink-advance-complex: 1;
+}
+
+[data-icon~='flower'],
+[data-icon-metrics='flower'] {
+	---icon-ink-minX-complex: 0;
+	---icon-ink-maxX-complex: 1;
+	---icon-ink-height-complex: 0.971;
+	---icon-ink-top-complex: 0.014;
 	---icon-ink-advance-complex: 1;
 }
 
@@ -1388,6 +1405,15 @@
 	---icon-ink-maxX-simple: 1.000260417;
 	---icon-ink-height-simple: 0.9758780488;
 	---icon-ink-top-simple: 0.00712195122;
+	---icon-ink-advance-simple: 1;
+}
+
+[data-icon~='flower'],
+[data-icon-metrics='flower'] {
+	---icon-ink-minX-simple: 0;
+	---icon-ink-maxX-simple: 1;
+	---icon-ink-height-simple: 0.971;
+	---icon-ink-top-simple: 0.014;
 	---icon-ink-advance-simple: 1;
 }
 

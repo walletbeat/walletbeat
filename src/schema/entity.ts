@@ -15,6 +15,13 @@ export enum EntityType {
 }
 
 /**
+ * A URL to an external profile of an entity, or a sentinel describing whether
+ * the absence of such a profile could be verified.
+ */
+type EntityProfileUrl<D extends string, VerifiedNoUrlType extends string> =
+	DomainUrl<D> | { type: VerifiedNoUrlType | 'CANNOT_VERIFY_ABSENCE_OF_LINK' }
+
+/**
  * An entity, typically corporate.
  *
  * `Ts` is a set of entity types that the entity must have.
@@ -77,11 +84,11 @@ export interface Entity<Ts extends EntityType[] = []> {
 	 */
 	privacyPolicy: Url | { type: 'NO_PRIVACY_POLICY' }
 
-	/** The Crunchbase URL of the entity, if any. */
-	crunchbase: DomainUrl<'crunchbase.com'> | { type: 'NO_CRUNCHBASE_URL' }
+	/** The Crunchbase URL of the entity, or why none is recorded. */
+	crunchbase: EntityProfileUrl<'crunchbase.com', 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS'>
 
-	/** The LinkedIn URL of the entity, if any. */
-	linkedin: DomainUrl<'linkedin.com'> | { type: 'NO_LINKEDIN_URL' }
+	/** The LinkedIn URL of the entity, or why none is recorded. */
+	linkedin: EntityProfileUrl<'linkedin.com', 'VERIFIED_NO_LINKEDIN_URL_EXISTS'>
 
 	/** The Twitter/X URL of the entity, if any. */
 	twitter: DomainUrl<'x.com'> | { type: 'NO_TWITTER_URL' }

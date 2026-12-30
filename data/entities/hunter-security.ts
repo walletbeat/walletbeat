@@ -15,14 +15,14 @@ export const hunterSecurity: CorporateEntity & SecurityAuditor = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: false,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	// @TODO
 	icon: {
 		extension: 'svg',
 	},
 	jurisdiction: { type: 'UNKNOWN' },
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: { type: 'VERIFIED_NO_LINKEDIN_URL_EXISTS' },
 	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
 	repoUrl: 'https://github.com/GeorgeHNTR',
 	twitter: 'https://x.com/HunterBlockSec',

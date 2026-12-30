@@ -1,0 +1,77 @@
+{
+	"highlightRanges": [
+		{
+			"first": 350,
+			"last": 379
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"}) => {"
+			],
+			"startLine": 67
+		},
+		{
+			"lines": [
+				"  useEffect(() => {"
+			],
+			"startLine": 306
+		},
+		{
+			"lines": [
+				"    (async () => {"
+			],
+			"startLine": 334
+		},
+		{
+			"lines": [
+				"      try {"
+			],
+			"startLine": 339
+		},
+		{
+			"lines": [
+				"        };",
+				"        const timeoutPromise = new Promise((_, reject) => {",
+				"          setTimeout(() => reject(new Error('timeout')), 3000);",
+				"        });",
+				"        const checkTransferPromise = new Promise<void>((resolve) => {",
+				"          caredAddresses.forEach((addr) => {",
+				"            if (hasAborted(resolve)) return;",
+				"            if (isSameAddress(addr, toAddress)) return;",
+				"            queue.add(async () => {",
+				"              try {",
+				"                if (hasAborted(resolve)) return;",
+				"                if (hasSent || hasError) return;",
+				"                const res = await wallet.openapi.hasTransferAllChain(",
+				"                  addr,",
+				"                  toAddress",
+				"                );",
+				"                if (res?.has_transfer) {",
+				"                  hasSent = true;",
+				"                  queue.clear();",
+				"                  resolve();",
+				"                }",
+				"              } catch (error) {",
+				"                console.error('has_transfer fetch error', error);",
+				"                hasError = true;",
+				"                queue.clear();",
+				"                resolve();",
+				"              }",
+				"            });",
+				"          });",
+				"          waitQueueFinished(queue).then(() => resolve());",
+				"        });",
+				"",
+				"        await Promise.race([checkTransferPromise, timeoutPromise]);",
+				"        setHasNoSent(!hasSent);",
+				"        setHasError(hasError);",
+				"      } catch (error) {",
+				"        console.error('check transfer timeout or error', error);",
+				"        setHasError(true);"
+			],
+			"startLine": 346
+		}
+	]
+}

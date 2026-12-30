@@ -15,7 +15,7 @@ export const cantina: CorporateEntity & SecurityAuditor = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: false,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: {
 		extension: 'png',
@@ -23,7 +23,7 @@ export const cantina: CorporateEntity & SecurityAuditor = {
 		width: 200,
 	},
 	jurisdiction: 'United States',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/cantinasecurity',
 	privacyPolicy: 'https://cantina.xyz/privacy-policy',
 	repoUrl: { type: 'NO_REPO' },
 	twitter: 'https://x.com/cantinaxyz',

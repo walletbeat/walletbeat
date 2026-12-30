@@ -15,7 +15,7 @@ export const apoorvLathey: WalletDeveloper = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: true,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: 'https://farcaster.xyz/apoorvlathey',
 	icon: 'NO_ICON',
 	jurisdiction: { type: 'UNKNOWN' },
