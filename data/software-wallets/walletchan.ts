@@ -362,7 +362,17 @@ export const walletchan: SoftwareWallet = {
 					userWhitelist: false,
 				}),
 				unlimitedApprovalWarning: supported<UnlimitedApprovalWarning>({
-					ref: [],
+					ref: [
+						{
+							explanation:
+								'WalletChan detects unlimited approvals locally by comparing the allowance in the calldata with a fixed threshold. The warning does not depend on the spender label.',
+							label: 'Unlimited approval detection',
+							url: [
+								'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/lib/erc20Approve.ts#L39-L47',
+								'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/ERC20ApproveDisplay.tsx#L516-L520',
+							],
+						},
+					],
 					leaksSpenderAddress: true,
 					leaksUserAddress: false,
 					leaksUserIp: true,
