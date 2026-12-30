@@ -52,7 +52,7 @@ export const safe: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [nconsigny, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-09',
+		lastUpdated: '2026-12-30',
 		urls: {
 			docs: ['https://docs.safe.global/'],
 			repositories: [
@@ -264,27 +264,12 @@ export const safe: SoftwareWallet = {
 						ref: {
 							explanation:
 								'The connection request from app.uniswap.org shows the app and its domain, with a Reject button and an Approve button. There is no way to choose a Safe account or to create a new one.',
-							file: 'public/references/wallets/safe/screenshots/2026-12-09-safe-app-isolation-browser-connect-request.png',
+							file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-app-isolation-browser-connect-request.png',
 							label: 'Safe web app WalletConnect request from Uniswap',
-							lastRetrieved: '2026-12-09',
+							lastRetrieved: '2026-12-30',
 						},
 					}),
-					erc7846WalletConnect: notSupportedWithRef({
-						ref: {
-							explanation:
-								'`wallet_connect` is not in the list of methods that Safe offers over WalletConnect. Safe does not handle it, and sends it on to the network node like every other method that it does not handle.',
-							urls: [
-								{
-									label: 'Methods offered over WalletConnect',
-									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/features/walletconnect/public/constants.ts#L3-L31',
-								},
-								{
-									label: 'Requests that Safe does not handle',
-									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/services/safe-wallet-provider/index.ts#L211-L213',
-								},
-							],
-						},
-					}),
+					erc7846WalletConnect: notSupported,
 					ethAccounts: supported<WithRef<ExposedAccountSet>>({
 						ref: [
 							{
@@ -317,21 +302,12 @@ export const safe: SoftwareWallet = {
 						defaultBehavior: ExposedAccountsBehavior.ACTIVE_ACCOUNT_ONLY,
 					}),
 					useAppSpecificLastConnectedAddresses: notSupportedWithRef({
-						ref: [
-							{
-								explanation:
-									'Uniswap was approved before. When its new connection request arrived, Safe approved it with no action from the user, so the Approve button shows a spinner.',
-								file: 'public/references/wallets/safe/screenshots/2026-12-09-safe-app-isolation-browser-connect-request.png',
-								label: 'Safe web app approving a known app on its own',
-								lastRetrieved: '2026-12-09',
-							},
-							{
-								explanation:
-									'After the user approves an app, Safe saves its domain for that network. Later connection requests from the same domain can be approved with no prompt. They get the Safe account that is open at that time, not the one that the app used before.',
-								label: 'Automatic approval of known apps',
-								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/features/walletconnect/components/WalletConnectContext/index.tsx#L242-L294',
-							},
-						],
+						ref: {
+							explanation:
+								'After the user approves an app, Safe saves its domain for that network. Later connection requests from the same domain can be approved with no prompt. They get the Safe account that is open at that time, not the one that the app used before.',
+							label: 'Automatic approval of known apps',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/web/src/features/walletconnect/components/WalletConnectContext/index.tsx#L242-L294',
+						},
 					}),
 				},
 				[Variant.MOBILE]: {
@@ -344,22 +320,7 @@ export const safe: SoftwareWallet = {
 							lastRetrieved: '2026-12-09',
 						},
 					}),
-					erc7846WalletConnect: notSupportedWithRef({
-						ref: {
-							explanation:
-								'`wallet_connect` is not in the list of methods that the mobile app offers over WalletConnect. The app refuses every method that it does not handle.',
-							urls: [
-								{
-									label: 'Methods offered over WalletConnect',
-									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/mobile/src/features/WalletConnect/Wallet/services/constants.ts#L5-L15',
-								},
-								{
-									label: 'Refusal of other methods',
-									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/11b4c190e3d80b45cd4ef8f185773d6564796e48/apps/mobile/src/features/WalletConnect/Wallet/services/methodRouter.ts#L245-L246',
-								},
-							],
-						},
-					}),
+					erc7846WalletConnect: notSupported,
 					ethAccounts: supported<WithRef<ExposedAccountSet>>({
 						ref: [
 							{
