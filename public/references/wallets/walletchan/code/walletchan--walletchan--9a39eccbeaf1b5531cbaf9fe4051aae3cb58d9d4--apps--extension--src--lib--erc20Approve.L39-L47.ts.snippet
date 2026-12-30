@@ -1,0 +1,32 @@
+{
+	"highlightRanges": [
+		{
+			"first": 39,
+			"last": 47
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"/**",
+				" * Parse approve calldata into spender + amount.",
+				" * Returns null if the data is not a valid approve call.",
+				" */",
+				"export function parseApproveCalldata(",
+				"  data: string,",
+				"): ParsedApproval | null {",
+				"  if (!isErc20Approve(data)) return null;",
+				"",
+				"  const args = parseErc20Arguments(data);",
+				"  if (!args) return null;",
+				"  const { address: spender, amount } = args;",
+				"  return { spender, amount, isInfinite: amount >= INFINITE_THRESHOLD, isRevoke: amount === 0n };",
+				"}",
+				"",
+				"/**",
+				" * Re-encode approve calldata with a new amount, keeping the same spender."
+			],
+			"startLine": 35
+		}
+	]
+}

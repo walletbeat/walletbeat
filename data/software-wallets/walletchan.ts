@@ -14,6 +14,11 @@ import {
 	type SupportedHardwareWallet,
 } from '@/schema/features/security/hardware-wallet-support'
 import {
+	type ScamUrlWarning,
+	type UnlimitedApprovalWarning,
+	UnlimitedApprovalWarningBenchmarkSpenders,
+} from '@/schema/features/security/scam-alerts'
+import {
 	BasicBenchmarkTransactions,
 	CallDataDisplay,
 	ComplexBenchmarkTransactions,
@@ -27,7 +32,12 @@ import {
 	RpcEndpointConfiguration,
 } from '@/schema/features/self-sovereignty/chain-configurability'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
-import { featureSupported, notSupported, supported } from '@/schema/features/support'
+import {
+	featureSupported,
+	notSupported,
+	notSupportedWithRef,
+	supported,
+} from '@/schema/features/support'
 import {
 	FeeDisplayLevel,
 	FeeType,
@@ -346,7 +356,101 @@ export const walletchan: SoftwareWallet = {
 			},
 			passkeyVerification: null,
 			publicSecurityAudits: [],
-			scamAlerts: null,
+			scamAlerts: {
+				contractTransactionWarning: notSupportedWithRef({
+					ref: {
+						explanation:
+							'Transaction review has no first-interaction, contract-age or known-scam warning. Send warns separately about transfers to contracts.',
+						label: 'WalletChan transaction review notices',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/TransactionConfirmation/TransactionContext.tsx#not-line-specific',
+					},
+				}),
+				scamUrlWarning: supported<ScamUrlWarning>({
+					ref: {
+						explanation:
+							"WalletChan checks the site's domain against locally stored scam lists without sending the domain to external services.",
+						label: 'WalletChan local scam check',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/dapp/reputationClient.ts#not-line-specific',
+					},
+					leaksUserAddress: false,
+					leaksUserIp: false,
+					leaksVisitedUrl: 'NO',
+				}),
+				sendTransactionWarning: supported({
+					ref: {
+						explanation:
+							'Lookalike recipient detection compares saved contacts and prior outgoing transfers locally. It does not warn for every new recipient.',
+						label: 'WalletChan local recipient checks',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Transfer/hooks/useSendRecipientSafety.ts#not-line-specific',
+					},
+					addressPoisoningDetection: true,
+					leaksRecipient: false,
+					leaksUserAddress: false,
+					leaksUserIp: false,
+					newRecipientWarning: false,
+					userWhitelist: false,
+				}),
+				unlimitedApprovalWarning: supported<UnlimitedApprovalWarning>({
+					ref: [
+						{
+							explanation:
+								'WalletChan detects unlimited approvals locally by comparing the allowance in the calldata with a fixed threshold. The warning does not depend on the spender label.',
+							label: 'Unlimited approval detection',
+							url: [
+								'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/lib/erc20Approve.ts#L39-L47',
+								'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/ERC20ApproveDisplay.tsx#L516-L520',
+							],
+						},
+					],
+					leaksSpenderAddress: true,
+					leaksUserAddress: false,
+					leaksUserIp: true,
+					warnsOnUnlimitedApproval: {
+						[UnlimitedApprovalWarningBenchmarkSpenders.PUBLIC_EOA]: supported({
+							ref: [
+								{
+									explanation:
+										'Unlimited approval detection is local. Spender label lookups expose the spender, chain, and IP, without the user wallet address.',
+									url: [
+										'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/ERC20ApproveDisplay.tsx#not-line-specific',
+										'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/lib/ethShLabelsCache.ts#not-line-specific',
+									],
+								},
+								{
+									explanation:
+										'All five approval requests used a local Ethereum network with a test USDC contract and simulated token metadata. Each request was rejected.',
+									file: 'public/references/wallets/walletchan/screenshots/2026-12-27-scam-public-eoa.png',
+									label: 'Public EOA unlimited approval warning',
+								},
+							],
+						}),
+						[UnlimitedApprovalWarningBenchmarkSpenders.UNISWAP_V3_ROUTER]: supported({
+							ref: {
+								file: 'public/references/wallets/walletchan/screenshots/2026-12-27-scam-uniswap-router.png',
+								label: 'Uniswap router unlimited approval warning',
+							},
+						}),
+						[UnlimitedApprovalWarningBenchmarkSpenders.PINK_PHISHING_ADDRESS]: supported({
+							ref: {
+								file: 'public/references/wallets/walletchan/screenshots/2026-12-27-scam-pink-drainer.png',
+								label: 'Pink Drainer address unlimited approval warning',
+							},
+						}),
+						[UnlimitedApprovalWarningBenchmarkSpenders.CONTRACT_NOT_INTERACTED_BEFORE]: supported({
+							ref: {
+								file: 'public/references/wallets/walletchan/screenshots/2026-12-27-scam-unseen-contract.png',
+								label: 'Unlimited approval warning for a previously unused contract',
+							},
+						}),
+						[UnlimitedApprovalWarningBenchmarkSpenders.RECENTLY_DEPLOYED_CONTRACT]: supported({
+							ref: {
+								file: 'public/references/wallets/walletchan/screenshots/2026-12-27-scam-recent-contract.png',
+								label: 'Recently deployed contract unlimited approval warning',
+							},
+						}),
+					},
+				}),
+			},
 			securityBestPractices: null,
 			transactionLegibility: {
 				ref: [
