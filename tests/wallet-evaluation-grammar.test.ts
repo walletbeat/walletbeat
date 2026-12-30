@@ -20,7 +20,7 @@ import {
 import { isTypographicContent } from '@/types/content'
 import { isNonEmptyArray } from '@/types/utils/non-empty'
 
-import { walletContentGrammarLint, warmupHarperLinter } from './utils/grammar'
+import { WalletContentGrammarTests, warmupHarperLinter } from './utils/grammar'
 
 await warmupHarperLinter()
 
@@ -77,6 +77,9 @@ describe('evaluations', () => {
 		evaluationsForRating.push(evaluation)
 	}
 
+	// Sample evaluations belong to the attribute, not to any wallet, so add them once per attribute.
+	const attributesWithSampleEvaluations = new Set<string>()
+
 	for (const ratedWallet of Object.values(allRatedWallets)) {
 		for (const { evalTree, variantName } of [
 			{ evalTree: ratedWallet.overall, variantName: 'overall' },
@@ -100,6 +103,12 @@ describe('evaluations', () => {
 							evaluation: genericEvalAttr.evaluation,
 						})
 						const ratingScale = genericEvalAttr.attribute.ratingScale
+
+						if (attributesWithSampleEvaluations.has(genericEvalAttr.attribute.id)) {
+							return
+						}
+
+						attributesWithSampleEvaluations.add(genericEvalAttr.attribute.id)
 
 						switch (ratingScale.display) {
 							case 'simple':
@@ -155,41 +164,42 @@ describe('evaluations', () => {
 	const sortedMapValues = <V>(map: Map<string, V>): V[] =>
 		sortedByStringKey<[string, V]>(Array.from(map.entries()), kv => kv[0]).map(([_, v]) => v)
 
+	const grammarTests = new WalletContentGrammarTests()
+
 	for (const perGroup of sortedMapValues(evaluationsPerGroup)) {
-		describe(perGroup.attributeGroup.displayName, () => {
-			for (const perAttribute of sortedMapValues(perGroup.attributes)) {
-				describe(perAttribute.attribute.displayName, () => {
-					for (const rating of ratingEnum.items) {
-						const evaluationsForRating = perAttribute.perRating.get(rating)
+		for (const perAttribute of sortedMapValues(perGroup.attributes)) {
+			for (const rating of ratingEnum.items) {
+				const evaluationsForRating = perAttribute.perRating.get(rating)
 
-						if (evaluationsForRating === undefined || !isNonEmptyArray(evaluationsForRating)) {
-							continue
-						}
+				if (evaluationsForRating === undefined || !isNonEmptyArray(evaluationsForRating)) {
+					continue
+				}
 
-						for (const evaluation of sortedByStringKey(evaluationsForRating, v => v.name)) {
-							describe(evaluation.name, () => {
-								walletContentGrammarLint('name', evaluation.evaluation.outcome.displayName)
-								walletContentGrammarLint(
-									'explanation',
-									evaluation.evaluation.outcome.shortExplanation,
-								)
+				for (const { name, evaluation } of sortedByStringKey(evaluationsForRating, v => v.name)) {
+					const suitePath = [
+						perGroup.attributeGroup.displayName,
+						perAttribute.attribute.displayName,
+						name,
+					]
 
-								if (isTypographicContent(evaluation.evaluation.details)) {
-									walletContentGrammarLint('details', evaluation.evaluation.details)
-								}
+					grammarTests.add([...suitePath, 'name'], evaluation.outcome.displayName)
+					grammarTests.add([...suitePath, 'explanation'], evaluation.outcome.shortExplanation)
 
-								if (evaluation.evaluation.howToImprove !== undefined) {
-									walletContentGrammarLint('how to improve', evaluation.evaluation.howToImprove)
-								}
-
-								if (evaluation.evaluation.impact !== undefined) {
-									walletContentGrammarLint('impact', evaluation.evaluation.impact)
-								}
-							})
-						}
+					if (isTypographicContent(evaluation.details)) {
+						grammarTests.add([...suitePath, 'details'], evaluation.details)
 					}
-				})
+
+					if (evaluation.howToImprove !== undefined) {
+						grammarTests.add([...suitePath, 'how to improve'], evaluation.howToImprove)
+					}
+
+					if (evaluation.impact !== undefined) {
+						grammarTests.add([...suitePath, 'impact'], evaluation.impact)
+					}
+				}
 			}
-		})
+		}
 	}
+
+	grammarTests.register()
 })

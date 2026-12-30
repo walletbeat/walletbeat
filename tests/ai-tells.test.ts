@@ -4,7 +4,7 @@ import { aiTellsLinter } from './utils/ai-tells'
 import { grammarLintMessages, harperGrammarLinter } from './utils/grammar'
 import { GrammarTextKind, type Lint } from './utils/linter'
 
-function aiProseMessages(messages: string[]): string[] {
+function aiProseMessages(messages: readonly string[]): string[] {
 	return messages.filter(message => message.includes(': AI prose:'))
 }
 

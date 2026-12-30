@@ -334,12 +334,35 @@ function isInCspellWords(word: string): boolean {
 	return getCspellWordsSet().has(word.toLowerCase())
 }
 
+/**
+ * Memoized results of `computeGrammarLintMessages`, keyed by all of its inputs.
+ * The vocabulary and linter configuration never change after initialization,
+ * so the result is a pure function of the inputs.
+ */
+const grammarLintMessagesCache = new Map<string, Promise<readonly string[]>>()
+
 /** Lint a string for grammar errors; return raw error messages. */
-export async function grammarLintMessages(
+export function grammarLintMessages(
 	text: string,
 	lintOptions?: harper.LintOptions,
 	kind = GrammarTextKind.GENERAL,
-): Promise<string[]> {
+): Promise<readonly string[]> {
+	const key = JSON.stringify([kind, lintOptions ?? null, text])
+	let messages = grammarLintMessagesCache.get(key)
+
+	if (messages === undefined) {
+		messages = computeGrammarLintMessages(text, lintOptions, kind)
+		grammarLintMessagesCache.set(key, messages)
+	}
+
+	return messages
+}
+
+async function computeGrammarLintMessages(
+	text: string,
+	lintOptions: harper.LintOptions | undefined,
+	kind: GrammarTextKind,
+): Promise<readonly string[]> {
 	const trimmedText = trimWhitespacePrefix(text)
 	const extractedProse = extractProse(trimmedText, lintOptions?.language)
 
@@ -694,47 +717,136 @@ export async function contentGrammarLint(content: TypographicContent) {
 	}
 }
 
-/** Lints wallet-related typographic content with wallet data. */
-export function walletContentGrammarLint(
-	name: string,
-	content:
-		| string
-		| TypographicContent<
-				| null
-				| { WALLET_NAME: string }
-				| {
-						WALLET_NAME: string
-						WALLET_PSEUDONYM_SINGULAR: string | null
-						WALLET_PSEUDONYM_PLURAL: string | null
-				  }
-		  >,
-) {
-	describe(name, () => {
-		it('has correct grammar', async () => {
-			if (typeof content === 'string') {
-				await grammarLint(content, { language: 'plaintext' })
-			} else {
-				const rendered = prerenderTypographicContent<{
+type WalletContent =
+	| string
+	| TypographicContent<
+			| null
+			| { WALLET_NAME: string }
+			| {
 					WALLET_NAME: string
 					WALLET_PSEUDONYM_SINGULAR: string | null
 					WALLET_PSEUDONYM_PLURAL: string | null
-				}>(typographicContentWithExtraOptionalStrings(content), {
-					WALLET_NAME: 'Example Wallet',
-					WALLET_PSEUDONYM_SINGULAR: 'Example Wallet Username',
-					WALLET_PSEUDONYM_PLURAL: 'Example Wallet Usernames',
-				})
+			  }
+	  >
 
-				await contentGrammarLint(rendered)
-			}
+/** Render wallet-related content with placeholder wallet data, as text to lint. */
+function renderWalletContent(content: WalletContent): {
+	text: string
+	lintOptions: harper.LintOptions
+} {
+	if (typeof content === 'string') {
+		return { text: content, lintOptions: { language: 'plaintext' } }
+	}
+
+	const rendered = prerenderTypographicContent<{
+		WALLET_NAME: string
+		WALLET_PSEUDONYM_SINGULAR: string | null
+		WALLET_PSEUDONYM_PLURAL: string | null
+	}>(typographicContentWithExtraOptionalStrings(content), {
+		WALLET_NAME: 'Example Wallet',
+		WALLET_PSEUDONYM_SINGULAR: 'Example Wallet Username',
+		WALLET_PSEUDONYM_PLURAL: 'Example Wallet Usernames',
+	})
+
+	switch (rendered.contentType) {
+		case ContentType.MARKDOWN:
+			return { text: rendered.markdown, lintOptions: { language: 'markdown' } }
+		case ContentType.TEXT:
+			return { text: rendered.text, lintOptions: { language: 'plaintext' } }
+	}
+}
+
+/** Lints wallet-related typographic content with wallet data. */
+export function walletContentGrammarLint(name: string, content: WalletContent) {
+	describe(name, () => {
+		it('has correct grammar', async () => {
+			const { text, lintOptions } = renderWalletContent(content)
+
+			await grammarLint(text, lintOptions)
 		})
 	})
 }
 
+interface WalletContentGrammarSuite {
+	texts: ReturnType<typeof renderWalletContent>[]
+	suites: Map<string, WalletContentGrammarSuite>
+}
+
+/**
+ * Collects wallet-related content into a tree of test suites, with one grammar
+ * test per distinct rendered text.
+ *
+ * All wallet content renders with the same placeholder wallet data, so content
+ * from different wallets and variants often renders to identical text. Only
+ * the first content added with a given text gets a test, and suites without
+ * tests are not registered.
+ */
+export class WalletContentGrammarTests {
+	private readonly root: WalletContentGrammarSuite = { texts: [], suites: new Map() }
+	private readonly addedTexts = new Set<string>()
+
+	/** Add content in the suite at `suitePath`, unless its rendered text was already added. */
+	add(suitePath: readonly string[], content: WalletContent): void {
+		const rendered = renderWalletContent(content)
+		const key = JSON.stringify([rendered.lintOptions, rendered.text])
+
+		if (this.addedTexts.has(key)) {
+			return
+		}
+
+		this.addedTexts.add(key)
+		let suite = this.root
+
+		for (const name of suitePath) {
+			let child = suite.suites.get(name)
+
+			if (child === undefined) {
+				child = { texts: [], suites: new Map() }
+				suite.suites.set(name, child)
+			}
+
+			suite = child
+		}
+
+		suite.texts.push(rendered)
+	}
+
+	/** Register tests for all added content in the current suite. */
+	register(): void {
+		const registerSuite = (suite: WalletContentGrammarSuite): void => {
+			for (const { text, lintOptions } of suite.texts) {
+				it('has correct grammar', async () => {
+					await grammarLint(text, lintOptions)
+				})
+			}
+
+			for (const [name, child] of suite.suites) {
+				describe(name, () => {
+					registerSuite(child)
+				})
+			}
+		}
+
+		registerSuite(this.root)
+	}
+}
+
+/**
+ * Memoized results of `isLikelyEnglish`. The linter's configuration never
+ * changes after initialization, so the result is a pure function of the input.
+ */
+const isLikelyEnglishCache = new Map<string, Promise<boolean>>()
+
 /**
  * @returns Whether the given text is likely to be english.
  */
-export async function isLikelyEnglish(str: string): Promise<boolean> {
-	const linter = await getHarperLinter()
+export function isLikelyEnglish(str: string): Promise<boolean> {
+	let result = isLikelyEnglishCache.get(str)
 
-	return await linter.isLikelyEnglish(str)
+	if (result === undefined) {
+		result = getHarperLinter().then(linter => linter.isLikelyEnglish(str))
+		isLikelyEnglishCache.set(str, result)
+	}
+
+	return result
 }

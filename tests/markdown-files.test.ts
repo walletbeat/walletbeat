@@ -15,10 +15,11 @@ import {
 	GitIgnoredFiles,
 	normalizePath,
 } from '@/utils/codebase'
-import { extractMarkdownLinks } from '@/utils/markdown-utils'
+import { type ExtractedLink, extractMarkdownLinks } from '@/utils/markdown-utils'
 import { githubInRepoPath } from '@/utils/satteri-url-rewrite-plugin'
 
-import { grammarLint, grammarLintMessages } from './utils/grammar'
+import { grammarLint } from './utils/grammar'
+import { GRAMMAR_CHECK_WHITELIST } from './utils/markdown-grammar-whitelist'
 
 /**
  * Repo-root-relative directories whose markdown files are rendered as site
@@ -74,37 +75,24 @@ function resolveMarkdownLink(markdownFilePath: string, url: string): string {
 	return resolvedPath.replace(/^\/?/, '').split(/[?#]/)[0]
 }
 
-/**
- * Markdown files that are allowed to fail grammar checks.
- */
-const GRAMMAR_CHECK_WHITELIST: Set<string> = new Set([
-	'governance/decisions/2025/walletbeat-hosting.md',
-	'governance/decisions/2026/1ts-security-benchmark/discussion-archive/wallet-security-benchmark-discussion.md',
-	'governance/roadmap/2025/2025-roadmap.md',
-	'governance/treasury/treasury-transparency.md',
-	'public/references/wallets/coinbase-wallet/2026-02-23-questionnaire.md',
-	'public/references/wallets/rainbow/2026-04-22-questionnaire.md',
-	'resources/docs/features/features.md',
-	'resources/files/community-partner-applications/2026-dappcon.md',
-	'resources/talks/2026-06-eth-berlin/brew-berlin/proposal.md',
-	'resources/talks/2026-06-eth-berlin/dappcon/outline.md',
-	'resources/talks/2026-06-eth-berlin/dappcon/proposal.md',
-	'resources/talks/2026-06-eth-berlin/ethereum-day/outline.md',
-	'resources/talks/2026-06-eth-berlin/ethereum-day/proposal.md',
-	'resources/talks/2026-06-eth-berlin/neocypherpunk-summit/outline.md',
-	'resources/talks/2026-06-eth-berlin/neocypherpunk-summit/proposal.md',
-	'resources/files/grants-applications/2026/octant.md',
-	'resources/files/social-media/threads/2026-01-13 - Walkaway Test/thread.md',
-	'resources/files/social-media/threads/2026-01-14 - Zeus Wallet/thread.md',
-	'resources/files/social-media/threads/2026-01-29 - Bitget Wallet/thread.md',
-	'resources/files/social-media/threads/2026-01-30 - Okx Wallet/thread.md',
-	'resources/files/social-media/threads/2026-04-22 - Security Best Practices/thread.md',
-	'resources/files/social-media/threads/2026-05-15 - Transaction legibility ERC-8213 ERC-7730/thread.md',
-])
-
 describe('markdown files', async () => {
 	const repositoryIndex = await crawlRepositoryIndex()
 	const allMarkdownFiles: string[] = []
+	const linksByFile = new Map<string, ExtractedLink[]>()
+
+	/** Links in the given Markdown file, parsed at most once per file. */
+	const markdownFileLinks = async (filePath: string): Promise<ExtractedLink[]> => {
+		let links = linksByFile.get(filePath)
+
+		if (links === undefined) {
+			links = extractMarkdownLinks(
+				await fs.readFile(path.join(getRepositoryRoot(), filePath), 'utf-8'),
+			)
+			linksByFile.set(filePath, links)
+		}
+
+		return links
+	}
 
 	await crawlCodebase({
 		ignore: commonExclusions,
@@ -131,7 +119,7 @@ describe('markdown files', async () => {
 			}
 
 			it('has correct links', async () => {
-				const links = extractMarkdownLinks(content)
+				const links = await markdownFileLinks(filePath)
 
 				for (const { url, line } of links) {
 					if (!isRepoRelativeLink(url)) {
@@ -177,9 +165,7 @@ describe('markdown files', async () => {
 			const violations: string[] = []
 
 			for (const filePath of renderedMarkdownFiles) {
-				const absPath = path.join(getRepositoryRoot(), filePath)
-				const content = await fs.readFile(absPath, 'utf-8')
-				const links = extractMarkdownLinks(content)
+				const links = await markdownFileLinks(filePath)
 
 				for (const { url, line } of links) {
 					const githubPath = githubInRepoPath(url, repositoryIndex)
@@ -212,9 +198,7 @@ describe('markdown files', async () => {
 			const linkedFiles = new Set<string>()
 
 			for (const filePath of allMarkdownFiles.filter(isInColocatedAssetDir)) {
-				const content = await fs.readFile(path.join(getRepositoryRoot(), filePath), 'utf-8')
-
-				for (const { url } of extractMarkdownLinks(content)) {
+				for (const { url } of await markdownFileLinks(filePath)) {
 					if (!isRepoRelativeLink(url)) {
 						continue
 					}
@@ -255,32 +239,6 @@ describe('markdown files', async () => {
 				'These files are not linked from any markdown file in their directory; ' +
 					'delete them or link to them.',
 			).toEqual([])
-		})
-	})
-
-	describe('whitelist only contains files that actually fail', () => {
-		for (const whitelistedPath of GRAMMAR_CHECK_WHITELIST) {
-			describe(
-				whitelistedPath,
-				() => {
-					it('fails grammar check as it is on the grammar-check exclusion list', async () => {
-						const absPath = path.join(getRepositoryRoot(), whitelistedPath)
-						const content = await fs.readFile(absPath, 'utf-8')
-						const message = await grammarLintMessages(content, { language: 'markdown' })
-
-						expect(message).toSatisfy(m => Array.isArray(m) && m.length > 0, message.join('\n'))
-					})
-				},
-				60000,
-			)
-		}
-	})
-
-	describe('whitelist never grows', () => {
-		const whitelistExpectedSizePleaseNeverIncreaseThis = 22 // If you ever find yourself wanting to increase this, you are doing something wrong. Fix the grammar problems instead.
-
-		it('has the expected size', () => {
-			expect(GRAMMAR_CHECK_WHITELIST.size).toBe(whitelistExpectedSizePleaseNeverIncreaseThis)
 		})
 	})
 })

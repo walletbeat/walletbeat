@@ -167,7 +167,22 @@ export class StringEntropy {
 		return new StringEntropy(charset, entropy)
 	}
 
+	/**
+	 * Computes the entropy of `str`. Results are memoized, as capture data
+	 * contains the same strings many times and `StringEntropy` is immutable.
+	 */
 	public static compute(str: string): StringEntropy {
+		let result = computedEntropies.get(str)
+
+		if (result === undefined) {
+			result = StringEntropy.computeUncached(str)
+			computedEntropies.set(str, result)
+		}
+
+		return result
+	}
+
+	private static computeUncached(str: string): StringEntropy {
 		// Treat strings prefixed with `0x` as hexadecimal: strip the prefix before computation
 		const strippedStr = str.toLowerCase().startsWith('0x') ? str.slice(2) : str
 
@@ -206,3 +221,5 @@ export class StringEntropy {
 		return this.entropy > 32 // Experimentally derived
 	}
 }
+
+const computedEntropies = new Map<string, StringEntropy>()
