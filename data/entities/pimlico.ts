@@ -23,7 +23,7 @@ export const pimlico: CorporateEntity & TransactionBroadcastProvider = {
 		width: 200,
 	},
 	jurisdiction: 'London, England, United Kingdom',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/pimlicolabs',
 	privacyPolicy: 'https://www.pimlico.io/privacy',
 	repoUrl: 'https://github.com/pimlicolabs',
 	twitter: 'https://x.com/pimlicoHQ',

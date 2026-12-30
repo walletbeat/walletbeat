@@ -148,7 +148,7 @@ function hasDuressMode(
 			shortExplanation: sentence(`{{WALLET_NAME}} supports a duress mode: ${actionNames}.`),
 		},
 		details: mdParagraph(
-			`{{WALLET_NAME}} protects access behind a lock screen (${mechNames}) and implements a duress mode${markdownListFormat(
+			`{{WALLET_NAME}} protects access behind a lock screen (${mechNames}). It also implements a duress mode${markdownListFormat(
 				actionDescriptions,
 				{
 					ifEmpty: { behavior: 'THROW_ERROR' },

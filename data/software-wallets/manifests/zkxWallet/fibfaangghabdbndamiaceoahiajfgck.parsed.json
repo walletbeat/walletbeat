@@ -1,0 +1,17 @@
+{
+	"contentScripts": "NONE",
+	"externallyConnectable": { "extensionIds": "ANY", "pageMatches": "HTTPS_ONLY" },
+	"hostPermissions": "UNRESTRICTED",
+	"permissions": [
+		"storage",
+		"tabs",
+		"unlimitedStorage",
+		"activeTab",
+		"notifications",
+		"scripting",
+		"alarms",
+		"system.display",
+		"offscreen"
+	],
+	"webAccessibleResources": "NONE"
+}

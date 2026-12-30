@@ -56,6 +56,23 @@ const intentionalPropagationDifferences = new Set([
 		outcomeId: 'some_non_comprehensive_fees',
 		path: 'transparency.operationFees.builtInErc20Swap.ref',
 	}),
+	// WalletChan's is its built-in swap, which hides fees until one action. Its transfer and
+	// Uniswap rows show fees by default, so they are not cited.
+	propagationDifferenceKey({
+		attributeId: 'feeTransparency',
+		outcomeId: 'comprehensive_fees',
+		path: 'transparency.operationFees.erc20L1Transfer.ref',
+	}),
+	propagationDifferenceKey({
+		attributeId: 'feeTransparency',
+		outcomeId: 'comprehensive_fees',
+		path: 'transparency.operationFees.ethL1Transfer.ref',
+	}),
+	propagationDifferenceKey({
+		attributeId: 'feeTransparency',
+		outcomeId: 'comprehensive_fees',
+		path: 'transparency.operationFees.uniswapUSDCToEtherSwap.ref',
+	}),
 	// Multi-address correlation cites only data collection rows that collect the account
 	// address by default. Ambire's native swap row (LI.FI) collects only the IP address.
 	propagationDifferenceKey({

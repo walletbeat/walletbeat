@@ -25,6 +25,7 @@ export const wbIconEmojiSequences = {
 	eip_trackers: '📌',
 	faq: '❓',
 	fee_transparency: '💸',
+	flower: '✿',
 	free_and_open_source_license: '❤️',
 	funding_transparency: '💰',
 	graduate: '🎓',
@@ -72,6 +73,14 @@ export const wbIconEmojiSequences = {
 /** Icon ID for WBIcon. */
 export type WBIconID = keyof typeof wbIconEmojiSequences
 
+/** Emoji of a WBIcon, the form in which content refers to an icon. */
+export type WBIconEmoji = (typeof wbIconEmojiSequences)[WBIconID]
+
+/** The icon ID rendered for each WBIcon emoji. */
+export const wbIconIDsByEmoji: ReadonlyMap<string, WBIconID> = new Map(
+	Object.entries(wbIconEmojiSequences).map(([id, emoji]) => [emoji, id]),
+)
+
 /** The wbicons data-icon variant markers. */
 export const wbiconsMarkers = new Set(['wbicons-complex', 'wbicons-simple'])
 
@@ -85,6 +94,7 @@ export const knownSingleVariantIcons: Partial<Record<WBIconID, string>> = {
 	by_wallet: 'simple',
 	contribute: 'simple',
 	eip_trackers: 'simple',
+	flower: 'simple',
 	poo: 'simple',
 	stages: 'simple',
 	discuss: 'complex',

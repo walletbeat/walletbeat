@@ -1,7 +1,13 @@
+import { mattmatt } from '@/data/contributors/0xmattmatt'
 import { AryaS } from '@/data/contributors/4ryas'
+import { apoorvLathey } from '@/data/contributors/apoorv-lathey'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
+import {
+	BasicUnlockMechanism,
+	BasicUnlockMechanismSupport,
+} from '@/schema/features/security/duress-resistance'
 import {
 	HardwareWalletConnection,
 	HardwareWalletType,
@@ -21,10 +27,16 @@ import {
 	RpcEndpointConfiguration,
 } from '@/schema/features/self-sovereignty/chain-configurability'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
-import { featureSupported, supported } from '@/schema/features/support'
+import { featureSupported, notSupported, supported } from '@/schema/features/support'
+import {
+	FeeDisplayLevel,
+	FeeType,
+	WalletServiceFeeDisplayUnit,
+} from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { nonEmptySet } from '@/types/utils/non-empty'
 
 export const walletchan: SoftwareWallet = {
 	metadata: {
@@ -32,12 +44,13 @@ export const walletchan: SoftwareWallet = {
 		displayName: 'WalletChan',
 		tableName: 'WalletChan',
 		coinspectId: { type: 'NO_COINSPECT_ID' },
-		contributors: [minimalsm, AryaS],
+		contributors: [minimalsm, AryaS, mattmatt, apoorvLathey],
 		iconExtension: 'png',
-		lastUpdated: '2026-11-07',
+		lastUpdated: '2026-12-27',
 		urls: {
 			docs: ['https://docs.walletchan.com'],
 			others: [
+				{ label: 'Discord', url: 'https://walletchan.com/discord' },
 				{
 					label: 'Chrome Web Store',
 					url: 'https://chromewebstore.google.com/detail/walletchan/kofbkhbkfhiollbhjkbebajngppmpbgc',
@@ -252,19 +265,78 @@ export const walletchan: SoftwareWallet = {
 		security: {
 			accountRecovery: null,
 			bugBountyProgram: null,
-			duressResistance: null,
+			duressResistance: {
+				[Variant.BROWSER]: {
+					basicUnlock: {
+						ref: [
+							{
+								explanation:
+									'The browser extension asks for a password to unlock and offers to set up biometric unlock.',
+								file: 'public/references/wallets/walletchan/screenshots/2026-12-15-walletchan-browser-unlock-password.png',
+								label: 'WalletChan browser extension unlock screen',
+								lastRetrieved: '2026-12-15',
+							},
+							{
+								explanation:
+									'Biometric unlock with a passkey is an optional setting that can be turned on.',
+								file: 'public/references/wallets/walletchan/screenshots/2026-12-15-walletchan-browser-biometric-unlock.png',
+								label: 'WalletChan browser extension security settings',
+								lastRetrieved: '2026-12-15',
+							},
+						],
+						mechanisms: {
+							[BasicUnlockMechanism.PIN]: notSupported,
+							[BasicUnlockMechanism.PASSWORD]: supported({
+								type: BasicUnlockMechanismSupport.REQUIRED,
+							}),
+							[BasicUnlockMechanism.BIOMETRIC]: supported({
+								type: BasicUnlockMechanismSupport.OPTIONAL,
+							}),
+							[BasicUnlockMechanism.PATTERN]: notSupported,
+						},
+					},
+					duressMode: notSupported,
+				},
+			},
 			hardwareWalletSupport: {
 				ref: [
 					{
 						explanation:
-							'WalletChan works with Ledger devices in Chrome and other Chromium browsers. The Firefox version does not offer Ledger.',
+							'WalletChan connects to Ledger via WebHID in Chrome 124+ and compatible Chromium browsers. Firefox does not support this integration.',
 						label: 'WalletChan Ledger support',
-						url: 'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/_docs/LEDGER.md#L1-L3',
+						url: 'https://github.com/walletchan/walletchan/blob/443c7dd6c2e4a3e75d00910f861902e39e4cceae/_docs/LEDGER.md#L1-L3',
+					},
+					{
+						explanation:
+							'In Chromium browsers, Trezor Suite handles device selection and approval. Trezor is unavailable in Firefox.',
+						label: 'WalletChan Trezor support',
+						url: 'https://github.com/walletchan/walletchan/blob/443c7dd6c2e4a3e75d00910f861902e39e4cceae/_docs/TREZOR.md#L1-L6',
+					},
+					{
+						explanation:
+							'In Chromium browsers, WalletChan pairs with Lattice1 through the default GridPlus relay or a custom relay. Firefox does not support pairing or signing.',
+						label: 'WalletChan GridPlus Lattice1 support',
+						url: 'https://github.com/walletchan/walletchan/blob/443c7dd6c2e4a3e75d00910f861902e39e4cceae/_docs/GRIDPLUS.md#L1-L4',
+					},
+					{
+						explanation:
+							'WalletChan exchanges signing requests and signatures with Keycard Shell via QR codes in Chromium browsers. This feature is unavailable in Firefox.',
+						label: 'WalletChan Keycard Shell support',
+						url: 'https://github.com/walletchan/walletchan/blob/443c7dd6c2e4a3e75d00910f861902e39e4cceae/_docs/implementation/accounts.md#L114-L129',
 					},
 				],
 				wallets: {
+					[HardwareWalletType.TREZOR]: supported<SupportedHardwareWallet>({
+						connectionTypes: [HardwareWalletConnection.USB, HardwareWalletConnection.webUSB],
+					}),
 					[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
 						connectionTypes: [HardwareWalletConnection.webHID],
+					}),
+					[HardwareWalletType.GRIDPLUS]: supported<SupportedHardwareWallet>({
+						connectionTypes: [HardwareWalletConnection.webUSB],
+					}),
+					[HardwareWalletType.KEYCARD]: supported<SupportedHardwareWallet>({
+						connectionTypes: [HardwareWalletConnection.QR],
 					}),
 				},
 			},
@@ -273,7 +345,7 @@ export const walletchan: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
-			publicSecurityAudits: null,
+			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,
 			transactionLegibility: {
@@ -473,7 +545,135 @@ export const walletchan: SoftwareWallet = {
 			},
 		},
 		transparency: {
-			operationFees: null,
+			operationFees: {
+				builtInErc20Swap: supported({
+					ref: [
+						{
+							explanation:
+								'By default, the swap screen shows the price impact and the minimum amount received, but no fee.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-swap-default.png',
+							label: 'WalletChan default swap screen for USDC to ETH on Ethereum',
+						},
+						{
+							explanation:
+								'After a tap on "Minimum received", the swap screen shows the 0.1% wallet fee. It also shows how much of it goes to WalletChan and to 0x Protocol, in USDC.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-swap-fee-details.png',
+							label: 'WalletChan swap screen with fee details expanded for USDC to ETH on Ethereum',
+						},
+					],
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: true,
+							[FeeType.WALLET_FEE]: true,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.PERCENTAGE,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.AGGREGATED,
+							units: null,
+						},
+					},
+				}),
+				erc20L1Transfer: supported({
+					ref: [
+						{
+							explanation:
+								'The transaction request screen shows the gas fee in US dollars and in ETH.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-erc20-send.png',
+							label: 'WalletChan transaction request screen for a USDC send on Ethereum',
+						},
+					],
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: false,
+							[FeeType.WALLET_FEE]: false,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+					},
+				}),
+				ethL1Transfer: supported({
+					ref: [
+						{
+							explanation:
+								'The transaction request screen shows the gas fee in US dollars and in ETH.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-eth-send.png',
+							label: 'WalletChan transaction request screen for an ETH send on Ethereum',
+						},
+					],
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: false,
+							[FeeType.WALLET_FEE]: false,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+					},
+				}),
+				uniswapUSDCToEtherSwap: supported({
+					ref: [
+						{
+							explanation:
+								'The transaction request screen shows the gas fee in US dollars and in ETH. No wallet fee is added to transactions from Uniswap.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-uniswap-swap.png',
+							label: 'WalletChan transaction request screen for a Uniswap swap of ETH to USDC',
+						},
+					],
+					fees: {
+						feesInvolved: {
+							[FeeType.NETWORK_FEE]: true,
+							[FeeType.ONCHAIN_APP_FEE]: true,
+							[FeeType.WALLET_FEE]: false,
+						},
+						shownAfterSingleAction: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+						shownByDefault: {
+							comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+							units: nonEmptySet(
+								WalletServiceFeeDisplayUnit.FIAT,
+								WalletServiceFeeDisplayUnit.TOKEN_AMOUNT,
+							),
+						},
+					},
+				}),
+			},
 			orderflowPractices: null,
 			releaseTransparency: {
 				artifactSigning: null,

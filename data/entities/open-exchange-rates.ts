@@ -19,7 +19,7 @@ export const openExchangeRates: CorporateEntity & OffchainDataProvider = {
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: 'NO_ICON',
 	jurisdiction: { type: 'UNKNOWN' }, // Unclear
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/open-exchange-rates',
 	privacyPolicy: 'https://openexchangerates.org/privacy',
 	repoUrl: 'https://github.com/openexchangerates',
 	twitter: { type: 'NO_TWITTER_URL' },

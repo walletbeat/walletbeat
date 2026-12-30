@@ -9,6 +9,10 @@ import {
 	LegalProtectionType,
 } from '@/schema/features/security/bug-bounty-program'
 import {
+	BasicUnlockMechanism,
+	BasicUnlockMechanismSupport,
+} from '@/schema/features/security/duress-resistance'
+import {
 	HardwareWalletConnection,
 	HardwareWalletType,
 	type SupportedHardwareWallet,
@@ -46,7 +50,7 @@ export const okx: SoftwareWallet = {
 		coinspectId: 'okx',
 		contributors: [mattmatt, minimalsm],
 		iconExtension: 'png',
-		lastUpdated: '2026-10-18',
+		lastUpdated: '2026-12-16',
 		urls: {
 			extensions: [
 				'https://chromewebstore.google.com/detail/okx-wallet/mcohilncbfahbmgdjkbpemcciiolgcge',
@@ -193,7 +197,31 @@ export const okx: SoftwareWallet = {
 				}),
 				upgradePathAvailable: true,
 			}),
-			duressResistance: null,
+			duressResistance: {
+				[Variant.BROWSER]: {
+					basicUnlock: {
+						ref: {
+							explanation:
+								'The browser extension is protected by a password and offers biometric authentication with a passkey.',
+							file: 'public/references/wallets/okx/screenshots/2026-12-15-okx-browser-unlock-settings.png',
+							label: 'OKX Wallet browser extension unlock settings',
+							lastRetrieved: '2026-12-15',
+						},
+						mechanisms: {
+							[BasicUnlockMechanism.PIN]: notSupported,
+							[BasicUnlockMechanism.PASSWORD]: supported({
+								type: BasicUnlockMechanismSupport.REQUIRED,
+							}),
+							[BasicUnlockMechanism.BIOMETRIC]: supported({
+								type: BasicUnlockMechanismSupport.OPTIONAL,
+							}),
+							[BasicUnlockMechanism.PATTERN]: notSupported,
+						},
+					},
+					duressMode: notSupported,
+				},
+				[Variant.MOBILE]: null,
+			},
 			hardwareWalletSupport: {
 				[Variant.BROWSER]: {
 					ref: [

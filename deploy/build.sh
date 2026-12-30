@@ -43,6 +43,9 @@ if [[ "${WALLETBEAT_RUNNING_IN_SANDBOX:-}" != "true" ]]; then
 			--unshare-uts \
 			--ro-bind / / \
 			--tmpfs /tmp \
+			--perms 0700 --dir /tmp/wb-runtime \
+			--setenv XDG_RUNTIME_DIR /tmp/wb-runtime \
+			--setenv PNPM_CONFIG_STORE_DIR /tmp/wb-pnpm-store \
 			--bind "$PWD" /tmp/wb-build \
 			"${bwrap_args[@]}" \
 			--dev /dev \

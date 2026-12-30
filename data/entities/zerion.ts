@@ -15,7 +15,7 @@ export const zerionEntity: CorporateEntity & WalletDeveloper = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: true,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: 'https://www.crunchbase.com/organization/zerion',
 	farcaster: 'https://farcaster.xyz/zerion.eth',
 	icon: { extension: 'svg' },
 	jurisdiction: { type: 'UNKNOWN' },

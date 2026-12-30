@@ -246,7 +246,7 @@ export const zeus: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
-			publicSecurityAudits: null,
+			publicSecurityAudits: [],
 			scamAlerts: {
 				contractTransactionWarning: notSupportedWithRef({
 					ref: [

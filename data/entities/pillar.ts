@@ -15,7 +15,7 @@ export const pillar: CorporateEntity & WalletDeveloper = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: true,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: 'NO_ICON',
 	jurisdiction: 'London',

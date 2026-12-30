@@ -28,7 +28,7 @@ export const keycard: CorporateEntity & WalletDeveloper = {
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: { extension: 'svg' },
 	jurisdiction: 'Germany',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: { type: 'VERIFIED_NO_LINKEDIN_URL_EXISTS' },
 	privacyPolicy: 'https://keycard.tech/policies/privacy-policy',
 	repoUrl: 'https://github.com/keycard-tech',
 	twitter: 'https://x.com/Keycard_',

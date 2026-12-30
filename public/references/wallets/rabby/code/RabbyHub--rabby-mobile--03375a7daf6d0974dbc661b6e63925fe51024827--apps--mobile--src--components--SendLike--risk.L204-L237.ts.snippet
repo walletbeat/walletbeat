@@ -1,0 +1,75 @@
+{
+	"highlightRanges": [
+		{
+			"first": 204,
+			"last": 237
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"}) => {"
+			],
+			"startLine": 134
+		},
+		{
+			"lines": [
+				"  const fetchRisks = useCallback(async () => {"
+			],
+			"startLine": 178
+		},
+		{
+			"lines": [
+				"    try {"
+			],
+			"startLine": 192
+		},
+		{
+			"lines": [
+				"      function updateRisksAP() {",
+				"        setRisksForAddress(toAddress, curRisks);",
+				"      }",
+				"",
+				"      const caredAddresses = fromAddress",
+				"        ? [fromAddress]",
+				"        : top10Addresses.map(acc => acc.address);",
+				"",
+				"      const checkTransferPromise = Promise.race([",
+				"        new Promise<void>(resolve => {",
+				"          caredAddresses.forEach(addr => {",
+				"            if (isSameAddress(addr, toAddress)) return;",
+				"",
+				"            queue.add(async () => {",
+				"              try {",
+				"                if (addressSent || hasError) return;",
+				"                const res = await openapi.hasTransferAllChain(addr, toAddress);",
+				"",
+				"                if (res?.has_transfer) {",
+				"                  addressSent = addr;",
+				"                }",
+				"              } catch (error) {",
+				"                console.error('has_transfer fetch error', error);",
+				"                hasError = true;",
+				"              }",
+				"            });",
+				"          });",
+				"          waitQueueFinished(queue).then(() => resolve());",
+				"        }),",
+				"        timeoutPromise,",
+				"      ]).then(() => {",
+				"        if (!addressSent) {",
+				"          curRisks.push({",
+				"            type: RiskType.NEVER_SEND,",
+				"            value: t('page.confirmAddress.risks.noSend'),",
+				"          });",
+				"          updateRisksAP();",
+				"        }",
+				"      });",
+				"",
+				"      addressDescPromise.then(addressRes => {",
+				"        if (!addressRes) {"
+			],
+			"startLine": 200
+		}
+	]
+}

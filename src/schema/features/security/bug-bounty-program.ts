@@ -28,6 +28,7 @@ export enum BugBountyPlatform {
 	INTIGRITI = 'Intigriti',
 	IMMUNEFI = 'Immunefi',
 	BUGRAP = 'Bugrap',
+	HACKEN_PROOF = 'HackenProof',
 }
 
 /**

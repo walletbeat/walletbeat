@@ -2089,6 +2089,7 @@ Platforms that host bug bounty programs. To identify: look for a "Bug Bounty", "
 - `INTIGRITI` = `'Intigriti'`
 - `IMMUNEFI` = `'Immunefi'`
 - `BUGRAP` = `'Bugrap'`
+- `HACKEN_PROOF` = `'HackenProof'`
 
 ---
 
@@ -2441,17 +2442,56 @@ Keys handling data is not visible in the wallet UI — it must be determined fro
 
 ### Enum: `EthereumL1LightClient`
 
-Known Ethereum L1 light client implementations a wallet may embed. Sometimes visible in the UI, but more reliably identified by checking the wallet's documentation for light client claims, or by searching the source code for imports of helios or similar libraries.
+Known Ethereum L1 light client implementations a wallet may embed. Sometimes visible in the UI, but more reliably identified by checking the wallet's documentation for light client claims, or by searching the source code for imports of helios, colibri, or similar libraries.
 
 - `helios` = `'helios'`: Helios: a fast, trustless Ethereum light client written in Rust.
 - `heliosMobi` = `'heliosMobi'`: Helios-Mobi: a mobile-optimized port of Helios.
+- `colibri` = `'colibri'`: Colibri: a stateless Ethereum light client that verifies proofs on demand.
+
+---
+
+### Enum: `EthereumL1ChainData`
+
+Kinds of Ethereum L1 chain data a wallet uses and may verify with a light client.
+
+- `balances` = `'balances'`: Native and token balances shown to the user.
+- `nameResolution` = `'nameResolution'`: Resolution of human-readable names to addresses.
+- `transactionHistory` = `'transactionHistory'`: Transaction receipts and the user's transaction history.
+- `transactionSimulation` = `'transactionSimulation'`: The chain state used to simulate transactions before signing.
+- `tokenMetadata` = `'tokenMetadata'`: Token and NFT metadata, such as names, symbols, decimals, and images.
+- `quotes` = `'quotes'`: Prices, swap quotes, and bridge quotes.
+
+---
+
+### Enum: `ChainDataVerification`
+
+Whether a light client verifies a given kind of chain data.
+
+- `FEATURE_NOT_IMPLEMENTED` = `'FEATURE_NOT_IMPLEMENTED'`: The wallet has no feature that uses this data, e.g. it cannot resolve names.
+- `NOT_READ_FROM_CHAIN` = `'NOT_READ_FROM_CHAIN'`: The wallet uses this data but gets it from an offchain source, e.g. quotes from an offchain API, so the light client cannot verify it.
+- `NEVER_VERIFIED` = `'NEVER_VERIFIED'`: The light client never verifies this data.
+- `NOT_VERIFIED_BY_DEFAULT` = `'NOT_VERIFIED_BY_DEFAULT'`: The light client verifies this data only after the user opts in, e.g. by toggling a setting.
+- `VERIFIED_BY_DEFAULT` = `'VERIFIED_BY_DEFAULT'`: The light client verifies this data without any user action.
+
+---
+
+### Type: `EthereumL1LightClientCoverage`
+
+Which kinds of chain data a light client verifies.
+
+```typescript
+type EthereumL1LightClientCoverage = Record<EthereumL1ChainData, ChainDataVerification>
+```
 
 ---
 
 ### Type: `EthereumL1LightClientSupport`
 
 ```typescript
-type EthereumL1LightClientSupport = AtLeastOneSupported<EthereumL1LightClient>
+type EthereumL1LightClientSupport = AtLeastOneSupported<
+	EthereumL1LightClient,
+	EthereumL1LightClientCoverage
+>
 ```
 
 ---
@@ -3290,7 +3330,7 @@ ERC-7730 transaction decoding details for a single complex benchmark transaction
 
 ### Type: `SoftwareWalletErc7730`
 
-ERC-7730 support for software wallets. Tracks whether the wallet can show human-readable descriptions for each complex benchmark transaction.
+ERC-7730 support for software wallets. Tracks whether the wallet can show human-readable descriptions for each complex benchmark transaction. An entry is `null` when that transaction has not been tested. The transaction legibility attribute needs every entry to rate ERC-7730 support.
 
 ```typescript
 type SoftwareWalletErc7730 = Record<ComplexBenchmarkTransactions, Erc7730TransactionDetails | null>
@@ -3855,6 +3895,7 @@ To identify: look for a LICENSE or LICENSE.md file in the wallet's source reposi
 
 - `APACHE_2_0` = `'Apache-2.0'`: Apache License 2.0 — permissive; requires attribution and preservation of copyright/license notices.
 - `GPL_3_0` = `'GPL-3.0'`: GNU General Public License v3.0 — strong copyleft; derivative works must also be licensed under GPL-3.0.
+- `AGPL_3_0` = `'AGPL-3.0'`: GNU Affero General Public License v3.0 — strong copyleft like GPL-3.0; users who interact with a modified version over a network must also be offered its source code.
 - `BSD_3_CLAUSE` = `'BSD-3-Clause'`: BSD 3-Clause License — permissive; requires attribution and prohibits use of the project name in endorsements.
 - `MIT` = `'MIT'`: MIT License — very permissive; requires only that the copyright notice and license text are included.
 - `MIT_WITH_CLAUSE` = `'MIT-C'`: MIT License with an additional restrictive clause that prevents it from qualifying as fully FOSS under the OSI definition. (e.g. MIT + Commons Clause, which prohibits selling the software commercially. The LICENSE file typically starts with the standard MIT text and appends a "Commons Clause" addendum at the end.) To identify: look for a LICENSE file whose text is MIT-based but includes additional restrictions. Do NOT use this for standard MIT — only when an extra clause is explicitly added.

@@ -21,7 +21,7 @@ export const sonicLabs: CorporateEntity & ChainDataProvider = {
 		extension: 'svg',
 	},
 	jurisdiction: 'Cayman Islands',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/officialsoniclabs',
 	privacyPolicy:
 		'https://soniclabs.notion.site/Sonic-Privacy-Policy-9582d39482584ec2a2c04078dad04518',
 	repoUrl: 'https://github.com/0xsoniclabs',

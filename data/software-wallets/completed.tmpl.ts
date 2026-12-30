@@ -67,7 +67,11 @@ import {
 	KeyGenerationLocation,
 	MultiPartyKeyReconstruction,
 } from '@/schema/features/security/keys-handling'
-import { EthereumL1LightClient } from '@/schema/features/security/light-client'
+import {
+	ChainDataVerification,
+	EthereumL1ChainData,
+	EthereumL1LightClient,
+} from '@/schema/features/security/light-client'
 import { PasskeyVerificationLibrary } from '@/schema/features/security/passkey-verification'
 import {
 	type ContractTransactionWarning,
@@ -203,10 +207,10 @@ const sealedEnclaveEndpoint: Endpoint = {
  */
 const recentAudit: SecurityAudit = {
 	ref: 'https://example.com', // Replace with URL to the public audit report
-	auditDate: '2025-12-15',
+	auditDate: '2026-12-15',
 	auditor: exampleSecurityAuditor,
 	codeSnapshot: {
-		date: '2025-12-01',
+		date: '2026-12-01',
 	},
 	unpatchedFlaws: 'NONE_FOUND',
 	variantsScope: { [Variant.BROWSER]: true, [Variant.MOBILE]: true },
@@ -684,7 +688,14 @@ export const completedTemplate: SoftwareWallet = {
 			lightClient: {
 				ethereumL1: supported({
 					ref: refTodo,
-					[EthereumL1LightClient.helios]: featureSupported,
+					[EthereumL1LightClient.helios]: supported({
+						[EthereumL1ChainData.balances]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.nameResolution]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.transactionHistory]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.transactionSimulation]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.tokenMetadata]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.quotes]: ChainDataVerification.VERIFIED_BY_DEFAULT,
+					}),
 				}),
 			},
 			passkeyVerification: supported({

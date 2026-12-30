@@ -40,6 +40,12 @@ import {
 	KeyGenerationLocation,
 	MultiPartyKeyReconstruction,
 } from '@/schema/features/security/keys-handling'
+import {
+	ChainDataVerification,
+	EthereumL1ChainData,
+	EthereumL1LightClient,
+	type EthereumL1LightClientSupport,
+} from '@/schema/features/security/light-client'
 import type {
 	ContractTransactionWarning,
 	ScamUrlWarning,
@@ -938,7 +944,48 @@ export const ambire: SoftwareWallet = {
 				multipartyKeyReconstruction: MultiPartyKeyReconstruction.NON_MULTIPARTY,
 			},
 			lightClient: {
-				ethereumL1: notSupported,
+				ethereumL1: supported<WithRef<EthereumL1LightClientSupport>>({
+					ref: {
+						explanation:
+							'Ambire can verify Ethereum L1 data through the Colibri Stateless light client, which checks RPC responses against Merkle proofs and zero-knowledge proofs of the sync committee. Verification is off by default and is turned on per network (Ethereum and Gnosis) in the network settings. Once turned on, it verifies the token balances shown in the portfolio and the address a name (e.g. ENS) resolves to. Transaction history, transaction simulations and token metadata are read from the RPC provider without verification. By default, prices, swap quotes and bridge quotes come from offchain APIs.',
+						lastRetrieved: '2026-12-21',
+						urls: [
+							{
+								label: 'Colibri provider requires verified responses with zero-knowledge proofs',
+								url: 'https://github.com/AmbireTech/ambire-common/blob/b6449e735fd48165674ea1f810e3cb930e308cae/src/services/provider/colibri.ts#L17-L47',
+							},
+							{
+								label: 'Colibri is off by default in the network settings',
+								url: 'https://github.com/AmbireTech/extension/blob/4eb37040e8a275d508bf5b5413539fa5d6f508a7/src/common/modules/settings/components/Networks/NetworkForm/NetworkForm.tsx#L295',
+							},
+							{
+								label: 'Networks with Colibri verification (Ethereum and Gnosis)',
+								url: 'https://github.com/AmbireTech/ambire-common/blob/b6449e735fd48165674ea1f810e3cb930e308cae/src/libs/networks/colibri.ts#L3-L15',
+							},
+							{
+								label:
+									'Portfolio balances are verified only when Colibri is on, and not during simulations',
+								url: 'https://github.com/AmbireTech/ambire-common/blob/b6449e735fd48165674ea1f810e3cb930e308cae/src/controllers/portfolio/portfolio.ts#L1899',
+							},
+							{
+								label: 'Only token balances are compared against Colibri, not token metadata',
+								url: 'https://github.com/AmbireTech/ambire-common/blob/b6449e735fd48165674ea1f810e3cb930e308cae/src/controllers/verification/verification.ts#L245-L280',
+							},
+							{
+								label: 'ENS and other domain names are cross-checked against Colibri',
+								url: 'https://github.com/AmbireTech/ambire-common/blob/b6449e735fd48165674ea1f810e3cb930e308cae/src/controllers/domains/domains.ts#L272-L294',
+							},
+						],
+					},
+					[EthereumL1LightClient.colibri]: supported({
+						[EthereumL1ChainData.balances]: ChainDataVerification.NOT_VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.nameResolution]: ChainDataVerification.NOT_VERIFIED_BY_DEFAULT,
+						[EthereumL1ChainData.transactionHistory]: ChainDataVerification.NEVER_VERIFIED,
+						[EthereumL1ChainData.transactionSimulation]: ChainDataVerification.NEVER_VERIFIED,
+						[EthereumL1ChainData.tokenMetadata]: ChainDataVerification.NEVER_VERIFIED,
+						[EthereumL1ChainData.quotes]: ChainDataVerification.NOT_READ_FROM_CHAIN,
+					}),
+				}),
 			},
 			passkeyVerification: notSupported,
 			publicSecurityAudits: v2Audits,
