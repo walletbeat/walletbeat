@@ -2832,7 +2832,7 @@
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/hardware-wallet-support-tier-list.png": {
-		"hash": "85e0442cba57d4f120ca670130cdb1def4879bec18fb158889c52756e5163075",
+		"hash": "afbc662ce3968ab8703958a948545d2b14973fe7d4e450170f36725d67fd9de0",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/imtoken-hardware-wallet-support.png": {
@@ -2880,7 +2880,7 @@
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/walletchan-hardware-wallet-support.png": {
-		"hash": "43620c3fb9797de19e652c76ded0964c1a7b973fdc73da9681c6df327cd7c26e",
+		"hash": "15023e12a562a7dd8e978130f9482276653f8cc2d85766309e08a35b416036f7",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"resources/files/social-media/threads/2026-12-21 - Hardware Wallet Support/zerion-hardware-wallet-support.png": {

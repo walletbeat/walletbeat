@@ -16,22 +16,18 @@ A hardware wallet signs on a separate device. The key never leaves it, even if y
 
 ---
 
-One supported brand is a start. It also ties you to that brand.
+This tier list asks one question: can you connect at least one hardware wallet?
 
-If your wallet only works with one manufacturer, their price, their data leaks and their firmware bugs become your problem.
-
-Direct support for 3 major manufacturers is a Stage 1 requirement.
+Having a choice of brands matters too, because it keeps you from being locked in to one manufacturer. We rate that separately, as hardware wallet interoperability. It's a Stage 1 requirement.
 
 ---
 
 How the tiers work:
 
-`S`: 3+ major manufacturers
-`A`: 2
-`B`: 1
+`S`: at least one brand in every version
 `F`: a version with no support
 
-We count direct connections to Ledger, Trezor, Keystone, GridPlus and imKey. WalletConnect-only doesn't count.
+We look for direct connections. A wallet that only connects through WalletConnect would get a partial rating, but none on this list does.
 
 A wallet's weakest version sets its rank.
 
@@ -49,7 +45,7 @@ Keycard works too, by scanning QR codes.
 
 @BitgetWallet
 
-⚠️ One manufacturer per version
+✅ One brand per version
 
 Browser extension: Ledger
 Mobile app: Keystone
@@ -82,7 +78,7 @@ Ledger and Trezor are listed as coming soon.
 
 @imTokenOfficial
 
-⚠️ Two manufacturers: imKey over Bluetooth and Keystone by QR code
+✅ imKey over Bluetooth and Keystone by QR code
 
 ![imToken hardware wallet support](./imtoken-hardware-wallet-support.png)
 
@@ -116,10 +112,10 @@ OneKey and BitBox work too.
 
 @wallet (OKX Wallet)
 
-⚠️ Two major manufacturers on mobile
+✅ Supported in every version
 
-Browser extension: ✅ Ledger, Trezor and Keystone
-Mobile app: ⚠️ Ledger and Keystone
+Browser extension: Ledger, Trezor and Keystone
+Mobile app: Ledger and Keystone
 
 OneKey works on both.
 
@@ -129,7 +125,7 @@ OneKey works on both.
 
 @phantom
 
-⚠️ One manufacturer: Ledger
+✅ Ledger
 
 ![Phantom hardware wallet support](./phantom-hardware-wallet-support.png)
 
@@ -145,11 +141,11 @@ OneKey works on both.
 
 @Rabby_io
 
-⚠️ Two major manufacturers on mobile
+✅ Supported in every version
 
-Browser extension: ✅ Ledger, Trezor, GridPlus, Keystone and imKey
-Desktop app: ✅ Ledger, Trezor, GridPlus and Keystone
-Mobile app: ⚠️ Ledger and Keystone. Trezor needs WalletConnect
+Browser extension: Ledger, Trezor, GridPlus, Keystone and imKey
+Desktop app: Ledger, Trezor, GridPlus and Keystone
+Mobile app: Ledger and Keystone. Trezor needs WalletConnect
 
 ![Rabby hardware wallet support](./rabby-hardware-wallet-support.png)
 
@@ -157,7 +153,7 @@ Mobile app: ⚠️ Ledger and Keystone. Trezor needs WalletConnect
 
 @rainbowdotme
 
-⚠️ One manufacturer on mobile
+✅ Supported in every version
 
 Browser extension: Ledger and Trezor
 Mobile app: Ledger
@@ -168,7 +164,7 @@ Mobile app: Ledger
 
 @SafeLabs_
 
-⚠️ Two manufacturers: Ledger and Trezor
+✅ Ledger and Trezor
 
 Keystone and GridPlus need WalletConnect.
 
@@ -198,7 +194,9 @@ You can create a new wallet or import a recovery phrase. There's no option to co
 
 @walletchan_ (WalletChan)
 
-⚠️ One manufacturer: Ledger, on Chromium browsers only
+✅ Ledger, Trezor and GridPlus, on Chromium browsers only
+
+Keycard works too, by scanning QR codes.
 
 ![WalletChan hardware wallet support](./walletchan-hardware-wallet-support.png)
 
@@ -206,7 +204,7 @@ You can create a new wallet or import a recovery phrase. There's no option to co
 
 @zerion
 
-⚠️ One manufacturer: Ledger
+✅ Ledger
 
 Trezor, Keystone and GridPlus need WalletConnect.
 
@@ -216,7 +214,7 @@ Trezor, Keystone and GridPlus need WalletConnect.
 
 12/18 wallets work with a hardware wallet in every version.
 
-Only 3/18 reach the top tier, with direct support for 3 or more major manufacturers.
+Coinbase Wallet and Trust Wallet support Ledger in the browser, but nothing on mobile. The other 4 have no support at all.
 
 ---
 
