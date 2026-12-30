@@ -305,7 +305,15 @@ export const duressResistance: Attribute = {
 			return unrated(ctx)
 		}
 
+		if (feature.basicUnlock === 'NOT_APPLICABLE') {
+			throw new Error(
+				`Attempted to rate the ${ctx.features.variant} variant of a wallet with features.security.duressResistance.basicUnlock set to NOT_APPLICABLE`,
+			)
+		}
+
 		if (feature.basicUnlock === null || feature.basicUnlock === 'NO_LOCK_MECHANISM') {
+			ctx.addRef(feature.duressMode)
+
 			return noLockScreen(ctx)
 		}
 

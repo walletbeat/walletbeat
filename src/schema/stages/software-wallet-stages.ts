@@ -185,6 +185,17 @@ export const softwareWalletStageZeroFive: WalletStage<SoftwareAttributeGroupId> 
 								}
 							}
 
+							if (
+								variantWallet.features.security.duressResistance.basicUnlock === 'NOT_APPLICABLE'
+							) {
+								return {
+									rating: StageCriterionRating.EXEMPT,
+									explanation: sentence(
+										'{{WALLET_NAME}} relies on external wallets to sign, so it does not need its own lock screen.',
+									),
+								}
+							}
+
 							return {
 								rating: StageCriterionRating.PASS,
 								explanation: sentence('{{WALLET_NAME}} requires authentication to unlock.'),

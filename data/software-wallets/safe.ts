@@ -47,7 +47,6 @@ import {
 } from '@/schema/features/transparency/release-transparency'
 import { type MustRef, refNotNecessary, refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
-import { mdParagraph } from '@/types/content'
 import { nonEmptySet } from '@/types/utils/non-empty'
 
 export const safe: SoftwareWallet = {
@@ -58,7 +57,7 @@ export const safe: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [nconsigny, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-09',
+		lastUpdated: '2026-12-30',
 		urls: {
 			docs: ['https://docs.safe.global/'],
 			repositories: [
@@ -318,12 +317,33 @@ export const safe: SoftwareWallet = {
 			}),
 			duressResistance: {
 				[Variant.BROWSER]: {
-					basicUnlock: 'NO_LOCK_MECHANISM',
-					duressMode: notSupported,
+					basicUnlock: 'NOT_APPLICABLE',
+					duressMode: notSupportedWithRef({
+						ref: {
+							explanation: 'The web app signs with the wallet that the user connects to it.',
+							label: 'Signer selection in the web app source code',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/web/src/services/tx/tx-sender/sdk.ts#L167-L181',
+						},
+					}),
 				},
 				[Variant.MOBILE]: {
 					basicUnlock: 'NO_LOCK_MECHANISM',
-					duressMode: notSupported,
+					duressMode: notSupportedWithRef({
+						ref: [
+							{
+								explanation:
+									'The mobile app does not ask for biometrics or a passcode when it opens.',
+								label: 'App launch navigation in the mobile app source code',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/src/navigation/NavigationGuardHOC.tsx#L41-L68',
+							},
+							{
+								explanation:
+									'The mobile app asks for biometrics or the phone passcode only when it signs with a key stored in the app.',
+								label: 'Transaction signing in the mobile app source code',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/src/features/ConfirmTx/components/ReviewAndConfirm/ReviewAndConfirmContainer.tsx#L47-L53',
+							},
+						],
+					}),
 				},
 			},
 			hardwareWalletSupport: {
@@ -819,21 +839,6 @@ export const safe: SoftwareWallet = {
 			},
 			atomicMultiTransactions: featureSupported,
 		}),
-	},
-	overrides: {
-		attributes: {
-			security: {
-				duressResistance: {
-					note: mdParagraph(`
-						{{WALLET_NAME}}'s mobile app asks for biometrics or the phone passcode
-						only when it signs with a key stored in the app
-						([source](https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/src/features/ConfirmTx/components/ReviewAndConfirm/ReviewAndConfirmContainer.tsx#L47-L53)).
-						It does not ask for them when the app opens
-						([source](https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/src/navigation/NavigationGuardHOC.tsx#L41-L68)).
-					`),
-				},
-			},
-		},
 	},
 	variants: {
 		[Variant.MOBILE]: true,

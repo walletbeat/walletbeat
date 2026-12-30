@@ -137,9 +137,13 @@ export interface DuressResistance {
 	/**
 	 * The basic unlock mechanism protecting the wallet from unauthorized access.
 	 * Set to 'NO_LOCK_MECHANISM' if the wallet has no lock screen at all.
+	 * Set to 'NOT_APPLICABLE' if the wallet does not store signing keys and
+	 * relies on external wallets to sign, as signing is then protected by the
+	 * lock screen of those wallets. Mobile and hardware wallets need a lock
+	 * screen in all cases, so they cannot use 'NOT_APPLICABLE'.
 	 * A non-null value is a prerequisite for any meaningful duress resistance.
 	 */
-	basicUnlock: WithRef<BasicUnlock> | 'NO_LOCK_MECHANISM'
+	basicUnlock: WithRef<BasicUnlock> | 'NO_LOCK_MECHANISM' | 'NOT_APPLICABLE'
 
 	/**
 	 * A dedicated duress mode triggered by a separate duress credential.

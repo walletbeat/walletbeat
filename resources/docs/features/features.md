@@ -2316,7 +2316,7 @@ Duress resistance features of a wallet.
 
 Covers the full spectrum from basic lock-screen protection through full duress-pin-triggered decoy wallets or self-destruct mechanisms. This feature helps protect users against "wrench attacks" — physical coercion to hand over funds.
 
-- `basicUnlock` (`WithRef<BasicUnlock> | 'NO_LOCK_MECHANISM'`): The basic unlock mechanism protecting the wallet from unauthorized access. Set to 'NO_LOCK_MECHANISM' if the wallet has no lock screen at all. A non-null value is a prerequisite for any meaningful duress resistance.
+- `basicUnlock` (`WithRef<BasicUnlock> | 'NO_LOCK_MECHANISM' | 'NOT_APPLICABLE'`): The basic unlock mechanism protecting the wallet from unauthorized access. Set to 'NO_LOCK_MECHANISM' if the wallet has no lock screen at all. Set to 'NOT_APPLICABLE' if the wallet does not store signing keys and relies on external wallets to sign, as signing is then protected by the lock screen of those wallets. Mobile and hardware wallets need a lock screen in all cases, so they cannot use 'NOT_APPLICABLE'. A non-null value is a prerequisite for any meaningful duress resistance.
 - `duressMode` (`Support<WithRef<DuressMode>>`): A dedicated duress mode triggered by a separate duress credential. Use `notSupported` when the wallet has no duress mode. Use `supported({ action: ..., ref: ... })` when a duress mode exists.
 
 ---
