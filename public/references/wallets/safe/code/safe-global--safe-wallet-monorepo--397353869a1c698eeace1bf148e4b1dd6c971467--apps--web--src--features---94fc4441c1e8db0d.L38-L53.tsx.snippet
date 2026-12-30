@@ -1,0 +1,47 @@
+{
+	"highlightRanges": [
+		{
+			"first": 38,
+			"last": 53
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export function BridgeWidget(): ReactElement | null {"
+			],
+			"startLine": 13
+		},
+		{
+			"lines": [
+				"  return ("
+			],
+			"startLine": 28
+		},
+		{
+			"lines": [
+				"    />",
+				"  )",
+				"}",
+				"",
+				"export function _getAppData(isDarkMode: boolean, chain: Chain): SafeAppDataWithPermissions {",
+				"  const theme = isDarkMode ? 'dark' : 'light'",
+				"  const appUrl = new URL(BRIDGE_WIDGET_URL)",
+				"  appUrl.searchParams.set('fromChain', chain.chainId)",
+				"  appUrl.searchParams.set('theme', theme)",
+				"  // Smart Deposits deliver to a LI.FI deposit address, so the Safe review shows that address as the recipient",
+				"  appUrl.searchParams.set('denyExchanges', 'smartDeposits')",
+				"",
+				"  return {",
+				"    ...getEmptySafeApp(),",
+				"    name: 'Bridge',",
+				"    iconUrl: isDarkMode ? '/images/common/safe-bridge-dark.svg' : '/images/common/safe-bridge.svg',",
+				"    chainIds: [chain.chainId],",
+				"    url: appUrl.toString(),",
+				"  }",
+				"}"
+			],
+			"startLine": 34
+		}
+	]
+}

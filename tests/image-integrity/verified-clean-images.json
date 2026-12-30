@@ -1535,6 +1535,42 @@
 		"hash": "e1b08bb8f24476c5987598eb4979619d71ec3693cfefe8b3c2de7cdd6a725748",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/safe/screenshots/2026-12-30-safe-mobile-chain-abstraction-account-values.png": {
+		"hash": "63a6a39163802047493cfd4d85be0f971cf83fc641a12cb698a83f7852f7e902",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/safe/screenshots/2026-12-30-safe-mobile-chain-abstraction-home.png": {
+		"hash": "68ef847c412da4ef881c454174bb5797d6752c4d15f8929507dd7892ed35aec9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/safe/screenshots/2026-12-30-safe-mobile-chain-abstraction-network-values.png": {
+		"hash": "22be5e4f675503ed0c6635c1028f6699c13bbc50bca5aa7bae34665a8a99b8d9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/safe/screenshots/2026-12-30-safe-mobile-chain-abstraction-send-insufficient-balance.png": {
+		"hash": "ecac72e5b49e4133bf5f971085efcd057364ecf954aff99438d23f5b0154e2cd",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/safe/screenshots/2026-12-30-safe-web-chain-abstraction-account-values.png": {
+		"hash": "86d275d87795f28efc031b6475e76c32c3ffdf7e40583a272a0f5d6439b5df05",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/safe/screenshots/2026-12-30-safe-web-chain-abstraction-bridge-notice.png": {
+		"hash": "a0a5552eb9de3056501925a7be56c32aedcb1b5c9329a222df539dc18b3cdcaa",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/safe/screenshots/2026-12-30-safe-web-chain-abstraction-bridge-review.png": {
+		"hash": "84aa3524e8ab7292e154f38442be9433dcb2fdfa28bc25dd08a4d1df113addc8",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/safe/screenshots/2026-12-30-safe-web-chain-abstraction-overview-one-network.png": {
+		"hash": "9ca805600e1fbdc1d474791a9ce56e59176492cb44a48b76836ad0433cb7674b",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/safe/screenshots/2026-12-30-safe-web-chain-abstraction-send-insufficient-balance.png": {
+		"hash": "bcd83ce9342b2c2292f409715c5588b25c4e87f0650f8f69ca042e7b85c9faf4",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/trust-wallet/screenshots/2026-11-11-trust-wallet-browser-custom-rpc.png": {
 		"hash": "1fdd584db782f90054ac02aa8cd21a67741425f837a0117b07c24097c1511257",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]

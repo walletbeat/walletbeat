@@ -1,0 +1,40 @@
+{
+	"highlightRanges": [
+		{
+			"first": 34,
+			"last": 45
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const useMobileTotalBalances = (): TotalBalancesResult => {"
+			],
+			"startLine": 26
+		},
+		{
+			"lines": [
+				"  const trusted = useTokenListSetting()",
+				"  const hasPortfolioFeature = useHasFeature(FEATURES.PORTFOLIO_ENDPOINT) ?? false",
+				"  const isAllTokensSelected = tokenList === TOKEN_LISTS.ALL",
+				"",
+				"  return useTotalBalances({",
+				"    safeAddress: activeSafe?.address ?? '',",
+				"    chainId: activeSafe?.chainId ?? '',",
+				"    currency,",
+				"    trusted,",
+				"    hasPortfolioFeature,",
+				"    isAllTokensSelected,",
+				"    isDeployed: true, // Mobile Safes are always deployed",
+				"    portfolioPollingInterval: POSITIONS_POLLING_INTERVAL,",
+				"    txServicePollingInterval: POLLING_INTERVAL,",
+				"    skip: !activeSafe,",
+				"  })",
+				"}",
+				"",
+				"export default useMobileTotalBalances"
+			],
+			"startLine": 30
+		}
+	]
+}

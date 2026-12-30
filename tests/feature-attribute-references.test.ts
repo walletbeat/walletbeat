@@ -73,6 +73,13 @@ const intentionalPropagationDifferences = new Set([
 		outcomeId: 'comprehensive_fees',
 		path: 'transparency.operationFees.uniswapUSDCToEtherSwap.ref',
 	}),
+	// Safe's are its transfers and swaps, which aggregate fees by default. Its cross-chain
+	// bridging row itemizes fees by default, so it is not cited.
+	propagationDifferenceKey({
+		attributeId: 'feeTransparency',
+		outcomeId: 'comprehensive_fees',
+		path: 'chainAbstraction.bridging.builtInBridging.ref',
+	}),
 	// Multi-address correlation cites only data collection rows that collect the account
 	// address by default. Ambire's native swap row (LI.FI) collects only the IP address.
 	propagationDifferenceKey({

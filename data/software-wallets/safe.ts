@@ -74,7 +74,7 @@ export const safe: SoftwareWallet = {
 		coinspectId: { type: 'NO_COINSPECT_ID' },
 		contributors: [nconsigny, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-09',
+		lastUpdated: '2026-12-30',
 		urls: {
 			docs: ['https://docs.safe.global/'],
 			repositories: [
@@ -178,7 +178,189 @@ export const safe: SoftwareWallet = {
 				nonChainSpecificEnsResolution: notSupported,
 			},
 		},
-		chainAbstraction: null,
+		chainAbstraction: {
+			[Variant.BROWSER]: {
+				bridging: {
+					builtInBridging: supported({
+						ref: [
+							{
+								explanation:
+									'When the user opens the bridge for the first time, Safe shows a notice. The notice tells the user that LiFi provides the bridge, that Safe does not control or audit it, and that the user accepts the risk of loss.',
+								file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-web-chain-abstraction-bridge-notice.png',
+								label: 'Safe web app notice about the external bridge provider',
+								lastRetrieved: '2026-12-30',
+							},
+							{
+								explanation: 'Safe loads the bridge page of LiFi inside its web app.',
+								label: 'Address of the bridge page that Safe loads',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/397353869a1c698eeace1bf148e4b1dd6c971467/apps/web/src/features/bridge/components/BridgeWidget/index.tsx#L38-L53',
+							},
+							{
+								explanation:
+									'The review screen opens with the fee details visible. The details show the network cost in dollars, and the widget fee as a percentage and in dollars.',
+								file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-web-chain-abstraction-bridge-review.png',
+								label: 'Safe web app review screen for a bridge of USDC from Ethereum to Arbitrum',
+								lastRetrieved: '2026-12-30',
+							},
+							{
+								explanation:
+									'Each bridge transaction has a widget fee that is paid to LiFi. The Safe Ecosystem Foundation receives a part of this fee.',
+								label: 'Safe help center article on the bridge widget fee',
+								lastRetrieved: '2026-12-30',
+								url: 'https://help.safe.global/articles/4682860081-how-does-the-widget-fee-work-for-native-bridge-transactions',
+							},
+						],
+						feesLargerThan1bps: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: true,
+								[FeeType.WALLET_FEE]: true,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.PERCENTAGE,
+									WalletServiceFeeDisplayUnit.FIAT,
+								),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.PERCENTAGE,
+									WalletServiceFeeDisplayUnit.FIAT,
+								),
+							},
+						},
+						risksExplained: 'VISIBLE_BY_DEFAULT',
+					}),
+					suggestedBridging: notSupportedWithRef({
+						ref: [
+							{
+								explanation:
+									'When the amount is larger than the balance on the open network, Safe shows only the maximum value. Safe does not suggest a bridge from a different network.',
+								file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-web-chain-abstraction-send-insufficient-balance.png',
+								label: 'Safe web app send screen with an amount above the balance',
+								lastRetrieved: '2026-12-30',
+							},
+							{
+								explanation:
+									'Safe compares the amount with the available balance of the token. If the amount is too large, Safe returns only an error message.',
+								label: 'Amount check on the send screen of the Safe web app',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/397353869a1c698eeace1bf148e4b1dd6c971467/apps/web/src/components/common/TokenAmountInput/index.tsx#L89-L109',
+							},
+						],
+					}),
+				},
+				crossChainBalances: {
+					ref: [
+						{
+							explanation:
+								'The account list shows the total value of the account across its networks. The user can expand the account to see its value on each network.',
+							file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-web-chain-abstraction-account-values.png',
+							label: 'Safe web app account list with the value on each network',
+							lastRetrieved: '2026-12-30',
+						},
+						{
+							explanation:
+								'The Assets page of a Workspace adds up each token across networks, and the user can expand the token to see its balance on each network. A Workspace needs a Safe Pro plan or a free trial.',
+							urls: [
+								{
+									label: 'Token total across networks in a Workspace',
+									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/397353869a1c698eeace1bf148e4b1dd6c971467/apps/web/src/features/spaces/components/SpaceAssets/HoldingsRows.tsx#L66-L102',
+								},
+								{
+									label: 'Token balance on each network in a Workspace',
+									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/397353869a1c698eeace1bf148e4b1dd6c971467/packages/views/src/features/spaces/components/SpaceAssets/AssetsRows.tsx#L184-L193',
+								},
+								{
+									label: 'Workspace lock without an active plan',
+									url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/397353869a1c698eeace1bf148e4b1dd6c971467/apps/web/src/features/spaces/hooks/useWorkspaceLock.ts#L34-L71',
+								},
+							],
+						},
+						{
+							explanation:
+								'Outside a Workspace, Safe shows the token balances of only one network at a time. This example shows the balances on Arbitrum.',
+							file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-web-chain-abstraction-overview-one-network.png',
+							label: 'Safe web app Overview page with the tokens on Arbitrum',
+							lastRetrieved: '2026-12-30',
+						},
+					],
+					ether: {
+						crossChainSumView: featureSupported,
+						perChainBalanceViewAcrossMultipleChains: featureSupported,
+					},
+					globalAccountValue: featureSupported,
+					perChainAccountValue: featureSupported,
+					usdc: {
+						crossChainSumView: featureSupported,
+						perChainBalanceViewAcrossMultipleChains: featureSupported,
+					},
+				},
+			},
+			[Variant.MOBILE]: {
+				bridging: {
+					builtInBridging: notSupportedWithRef({
+						ref: {
+							explanation:
+								'The home screen of the mobile app has only Receive and Send actions. The mobile app has no bridge feature.',
+							file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-mobile-chain-abstraction-home.png',
+							label: 'Safe mobile app home screen with the Receive and Send actions',
+							lastRetrieved: '2026-12-30',
+						},
+					}),
+					suggestedBridging: notSupportedWithRef({
+						ref: {
+							explanation:
+								'When the amount is larger than the balance on the open network, the mobile app shows only an insufficient balance message.',
+							file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-mobile-chain-abstraction-send-insufficient-balance.png',
+							label: 'Safe mobile app send screen with an amount above the balance',
+							lastRetrieved: '2026-12-30',
+						},
+					}),
+				},
+				crossChainBalances: {
+					ref: [
+						{
+							explanation:
+								'The account list adds up the value of the account on all of its networks.',
+							file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-mobile-chain-abstraction-account-values.png',
+							label: 'Safe mobile app account list with the total value of each account',
+							lastRetrieved: '2026-12-30',
+						},
+						{
+							explanation: 'The network list shows the value of the account on each network.',
+							file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-mobile-chain-abstraction-network-values.png',
+							label: 'Safe mobile app network list with the value on each network',
+							lastRetrieved: '2026-12-30',
+						},
+						{
+							explanation:
+								'The token list shows the balances on only the network that is open. The user must change the network to see the balances on a different network.',
+							file: 'public/references/wallets/safe/screenshots/2026-12-30-safe-mobile-chain-abstraction-home.png',
+							label: 'Safe mobile app home screen with the tokens on Ethereum',
+							lastRetrieved: '2026-12-30',
+						},
+						{
+							explanation:
+								'The mobile app loads the token balances of only the network that is open.',
+							label: 'Token balance request in the Safe mobile app',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/397353869a1c698eeace1bf148e4b1dd6c971467/apps/mobile/src/hooks/useTotalBalances.ts#L34-L45',
+						},
+					],
+					ether: {
+						crossChainSumView: notSupported,
+						perChainBalanceViewAcrossMultipleChains: notSupported,
+					},
+					globalAccountValue: featureSupported,
+					perChainAccountValue: featureSupported,
+					usdc: {
+						crossChainSumView: notSupported,
+						perChainBalanceViewAcrossMultipleChains: notSupported,
+					},
+				},
+			},
+		},
 		chainConfigurability: supported({
 			ref: refTodo,
 			customChainRpcEndpoint: notSupported,

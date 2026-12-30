@@ -1,0 +1,67 @@
+{
+	"highlightRanges": [
+		{
+			"first": 34,
+			"last": 71
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"}): WorkspaceLockReason => {"
+			],
+			"startLine": 21
+		},
+		{
+			"lines": [
+				"  }",
+				"  return 'lapsed'",
+				"}",
+				"",
+				"/** A Workspace without a live subscription (never, canceled, unpaid or pending) is locked behind a blocking modal. */",
+				"export const useWorkspaceLock = (spaceId?: string | null) => {",
+				"  const isSafePro = useIsSafeProEnabled()",
+				"  const isInvited = useIsInvited()",
+				"  const subscription = useSpaceSubscription(spaceId)",
+				"  const offers = useSpaceOffers(spaceId)",
+				"  const applies = isSafePro && !isInvited",
+				"  // Only the wizard resumes a pending setup; without it the legacy onboarding would send the admin back here.",
+				"  const isWizard = useIsWorkspaceWizardEnabled()",
+				"  const readsSetup = applies && isWizard === true && Boolean(spaceId)",
+				"  const space = useSpacesGetOneV1Query(readsSetup && spaceId ? { id: spaceId } : skipToken)",
+				"  // An uninitialized query reads as \"no plan, no offers\"; resolving keeps the lock from firing on stale emptiness.",
+				"  const isResolving =",
+				"    applies &&",
+				"    (subscription.isLoading ||",
+				"      offers.isLoading ||",
+				"      isWizard === undefined ||",
+				"      (space.isFetching && space.currentData === undefined) ||",
+				"      Boolean(subscription.isUninitialized) ||",
+				"      Boolean(offers.isUninitialized))",
+				"  const isLive = subscription.status === 'trialing' || subscription.status === 'active'",
+				"  // Only a failure with no last-known response leaves the lock guessing; offers only matter to a Workspace that is not live.",
+				"  const isError =",
+				"    applies &&",
+				"    !isResolving &&",
+				"    Boolean(",
+				"      (subscription.isError && !subscription.hasData) ||",
+				"      (!isLive && offers.isError && !offers.hasData) ||",
+				"      (readsSetup && space.isError && space.currentData === undefined),",
+				"    )",
+				"  const reason = lockReason({",
+				"    isSetupPending: readsSetup && space.currentData?.setupStatus === 'pending',",
+				"    isTrialOffered: offers.trialPeriodDays !== null,",
+				"    hasPaymentFailed: subscription.status === 'payment_failed',",
+				"  })",
+				"",
+				"  return {",
+				"    isLocked: applies && !isResolving && !isError && !isLive,",
+				"    isResolving,",
+				"    isError,",
+				"    retry: () => {",
+				"      void subscription.refetch()"
+			],
+			"startLine": 30
+		}
+	]
+}
