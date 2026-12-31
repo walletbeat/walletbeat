@@ -15,6 +15,7 @@ import { edgeEntity } from '@/data/entities/edge'
 import { exodusEntity } from '@/data/entities/exodus'
 import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
+import { horizontalSystems } from '@/data/entities/horizontal-systems'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
 import { libertySwap } from '@/data/entities/liberty-swap'
 import { monad } from '@/data/entities/monad'
@@ -58,6 +59,7 @@ export const allEntities = {
 	exodus: exodusEntity,
 	flashbots,
 	github,
+	horizontalSystems,
 	hyperFoundation,
 	libertySwap,
 	monad,
