@@ -16,7 +16,6 @@ const knownUnmappedCoinspect: ReadonlySet<string> = new Set([
 	'alpha-wallet',
 	'binance',
 	'brave',
-	'coin-98',
 	'coin-wallet',
 	'ctrl-wallet',
 	'fox',
