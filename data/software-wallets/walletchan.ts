@@ -50,6 +50,10 @@ import {
 	WalletServiceFeeDisplayUnit,
 } from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
+import {
+	type ArtifactSigningDetails,
+	RepositoryChangeControlState,
+} from '@/schema/features/transparency/release-transparency'
 import { refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 import { parseBrowserExtensionManifest } from '@/tools/manifest-collector/browser-ext-manifest-parser'
@@ -762,21 +766,81 @@ export const walletchan: SoftwareWallet = {
 			},
 			orderflowPractices: null,
 			releaseTransparency: {
-				artifactSigning: null,
-				dependencyAgeGate: null,
-				dependencyLocking: null,
-				dependencySandboxing: null,
-				dependencyVulnerabilityScanning: null,
+				artifactSigning: supported<ArtifactSigningDetails>({
+					ref: [
+						{
+							explanation:
+								'The release workflow publishes immutable releases and verifies GitHub release attestations and asset digests.',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/.github/scripts/publish-release.mjs#not-line-specific',
+						},
+						{
+							explanation:
+								'GitHub CLI verified the immutable v4.5.0 release attestation and listed both browser ZIP digests.',
+							url: 'https://github.com/walletchan/walletchan/releases/tag/v4.5.0',
+						},
+						{
+							label: 'GitHub release attestations',
+							url: 'https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases',
+						},
+					],
+					publication: 'GITHUB_RELEASE',
+					signer: 'BUILD_INFRA_IDENTITY',
+				}),
+				dependencyAgeGate: notSupported,
+				dependencyLocking: supported({
+					ref: {
+						explanation: 'The release workflow installs dependencies with a frozen lockfile.',
+						label: 'WalletChan locked release dependencies',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/.github/workflows/release.yml#L61-L62',
+					},
+				}),
+				dependencySandboxing: notSupported,
+				dependencyVulnerabilityScanning: notSupported,
 				hasPublicChangelog: supported({
 					ref: {
 						explanation: 'WalletChan keeps a public list of changes to its browser extension.',
 						label: 'WalletChan changelog',
-						url: 'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/CHANGELOG.md#L1-L7',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/CHANGELOG.md#not-line-specific',
 					},
 				}),
-				hermeticBuilds: null,
-				repositoryChangeControls: null,
-				reproducibleBuilds: null,
+				hermeticBuilds: supported<WithRef<{}>>({
+					ref: {
+						explanation:
+							'Chrome and Firefox builds of v4.5.0 succeeded offline with cached dependencies and verified Privacy Pools artifacts.',
+						file: 'public/references/wallets/walletchan/2026-12-26-build-verification.txt',
+						label: 'WalletChan v4.5.0 offline build verification',
+						lastRetrieved: '2026-12-26',
+					},
+				}),
+				repositoryChangeControls: {
+					ref: [
+						{
+							explanation:
+								'The active rules require a pull request. They do not require approving reviews or status checks.',
+							label: 'WalletChan master branch rules',
+							url: 'https://github.com/walletchan/walletchan/rules/24643219',
+						},
+						{
+							explanation: 'Immutable publication protects the v4.5.0 release tag.',
+							label: 'WalletChan immutable release',
+							url: 'https://github.com/walletchan/walletchan/releases/tag/v4.5.0',
+						},
+					],
+					branchDeletionBlocked: RepositoryChangeControlState.UNVERIFIABLE,
+					forcePushBlocked: RepositoryChangeControlState.UNVERIFIABLE,
+					requiredChecks: RepositoryChangeControlState.VERIFIABLY_ABSENT,
+					requiredReview: RepositoryChangeControlState.VERIFIABLY_ABSENT,
+					tagsImmutable: RepositoryChangeControlState.VERIFIABLY_PRESENT,
+				},
+				reproducibleBuilds: notSupportedWithRef({
+					ref: {
+						explanation:
+							'Release ZIP packaging preserves file timestamps. Packaging the same build with different timestamps produces different ZIP bytes.',
+						file: 'public/references/wallets/walletchan/2026-12-26-build-verification.txt',
+						label: 'WalletChan v4.5.0 release packaging verification',
+						lastRetrieved: '2026-12-26',
+					},
+				}),
 			},
 		},
 		walletCall: supported({
