@@ -62,6 +62,7 @@ export const zeus: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -152,6 +153,7 @@ export const zeus: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: 'NOT_A_BROWSER_WALLET',
@@ -206,6 +208,7 @@ export const zeus: SoftwareWallet = {
 				},
 			},
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: null,
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
@@ -246,6 +249,8 @@ export const zeus: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: {
 				contractTransactionWarning: notSupportedWithRef({

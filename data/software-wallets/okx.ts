@@ -71,6 +71,7 @@ export const okx: SoftwareWallet = {
 					url: 'https://etherscan.io/tx/0x77cc7ba00cf03825ba3982662ca990c7458346fa659c2075dfcb75182c12e8a1',
 				},
 				contract: okx7702DelegatorContract,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: refTodo,
@@ -82,6 +83,7 @@ export const okx: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -119,6 +121,7 @@ export const okx: SoftwareWallet = {
 		chainConfigurability: notSupported,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -152,6 +155,7 @@ export const okx: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://web3.okx.com/help/okx-web3-ecosystem-privacy-policy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
@@ -274,6 +278,8 @@ export const okx: SoftwareWallet = {
 			},
 			passkeyVerification: notSupported,
 			// SlowMist's 2023 OKX audits cover the OKX exchange app, not the OKX Wallet app or extension, so they are not listed.
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,

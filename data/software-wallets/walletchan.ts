@@ -200,6 +200,7 @@ export const walletchan: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -305,6 +306,7 @@ export const walletchan: SoftwareWallet = {
 				}),
 			},
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy:
 				'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/PRIVACY_POLICY.md',
 			transactionPrivacy: null,
@@ -408,6 +410,8 @@ export const walletchan: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: {

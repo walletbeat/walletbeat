@@ -40,7 +40,12 @@ import {
 	TransactionSubmissionL2Support,
 	TransactionSubmissionL2Type,
 } from '@/schema/features/self-sovereignty/transaction-submission'
-import { featureSupported, notSupported, supported } from '@/schema/features/support'
+import {
+	featureSupported,
+	notSupported,
+	notSupportedWithRef,
+	supported,
+} from '@/schema/features/support'
 import {
 	FeeDisplayLevel,
 	FeeType,
@@ -114,6 +119,7 @@ export const phantom: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -192,6 +198,7 @@ export const phantom: SoftwareWallet = {
 		chainConfigurability: notSupported,
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -261,6 +268,7 @@ export const phantom: SoftwareWallet = {
 				[Variant.DESKTOP]: null,
 			},
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://phantom.com/privacy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
@@ -353,6 +361,8 @@ export const phantom: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: securityAudits,
 			scamAlerts: null,
 			securityBestPractices: {

@@ -186,6 +186,7 @@ export const transactionBatching: Attribute = {
 					{
 						eoa: supported({
 							canExportPrivateKey: true,
+							postQuantumMigration: null,
 							keyDerivation: {
 								type: 'BIP32',
 								derivationPath: 'BIP44',
@@ -216,6 +217,7 @@ export const transactionBatching: Attribute = {
 						eip7702: supported({
 							ref: refNotNecessary,
 							contract: 'UNKNOWN',
+							postQuantumMigration: null,
 						}),
 						rawErc4337: notSupportedWithRef({ ref: refNotNecessary }),
 						defaultAccountType: AccountType.eip7702,
@@ -237,6 +239,7 @@ export const transactionBatching: Attribute = {
 					eip7702: supported({
 						ref: refNotNecessary,
 						contract: 'UNKNOWN',
+						postQuantumMigration: null,
 					}),
 					rawErc4337: notSupportedWithRef({ ref: refNotNecessary }),
 					defaultAccountType: AccountType.eip7702,
@@ -260,6 +263,7 @@ export const transactionBatching: Attribute = {
 					eip7702: supported({
 						ref: refNotNecessary,
 						contract: 'UNKNOWN',
+						postQuantumMigration: null,
 					}),
 					rawErc4337: notSupportedWithRef({ ref: refNotNecessary }),
 					defaultAccountType: AccountType.eip7702,

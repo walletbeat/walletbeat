@@ -79,6 +79,7 @@ export const imtoken: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -146,6 +147,7 @@ export const imtoken: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: 'NOT_A_BROWSER_WALLET',
@@ -246,6 +248,7 @@ export const imtoken: SoftwareWallet = {
 				},
 				[UserFlow.ONBOARDING_IMPORT]: null,
 			},
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://token.im/tos-en.html',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
@@ -337,6 +340,8 @@ export const imtoken: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [
 				{
 					ref: [

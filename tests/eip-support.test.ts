@@ -130,6 +130,7 @@ describe('walletEipSupport', () => {
 						TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
 					keyRotationTransactionGeneration:
 						TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
+					postQuantumMigration: null,
 				}),
 				eip7702: notSupported,
 				safe: notSupported,
@@ -153,6 +154,7 @@ describe('walletEipSupport', () => {
 			eip7702: supported({
 				ref: { url: 'https://example.com/7702' },
 				contract,
+				postQuantumMigration: null,
 			}),
 			safe: notSupported,
 		}

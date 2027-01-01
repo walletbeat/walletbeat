@@ -6,7 +6,7 @@ import {
 	SecureRngSource,
 } from '@/schema/features/security/security-best-practices'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
-import { supported } from '@/schema/features/support'
+import { notSupportedWithRef, supported } from '@/schema/features/support'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 import { parseBrowserExtensionManifest } from '@/tools/manifest-collector/browser-ext-manifest-parser'
@@ -50,6 +50,7 @@ export const infinex: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -90,6 +91,7 @@ export const infinex: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://infinex.xyz/legals/privacy-policy',
 			transactionPrivacy: null,
 		},
@@ -104,6 +106,8 @@ export const infinex: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: null,
 			scamAlerts: null,
 			securityBestPractices: {

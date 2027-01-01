@@ -75,6 +75,7 @@ export const bitget: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -128,6 +129,7 @@ export const bitget: SoftwareWallet = {
 		chainConfigurability: notSupported,
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -177,6 +179,7 @@ export const bitget: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://web3.bitget.com/resource/policy.html',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
@@ -329,6 +332,8 @@ export const bitget: SoftwareWallet = {
 			passkeyVerification: notSupported,
 			// No public audit of the wallet app or extension code found; Bitget cites CertiK and SlowMist audits of its swap contracts only.
 			// Source: https://web3.bitget.com/en/about/security-technology
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: {
 				contractTransactionWarning: notSupported,

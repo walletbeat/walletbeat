@@ -8,7 +8,7 @@ import {
 	CoverageBreadth,
 } from '@/schema/features/security/bug-bounty-program'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
-import { notSupported, supported } from '@/schema/features/support'
+import { notSupported, notSupportedWithRef, supported } from '@/schema/features/support'
 import { fullyClosedSource } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
@@ -50,6 +50,7 @@ export const oneInch: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -126,6 +127,7 @@ export const oneInch: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://1inch.com/assets/1inch_wallet_privacy_policy',
 			transactionPrivacy: null,
 		},
@@ -172,6 +174,8 @@ export const oneInch: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,

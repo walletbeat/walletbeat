@@ -66,6 +66,7 @@ export const nufi: SoftwareWallet = {
 					url: 'https://support.nu.fi/support/solutions/articles/80001178239',
 				},
 				contract: metamask7702DelegatorContract,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: refTodo,
@@ -76,6 +77,7 @@ export const nufi: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -104,6 +106,7 @@ export const nufi: SoftwareWallet = {
 					walletSponsored: notSupported,
 				},
 			},
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -137,6 +140,7 @@ export const nufi: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://nu.fi/privacy-and-cookies-policy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
@@ -179,6 +183,8 @@ export const nufi: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: null,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: null,
 			scamAlerts: null,
 			securityBestPractices: null,

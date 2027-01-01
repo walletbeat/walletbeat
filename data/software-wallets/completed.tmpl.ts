@@ -21,6 +21,7 @@ import {
 	exampleSecurityAuditor,
 	exampleWalletDevelopmentCompany,
 } from '@/data/entities/example'
+import exampleRpc from '@/data/rpcs/example.rpc.com.json'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { AccountType, TransactionGenerationCapability } from '@/schema/features/account-support'
 import type { AddressResolutionData } from '@/schema/features/privacy/address-resolution'
@@ -73,6 +74,10 @@ import {
 	EthereumL1LightClient,
 } from '@/schema/features/security/light-client'
 import { PasskeyVerificationLibrary } from '@/schema/features/security/passkey-verification'
+import {
+	EcdsaAuthority,
+	PostQuantumSignatureScheme,
+} from '@/schema/features/security/post-quantum-account'
 import {
 	type ContractTransactionWarning,
 	type ScamUrlWarning,
@@ -127,6 +132,7 @@ import {
 } from '@/schema/features/transparency/release-transparency'
 import { type MustRef, type References, refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { parseRpcs } from '@/tools/rpc-collector/rpc-parser'
 import type { NonEmptyArray } from '@/types/utils/non-empty'
 import { nonEmptySet } from '@/types/utils/non-empty'
 
@@ -249,6 +255,12 @@ export const completedTemplate: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: supported({
+					ref: refTodo,
+					disablesEcdsaKey: featureSupported,
+					keepsAddress: featureSupported,
+					singleTransaction: featureSupported,
+				}),
 			}),
 			mpc: notSupported,
 			rawErc4337: supported({
@@ -269,6 +281,12 @@ export const completedTemplate: SoftwareWallet = {
 				controllingSharesInSelfCustodyByDefault: 'YES',
 				keyRotationTransactionGeneration:
 					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
+				postQuantumMigration: supported({
+					ref: refTodo,
+					disablesEcdsaKey: featureSupported,
+					keepsAddress: featureSupported,
+					singleTransaction: featureSupported,
+				}),
 				tokenTransferTransactionGeneration:
 					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
 			}),
@@ -360,6 +378,7 @@ export const completedTemplate: SoftwareWallet = {
 					walletSponsored: featureSupported,
 				},
 			},
+			frameTransactions: supported({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -520,6 +539,11 @@ export const completedTemplate: SoftwareWallet = {
 						},
 					],
 				},
+			},
+			defaultL1Rpc: {
+				ref: refTodo,
+				endpoints: parseRpcs(exampleRpc),
+				offersPostQuantumTls: featureSupported,
 			},
 			privacyPolicy: 'https://example.com/privacy',
 			transactionPrivacy: {
@@ -701,6 +725,19 @@ export const completedTemplate: SoftwareWallet = {
 			passkeyVerification: supported({
 				ref: refTodo,
 				library: PasskeyVerificationLibrary.WEB_AUTHN_SOL,
+			}),
+			postQuantumAccount: supported({
+				ref: refTodo,
+				defaultForNewAccounts: true,
+				ecdsaAuthority: { ref: refTodo, authority: EcdsaAuthority.NEVER_EXISTED },
+				formalVerification: supported({ ref: 'https://example.com' }),
+				signatureScheme: { ref: refTodo, scheme: PostQuantumSignatureScheme.LEAN_SPHINCS },
+			}),
+			postQuantumRiskWarnings: supported({
+				ref: refTodo,
+				accountDependencyWarning: featureSupported,
+				contractInteractionWarning: featureSupported,
+				residualKeyExposureWarning: featureSupported,
 			}),
 			publicSecurityAudits: [recentAudit],
 			scamAlerts: {

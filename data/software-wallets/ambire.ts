@@ -253,6 +253,7 @@ export const ambire: SoftwareWallet = {
 					url: 'https://blog.ambire.com/eip-7702-wallet/',
 				},
 				contract: ambireDelegatorContract,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: [
@@ -294,6 +295,7 @@ export const ambire: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: supported({
@@ -305,6 +307,7 @@ export const ambire: SoftwareWallet = {
 				controllingSharesInSelfCustodyByDefault: 'YES',
 				keyRotationTransactionGeneration:
 					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
+				postQuantumMigration: null,
 				tokenTransferTransactionGeneration:
 					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
 			}),
@@ -316,6 +319,7 @@ export const ambire: SoftwareWallet = {
 				canDeployNew: false,
 				controllingSharesInSelfCustodyByDefault: 'YES',
 				keyRotationTransactionGeneration: TransactionGenerationCapability.RELYING_ON_EXTERNAL_API,
+				postQuantumMigration: null,
 				supportedOwners: 'ANY_NUMBER_OF_SIGNERS',
 				tokenTransferTransactionGeneration: TransactionGenerationCapability.RELYING_ON_EXTERNAL_API,
 			}),
@@ -457,6 +461,7 @@ export const ambire: SoftwareWallet = {
 					walletSponsored: featureSupported,
 				},
 			},
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -785,6 +790,7 @@ export const ambire: SoftwareWallet = {
 					],
 				},
 			},
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://www.ambire.com/Ambire%20ToS%20and%20PP%20(26%20November%202021).pdf',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
@@ -988,6 +994,8 @@ export const ambire: SoftwareWallet = {
 				}),
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: v2Audits,
 			scamAlerts: {
 				contractTransactionWarning: supported<WithRef<ContractTransactionWarning>>({

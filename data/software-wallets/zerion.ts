@@ -162,6 +162,7 @@ export const zerion: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -342,6 +343,7 @@ export const zerion: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -634,6 +636,7 @@ export const zerion: SoftwareWallet = {
 				},
 			},
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: null,
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
@@ -839,6 +842,8 @@ export const zerion: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: {
 				contractTransactionWarning: supported<WithRef<ContractTransactionWarning>>({

@@ -2,6 +2,7 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { notSupportedWithRef } from '@/schema/features/support'
 import {
 	FOSSLicense,
 	LicensingType,
@@ -47,6 +48,7 @@ export const edgeWallet: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -131,6 +133,7 @@ export const edgeWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://edge.app/terms-of-service-privacy-policy/?pg=pp',
 			transactionPrivacy: null,
 		},
@@ -145,6 +148,8 @@ export const edgeWallet: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: null,
 			securityBestPractices: null,

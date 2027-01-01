@@ -63,7 +63,7 @@ import {
 } from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { RepositoryChangeControlState } from '@/schema/features/transparency/release-transparency'
-import { type References, type WithRef } from '@/schema/reference'
+import { type References, refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 import { parseMobileManifestJson } from '@/tools/manifest-collector/mobile-manifest-parser'
 import { nonEmptySet } from '@/types/utils/non-empty'
@@ -161,6 +161,7 @@ export const gemwallet: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -318,6 +319,7 @@ export const gemwallet: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: 'NOT_A_BROWSER_WALLET',
@@ -437,6 +439,7 @@ export const gemwallet: SoftwareWallet = {
 				}),
 			},
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://gemwallet.com/privacy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
@@ -548,6 +551,8 @@ export const gemwallet: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: securityAudits,
 			scamAlerts: {
 				contractTransactionWarning: supported({

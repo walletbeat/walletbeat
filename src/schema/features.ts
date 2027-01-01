@@ -5,6 +5,7 @@ import type { Entity } from './entity'
 import type { AccountSupport } from './features/account-support'
 import type { ChainAbstraction } from './features/ecosystem/chain-abstraction'
 import type { DelegationHandling } from './features/ecosystem/delegation-handling'
+import type { FrameTransactionSupport } from './features/ecosystem/frame-transactions'
 import type { AppConnectionSupport } from './features/ecosystem/hw-app-connection-support'
 import {
 	notApplicableWalletIntegration,
@@ -14,6 +15,7 @@ import {
 import type { AddressResolution } from './features/privacy/address-resolution'
 import type { AppIsolation as AppIsolation } from './features/privacy/app-isolation'
 import type { CollectionPolicy, DataCollection } from './features/privacy/data-collection'
+import type { DefaultL1RpcConfiguration } from './features/privacy/default-l1-rpc'
 import type { HardwarePrivacySupport } from './features/privacy/hardware-privacy'
 import type { TransactionPrivacy } from './features/privacy/transaction-privacy'
 import type { WalletProfile } from './features/profile'
@@ -25,6 +27,8 @@ import type { HardwareWalletSupport } from './features/security/hardware-wallet-
 import type { KeysHandlingSupport } from './features/security/keys-handling'
 import type { EthereumL1LightClientSupport } from './features/security/light-client'
 import type { PasskeyVerificationImplementation } from './features/security/passkey-verification'
+import type { PostQuantumAccount } from './features/security/post-quantum-account'
+import type { PostQuantumRiskWarnings } from './features/security/post-quantum-risk-warnings'
 import type { ScamAlerts } from './features/security/scam-alerts'
 import type { SecureElementSupport } from './features/security/secure-element'
 import type { SecurityAudit } from './features/security/security-audits'
@@ -224,6 +228,13 @@ export type WalletSoftwareFeatures = WalletBaseFeatures & {
 
 		/** Passkey verification implementation */
 		passkeyVerification: VariantFeature<Support<PasskeyVerificationImplementation>>
+
+		/** Support for accounts controlled by a post-quantum signature scheme. */
+		postQuantumAccount: VariantFeature<Support<WithRef<PostQuantumAccount>>>
+
+		/** Warnings about the risks of moving away from ECDSA signatures. */
+		postQuantumRiskWarnings: VariantFeature<Support<WithRef<PostQuantumRiskWarnings>>>
+
 		transactionLegibility: WalletBaseFeatures['security']['transactionLegibility'] &
 			VariantFeature<SoftwareTransactionLegibilityImplementation>
 	}
@@ -232,6 +243,9 @@ export type WalletSoftwareFeatures = WalletBaseFeatures & {
 	privacy: WalletBaseFeatures['privacy'] & {
 		/** Does the wallet isolate data between apps? */
 		appIsolation: VariantFeature<Nullable<AppIsolation>>
+
+		/** The RPC endpoints that the wallet uses for Ethereum L1 by default. */
+		defaultL1Rpc: VariantFeature<DefaultL1RpcConfiguration>
 	}
 
 	/** Self-sovereignty features. */
@@ -245,6 +259,9 @@ export type WalletSoftwareFeatures = WalletBaseFeatures & {
 	ecosystem: {
 		/** EIP-7702 delegation handling. */
 		delegation: VariantFeature<DelegationHandling>
+
+		/** Support for EIP-8141 frame transactions. */
+		frameTransactions: VariantFeature<FrameTransactionSupport>
 	}
 
 	/** Level of configurability for chains. */
@@ -401,6 +418,8 @@ export interface ResolvedFeatures {
 			HardwareTransactionLegibilityImplementation | SoftwareTransactionLegibilityImplementation
 		>
 		passkeyVerification: ResolvedFeature<Support<PasskeyVerificationImplementation>>
+		postQuantumAccount: ResolvedFeature<Support<WithRef<PostQuantumAccount>>>
+		postQuantumRiskWarnings: ResolvedFeature<Support<WithRef<PostQuantumRiskWarnings>>>
 		bugBountyProgram: ResolvedFeature<Support<BugBountyProgramImplementation>>
 		firmware: ResolvedFeature<FirmwareSupport>
 		keysHandling: ResolvedFeature<WithRef<KeysHandlingSupport>>
@@ -421,6 +440,7 @@ export interface ResolvedFeatures {
 		hardwarePrivacy: ResolvedFeature<HardwarePrivacySupport>
 		transactionPrivacy: ResolvedFeature<TransactionPrivacy>
 		appIsolation: ResolvedFeature<AppIsolation>
+		defaultL1Rpc: ResolvedFeature<DefaultL1RpcConfiguration>
 	}
 	selfSovereignty: {
 		transactionSubmission: ResolvedFeature<TransactionSubmission>
@@ -443,6 +463,9 @@ export interface ResolvedFeatures {
 			repositoryChangeControls: ResolvedFeature<RepositoryChangeControls>
 			reproducibleBuilds: ResolvedFeature<ReproducibleBuilds>
 		}
+	}
+	ecosystem: {
+		frameTransactions: ResolvedFeature<FrameTransactionSupport>
 	}
 	chainAbstraction: ResolvedFeature<ChainAbstraction>
 	chainConfigurability: ResolvedFeature<Support<WithRef<ChainConfigurability>>>
@@ -555,6 +578,14 @@ export function resolveFeatures(
 					'security.passkeyVerification',
 					features => features.security.passkeyVerification,
 				),
+			postQuantumAccount: softwareFeat(
+				'security.postQuantumAccount',
+				features => features.security.postQuantumAccount,
+			),
+			postQuantumRiskWarnings: softwareFeat(
+				'security.postQuantumRiskWarnings',
+				features => features.security.postQuantumRiskWarnings,
+			),
 			bugBountyProgram: baseFeat(
 				'security.bugBountyProgram',
 				features => features.security.bugBountyProgram,
@@ -604,6 +635,7 @@ export function resolveFeatures(
 			appIsolation: nullable(
 				softwareFeat('privacy.appIsolation', features => features.privacy.appIsolation),
 			),
+			defaultL1Rpc: softwareFeat('privacy.defaultL1Rpc', features => features.privacy.defaultL1Rpc),
 		},
 		selfSovereignty: {
 			transactionSubmission: nullable(
@@ -690,6 +722,12 @@ export function resolveFeatures(
 					features => features.transparency.releaseTransparency.reproducibleBuilds,
 				),
 			},
+		},
+		ecosystem: {
+			frameTransactions: softwareFeat(
+				'ecosystem.frameTransactions',
+				features => features.ecosystem.frameTransactions,
+			),
 		},
 		chainAbstraction: nullable(
 			softwareFeat('chainAbstraction', features => features.chainAbstraction),

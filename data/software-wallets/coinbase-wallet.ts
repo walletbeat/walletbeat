@@ -116,6 +116,7 @@ export const coinbaseWallet: SoftwareWallet = {
 					},
 				],
 				contract: coinbaseEip7702ProxyContract,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: 'https://help.coinbase.com/en/wallet/managing-account/wallet-recovery-phrase',
@@ -126,6 +127,7 @@ export const coinbaseWallet: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: supported({
@@ -137,6 +139,7 @@ export const coinbaseWallet: SoftwareWallet = {
 				contract: coinbaseSmartWalletContract,
 				controllingSharesInSelfCustodyByDefault: 'YES',
 				keyRotationTransactionGeneration: TransactionGenerationCapability.RELYING_ON_EXTERNAL_API,
+				postQuantumMigration: null,
 				tokenTransferTransactionGeneration:
 					TransactionGenerationCapability.USING_PROPRIETARY_STANDALONE_APP,
 			}),
@@ -243,6 +246,7 @@ export const coinbaseWallet: SoftwareWallet = {
 		},
 		ecosystem: {
 			delegation: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -361,6 +365,7 @@ export const coinbaseWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: {
 				[Variant.BROWSER]: 'https://wallet.coinbase.com/privacy-policy',
 				[Variant.MOBILE]: 'https://wallet.coinbase.com/dapp-privacy-policy',
@@ -487,6 +492,8 @@ export const coinbaseWallet: SoftwareWallet = {
 			}),
 			// Audits cover the Coinbase Smart Wallet contracts that power Coinbase Wallet passkey-created accounts.
 			// Legacy 12-word-recovery-phrase accounts are EOAs and out of scope for these audits.
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [
 				{
 					ref: 'https://github.com/coinbase/smart-wallet/blob/0fe87f18488fa89b792896d79de3200242778a68/audits/Cantina-December-2023.pdf#binary-file',

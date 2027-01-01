@@ -108,6 +108,7 @@ export const trustWallet: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -187,6 +188,7 @@ export const trustWallet: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://trustwallet.com/privacy-notice',
 			transactionPrivacy: null,
 		},
@@ -350,6 +352,8 @@ export const trustWallet: SoftwareWallet = {
 				}),
 			},
 			passkeyVerification: null,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: securityAudits,
 			scamAlerts: null,
 			securityBestPractices: {

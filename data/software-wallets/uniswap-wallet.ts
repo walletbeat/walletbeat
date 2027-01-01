@@ -223,6 +223,7 @@ export const uniswapWallet: SoftwareWallet = {
 					url: 'https://developers.uniswap.org/docs/protocols/smart-wallet/overview',
 				},
 				contract: uniswapCalibur,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: refTodo,
@@ -234,6 +235,7 @@ export const uniswapWallet: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -347,6 +349,7 @@ export const uniswapWallet: SoftwareWallet = {
 					walletSponsored: notSupported,
 				},
 			},
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -741,6 +744,7 @@ export const uniswapWallet: SoftwareWallet = {
 					publishedOnchain: 'NO_DATA_PUBLISHED_ONCHAIN',
 				},
 			},
+			defaultL1Rpc: null,
 			privacyPolicy:
 				'https://support.uniswap.org/hc/en-us/articles/30934457771405-Uniswap-Labs-Privacy-Policy',
 			transactionPrivacy: {
@@ -863,6 +867,8 @@ export const uniswapWallet: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: trailOfBitsAudits,
 			scamAlerts: {
 				contractTransactionWarning: supported({

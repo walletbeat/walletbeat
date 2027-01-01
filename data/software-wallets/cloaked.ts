@@ -2,7 +2,7 @@ import { minimalsm } from '@/data/contributors/minimalsm'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
-import { supported } from '@/schema/features/support'
+import { notSupportedWithRef, supported } from '@/schema/features/support'
 import {
 	FOSSLicense,
 	LicensingType,
@@ -50,6 +50,7 @@ export const cloaked: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -113,6 +114,7 @@ export const cloaked: SoftwareWallet = {
 			},
 			appIsolation: null,
 			dataCollection: null,
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://clkd.xyz/docs/privacy',
 			transactionPrivacy: null,
 		},
@@ -127,6 +129,8 @@ export const cloaked: SoftwareWallet = {
 				ethereumL1: null,
 			},
 			passkeyVerification: null,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: null,
 			scamAlerts: null,
 			securityBestPractices: null,

@@ -1,0 +1,4 @@
+{
+	"host": "example.rpc.com",
+	"tls": { "certificateKeyType": "ECDSA", "keyExchange": "X25519_ML_KEM_768" }
+}

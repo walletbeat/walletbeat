@@ -198,6 +198,7 @@ export const rainbow: SoftwareWallet = {
 					},
 				],
 				contract: rainbowCaliburContract,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: [
@@ -251,6 +252,7 @@ export const rainbow: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -565,6 +567,7 @@ export const rainbow: SoftwareWallet = {
 					walletSponsored: featureSupported,
 				},
 			},
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 		},
 		integration: {
 			browser: {
@@ -1263,6 +1266,7 @@ export const rainbow: SoftwareWallet = {
 					publishedOnchain: 'NO_DATA_PUBLISHED_ONCHAIN',
 				},
 			},
+			defaultL1Rpc: null,
 			privacyPolicy: 'https://rainbow.me/privacy',
 			transactionPrivacy: {
 				defaultFungibleTokenTransferMode: 'PUBLIC',
@@ -1507,6 +1511,8 @@ export const rainbow: SoftwareWallet = {
 				ethereumL1: notSupported,
 			},
 			passkeyVerification: notSupported,
+			postQuantumAccount: null,
+			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			// Mobile only. The leak fields come from the app's network traffic,
 			// captured through a local proxy to see which service performs each
