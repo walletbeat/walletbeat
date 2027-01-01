@@ -45,6 +45,7 @@ import { trustWallet } from './software-wallets/trust-wallet'
 import { uniswapWallet } from './software-wallets/uniswap-wallet'
 import { unratedTemplate as unratedSoftwareTemplate } from './software-wallets/unrated.tmpl'
 import { walletchan } from './software-wallets/walletchan'
+import { zengo } from './software-wallets/zengo'
 import { zerion } from './software-wallets/zerion'
 import { zeus } from './software-wallets/zeus'
 import { zkxWallet } from './software-wallets/zkx-wallet'
@@ -124,6 +125,7 @@ export const softwareWallets = {
 	trustWallet,
 	uniswapWallet,
 	walletchan,
+	zengo,
 	zerion,
 	zeus,
 	zkxWallet,
