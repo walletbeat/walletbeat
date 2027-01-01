@@ -258,6 +258,7 @@ export const metamask: SoftwareWallet = {
 			eip7702: supported({
 				ref: refTodo,
 				contract: metamask7702DelegatorContract,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: [
@@ -311,6 +312,7 @@ export const metamask: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -451,7 +453,6 @@ export const metamask: SoftwareWallet = {
 				},
 			},
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

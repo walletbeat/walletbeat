@@ -223,6 +223,7 @@ export const uniswapWallet: SoftwareWallet = {
 					url: 'https://developers.uniswap.org/docs/protocols/smart-wallet/overview',
 				},
 				contract: uniswapCalibur,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: refTodo,
@@ -234,6 +235,7 @@ export const uniswapWallet: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -348,7 +350,6 @@ export const uniswapWallet: SoftwareWallet = {
 				},
 			},
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

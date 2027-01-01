@@ -39,6 +39,7 @@ export const family: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -57,7 +58,6 @@ export const family: SoftwareWallet = {
 		ecosystem: {
 			delegation: null,
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

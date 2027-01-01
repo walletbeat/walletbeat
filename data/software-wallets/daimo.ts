@@ -85,6 +85,7 @@ export const daimo: SoftwareWallet = {
 				controllingSharesInSelfCustodyByDefault: 'YES',
 				keyRotationTransactionGeneration:
 					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
+				postQuantumMigration: null,
 				tokenTransferTransactionGeneration:
 					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
 			}),
@@ -154,7 +155,6 @@ export const daimo: SoftwareWallet = {
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: 'NOT_A_BROWSER_WALLET',

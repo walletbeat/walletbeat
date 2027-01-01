@@ -116,6 +116,7 @@ export const coinbaseWallet: SoftwareWallet = {
 					},
 				],
 				contract: coinbaseEip7702ProxyContract,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: 'https://help.coinbase.com/en/wallet/managing-account/wallet-recovery-phrase',
@@ -126,6 +127,7 @@ export const coinbaseWallet: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: supported({
@@ -137,6 +139,7 @@ export const coinbaseWallet: SoftwareWallet = {
 				contract: coinbaseSmartWalletContract,
 				controllingSharesInSelfCustodyByDefault: 'YES',
 				keyRotationTransactionGeneration: TransactionGenerationCapability.RELYING_ON_EXTERNAL_API,
+				postQuantumMigration: null,
 				tokenTransferTransactionGeneration:
 					TransactionGenerationCapability.USING_PROPRIETARY_STANDALONE_APP,
 			}),
@@ -244,7 +247,6 @@ export const coinbaseWallet: SoftwareWallet = {
 		ecosystem: {
 			delegation: null,
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

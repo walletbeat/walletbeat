@@ -184,7 +184,6 @@ export const walletchan: SoftwareWallet = {
 		ecosystem: {
 			delegation: null,
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

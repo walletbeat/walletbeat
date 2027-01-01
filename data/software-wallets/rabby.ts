@@ -261,6 +261,7 @@ export const rabby: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -270,6 +271,7 @@ export const rabby: SoftwareWallet = {
 				controllingSharesInSelfCustodyByDefault: 'YES',
 				keyRotationTransactionGeneration:
 					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
+				postQuantumMigration: null,
 				supportedOwners: 'ANY_NUMBER_OF_SIGNERS',
 				tokenTransferTransactionGeneration:
 					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
@@ -442,7 +444,6 @@ export const rabby: SoftwareWallet = {
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

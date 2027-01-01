@@ -119,6 +119,7 @@ export const phantom: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -198,7 +199,6 @@ export const phantom: SoftwareWallet = {
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

@@ -71,6 +71,7 @@ export const okx: SoftwareWallet = {
 					url: 'https://etherscan.io/tx/0x77cc7ba00cf03825ba3982662ca990c7458346fa659c2075dfcb75182c12e8a1',
 				},
 				contract: okx7702DelegatorContract,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: refTodo,
@@ -82,6 +83,7 @@ export const okx: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -120,7 +122,6 @@ export const okx: SoftwareWallet = {
 		ecosystem: {
 			delegation: null,
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

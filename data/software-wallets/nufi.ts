@@ -66,6 +66,7 @@ export const nufi: SoftwareWallet = {
 					url: 'https://support.nu.fi/support/solutions/articles/80001178239',
 				},
 				contract: metamask7702DelegatorContract,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: refTodo,
@@ -76,6 +77,7 @@ export const nufi: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -105,7 +107,6 @@ export const nufi: SoftwareWallet = {
 				},
 			},
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

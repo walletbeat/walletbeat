@@ -33,6 +33,7 @@ export const pillarx: SoftwareWallet = {
 					url: 'https://pillarx.app/login',
 				},
 				contract: kernal7702Contract,
+				postQuantumMigration: null,
 			}),
 			// BIP support is not verified
 			eoa: supported({
@@ -44,6 +45,7 @@ export const pillarx: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -62,7 +64,6 @@ export const pillarx: SoftwareWallet = {
 		ecosystem: {
 			delegation: null,
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

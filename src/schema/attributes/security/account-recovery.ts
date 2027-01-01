@@ -405,6 +405,7 @@ const exampleEoaAccountSupport: AccountSupport = {
 			canExportSeedPhrase: true,
 		},
 		canExportPrivateKey: true,
+		postQuantumMigration: null,
 	}),
 	mpc: notSupported,
 	eip7702: notSupported,

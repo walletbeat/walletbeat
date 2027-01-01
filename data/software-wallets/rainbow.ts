@@ -198,6 +198,7 @@ export const rainbow: SoftwareWallet = {
 					},
 				],
 				contract: rainbowCaliburContract,
+				postQuantumMigration: null,
 			}),
 			eoa: supported({
 				ref: [
@@ -251,6 +252,7 @@ export const rainbow: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: null,
 			}),
 			mpc: notSupported,
 			rawErc4337: notSupported,
@@ -566,7 +568,6 @@ export const rainbow: SoftwareWallet = {
 				},
 			},
 			frameTransactions: notSupportedWithRef({ ref: refTodo }),
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

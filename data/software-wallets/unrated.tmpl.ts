@@ -43,7 +43,6 @@ export const unratedTemplate: SoftwareWallet = {
 		ecosystem: {
 			delegation: null,
 			frameTransactions: null,
-			postQuantumMigration: null,
 		},
 		integration: {
 			browser: {

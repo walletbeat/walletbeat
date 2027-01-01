@@ -255,6 +255,12 @@ export const completedTemplate: SoftwareWallet = {
 					derivationPath: 'BIP44',
 					seedPhrase: 'BIP39',
 				},
+				postQuantumMigration: supported({
+					ref: refTodo,
+					disablesEcdsaKey: featureSupported,
+					keepsAddress: featureSupported,
+					singleTransaction: featureSupported,
+				}),
 			}),
 			mpc: notSupported,
 			rawErc4337: supported({
@@ -275,6 +281,12 @@ export const completedTemplate: SoftwareWallet = {
 				controllingSharesInSelfCustodyByDefault: 'YES',
 				keyRotationTransactionGeneration:
 					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
+				postQuantumMigration: supported({
+					ref: refTodo,
+					disablesEcdsaKey: featureSupported,
+					keepsAddress: featureSupported,
+					singleTransaction: featureSupported,
+				}),
 				tokenTransferTransactionGeneration:
 					TransactionGenerationCapability.USING_OPEN_SOURCE_STANDALONE_APP,
 			}),
@@ -367,12 +379,6 @@ export const completedTemplate: SoftwareWallet = {
 				},
 			},
 			frameTransactions: supported({ ref: refTodo }),
-			postQuantumMigration: supported({
-				ref: refTodo,
-				disablesEcdsaKey: featureSupported,
-				keepsAddress: featureSupported,
-				singleTransaction: featureSupported,
-			}),
 		},
 		integration: {
 			browser: {
