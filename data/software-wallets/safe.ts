@@ -1,3 +1,4 @@
+import { gulshanpr } from '@/data/contributors/gulshanpr'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import { nconsigny } from '@/data/contributors/nconsigny'
 import { ackee } from '@/data/entities/ackee'
@@ -72,7 +73,7 @@ export const safe: SoftwareWallet = {
 		displayName: 'Safe',
 		tableName: 'Safe',
 		coinspectId: { type: 'NO_COINSPECT_ID' },
-		contributors: [nconsigny, minimalsm],
+		contributors: [nconsigny, minimalsm, gulshanpr],
 		iconExtension: 'svg',
 		lastUpdated: '2026-12-30',
 		urls: {
