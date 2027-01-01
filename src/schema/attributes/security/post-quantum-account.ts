@@ -54,7 +54,7 @@ function evaluatePostQuantumAccount(
 
 	const schemeName = postQuantumSignatureSchemeName(account.signatureScheme.scheme)
 
-	if (account.ecdsaAuthority === EcdsaAuthority.ACTIVE) {
+	if (account.ecdsaAuthority.authority === EcdsaAuthority.ACTIVE) {
 		return ctx.build({
 			outcome: {
 				id: 'ecdsa_key_still_active',
@@ -126,7 +126,10 @@ const exampleAccount: PostQuantumAccount = {
 		scheme: PostQuantumSignatureScheme.LEAN_SPHINCS,
 	},
 	defaultForNewAccounts: true,
-	ecdsaAuthority: EcdsaAuthority.NEVER_EXISTED,
+	ecdsaAuthority: {
+		ref: 'https://example.com/ecdsa-authority',
+		authority: EcdsaAuthority.NEVER_EXISTED,
+	},
 	formalVerification: supported({ ref: 'https://example.com/formal-verification' }),
 }
 
@@ -218,7 +221,7 @@ export const postQuantumAccount: Attribute = {
 					EvaluationContext.forTest(() => postQuantumAccount),
 					supported({
 						...exampleAccount,
-						ecdsaAuthority: EcdsaAuthority.ACTIVE,
+						ecdsaAuthority: { ref: refNotNecessary, authority: EcdsaAuthority.ACTIVE },
 						ref: refNotNecessary,
 					}),
 				),

@@ -68,7 +68,7 @@ export interface PostQuantumAccount {
 	 * EIP-7702 delegation indicator starting with `0xef0100` still has an
 	 * active ECDSA key. One starting with `0xef0101` (EIP-7851) does not.
 	 */
-	ecdsaAuthority: EcdsaAuthority
+	ecdsaAuthority: WithRef<{ authority: EcdsaAuthority }>
 
 	/**
 	 * Has the account's signature verification code been formally verified?

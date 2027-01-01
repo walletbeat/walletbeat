@@ -723,7 +723,7 @@ export const completedTemplate: SoftwareWallet = {
 			postQuantumAccount: supported({
 				ref: refTodo,
 				defaultForNewAccounts: true,
-				ecdsaAuthority: EcdsaAuthority.NEVER_EXISTED,
+				ecdsaAuthority: { ref: refTodo, authority: EcdsaAuthority.NEVER_EXISTED },
 				formalVerification: supported({ ref: 'https://example.com' }),
 				signatureScheme: { ref: refTodo, scheme: PostQuantumSignatureScheme.LEAN_SPHINCS },
 			}),

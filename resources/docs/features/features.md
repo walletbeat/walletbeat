@@ -2692,7 +2692,7 @@ To test: create a new account in the wallet, look up the code that the account r
 
 - `signatureScheme` (`WithRef<{ scheme: PostQuantumSignatureScheme }>`): The signature scheme that authorizes transactions from the account.
 - `defaultForNewAccounts` (`boolean`): Are newly-created accounts post-quantum accounts, without the user having to change any setting?
-- `ecdsaAuthority` (`EcdsaAuthority`): Can an ECDSA key still act on behalf of the account?
+- `ecdsaAuthority` (`WithRef<{ authority: EcdsaAuthority }>`): Can an ECDSA key still act on behalf of the account?
 
   To test: look up the code of the account. An account with an EIP-7702 delegation indicator starting with `0xef0100` still has an active ECDSA key. One starting with `0xef0101` (EIP-7851) does not.
 
