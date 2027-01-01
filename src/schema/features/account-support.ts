@@ -7,6 +7,7 @@ import {
 
 import type { SmartWalletContract } from '../contracts'
 import type { WithRef } from '../reference'
+import type { PostQuantumMigration } from './ecosystem/post-quantum-migration'
 import { isSupported, type NotSupported, type Support, type Supported } from './support'
 
 export type AccountTypeSupport<T extends object> = Support<WithRef<T>>
@@ -16,6 +17,29 @@ export function isAccountTypeSupported<T extends object>(
 	accountTypeSupport: AccountTypeSupport<T>,
 ): accountTypeSupport is WithRef<Supported<T>> {
 	return isSupported<T>(accountTypeSupport)
+}
+
+/** An account type whose existing accounts may need to migrate to post-quantum signatures. */
+export interface PostQuantumMigratable {
+	/**
+	 * Migration of existing accounts of this type to post-quantum accounts.
+	 * `null` if unknown.
+	 */
+	postQuantumMigration: Support<WithRef<PostQuantumMigration>> | null
+}
+
+/**
+ * Like `PostQuantumMigratable`, for account types that can be post-quantum
+ * from the moment they are created.
+ */
+export interface MaybeAlwaysPostQuantum {
+	/**
+	 * Migration of existing accounts of this type to post-quantum accounts.
+	 * `ALWAYS_POST_QUANTUM` if no account of this type that the wallet created
+	 * ever gave authority to a key that is not post-quantum.
+	 * `null` if unknown.
+	 */
+	postQuantumMigration: PostQuantumMigratable['postQuantumMigration'] | 'ALWAYS_POST_QUANTUM'
 }
 
 /** Set of possible account types. */
@@ -63,6 +87,22 @@ export enum AccountType {
 	safe = 'safe',
 }
 
+/** Human-readable name of an account type, for use before the word "accounts". */
+export function accountTypeName(accountType: AccountType): string {
+	switch (accountType) {
+		case AccountType.eoa:
+			return 'EOA'
+		case AccountType.mpc:
+			return 'MPC'
+		case AccountType.eip7702:
+			return 'EIP-7702'
+		case AccountType.rawErc4337:
+			return 'ERC-4337'
+		case AccountType.safe:
+			return 'Safe'
+	}
+}
+
 const allAccountTypes: NonEmptyArray<AccountType> = [
 	AccountType.eoa,
 	AccountType.mpc,
@@ -105,7 +145,7 @@ export type AccountSupport = Exclude<
 		 * Support for raw EOA accounts.
 		 * Leave as NOT_SUPPORTED if the wallet only supports EIP-7702-type EOAs.
 		 */
-		eoa: AccountTypeSupport<AccountTypeEoa>
+		eoa: AccountTypeSupport<AccountTypeEoa & PostQuantumMigratable>
 
 		/** Support for MPC-based (sharded key) accounts. */
 		mpc: AccountTypeSupport<AccountTypeMpc>
@@ -114,15 +154,15 @@ export type AccountSupport = Exclude<
 		 * Support for EIP-7702 EOA accounts.
 		 * This usually also implies `rawEoa` support.
 		 */
-		eip7702: AccountTypeSupport<AccountType7702>
+		eip7702: AccountTypeSupport<AccountType7702 & PostQuantumMigratable>
 
 		/**
 		 * Support for smart accounts (pure ERC-4337 accounts for which the
 		 * address matches the contract code).
 		 */
-		rawErc4337: AccountTypeSupport<AccountType4337>
+		rawErc4337: AccountTypeSupport<AccountType4337 & MaybeAlwaysPostQuantum>
 		/** Support for Safe multisig accounts. */
-		safe: AccountTypeSupport<AccountTypeSafe>
+		safe: AccountTypeSupport<AccountTypeSafe & PostQuantumMigratable>
 	},
 	// At least one account type must be supported.
 	Record<AccountType, NotSupported>

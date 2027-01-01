@@ -6,7 +6,12 @@ import {
 	Rating,
 	Verifiability,
 } from '@/schema/attributes'
-import { AccountType, supportsAccountType } from '@/schema/features/account-support'
+import {
+	AccountType,
+	accountTypeName,
+	type MaybeAlwaysPostQuantum,
+	type PostQuantumMigratable,
+} from '@/schema/features/account-support'
 import type { PostQuantumMigration } from '@/schema/features/ecosystem/post-quantum-migration'
 import {
 	featureSupported,
@@ -18,18 +23,19 @@ import {
 import { refNotNecessary, type WithRef } from '@/schema/reference'
 import { WalletType } from '@/schema/wallet-types'
 import { markdown, paragraph, sentence } from '@/types/content'
+import { isNonEmptyArray } from '@/types/utils/non-empty'
 import { commaListFormat } from '@/types/utils/text'
 
 import { exempt, pickWorstRating, unrated } from '../common'
 
-/** Account types that are controlled by an ECDSA key at the protocol level. */
-const eoaBasedAccountTypes = [AccountType.eoa, AccountType.mpc, AccountType.eip7702]
-
 function evaluateMigration(
 	ctx: EvaluationContext,
+	accountType: AccountType,
 	migration: Support<WithRef<PostQuantumMigration>>,
 ): Evaluation {
 	ctx.addRef(migration)
+
+	const typeName = accountTypeName(accountType)
 
 	if (!isSupported(migration)) {
 		return ctx.build({
@@ -38,14 +44,14 @@ function evaluateMigration(
 				rating: Rating.FAIL,
 				displayName: 'No post-quantum migration',
 				shortExplanation: sentence(
-					'{{WALLET_NAME}} does not help users migrate to a post-quantum account.',
+					`{{WALLET_NAME}} does not help users migrate their ${typeName} accounts to post-quantum accounts.`,
 				),
 			},
 			details: paragraph(
-				'{{WALLET_NAME}} does not let users migrate their existing accounts to post-quantum accounts.',
+				`{{WALLET_NAME}} does not let users migrate their existing ${typeName} accounts to post-quantum accounts.`,
 			),
 			howToImprove: paragraph(
-				'{{WALLET_NAME}} should let users migrate their existing accounts to post-quantum accounts by signing a single transaction.',
+				`{{WALLET_NAME}} should let users migrate their existing ${typeName} accounts to post-quantum accounts by signing a single transaction.`,
 			),
 		})
 	}
@@ -60,14 +66,14 @@ function evaluateMigration(
 				rating: Rating.FAIL,
 				displayName: 'Migration keeps ECDSA key active',
 				shortExplanation: sentence(
-					"{{WALLET_NAME}}'s post-quantum migration leaves the old ECDSA key active.",
+					`{{WALLET_NAME}}'s post-quantum migration leaves an ECDSA key active on ${typeName} accounts.`,
 				),
 			},
 			details: paragraph(
-				'{{WALLET_NAME}} lets users migrate to a post-quantum account, but the ECDSA key keeps its authority over the account. A quantum computer could still take it over.',
+				`{{WALLET_NAME}} lets users migrate their ${typeName} accounts to post-quantum accounts, but an ECDSA key keeps its authority over the account. A quantum computer could still take it over.`,
 			),
 			howToImprove: paragraph(
-				"{{WALLET_NAME}}'s migration should permanently disable the ECDSA key of the account.",
+				`{{WALLET_NAME}}'s migration should permanently disable every ECDSA key that has authority over ${typeName} accounts.`,
 			),
 		})
 	}
@@ -83,7 +89,7 @@ function evaluateMigration(
 				),
 			},
 			details: paragraph(
-				'{{WALLET_NAME}} lets users migrate their existing accounts to post-quantum accounts by signing a single transaction. The account keeps its address, and its ECDSA key is permanently disabled.',
+				'{{WALLET_NAME}} lets users migrate their existing accounts to post-quantum accounts by signing a single transaction. The account keeps its address, and no ECDSA key has authority over it anymore.',
 			),
 		})
 	}
@@ -99,16 +105,37 @@ function evaluateMigration(
 			rating: Rating.PARTIAL,
 			displayName: 'Complicated post-quantum migration',
 			shortExplanation: sentence(
-				`{{WALLET_NAME}} lets users migrate to a post-quantum account, but they need to ${commaListFormat(shortcomings)}.`,
+				`{{WALLET_NAME}} lets users migrate their ${typeName} accounts to post-quantum accounts, but they need to ${commaListFormat(shortcomings)}.`,
 			),
 		},
 		details: paragraph(
-			`{{WALLET_NAME}} lets users migrate their existing accounts to post-quantum accounts. To do so, users need to ${commaListFormat(shortcomings)}.`,
+			`{{WALLET_NAME}} lets users migrate their existing ${typeName} accounts to post-quantum accounts. To do so, users need to ${commaListFormat(shortcomings)}.`,
 		),
 		howToImprove: paragraph(
 			'{{WALLET_NAME}} should let users migrate by signing a single transaction, without changing the address of their account.',
 		),
 	})
+}
+
+function evaluateAccountType(
+	ctx: EvaluationContext,
+	accountType: AccountType,
+	{ postQuantumMigration: migration }: PostQuantumMigratable | MaybeAlwaysPostQuantum,
+): Evaluation {
+	if (migration === null) {
+		return unrated(ctx)
+	}
+
+	if (migration === 'ALWAYS_POST_QUANTUM') {
+		return exempt(
+			ctx,
+			sentence(
+				`{{WALLET_NAME}}'s ${accountTypeName(accountType)} accounts have always been post-quantum accounts, so there is nothing to migrate.`,
+			),
+		)
+	}
+
+	return evaluateMigration(ctx, accountType, migration)
 }
 
 const exampleMigration: PostQuantumMigration = {
@@ -140,16 +167,21 @@ export const postQuantumMigration: Attribute = {
 
 		- The user signs a single transaction.
 		- The account keeps its address.
-		- The migration permanently disables the account's ECDSA key, such as
-		  through [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851).
+		- The migration permanently disables every ECDSA key that has authority
+		  over the account. For EOAs, this is possible through
+		  [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851). For smart accounts,
+		  this covers all owners, validators, and modules.
+
+		Each account type that the wallet supports is rated separately, and the
+		worst rating applies. Smart accounts such as Safe and ERC-4337 accounts
+		are included, because their owners are often ECDSA keys.
 
 		Wallets that need more than one transaction, or that move users to a new
 		address, get a partial rating. A migration to a new address does not need
-		to disable the old ECDSA key, because this key has no authority over the
-		new account. Wallets that keep the address but leave the ECDSA key active
-		fail, because the account stays exposed. Wallets without any account
-		controlled by an ECDSA key at the protocol level are exempt, and so are
-		wallets whose accounts have always been post-quantum accounts.
+		to disable the old ECDSA keys, because these keys have no authority over the
+		new account. Wallets that keep the address but leave an ECDSA key active
+		fail, because the account stays exposed. ERC-4337 accounts that have always
+		been post-quantum accounts are exempt. MPC accounts are not covered.
 
 		Wallets are rated as if [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851)
 		and [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) were live on
@@ -160,10 +192,11 @@ export const postQuantumMigration: Attribute = {
 		exhaustive: true,
 		pass: exampleRating(
 			sentence(
-				'Users sign a single transaction to migrate, keep their address, and their ECDSA key is permanently disabled.',
+				'Users sign a single transaction to migrate, keep their address, and their ECDSA keys are permanently disabled.',
 			),
 			evaluateMigration(
 				EvaluationContext.forTest(() => postQuantumMigration),
+				AccountType.eoa,
 				supported({ ...exampleMigration, ref: refNotNecessary }),
 			),
 		),
@@ -171,10 +204,12 @@ export const postQuantumMigration: Attribute = {
 			sentence('Users need to sign more than one transaction or move to a new address to migrate.'),
 			evaluateMigration(
 				EvaluationContext.forTest(() => postQuantumMigration),
+				AccountType.eoa,
 				supported({ ...exampleMigration, singleTransaction: notSupported, ref: refNotNecessary }),
 			),
 			evaluateMigration(
 				EvaluationContext.forTest(() => postQuantumMigration),
+				AccountType.eoa,
 				supported({
 					...exampleMigration,
 					keepsAddress: notSupported,
@@ -188,13 +223,20 @@ export const postQuantumMigration: Attribute = {
 				sentence('The wallet does not let users migrate to a post-quantum account.'),
 				evaluateMigration(
 					EvaluationContext.forTest(() => postQuantumMigration),
+					AccountType.eoa,
+					notSupported,
+				),
+				evaluateMigration(
+					EvaluationContext.forTest(() => postQuantumMigration),
+					AccountType.safe,
 					notSupported,
 				),
 			),
 			exampleRating(
-				sentence('The account keeps its address, but the migration leaves its ECDSA key active.'),
+				sentence('The account keeps its address, but the migration leaves an ECDSA key active.'),
 				evaluateMigration(
 					EvaluationContext.forTest(() => postQuantumMigration),
+					AccountType.eoa,
 					supported({ ...exampleMigration, disablesEcdsaKey: notSupported, ref: refNotNecessary }),
 				),
 			),
@@ -215,29 +257,35 @@ export const postQuantumMigration: Attribute = {
 			return unrated(ctx)
 		}
 
-		if (!eoaBasedAccountTypes.some(type => supportsAccountType(accountSupport, type))) {
+		const { eoa, eip7702, rawErc4337, safe } = accountSupport
+		const evaluations: Array<Evaluation> = []
+
+		if (isSupported(eoa)) {
+			evaluations.push(evaluateAccountType(ctx, AccountType.eoa, eoa))
+		}
+
+		if (isSupported(eip7702)) {
+			evaluations.push(evaluateAccountType(ctx, AccountType.eip7702, eip7702))
+		}
+
+		if (isSupported(rawErc4337)) {
+			evaluations.push(evaluateAccountType(ctx, AccountType.rawErc4337, rawErc4337))
+		}
+
+		if (isSupported(safe)) {
+			evaluations.push(evaluateAccountType(ctx, AccountType.safe, safe))
+		}
+
+		if (!isNonEmptyArray(evaluations)) {
 			return exempt(
 				ctx,
 				sentence(
-					'{{WALLET_NAME}} does not support accounts that are controlled by an ECDSA key at the protocol level.',
+					'{{WALLET_NAME}} only supports MPC accounts, which this attribute does not cover.',
 				),
 			)
 		}
 
-		if (ctx.features.ecosystem.postQuantumMigration === null) {
-			return unrated(ctx)
-		}
-
-		if (ctx.features.ecosystem.postQuantumMigration === 'ALWAYS_POST_QUANTUM') {
-			return exempt(
-				ctx,
-				sentence(
-					'All {{WALLET_NAME}} accounts have always been post-quantum accounts, so there is nothing to migrate.',
-				),
-			)
-		}
-
-		return evaluateMigration(ctx, ctx.features.ecosystem.postQuantumMigration)
+		return pickWorstRating(evaluations)
 	},
 	aggregate: pickWorstRating,
 }
