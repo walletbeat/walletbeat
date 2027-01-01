@@ -12,7 +12,6 @@ import {
 	type WalletCallIntegration,
 	type WalletIntegration,
 } from './features/ecosystem/integration'
-import type { PostQuantumMigration } from './features/ecosystem/post-quantum-migration'
 import type { AddressResolution } from './features/privacy/address-resolution'
 import type { AppIsolation as AppIsolation } from './features/privacy/app-isolation'
 import type { CollectionPolicy, DataCollection } from './features/privacy/data-collection'
@@ -263,11 +262,6 @@ export type WalletSoftwareFeatures = WalletBaseFeatures & {
 
 		/** Support for EIP-8141 frame transactions. */
 		frameTransactions: VariantFeature<FrameTransactionSupport>
-
-		/** Migration of existing EOAs to post-quantum accounts. */
-		postQuantumMigration: VariantFeature<
-			Support<WithRef<PostQuantumMigration>> | 'ALWAYS_POST_QUANTUM'
-		>
 	}
 
 	/** Level of configurability for chains. */
@@ -472,9 +466,6 @@ export interface ResolvedFeatures {
 	}
 	ecosystem: {
 		frameTransactions: ResolvedFeature<FrameTransactionSupport>
-		postQuantumMigration: ResolvedFeature<
-			Support<WithRef<PostQuantumMigration>> | 'ALWAYS_POST_QUANTUM'
-		>
 	}
 	chainAbstraction: ResolvedFeature<ChainAbstraction>
 	chainConfigurability: ResolvedFeature<Support<WithRef<ChainConfigurability>>>
@@ -736,10 +727,6 @@ export function resolveFeatures(
 			frameTransactions: softwareFeat(
 				'ecosystem.frameTransactions',
 				features => features.ecosystem.frameTransactions,
-			),
-			postQuantumMigration: softwareFeat(
-				'ecosystem.postQuantumMigration',
-				features => features.ecosystem.postQuantumMigration,
 			),
 		},
 		chainAbstraction: nullable(

@@ -181,11 +181,6 @@ type WalletSoftwareFeatures = WalletBaseFeatures & {
 
 		/** Support for EIP-8141 frame transactions. */
 		frameTransactions: VariantFeature<FrameTransactionSupport>
-
-		/** Migration of existing EOAs to post-quantum accounts. */
-		postQuantumMigration: VariantFeature<
-			Support<WithRef<PostQuantumMigration>> | 'ALWAYS_POST_QUANTUM'
-		>
 	}
 
 	/** Level of configurability for chains. */
@@ -343,7 +338,6 @@ A set of features about a specific wallet variant. All features are resolved to 
     - `reproducibleBuilds` (`ResolvedFeature<ReproducibleBuilds>`)
 - `ecosystem` (object)
   - `frameTransactions` (`ResolvedFeature<FrameTransactionSupport>`)
-  - `postQuantumMigration` (`ResolvedFeature< Support<WithRef<PostQuantumMigration>> | 'ALWAYS_POST_QUANTUM' >`)
 - `chainAbstraction` (`ResolvedFeature<ChainAbstraction>`)
 - `chainConfigurability` (`ResolvedFeature<Support<WithRef<ChainConfigurability>>>`)
 - `accountSupport` (`ResolvedFeature<AccountSupport>`)
@@ -364,6 +358,22 @@ A set of features about a specific wallet variant. All features are resolved to 
 ```typescript
 type AccountTypeSupport<T extends object> = Support<WithRef<T>>
 ```
+
+---
+
+### Interface: `PostQuantumMigratable`
+
+An account type whose existing accounts may need to migrate to post-quantum signatures.
+
+- `postQuantumMigration` (`Support<WithRef<PostQuantumMigration>> | null`): Migration of existing accounts of this type to post-quantum accounts. `null` if unknown.
+
+---
+
+### Interface: `MaybeAlwaysPostQuantum`
+
+Like `PostQuantumMigratable`, for account types that can be post-quantum from the moment they are created.
+
+- `postQuantumMigration` (`PostQuantumMigratable['postQuantumMigration'] | 'ALWAYS_POST_QUANTUM'`): Migration of existing accounts of this type to post-quantum accounts. `ALWAYS_POST_QUANTUM` if no account of this type that the wallet created ever gave authority to a key that is not post-quantum. `null` if unknown.
 
 ---
 
@@ -416,7 +426,7 @@ type AccountSupport = Exclude<
 		 * Support for raw EOA accounts.
 		 * Leave as NOT_SUPPORTED if the wallet only supports EIP-7702-type EOAs.
 		 */
-		eoa: AccountTypeSupport<AccountTypeEoa>
+		eoa: AccountTypeSupport<AccountTypeEoa & PostQuantumMigratable>
 
 		/** Support for MPC-based (sharded key) accounts. */
 		mpc: AccountTypeSupport<AccountTypeMpc>
@@ -425,15 +435,15 @@ type AccountSupport = Exclude<
 		 * Support for EIP-7702 EOA accounts.
 		 * This usually also implies `rawEoa` support.
 		 */
-		eip7702: AccountTypeSupport<AccountType7702>
+		eip7702: AccountTypeSupport<AccountType7702 & PostQuantumMigratable>
 
 		/**
 		 * Support for smart accounts (pure ERC-4337 accounts for which the
 		 * address matches the contract code).
 		 */
-		rawErc4337: AccountTypeSupport<AccountType4337>
+		rawErc4337: AccountTypeSupport<AccountType4337 & MaybeAlwaysPostQuantum>
 		/** Support for Safe multisig accounts. */
-		safe: AccountTypeSupport<AccountTypeSafe>
+		safe: AccountTypeSupport<AccountTypeSafe & PostQuantumMigratable>
 	},
 	// At least one account type must be supported.
 	Record<AccountType, NotSupported>
@@ -727,15 +737,17 @@ EIP-5792 Wallet Call API support.
 
 ### Interface: `PostQuantumMigration`
 
-How the wallet migrates existing EOAs to post-quantum accounts.
+How the wallet migrates existing accounts of a given type to post-quantum accounts.
 
-To test: import an EOA into the wallet and migrate it to a post-quantum account. Count the transactions that the wallet asks to sign, then look up the address and code of the resulting account.
+To test: import or create an account of this type that is controlled by an ECDSA key, and migrate it to a post-quantum account. Count the transactions that the wallet asks to sign, then look up the address and code of the resulting account.
 
 - `singleTransaction` (`Support`): Can users complete the whole migration by signing a single transaction?
 - `keepsAddress` (`Support`): Does the account keep its address? If not, users need to move each of their assets to a new account.
-- `disablesEcdsaKey` (`Support`): Does the migration permanently disable the ECDSA key of the account? With EIP-7851, the code of such an account starts with `0xef0101`.
+- `disablesEcdsaKey` (`Support`): Does the migration permanently disable every ECDSA key that has authority over the account? For EOAs, this is the key that the address derives from. With EIP-7851, the code of such an account starts with `0xef0101`. For smart accounts, this covers all owners, validators, and modules.
 
-  To test: after the migration, call `eth_getCode` on the account. Code that starts with `0xef0100` is an EIP-7702 delegation, which leaves the ECDSA key active. Then sign a transaction with the old ECDSA key (from another wallet that holds the same seed phrase) and send it. The network must reject it. Also try an EIP-7702 authorization signed with the old key, which must not change the code of the account.
+  To test on an EOA: after the migration, call `eth_getCode` on the account. Code that starts with `0xef0100` is an EIP-7702 delegation, which leaves the ECDSA key active. Then sign a transaction with the old ECDSA key (from another wallet that holds the same seed phrase) and send it. The network must reject it. Also try an EIP-7702 authorization signed with the old key, which must not change the code of the account.
+
+  To test on a smart account: after the migration, list the owners, validators, and modules of the account contract. Then try to execute a transaction signed with each of the old ECDSA keys. The contract must reject it.
 
 ---
 
