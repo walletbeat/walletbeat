@@ -1,0 +1,64 @@
+{
+	"update_url": "https://clients2.google.com/service/update2/crx",
+	"name": "__MSG_wallet_intro_name__",
+	"description": "__MSG_wallet_intro_description__",
+	"version": "1.33.0",
+	"manifest_version": 3,
+	"background": {
+		"service_worker": "background.js"
+	},
+	"content_scripts": [
+		{
+			"matches": ["http://*/*", "https://*/*"],
+			"run_at": "document_idle",
+			"js": ["content/index.js"],
+			"all_frames": true
+		},
+		{
+			"matches": ["https://x.com/*", "https://twitter.com/*", "https://www.binance.com/*/square*"],
+			"run_at": "document_idle",
+			"js": ["webwidget/index.js"],
+			"all_frames": false
+		}
+	],
+	"icons": {
+		"16": "resource/extension_icon16.png",
+		"32": "resource/extension_icon32.png",
+		"48": "resource/extension_icon48.png",
+		"128": "resource/extension_icon128.png"
+	},
+	"action": {
+		"default_popup": "index.html",
+		"default_icon": "resource/extension_icon48.png"
+	},
+	"host_permissions": ["http://*/*", "https://*/*"],
+	"web_accessible_resources": [
+		{
+			"resources": [
+				"inpage.js",
+				"fonts/BinanceNova-Regular.woff2",
+				"fonts/BinanceNova-Medium.woff2",
+				"fonts/BinanceNova-SemiBold.woff2"
+			],
+			"matches": ["<all_urls>"]
+		}
+	],
+	"cssInjectionMode": "ui",
+	"permissions": [
+		"activeTab",
+		"alarms",
+		"clipboardWrite",
+		"scripting",
+		"storage",
+		"unlimitedStorage",
+		"tabs",
+		"sidePanel"
+	],
+	"content_security_policy": {
+		"extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+	},
+	"default_locale": "en",
+	"side_panel": {
+		"default_path": "index.html?viewMode=sidePanel"
+	}
+}

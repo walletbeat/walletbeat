@@ -14,7 +14,6 @@ import { getRepositoryRoot } from '@/utils/codebase'
  */
 const knownUnmappedCoinspect: ReadonlySet<string> = new Set([
 	'alpha-wallet',
-	'binance',
 	'coin-98',
 	'coin-wallet',
 	'ctrl-wallet',
