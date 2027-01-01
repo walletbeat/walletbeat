@@ -2690,7 +2690,7 @@ Support for accounts controlled by a post-quantum signature scheme.
 
 To test: create a new account in the wallet, look up the code that the account runs, and check which signature schemes this code accepts.
 
-- `signatureScheme` (`PostQuantumSignatureScheme`): The signature scheme that authorizes transactions from the account.
+- `signatureScheme` (`WithRef<{ scheme: PostQuantumSignatureScheme }>`): The signature scheme that authorizes transactions from the account.
 - `defaultForNewAccounts` (`boolean`): Are newly-created accounts post-quantum accounts, without the user having to change any setting?
 - `ecdsaAuthority` (`EcdsaAuthority`): Can an ECDSA key still act on behalf of the account?
 

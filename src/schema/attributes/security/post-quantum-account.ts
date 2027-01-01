@@ -52,7 +52,7 @@ function evaluatePostQuantumAccount(
 
 	ctx.addRef(account.formalVerification)
 
-	const schemeName = postQuantumSignatureSchemeName(account.signatureScheme)
+	const schemeName = postQuantumSignatureSchemeName(account.signatureScheme.scheme)
 
 	if (account.ecdsaAuthority === EcdsaAuthority.ACTIVE) {
 		return ctx.build({
@@ -121,7 +121,10 @@ function evaluatePostQuantumAccount(
 }
 
 const exampleAccount: PostQuantumAccount = {
-	signatureScheme: PostQuantumSignatureScheme.LEAN_SPHINCS,
+	signatureScheme: {
+		ref: 'https://example.com/signature-scheme',
+		scheme: PostQuantumSignatureScheme.LEAN_SPHINCS,
+	},
 	defaultForNewAccounts: true,
 	ecdsaAuthority: EcdsaAuthority.NEVER_EXISTED,
 	formalVerification: supported({ ref: 'https://example.com/formal-verification' }),

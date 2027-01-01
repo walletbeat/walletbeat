@@ -725,7 +725,7 @@ export const completedTemplate: SoftwareWallet = {
 				defaultForNewAccounts: true,
 				ecdsaAuthority: EcdsaAuthority.NEVER_EXISTED,
 				formalVerification: supported({ ref: 'https://example.com' }),
-				signatureScheme: PostQuantumSignatureScheme.LEAN_SPHINCS,
+				signatureScheme: { ref: refTodo, scheme: PostQuantumSignatureScheme.LEAN_SPHINCS },
 			}),
 			postQuantumRiskWarnings: supported({
 				ref: refTodo,

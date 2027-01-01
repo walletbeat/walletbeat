@@ -1,4 +1,4 @@
-import type { MustRef } from '@/schema/reference'
+import type { MustRef, WithRef } from '@/schema/reference'
 
 import type { Support } from '../support'
 
@@ -53,7 +53,7 @@ export enum EcdsaAuthority {
  */
 export interface PostQuantumAccount {
 	/** The signature scheme that authorizes transactions from the account. */
-	signatureScheme: PostQuantumSignatureScheme
+	signatureScheme: WithRef<{ scheme: PostQuantumSignatureScheme }>
 
 	/**
 	 * Are newly-created accounts post-quantum accounts, without the user
