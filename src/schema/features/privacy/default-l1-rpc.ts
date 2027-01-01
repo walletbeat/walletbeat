@@ -1,4 +1,5 @@
 import type { NonEmptyArray } from '@/types/utils/non-empty'
+import { Enum } from '@/utils/enum'
 
 import type { WithRef } from '../../reference'
 import type { Support } from '../support'
@@ -17,6 +18,14 @@ export enum TlsKeyExchange {
 	/** Any key exchange without a post-quantum component, such as X25519 alone. */
 	CLASSICAL = 'CLASSICAL',
 }
+
+/** Enum helper for `TlsKeyExchange`. */
+export const tlsKeyExchange = new Enum<TlsKeyExchange>({
+	[TlsKeyExchange.X25519_ML_KEM_768]: true,
+	[TlsKeyExchange.P256_ML_KEM_768]: true,
+	[TlsKeyExchange.P384_ML_KEM_1024]: true,
+	[TlsKeyExchange.CLASSICAL]: true,
+})
 
 /**
  * Whether a quantum computer is unable to decrypt recorded traffic that was
@@ -44,6 +53,13 @@ export enum TlsCertificateKeyType {
 	/** Post-quantum lattice-based key, standardized as FIPS 204. */
 	ML_DSA = 'ML_DSA',
 }
+
+/** Enum helper for `TlsCertificateKeyType`. */
+export const tlsCertificateKeyType = new Enum<TlsCertificateKeyType>({
+	[TlsCertificateKeyType.ECDSA]: true,
+	[TlsCertificateKeyType.RSA]: true,
+	[TlsCertificateKeyType.ML_DSA]: true,
+})
 
 /** TLS setup of an RPC endpoint, as collected by `pnpm collect:rpc <host>`. */
 export interface TlsConnection {
