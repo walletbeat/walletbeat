@@ -1,0 +1,46 @@
+{
+	"highlightRanges": [
+		{
+			"first": 19,
+			"last": 35
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const useGetSafeInfo = () => {"
+			],
+			"startLine": 10
+		},
+		{
+			"lines": [
+				"  const chainId = useChainId()",
+				"  const chain = useCurrentChain()",
+				"  const chainName = chain?.chainName || ''",
+				"",
+				"  return useCallback(async () => {",
+				"    const canPropose = isOwner || !!nestedSafeOwners?.length || (await getIsWalletProposer())",
+				"",
+				"    return {",
+				"      safeAddress,",
+				"      chainId: parseInt(chainId, 10),",
+				"      owners: safe.owners.map((owner) => owner.value),",
+				"      threshold: safe.threshold,",
+				"      isReadOnly: !canPropose,",
+				"      nonce: safe.nonce,",
+				"      implementation: safe.implementation.value,",
+				"      modules: safe.modules ? safe.modules.map((module) => module.value) : null,",
+				"      fallbackHandler: safe.fallbackHandler ? safe.fallbackHandler?.value : null,",
+				"      guard: safe.guard?.value || null,",
+				"      version: safe.version || null,",
+				"      network: getLegacyChainName(chainName || '', chainId).toUpperCase(),",
+				"    }",
+				"  }, [",
+				"    safeAddress,",
+				"    chainId,",
+				"    safe.owners,"
+			],
+			"startLine": 15
+		}
+	]
+}

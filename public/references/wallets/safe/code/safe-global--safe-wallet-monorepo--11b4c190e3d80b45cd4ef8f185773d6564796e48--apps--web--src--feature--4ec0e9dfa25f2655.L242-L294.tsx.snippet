@@ -1,0 +1,82 @@
+{
+	"highlightRanges": [
+		{
+			"first": 242,
+			"last": 294
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const WalletConnectProvider = ({ children }: { children: ReactNode }) => {"
+			],
+			"startLine": 63
+		},
+		{
+			"lines": [
+				"  //",
+				"  const [sessionProposal, setSessionProposal] = useState<WalletKitTypes.SessionProposal | null>(null)",
+				"  const safeAppSuggestion = useSafeAppSuggestion(sessionProposal)",
+				"",
+				"  const approveSession = useCallback(async () => {",
+				"    if (!walletConnect || !sessionProposal) return",
+				"",
+				"    setLoading(WCLoadingState.APPROVE)",
+				"",
+				"    try {",
+				"      await walletConnect.approveSession(sessionProposal, chainId, safeAddress, {",
+				"        atomic: JSON.stringify({ status: 'supported' }),",
+				"        capabilities: JSON.stringify({",
+				"          [safeAddress]: {",
+				"            [`0x${Number(chainId).toString(16)}`]: {",
+				"              atomicBatch: {",
+				"                supported: true,",
+				"              },",
+				"            },",
+				"          },",
+				"        }),",
+				"      })",
+				"",
+				"      // Add session to auto approve list",
+				"      if (",
+				"        sessionProposal.verifyContext.verified.validation !== 'INVALID' &&",
+				"        !sessionProposal.verifyContext.verified.isScam",
+				"      ) {",
+				"        setAutoApprove((prev) => ({",
+				"          ...prev,",
+				"          [chainId]: { ...prev?.[chainId], [sessionProposal.verifyContext.verified.origin]: true },",
+				"        }))",
+				"      }",
+				"    } catch (e) {",
+				"      setLoading(null)",
+				"      if (isExpiredProposalError(asError(e))) {",
+				"        setSessionProposal(null)",
+				"        throw new Error(Errors.EXPIRED_PROPOSAL)",
+				"      }",
+				"      throw e",
+				"    }",
+				"",
+				"    setLoading(null)",
+				"    setSessionProposal(null)",
+				"    setOpen(false)",
+				"  }, [walletConnect, sessionProposal, chainId, safeAddress, setAutoApprove, setOpen])",
+				"",
+				"  // Auto approve previously approved non-malicious dApps, unless the user gets to choose the Safe App instead",
+				"  const { blocksAutoApprove } = safeAppSuggestion",
+				"  useEffect(() => {",
+				"    if (blocksAutoApprove) return",
+				"    if (sessionProposal && autoApprove[chainId]?.[sessionProposal.verifyContext.verified.origin]) {",
+				"      approveSession().catch((e) => {",
+				"        setError(e as Error)",
+				"      })",
+				"    }",
+				"  }, [autoApprove, approveSession, sessionProposal, chainId, blocksAutoApprove])",
+				"",
+				"  const rejectSession = useCallback(async () => {",
+				"    if (!walletConnect || !sessionProposal) return",
+				""
+			],
+			"startLine": 238
+		}
+	]
+}

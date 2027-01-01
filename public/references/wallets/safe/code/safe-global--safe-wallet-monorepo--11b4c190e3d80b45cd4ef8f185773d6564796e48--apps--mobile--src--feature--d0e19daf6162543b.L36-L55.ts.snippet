@@ -1,0 +1,51 @@
+{
+	"highlightRanges": [
+		{
+			"first": 36,
+			"last": 55
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const useApproveProposal = (walletKit: IWalletKit | null) => {"
+			],
+			"startLine": 25
+		},
+		{
+			"lines": [
+				"  const approve = useCallback(",
+				"    async (pending: PendingProposal) => {",
+				"      if (!walletKit) {",
+				"        return",
+				"      }",
+				"      const { id } = pending",
+				"      const state = store.getState()",
+				"      const activeSafe = selectActiveSafe(state)",
+				"      // Defensive: the handler already auto-rejects proposals with no active Safe; reaching",
+				"      // here means it was cleared between handler-time and Connect-tap.",
+				"      if (!activeSafe) {",
+				"        await rejectProposal(walletKit, id)",
+				"        dispatch(removePending({ id, kind: 'proposal' }))",
+				"        return",
+				"      }",
+				"      const supportedChains = Object.keys(state.safes[activeSafe.address] ?? {}).map((chainId) => ({ chainId }))",
+				"      try {",
+				"        setBusy(true)",
+				"        const namespaces = buildSafeApprovedNamespaces({",
+				"          proposal: pending.proposal.params,",
+				"          safeAddress: activeSafe.address,",
+				"          supportedChains,",
+				"        })",
+				"        // Signal atomic-batch support up front so dApps don't need wallet_getCapabilities first.",
+				"        const sessionProperties = buildSafeSessionProperties({ safeAddress: activeSafe.address, supportedChains })",
+				"        const session = await walletKit.approveSession({ id, namespaces, sessionProperties })",
+				"        const verifyVariant = verifyStatusToVariant(pending.proposal.verifyContext?.verified)",
+				"        dispatch(addSession({ session, verifyVariant }))",
+				"        dispatch(removePending({ id, kind: 'proposal' }))",
+				"        // WalletKit auto-redirects back to the dApp; surface a success toast on our side."
+			],
+			"startLine": 30
+		}
+	]
+}
