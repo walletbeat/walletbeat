@@ -1,5 +1,6 @@
 ---
 // Types/constants
+import { walletCallToAction } from '@/constants/calls-to-action'
 import { allRatedWalletsBySlug, allWallets, isValidWalletSlug } from '@/data/wallets'
 import { defaultNavigationItems } from '@/constants/navigation'
 import { codeSnippetsForWallet } from '@/utils/code-snippet-store'
@@ -37,6 +38,7 @@ import WalletPageContext from '@/views/WalletPageContext.svelte'
 ---
 
 <Layout
+	callToAction={walletCallToAction(wallet)}
 	metadata={{
 		title: `${wallet.metadata.displayName} - Walletbeat`,
 		description: `How does ${wallet.metadata.displayName} stack up as an Ethereum wallet?`,

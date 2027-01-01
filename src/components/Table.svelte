@@ -384,6 +384,7 @@
 		pageSize?: number
 
 		Cell?: Snippet<[{
+			sort: _TableState['sortState']
 			row: _RowValue
 			column: _Column
 			value: _CellValue
@@ -660,6 +661,7 @@
 								})}
 							{:else if Cell}
 								{@render Cell({
+									sort: table.sortState,
 									row,
 									column,
 									value,

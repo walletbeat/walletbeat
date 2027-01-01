@@ -5,6 +5,7 @@ import { defaultNavigationItems } from '@/constants/navigation'
 
 // Layouts
 import Layout from '../layouts/Layout.astro'
+import '@/styles/hero-actions.css'
 
 // Components
 import Flower from '../../resources/files/wbicons/wbicons-simple/flower.svg'
@@ -168,7 +169,7 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 					<a href='/about/mission/#walletbeats-vision-and-mission'>Ethereum’s core values</a>.
 				</p>
 			</div>
-			<nav aria-label='Explore Walletbeat' data-column='gap-3'>
+			<nav class='hero-actions' aria-label='Explore Walletbeat' data-column='gap-3'>
 				<div data-row='start gap-3 wrap'>
 					<a data-input href='#wallet-comparison'>
 						<span data-icon='wbicons-simple flower' aria-hidden='true'></span>
@@ -462,52 +463,16 @@ import SoftwareWalletTable from '@/views/SoftwareWalletTable.svelte'
 				}
 			}
 
-			nav {
-				font-family: var(--fontFamily-spaceGrotesk);
-				font-size: clamp(0.9375em, 0.875em + 0.4cqi, 1.0625em);
-
-				[data-input] {
-					---radius: 1.375em;
-					--icon-size: 1.15em;
-					text-decoration: none;
-					font-size: 0.8em;
-					min-block-size: calc(2 * var(---radius));
-					padding-block: 0;
-					padding-inline: calc(var(---radius) - var(--icon-size) / 2)
-						calc(0.66em + var(---radius) * (1 - pi / 4));
-					border-radius: var(---radius);
-					border-color: transparent;
-					color: light-dark(#531057, #ffd6f5);
-					background-color: light-dark(#fff8ff80, #ffffff20);
-
-					&::after {
-						content: '';
-						position: absolute;
-						inset: min(0%, 50% - 22px) 0;
-						min-block-size: 44px;
-					}
+			nav [data-row]:first-child {
+				.expanded {
+					display: none;
 				}
-
-				[data-row]:first-child {
-					a {
-						font-size: inherit;
-						&:first-child {
-							color: light-dark(white, #280d34);
-							background-color: light-dark(#601769, #ffb2e4);
-							font-weight: 600;
-						}
-					}
-
-					.expanded {
+				@container (inline-size >= 29em) {
+					.compact {
 						display: none;
 					}
-					@container (inline-size >= 29em) {
-						.compact {
-							display: none;
-						}
-						.expanded {
-							display: inline;
-						}
+					.expanded {
+						display: inline;
 					}
 				}
 			}

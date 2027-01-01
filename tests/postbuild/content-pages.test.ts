@@ -46,7 +46,7 @@ const elementsWithParent = (
 		: []),
 ]
 
-const one = (nodes: Element[], context: string) => {
+const one = <T>(nodes: T[], context: string) => {
 	expect(nodes, context).toHaveLength(1)
 
 	return nodes[0]
@@ -321,10 +321,11 @@ describe('rendered content collections', () => {
 		},
 	)
 
-	it('renders FAQ answers without client hydration', () => {
+	it('renders linkable FAQ answers without client hydration', () => {
 		for (const disclosure of disclosuresAt('/about/faq/')) {
 			const answer = one(directElements(disclosure, 'div'), 'FAQ answer')
 
+			expect(answer.properties.id, 'FAQ answer anchor').toBeTruthy()
 			expect(text(answer).trim()).not.toBe('')
 			expect(elements(answer, 'astro-island')).toHaveLength(0)
 		}
@@ -377,6 +378,118 @@ describe('rendered content collections', () => {
 		})
 		expect(linkDestinations(island).length).toBeGreaterThan(0)
 		expect(serialized.sort()).toEqual(linkDestinations(island).sort())
+	})
+})
+
+describe('page actions', () => {
+	it('offers distinct next steps and reversible navigation in every order', () => {
+		const comparisons: string[][] = []
+		const steps = new Map<string, { prev?: string; next?: string }>()
+
+		for (const route of sitemapUrls(dist)) {
+			const tree = page(route)
+
+			// The sitemap also lists standalone Markdown fragments without the site layout.
+			if (elements(tree, 'main').length === 0) {
+				continue
+			}
+
+			const content = one(
+				elements(tree, 'div').filter(node => node.properties.id === 'content'),
+				route,
+			)
+			const sections = directElements(content, 'section')
+
+			for (const table of elements(content, 'div').filter(
+				({ properties: { className } }) =>
+					Array.isArray(className) && className.includes('wallet-table'),
+			)) {
+				const body = one(elements(table, 'tbody'), route)
+				const rows = directElements(body, 'tr').filter(
+					row => row.properties.dataDisabled === undefined,
+				)
+
+				comparisons.push(rows.map(row => one(elements(row, 'h3').flatMap(linkDestinations), route)))
+			}
+
+			if (route === '/') {
+				expect(sections, route).toHaveLength(0)
+				continue
+			}
+
+			const section = one(sections, route)
+			const actions = linkDestinations(section)
+			const existing = new Set([
+				route,
+				...linkDestinations(one(directElements(content, 'main'), route)),
+				...linkDestinations(one(directElements(content, 'footer'), route)),
+			])
+
+			expect(actions.length, route).toBeGreaterThan(0)
+			expect(new Set(actions).size, route).toBe(actions.length)
+			expect(
+				actions.filter(href => existing.has(href)),
+				route,
+			).toEqual([])
+
+			const fragments = actions.filter(href => href.startsWith('#'))
+
+			if (fragments.length > 0) {
+				const ids = elements(tree).map(node => node.properties.id)
+
+				for (const fragment of fragments) {
+					expect(
+						ids.filter(id => id === fragment.slice(1)),
+						route + fragment,
+					).toHaveLength(1)
+				}
+			}
+
+			const nav = one(elements(section, 'nav'), route)
+
+			for (const row of directElements(nav, 'div')) {
+				const marker = directElements(row, 'span').find(node => node.properties.hidden)
+				const source = marker ? route + '#' + String(marker.properties.id) : route
+
+				for (const {
+					properties: { href, rel },
+				} of elements(row, 'a')) {
+					if (typeof href !== 'string' || !Array.isArray(rel)) {
+						continue
+					}
+
+					const step = steps.get(source) ?? {}
+
+					if (rel.includes('next')) {
+						step.next = href
+					}
+
+					if (rel.includes('prev')) {
+						step.prev = href
+					}
+
+					steps.set(source, step)
+				}
+			}
+		}
+
+		for (const [source, { prev, next }] of steps) {
+			if (next) {
+				expect(steps.get(next)?.prev, source).toBe(source)
+			}
+
+			if (prev) {
+				expect(steps.get(prev)?.next, source).toBe(source)
+			}
+		}
+
+		expect(comparisons.length).toBeGreaterThan(0)
+
+		for (const rows of comparisons) {
+			for (const [index, href] of rows.entries()) {
+				expect(steps.get(href), href).toEqual({ prev: rows[index - 1], next: rows[index + 1] })
+			}
+		}
 	})
 })
 
