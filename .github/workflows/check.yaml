@@ -1,6 +1,7 @@
 name: Check
 
 on:
+  workflow_dispatch: {} # Lets automation start checks on branches it pushes; see deploy/coinspect/coinspect-push.sh
   push:
     branches:
       - beta
