@@ -23,7 +23,7 @@ export const diligence: CorporateEntity & SecurityAuditor = {
 		width: 200,
 	},
 	jurisdiction: 'United States',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/consensys-diligence',
 	privacyPolicy: 'https://consensys.io/privacy-notice',
 	repoUrl: 'https://github.com/Consensys',
 	twitter: 'https://x.com/ConsensysAudits',

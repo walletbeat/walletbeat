@@ -1,6 +1,6 @@
-import type { CorporateEntity, Exchange } from '@/schema/entity'
+import type { CorporateEntity, Exchange, WalletDeveloper } from '@/schema/entity'
 
-export const binance: CorporateEntity & Exchange = {
+export const binance: CorporateEntity & Exchange & WalletDeveloper = {
 	id: 'binance',
 	name: 'Binance',
 	legalName: { name: 'Binance Holdings Ltd', soundsDifferent: false },
@@ -13,7 +13,7 @@ export const binance: CorporateEntity & Exchange = {
 		offchainDataProvider: false,
 		securityAuditor: false,
 		transactionBroadcastProvider: false,
-		walletDeveloper: false,
+		walletDeveloper: true,
 	},
 	crunchbase: 'https://www.crunchbase.com/organization/binance',
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
@@ -21,7 +21,7 @@ export const binance: CorporateEntity & Exchange = {
 		extension: 'svg',
 	},
 	jurisdiction: 'Malta',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/binance',
 	privacyPolicy: 'https://www.binance.com/en/about-legal/privacy-portal',
 	repoUrl: 'https://github.com/binance',
 	twitter: 'https://x.com/binance',

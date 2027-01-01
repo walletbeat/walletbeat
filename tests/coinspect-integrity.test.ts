@@ -37,19 +37,14 @@ import { getRepositoryRoot } from '@/utils/codebase'
  */
 const knownUnmappedCoinspect: ReadonlySet<string> = new Set([
 	'alpha-wallet',
-	'binance',
-	'brave',
 	'coin-98',
 	'coin-wallet',
 	'ctrl-wallet',
 	'fox',
 	'okto',
-	// Walletbeat tracks OneKey Pro (hardware), not the OneKey software wallet Coinspect rates.
-	'one-key',
 	'token-pocket',
 	'tomo',
 	'unstoppable-wallet',
-	'zengo',
 ])
 
 const CURRENT_REPORTS_DIR = 'data/coinspect/current-reports'

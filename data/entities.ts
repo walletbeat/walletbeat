@@ -4,6 +4,8 @@ import { alphabet } from '@/data/entities/alphabet'
 import { ambireEntity } from '@/data/entities/ambire'
 import { andrei0x309 } from '@/data/entities/andrei0x309'
 import { apple } from '@/data/entities/apple'
+import { binance } from '@/data/entities/binance'
+import { braveSoftware } from '@/data/entities/brave-software'
 import { buidlGuidl } from '@/data/entities/buidlguidl'
 import { cakeLabs } from '@/data/entities/cake-labs'
 import { citrea } from '@/data/entities/citrea'
@@ -16,8 +18,10 @@ import { exodusEntity } from '@/data/entities/exodus'
 import { flashbots } from '@/data/entities/flashbots'
 import { github } from '@/data/entities/github'
 import { hyperFoundation } from '@/data/entities/hyper-foundation'
+import { libertySwap } from '@/data/entities/liberty-swap'
 import { monad } from '@/data/entities/monad'
 import { myEtherWallet } from '@/data/entities/myetherwallet'
+import { oneKey } from '@/data/entities/onekey'
 import { quicknode } from '@/data/entities/quicknode'
 import { rainbow } from '@/data/entities/rainbow'
 import { rightToPrivacyFoundation } from '@/data/entities/right-to-privacy-foundation'
@@ -31,6 +35,8 @@ import { triamazikamno } from '@/data/entities/triamazikamno'
 import { trustWallet } from '@/data/entities/trust-wallet'
 import { uniswapLabs } from '@/data/entities/uniswap-labs'
 import { walletbeat } from '@/data/entities/walletbeat'
+import { walletchanEntity } from '@/data/entities/walletchan'
+import { zengoEntity } from '@/data/entities/zengo'
 import { zerionEntity } from '@/data/entities/zerion'
 import type { Entity } from '@/schema/entity'
 
@@ -45,6 +51,8 @@ export const allEntities = {
 	ambire: ambireEntity,
 	andrei0x309,
 	apple,
+	binance,
+	braveSoftware,
 	buidlGuidl,
 	cakeLabs,
 	citrea,
@@ -57,8 +65,10 @@ export const allEntities = {
 	flashbots,
 	github,
 	hyperFoundation,
+	libertySwap,
 	monad,
 	myEtherWallet,
+	onekey: oneKey,
 	quicknode,
 	rainbow,
 	rightToPrivacyFoundation,
@@ -72,6 +82,8 @@ export const allEntities = {
 	trustWallet,
 	uniswapLabs,
 	walletbeat,
+	walletchan: walletchanEntity,
+	zengo: zengoEntity,
 	zerion: zerionEntity,
 }
 

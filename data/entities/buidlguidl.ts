@@ -15,7 +15,7 @@ export const buidlGuidl: CorporateEntity & WalletDeveloper = {
 		transactionBroadcastProvider: false,
 		walletDeveloper: true,
 	},
-	crunchbase: { type: 'NO_CRUNCHBASE_URL' },
+	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
 	icon: {
 		extension: 'png',
@@ -23,7 +23,7 @@ export const buidlGuidl: CorporateEntity & WalletDeveloper = {
 		width: 256,
 	},
 	jurisdiction: 'United States',
-	linkedin: { type: 'NO_LINKEDIN_URL' },
+	linkedin: 'https://www.linkedin.com/company/buidlguidl',
 	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
 	repoUrl: 'https://github.com/BuidlGuidl',
 	twitter: 'https://x.com/buidlguidl',

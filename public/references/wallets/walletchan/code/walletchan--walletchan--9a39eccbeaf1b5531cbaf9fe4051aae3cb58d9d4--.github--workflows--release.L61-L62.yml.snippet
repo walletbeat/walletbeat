@@ -1,0 +1,40 @@
+{
+	"highlightRanges": [
+		{
+			"first": 61,
+			"last": 62
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"jobs:",
+				"  release:"
+			],
+			"startLine": 18
+		},
+		{
+			"lines": [
+				"    steps:"
+			],
+			"startLine": 30
+		},
+		{
+			"lines": [
+				"      - name: Check immutable-release tooling",
+				"        run: |",
+				"          gh release verify --help > /dev/null",
+				"          gh release verify-asset --help > /dev/null",
+				"          node --test \"$GITHUB_WORKSPACE/release-tooling/.github/scripts/publish-release.test.mjs\"",
+				"",
+				"      - name: Install dependencies",
+				"        run: pnpm install --frozen-lockfile",
+				"",
+				"      - name: Get version",
+				"        id: version",
+				"        run: echo \"version=$(node -p \"require('./apps/extension/package.json').version\")\" >> $GITHUB_OUTPUT"
+			],
+			"startLine": 55
+		}
+	]
+}
