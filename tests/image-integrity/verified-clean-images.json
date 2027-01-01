@@ -63,6 +63,10 @@
 		"hash": "12b2b1e267242e71ce389b0d22b7ab19031ef83d5fe6df18fd797c081b4e805d",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/brave-software.svg": {
+		"hash": "9c500f0c3ac0f75776de7399a67f38b31d969e5a2ef332caa696435d70d9fcae",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/buidlguidl.png": {
 		"hash": "3274a8f1fd65febc11bc73d6c287b63ebb5a8be84efa35c05235f4047e73c902",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -175,6 +179,10 @@
 		"hash": "581053bc76a9a16bdb4aca991e294e956d5539967c6fd955eb67ee70b6559c22",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/entities/onekey.svg": {
+		"hash": "f38235d605eb9ae057ac8a796957df3412d4df3c80fa03f0708ddd000cdeff76",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/entities/pimlico.png": {
 		"hash": "6d9ba8b0abf96cc67c267f0a38cfe26035baae6ae37f3a60082832d5ad5c5341",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -206,6 +214,10 @@
 	"public/images/entities/veridise.svg": {
 		"hash": "4b4f52035d676442baa7a3ed72751238ad6cd307088bcb442e8d46d5e2719074",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/entities/zengo.png": {
+		"hash": "cd0070e44275c411e4d0c237380d78983a449408cc29bc1cd21e236858744c11",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/images/entities/zerion.svg": {
 		"hash": "8117a299080eb4b793d51bb4bd7c5788978d9a812cc788e4186fcb54245c7d62",
@@ -243,12 +255,20 @@
 		"hash": "a9f1d0baaccf6c3ea3216f67da4fac14b69a8193b469185fdc7b9c0b8f7c051e",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
+	"public/images/wallets/binance-wallet.svg": {
+		"hash": "12b2b1e267242e71ce389b0d22b7ab19031ef83d5fe6df18fd797c081b4e805d",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/wallets/bitbox.svg": {
 		"hash": "bcf5c5ba7f095693a1cf402ebbaa31a4855f471979e0997c36d758ffc2a2cf00",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/bitget.svg": {
 		"hash": "f33d87558479be61e91b70a06ac9322bc592c05b52c39d10e61efb3318354549",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
+	"public/images/wallets/brave-wallet.svg": {
+		"hash": "9c500f0c3ac0f75776de7399a67f38b31d969e5a2ef332caa696435d70d9fcae",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
 	},
 	"public/images/wallets/cake-wallet.svg": {
@@ -375,6 +395,10 @@
 		"hash": "e3ef3ce95edcdb45222cee38d0808d2ec0af59d8d51ef2401a211975e8ee8dd3",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/images/wallets/onekey-app.svg": {
+		"hash": "f38235d605eb9ae057ac8a796957df3412d4df3c80fa03f0708ddd000cdeff76",
+		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
+	},
 	"public/images/wallets/onekey.svg": {
 		"hash": "f38235d605eb9ae057ac8a796957df3412d4df3c80fa03f0708ddd000cdeff76",
 		"passedTests": ["file-format", "svg-optimized", "svg-vector"]
@@ -429,6 +453,10 @@
 	},
 	"public/images/wallets/walletchan.png": {
 		"hash": "7aacf2dd85083b8f2172f71cad3dd35bbd66a2e464469d6d91cca15340774c72",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/images/wallets/zengo.png": {
+		"hash": "cd0070e44275c411e4d0c237380d78983a449408cc29bc1cd21e236858744c11",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/images/wallets/zerion.svg": {

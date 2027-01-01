@@ -8,7 +8,9 @@ import { type BaseWallet, type RatedWallet, rateWallet } from '@/schema/wallet'
 import { oneInch } from './software-wallets/1inch'
 import { ambire } from './software-wallets/ambire'
 import { anonWallet } from './software-wallets/anon-wallet'
+import { binanceWallet } from './software-wallets/binance-wallet'
 import { bitget } from './software-wallets/bitget'
+import { braveWallet } from './software-wallets/brave-wallet'
 import { cakeWallet } from './software-wallets/cake-wallet'
 import { casberi } from './software-wallets/casberi'
 import { clearWallet } from './software-wallets/clear-wallet'
@@ -31,6 +33,7 @@ import { mtpelerin } from './software-wallets/mtpelerin'
 import { nufi } from './software-wallets/nufi'
 import { oath } from './software-wallets/oath'
 import { okx } from './software-wallets/okx'
+import { onekeyApp } from './software-wallets/onekey-app'
 import { phantom } from './software-wallets/phantom'
 import { pillarx } from './software-wallets/pillarx'
 import { rabby } from './software-wallets/rabby'
@@ -44,6 +47,7 @@ import { trustWallet } from './software-wallets/trust-wallet'
 import { uniswapWallet } from './software-wallets/uniswap-wallet'
 import { unratedTemplate as unratedSoftwareTemplate } from './software-wallets/unrated.tmpl'
 import { walletchan } from './software-wallets/walletchan'
+import { zengo } from './software-wallets/zengo'
 import { zerion } from './software-wallets/zerion'
 import { zeus } from './software-wallets/zeus'
 import { zkxWallet } from './software-wallets/zkx-wallet'
@@ -87,7 +91,9 @@ export const softwareWallets = {
 	'1inch': oneInch,
 	ambire,
 	anonWallet,
+	binanceWallet,
 	bitget,
+	braveWallet,
 	cakeWallet,
 	casberi,
 	clearWallet,
@@ -110,6 +116,7 @@ export const softwareWallets = {
 	nufi,
 	oath,
 	okx,
+	onekeyApp,
 	phantom,
 	pillarx,
 	rabby,
@@ -122,6 +129,7 @@ export const softwareWallets = {
 	trustWallet,
 	uniswapWallet,
 	walletchan,
+	zengo,
 	zerion,
 	zeus,
 	zkxWallet,

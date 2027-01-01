@@ -3,7 +3,14 @@ import { AryaS } from '@/data/contributors/4ryas'
 import { apoorvLathey } from '@/data/contributors/apoorv-lathey'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import type { SoftwareWallet } from '@/data/software-wallets'
+import { ExposedAccountsBehavior } from '@/schema/features/privacy/app-isolation'
 import { WalletProfile } from '@/schema/features/profile'
+import {
+	BugBountyPlatform,
+	BugBountyProgramAvailability,
+	type BugBountyProgramImplementation,
+	CoverageBreadth,
+} from '@/schema/features/security/bug-bounty-program'
 import {
 	BasicUnlockMechanism,
 	BasicUnlockMechanismSupport,
@@ -13,6 +20,10 @@ import {
 	HardwareWalletType,
 	type SupportedHardwareWallet,
 } from '@/schema/features/security/hardware-wallet-support'
+import {
+	KeyStorageMechanism,
+	SecureRngSource,
+} from '@/schema/features/security/security-best-practices'
 import {
 	BasicBenchmarkTransactions,
 	CallDataDisplay,
@@ -39,9 +50,16 @@ import {
 	WalletServiceFeeDisplayUnit,
 } from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
+import {
+	type ArtifactSigningDetails,
+	RepositoryChangeControlState,
+} from '@/schema/features/transparency/release-transparency'
 import { refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { parseBrowserExtensionManifest } from '@/tools/manifest-collector/browser-ext-manifest-parser'
 import { nonEmptySet } from '@/types/utils/non-empty'
+
+import walletchanRawExtManifest from './manifests/walletchan/kofbkhbkfhiollbhjkbebajngppmpbgc.manifest.json'
 
 export const walletchan: SoftwareWallet = {
 	metadata: {
@@ -54,12 +72,11 @@ export const walletchan: SoftwareWallet = {
 		lastUpdated: '2026-12-27',
 		urls: {
 			docs: ['https://docs.walletchan.com'],
+			extensions: [
+				'https://chromewebstore.google.com/detail/walletchan/kofbkhbkfhiollbhjkbebajngppmpbgc',
+			],
 			others: [
 				{ label: 'Discord', url: 'https://walletchan.com/discord' },
-				{
-					label: 'Chrome Web Store',
-					url: 'https://chromewebstore.google.com/detail/walletchan/kofbkhbkfhiollbhjkbebajngppmpbgc',
-				},
 				{
 					label: 'Firefox Add-ons',
 					url: 'https://addons.mozilla.org/en-US/firefox/addon/walletchan/',
@@ -261,7 +278,33 @@ export const walletchan: SoftwareWallet = {
 				crashReports: null,
 				usage: null,
 			},
-			appIsolation: null,
+			appIsolation: {
+				createInAppConnectionFlow: notSupportedWithRef({
+					ref: {
+						explanation: 'The connection picker offers existing accounts only.',
+						label: 'WalletChan connection account picker',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/DappConnectionAccountSelector.tsx#not-line-specific',
+					},
+				}),
+				erc7846WalletConnect: notSupported,
+				ethAccounts: supported({
+					ref: {
+						explanation:
+							'The active account is selected by default. Users can share additional accounts with each app.',
+						label: 'WalletChan connected account selection',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/DappConnectionConfirmation.tsx#not-line-specific',
+					},
+					defaultBehavior: ExposedAccountsBehavior.ACTIVE_ACCOUNT_ONLY,
+				}),
+				useAppSpecificLastConnectedAddresses: notSupportedWithRef({
+					ref: {
+						explanation:
+							'WalletChan remembers the approved accounts per site until the user disconnects. Disconnecting deletes that selection.',
+						label: 'WalletChan site permissions',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/requests/dappPermissionStorage.ts#not-line-specific',
+					},
+				}),
+			},
 			dataCollection: null,
 			defaultL1Rpc: null,
 			privacyPolicy:
@@ -271,7 +314,22 @@ export const walletchan: SoftwareWallet = {
 		profile: WalletProfile.GENERIC,
 		security: {
 			accountRecovery: null,
-			bugBountyProgram: null,
+			bugBountyProgram: supported<BugBountyProgramImplementation>({
+				ref: {
+					explanation:
+						'WalletChan accepts private vulnerability reports for the browser extension and coordinates disclosure with researchers. There is no fixed deadline. Any reward requires a separate written agreement.',
+					label: 'WalletChan security disclosure policy',
+					url: 'https://docs.walletchan.com/security/disclosure',
+				},
+				availability: BugBountyProgramAvailability.ACTIVE,
+				coverageBreadth: nonEmptySet(CoverageBreadth.APP_ONLY),
+				dateStarted: '2026-12-05',
+				disclosure: notSupported,
+				legalProtections: notSupported,
+				platform: BugBountyPlatform.SELF_HOSTED,
+				rewards: notSupported,
+				upgradePathAvailable: true,
+			}),
 			duressResistance: {
 				[Variant.BROWSER]: {
 					basicUnlock: {
@@ -356,7 +414,34 @@ export const walletchan: SoftwareWallet = {
 			postQuantumRiskWarnings: null,
 			publicSecurityAudits: [],
 			scamAlerts: null,
-			securityBestPractices: null,
+			securityBestPractices: {
+				browser: {
+					ref: [
+						{
+							explanation:
+								'The manifest permits HTTP and HTTPS hosts and injects into local files. Local secrets use password-derived authenticated encryption. The extension uses the operating system random source.',
+							label: 'WalletChan Chromium manifest',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/public/manifest.json#not-line-specific',
+						},
+						{
+							explanation:
+								'Local private keys and seed phrases use AES-256-GCM and PBKDF2-SHA-256 with 600000 iterations.',
+							label: 'WalletChan encrypted local secrets',
+							url: 'https://docs.walletchan.com/security/overview',
+						},
+						{
+							explanation: 'The wallet generates a 128-bit mnemonic with the scure BIP39 library.',
+							label: 'WalletChan mnemonic generation',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/chrome/mnemonic/derivation.ts#not-line-specific',
+						},
+					],
+					browserExtensionHardening: parseBrowserExtensionManifest(walletchanRawExtManifest),
+					keyStorageMechanism: KeyStorageMechanism.ENCRYPTED_WITH_USER_SECRET_STANDARDIZED_KDF,
+					secureRng: SecureRngSource.OS_CSPRNG,
+				},
+				desktop: 'NOT_A_DESKTOP_APP',
+				mobile: 'NOT_A_MOBILE_APP',
+			},
 			transactionLegibility: {
 				ref: [
 					{
@@ -685,21 +770,81 @@ export const walletchan: SoftwareWallet = {
 			},
 			orderflowPractices: null,
 			releaseTransparency: {
-				artifactSigning: null,
-				dependencyAgeGate: null,
-				dependencyLocking: null,
-				dependencySandboxing: null,
-				dependencyVulnerabilityScanning: null,
+				artifactSigning: supported<ArtifactSigningDetails>({
+					ref: [
+						{
+							explanation:
+								'The release workflow publishes immutable releases and verifies GitHub release attestations and asset digests.',
+							url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/.github/scripts/publish-release.mjs#not-line-specific',
+						},
+						{
+							explanation:
+								'GitHub CLI verified the immutable v4.5.0 release attestation and listed both browser ZIP digests.',
+							url: 'https://github.com/walletchan/walletchan/releases/tag/v4.5.0',
+						},
+						{
+							label: 'GitHub release attestations',
+							url: 'https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases',
+						},
+					],
+					publication: 'GITHUB_RELEASE',
+					signer: 'BUILD_INFRA_IDENTITY',
+				}),
+				dependencyAgeGate: notSupported,
+				dependencyLocking: supported({
+					ref: {
+						explanation: 'The release workflow installs dependencies with a frozen lockfile.',
+						label: 'WalletChan locked release dependencies',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/.github/workflows/release.yml#L61-L62',
+					},
+				}),
+				dependencySandboxing: notSupported,
+				dependencyVulnerabilityScanning: notSupported,
 				hasPublicChangelog: supported({
 					ref: {
 						explanation: 'WalletChan keeps a public list of changes to its browser extension.',
 						label: 'WalletChan changelog',
-						url: 'https://github.com/walletchan/walletchan/blob/47650cc1e0aaec867422537683fd900b2299b6bb/CHANGELOG.md#L1-L7',
+						url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/CHANGELOG.md#not-line-specific',
 					},
 				}),
-				hermeticBuilds: null,
-				repositoryChangeControls: null,
-				reproducibleBuilds: null,
+				hermeticBuilds: supported<WithRef<{}>>({
+					ref: {
+						explanation:
+							'Chrome and Firefox builds of v4.5.0 succeeded offline with cached dependencies and verified Privacy Pools artifacts.',
+						file: 'public/references/wallets/walletchan/2026-12-26-build-verification.txt',
+						label: 'WalletChan v4.5.0 offline build verification',
+						lastRetrieved: '2026-12-26',
+					},
+				}),
+				repositoryChangeControls: {
+					ref: [
+						{
+							explanation:
+								'The active rules require a pull request. They do not require approving reviews or status checks.',
+							label: 'WalletChan master branch rules',
+							url: 'https://github.com/walletchan/walletchan/rules/24643219',
+						},
+						{
+							explanation: 'Immutable publication protects the v4.5.0 release tag.',
+							label: 'WalletChan immutable release',
+							url: 'https://github.com/walletchan/walletchan/releases/tag/v4.5.0',
+						},
+					],
+					branchDeletionBlocked: RepositoryChangeControlState.UNVERIFIABLE,
+					forcePushBlocked: RepositoryChangeControlState.UNVERIFIABLE,
+					requiredChecks: RepositoryChangeControlState.VERIFIABLY_ABSENT,
+					requiredReview: RepositoryChangeControlState.VERIFIABLY_ABSENT,
+					tagsImmutable: RepositoryChangeControlState.VERIFIABLY_PRESENT,
+				},
+				reproducibleBuilds: notSupportedWithRef({
+					ref: {
+						explanation:
+							'Release ZIP packaging preserves file timestamps. Packaging the same build with different timestamps produces different ZIP bytes.',
+						file: 'public/references/wallets/walletchan/2026-12-26-build-verification.txt',
+						label: 'WalletChan v4.5.0 release packaging verification',
+						lastRetrieved: '2026-12-26',
+					},
+				}),
 			},
 		},
 		walletCall: supported({
