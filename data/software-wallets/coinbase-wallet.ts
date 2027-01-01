@@ -243,7 +243,7 @@ export const coinbaseWallet: SoftwareWallet = {
 		},
 		ecosystem: {
 			delegation: null,
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {

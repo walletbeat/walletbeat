@@ -347,7 +347,7 @@ export const uniswapWallet: SoftwareWallet = {
 					walletSponsored: notSupported,
 				},
 			},
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {

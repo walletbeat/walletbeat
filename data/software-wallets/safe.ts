@@ -198,7 +198,7 @@ export const safe: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: null,
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {

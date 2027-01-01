@@ -2,6 +2,7 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
+import { notSupportedWithRef } from '@/schema/features/support'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
@@ -42,7 +43,7 @@ export const taho: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {

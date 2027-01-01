@@ -342,7 +342,7 @@ export const zerion: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {

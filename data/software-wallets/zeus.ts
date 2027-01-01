@@ -152,7 +152,7 @@ export const zeus: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: null,
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {

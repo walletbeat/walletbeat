@@ -63,7 +63,7 @@ import {
 } from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import { RepositoryChangeControlState } from '@/schema/features/transparency/release-transparency'
-import { type References, type WithRef } from '@/schema/reference'
+import { type References, refTodo, type WithRef } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
 import { parseMobileManifestJson } from '@/tools/manifest-collector/mobile-manifest-parser'
 import { nonEmptySet } from '@/types/utils/non-empty'
@@ -318,7 +318,7 @@ export const gemwallet: SoftwareWallet = {
 		}),
 		ecosystem: {
 			delegation: 'EIP_7702_NOT_SUPPORTED',
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {

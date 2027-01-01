@@ -119,7 +119,7 @@ export const okx: SoftwareWallet = {
 		chainConfigurability: notSupported,
 		ecosystem: {
 			delegation: null,
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {

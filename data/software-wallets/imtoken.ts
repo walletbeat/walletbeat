@@ -146,7 +146,7 @@ export const imtoken: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {

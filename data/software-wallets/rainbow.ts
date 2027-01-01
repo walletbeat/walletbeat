@@ -565,7 +565,7 @@ export const rainbow: SoftwareWallet = {
 					walletSponsored: featureSupported,
 				},
 			},
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {

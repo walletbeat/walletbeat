@@ -108,7 +108,7 @@ export const trustWallet: SoftwareWallet = {
 		chainConfigurability: null,
 		ecosystem: {
 			delegation: null,
-			frameTransactions: null,
+			frameTransactions: notSupportedWithRef({ ref: refTodo }),
 			postQuantumMigration: null,
 		},
 		integration: {
