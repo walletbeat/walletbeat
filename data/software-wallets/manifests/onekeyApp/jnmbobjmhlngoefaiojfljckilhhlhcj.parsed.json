@@ -1,0 +1,17 @@
+{
+	"contentScripts": "UNRESTRICTED",
+	"externallyConnectable": "NOT_DECLARED",
+	"hostPermissions": "HTTPS_ONLY",
+	"permissions": [
+		"offscreen",
+		"identity",
+		"activeTab",
+		"storage",
+		"unlimitedStorage",
+		"notifications",
+		"idle",
+		"sidePanel",
+		"contextMenus"
+	],
+	"webAccessibleResources": "UNRESTRICTED"
+}

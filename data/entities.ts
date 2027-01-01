@@ -20,6 +20,7 @@ import { hyperFoundation } from '@/data/entities/hyper-foundation'
 import { libertySwap } from '@/data/entities/liberty-swap'
 import { monad } from '@/data/entities/monad'
 import { myEtherWallet } from '@/data/entities/myetherwallet'
+import { oneKey } from '@/data/entities/onekey'
 import { quicknode } from '@/data/entities/quicknode'
 import { rainbow } from '@/data/entities/rainbow'
 import { rightToPrivacyFoundation } from '@/data/entities/right-to-privacy-foundation'
@@ -65,6 +66,7 @@ export const allEntities = {
 	libertySwap,
 	monad,
 	myEtherWallet,
+	onekey: oneKey,
 	quicknode,
 	rainbow,
 	rightToPrivacyFoundation,
