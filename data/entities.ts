@@ -11,6 +11,7 @@ import { cakeLabs } from '@/data/entities/cake-labs'
 import { citrea } from '@/data/entities/citrea'
 import { cloudflare } from '@/data/entities/cloudflare'
 import { cloudinary } from '@/data/entities/cloudinary'
+import { coinspace } from '@/data/entities/coinspace'
 import { consensys } from '@/data/entities/consensys'
 import { deBank } from '@/data/entities/debank'
 import { edgeEntity } from '@/data/entities/edge'
@@ -58,6 +59,7 @@ export const allEntities = {
 	citrea,
 	cloudflare,
 	cloudinary,
+	coinspace,
 	consensys,
 	debank: deBank,
 	edge: edgeEntity,
