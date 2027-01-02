@@ -1,35 +1,39 @@
 ---
 // Types/constants
-import { allRatedWalletsBySlug, allWallets, isValidWalletSlug } from '@/data/wallets'
+import { allRatedWalletsBySlug, allWallets } from '@/data/wallets'
+import { hardwareModelsForBrands } from '@/data/hardware-wallets'
+import { getNewsForWallet } from '@/data/news'
+import { refs } from '@/schema/reference'
+import type { BaseWallet } from '@/schema/wallet'
+import { walletReportResources } from '@/schema/wallet-rating'
 import { defaultNavigationItems } from '@/constants/navigation'
-import { codeSnippetsForWallet } from '@/utils/code-snippet-store'
+import { codeSnippetsForReferences } from '@/utils/code-snippet-store'
 import { getWalletIcon, walletOgImage } from '@/utils/wallet-og-image'
 
 // Routes
 export const prerender = true
 
 export const getStaticPaths = () =>
-	Object.values(allRatedWalletsBySlug).map(wallet => ({
-		params: { walletName: wallet.metadata.id },
+	Object.values(allWallets).map(source => ({
+		params: { walletName: source.metadata.id },
+		props: { source },
 	}))
 
-const { walletName } = Astro.params
-
-if (walletName === undefined || !isValidWalletSlug(walletName)) {
-	throw new Error(`invalid wallet slug "${walletName}"`)
+interface Props {
+	source: BaseWallet<string>
 }
 
-// Data
-const wallet = allRatedWalletsBySlug[walletName]
+const { source } = Astro.props
+const wallet = allRatedWalletsBySlug[source.metadata.id]
+const walletNews = getNewsForWallet(wallet.metadata.id)
+const { hardwareBrands, references } = walletReportResources(wallet)
+const hardwareModels = hardwareModelsForBrands(hardwareBrands)
 const walletIcon = await getWalletIcon(wallet.metadata)
-const walletEntry = Object.entries(allWallets).find(([, data]) => data.metadata.id === walletName)
+const codeSnippets = codeSnippetsForReferences(wallet.metadata.id, [
+	...references,
+	...walletNews.flatMap(refs),
+])
 
-if (walletEntry === undefined) {
-	throw new Error(`no wallet data for slug "${walletName}"`)
-}
-
-const [walletDataName, walletData] = walletEntry
-const codeSnippets = codeSnippetsForWallet(walletDataName, walletData)
 // Components
 import Layout from '@/layouts/Layout.astro'
 import Navigation from '@/views/Navigation.astro'
@@ -62,8 +66,10 @@ import WalletPageContext from '@/views/WalletPageContext.svelte'
 	<main data-column-item='flexible'>
 		<WalletPageContext
 			{walletIcon}
-			walletId={wallet.metadata.id}
-			codeSnippets={codeSnippets}
+			{source}
+			{hardwareModels}
+			{walletNews}
+			{codeSnippets}
 			client:idle
 		/>
 	</main>

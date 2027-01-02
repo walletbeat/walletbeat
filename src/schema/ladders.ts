@@ -1,9 +1,10 @@
-import type { EmbeddedAttributeGroupId } from '@/data/embedded-wallets'
-import type { HardwareAttributeGroupId } from '@/data/hardware-wallets'
-import type { SoftwareAttributeGroupId } from '@/data/software-wallets'
-
 import type { WalletLadder } from './stages'
 import { softwareWalletLadder } from './stages/software-wallet-stages'
+import type {
+	EmbeddedAttributeGroupId,
+	HardwareAttributeGroupId,
+	SoftwareAttributeGroupId,
+} from './wallet-rating'
 
 /**
  * All wallet ladders.

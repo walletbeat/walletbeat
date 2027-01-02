@@ -1,9 +1,8 @@
-import type { AttributeTree } from '@/schema/attribute-groups'
-import { AttributeGroupId, attributeTreeForIds } from '@/schema/attribute-tree'
 import type { WalletSoftwareFeatures } from '@/schema/features'
 import { softwareLadders } from '@/schema/ladders'
 import type { Variant } from '@/schema/variants'
 import { type BaseWallet, type RatedWallet, rateWallet } from '@/schema/wallet'
+import { type SoftwareAttributeGroupId, softwareWalletAttributeTree } from '@/schema/wallet-rating'
 
 import { oneInch } from './software-wallets/1inch'
 import { ambire } from './software-wallets/ambire'
@@ -52,19 +51,7 @@ import { zerion } from './software-wallets/zerion'
 import { zeus } from './software-wallets/zeus'
 import { zkxWallet } from './software-wallets/zkx-wallet'
 
-const softwareWalletAttributeGroupIds = [
-	AttributeGroupId.Security,
-	AttributeGroupId.Privacy,
-	AttributeGroupId.SelfSovereignty,
-	AttributeGroupId.Transparency,
-	AttributeGroupId.Ecosystem,
-] as const
-
-export type SoftwareAttributeGroupId = (typeof softwareWalletAttributeGroupIds)[number]
-
-export const softwareWalletAttributeTree = attributeTreeForIds(
-	softwareWalletAttributeGroupIds,
-) satisfies AttributeTree<SoftwareAttributeGroupId>
+export { type SoftwareAttributeGroupId, softwareWalletAttributeTree } from '@/schema/wallet-rating'
 
 /**
  * The interface used to describe software wallets.
