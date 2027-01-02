@@ -45,7 +45,7 @@
 	import KeyIcon from 'lucide-static/icons/key.svg?raw'
 
 	import Filters from '@/components/Filters.svelte'
-	import Table, { type Column, SortDirection } from '@/components/Table.svelte'
+	import Table, { type Column, ColumnAlignment, SortDirection } from '@/components/Table.svelte'
 	import Tooltip from '@/components/Tooltip.svelte'
 	import EipDetails from '@/views/EipDetails.svelte'
 </script>
@@ -135,13 +135,14 @@
 				{
 					id: 'batching',
 					name: 'Batching',
+					align: ColumnAlignment.Center,
 					value: (row: Eip7702Row) => row.batching,
 				},
 			]}
 		>
 			{#snippet Cell({ row, column, value }: { row: Eip7702Row; column: Column<Eip7702Row>; value: unknown })}
 				{#if column.id === 'wallet'}
-					<div class="wallet-info" data-row>
+					<div class="wallet-info" data-row="start gap-2">
 						<span class="row-count" data-row="center"></span>
 
 						<span class="wallet-icon" data-icon="shadow">
@@ -155,7 +156,7 @@
 							/>
 						</span>
 
-						<div class="name">
+						<div class="name" data-row-item="flexible">
 							<h3>
 								<a
 									href={row.url}
@@ -300,8 +301,22 @@
 		}
 	}
 
+	div[data-scroll-item] :global {
+		table {
+			max-inline-size: var(--sticky-sizeInline);
+		}
+
+		th:not([data-sortable]) {
+			padding-inline: var(--table-cell-padding);
+		}
+	}
+
+	button[data-tag],
+	.source-link {
+		white-space: nowrap;
+	}
+
 	.wallet-info {
-		gap: 0.85em;
 		padding: 0.5em 0;
 
 		.row-count {
