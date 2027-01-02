@@ -1,0 +1,63 @@
+{
+	"highlightRanges": [
+		{
+			"first": 782,
+			"last": 803
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum YourAccountChain {"
+			],
+			"startLine": 18
+		},
+		{
+			"lines": [
+				"    static func requireBoth(_ signer: String, on net: Network, reason: String, dryRun: Bool, coSigner: CoSigner? = nil,"
+			],
+			"startLine": 749
+		},
+		{
+			"lines": [
+				"        let outcome = try await operate(net, account: account, deployed: true, calls: [call],"
+			],
+			"startLine": 776
+		},
+		{
+			"lines": [
+				"                                        dryRun: dryRun, report: report, stage: stage)",
+				"        return Sent(outcome: await settle(outcome, net, account, next: next, x: nextKey.x), network: net)",
+				"    }",
+				"",
+				"    /// Recovery on `net`: the recovery key alone moves the account to this",
+				"    /// phone's key `index`. The phone it moves away from stops signing there.",
+				"    static func recover(on net: Network, to index: Int, reason: String,",
+				"                        stage: @escaping @Sendable (Stage) async -> Void) async throws -> Sent {",
+				"        guard let account = YourAccountKey.address,",
+				"              let key = YourAccountRecovery.publicKey(for: account),",
+				"              let target = YourAccountKey.publicKey(index) else {",
+				"            throw Failure(message: String(localized: \"This iPhone holds no recovery key for this account\"))",
+				"        }",
+				"        let signer = try await recoverySigner(x: key.x, y: key.y)",
+				"        await stage(.preparing)",
+				"        guard try await recoveryState(net, account, signer: signer) == .added else {",
+				"            throw Failure(message: String(localized: \"Your recovery key is not on \\(net.name)\"))",
+				"        }",
+				"        let recovery = Signer(owner: signer, x: key.x, y: key.y) { digest, reason in",
+				"            try await YourAccountRecovery.sign(digest, for: account, reason: reason)",
+				"        }",
+				"        let outcome = try await operate(net, account: account, deployed: true,",
+				"                                        calls: [YourAccountOp.recoverCall(to: target)], rotateTo: nil,",
+				"                                        payments: [], signer: recovery, reason: reason, stage: stage)",
+				"        return Sent(outcome: await settle(outcome, net, account, next: index, x: target.x), network: net)",
+				"    }",
+				"",
+				"    /// A landed operation's key change, read back from the shared signer.",
+				"    private static func settle(_ outcome: Sent.Outcome, _ net: Network, _ account: String, next: Int, x: [UInt8]) async -> Sent.Outcome {",
+				"        guard case .landed(let tx, _) = outcome else { return outcome }"
+			],
+			"startLine": 778
+		}
+	]
+}

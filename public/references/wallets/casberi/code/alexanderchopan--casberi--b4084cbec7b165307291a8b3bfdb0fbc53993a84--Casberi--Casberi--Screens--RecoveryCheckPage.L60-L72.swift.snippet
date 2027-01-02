@@ -1,0 +1,48 @@
+{
+	"highlightRanges": [
+		{
+			"first": 60,
+			"last": 72
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"final class RecoveryCheckState {"
+			],
+			"startLine": 9
+		},
+		{
+			"lines": [
+				"    func run(_ account: String) async {"
+			],
+			"startLine": 31
+		},
+		{
+			"lines": [
+				"        #endif",
+				"    }",
+				"}",
+				"",
+				"/// The row in Needs you: one line, no badge, no notification (§1490).",
+				"struct RecoveryCheckNudge: View {",
+				"    @Environment(ShellChrome.self) private var chrome",
+				"",
+				"    static var shown: Bool { RecoveryCheckState.shared.due }",
+				"",
+				"    var body: some View {",
+				"        Button {",
+				"            DSHaptic.selection()",
+				"            chrome.walletSection = .recoveryKey",
+				"        } label: {",
+				"            DSFeedRow(name: String(localized: \"Check your recovery key\"),",
+				"                      line: Text(\"A month since it was last checked. No fee, nothing sent.\")) {",
+				"                if let address = YourAccountDemo.shownAddress {",
+				"                    WalletFace(address: address, size: DS.Face.seat, circular: true)",
+				"                }",
+				"            } trailing: {"
+			],
+			"startLine": 56
+		}
+	]
+}

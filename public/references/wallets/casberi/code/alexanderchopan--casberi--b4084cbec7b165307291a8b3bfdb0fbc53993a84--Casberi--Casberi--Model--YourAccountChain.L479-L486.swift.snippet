@@ -1,0 +1,37 @@
+{
+	"highlightRanges": [
+		{
+			"first": 479,
+			"last": 486
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum YourAccountChain {"
+			],
+			"startLine": 18
+		},
+		{
+			"lines": [
+				"    /// when nothing was chosen.",
+				"    static func setupCalls(_ net: Network, _ account: String) async throws -> [YourAccountOp.Call]? {",
+				"        let choice = YourAccountSetup.choice(for: account) ?? YourAccountSetup.Choice()",
+				"        var calls: [YourAccountOp.Call] = []",
+				"        // The recovery key rides whenever this phone holds one, chosen at",
+				"        // Create or set up later in Security: a network opened after the key",
+				"        // was made would otherwise open without it, and Security's Finish",
+				"        // would spend a fee there for what the opening send could carry.",
+				"        if let key = YourAccountRecovery.publicKey(for: account) {",
+				"            let signer = try await recoverySigner(x: key.x, y: key.y)",
+				"            calls += YourAccountOp.addRecoveryCalls(account: account, x: key.x, y: key.y, signer: signer, threshold: 1)",
+				"        }",
+				"        if let owner = choice.signer {",
+				"            calls.append(YourAccountOp.addOwnerCall(account: account, owner: owner, threshold: 1))",
+				"            // Required at Create (prd §1570): both keys, last, while this",
+				"            // phone alone still signs. No allowance: it is retired."
+			],
+			"startLine": 475
+		}
+	]
+}

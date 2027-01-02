@@ -1,0 +1,39 @@
+{
+	"highlightRanges": [
+		{
+			"first": 6,
+			"last": 21
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import Foundation",
+				"import LocalAuthentication",
+				"import Security",
+				"",
+				"/// **YOUR ACCOUNT'S RECOVERY KEY (prd §1421, §1427): a P-256 key in iCloud",
+				"/// Keychain**, so every device signed in to the person's Apple ID holds it",
+				"/// and a new iPhone takes the account back with no phrase. It is the",
+				"/// account's second owner, at threshold 1 with no delay, through its own",
+				"/// Safe passkey signer (`SafeWebAuthnSignerFactory`'s proxy for the key). It",
+				"/// never signs a payment: its one job is to move the account to a new",
+				"/// device key (`YourAccountChain.recover`).",
+				"///",
+				"/// A synchronizable item cannot live in the Secure Enclave or carry a",
+				"/// biometric access control (both are device-only), so it is",
+				"/// `AfterFirstUnlock` in iCloud Keychain (end-to-end encrypted), in the app",
+				"/// id's shared group so the Mac reads what the iPhone wrote, and the app asks",
+				"/// for the device owner — Face ID, Touch ID or the passcode — before it",
+				"/// signs. The item is keyed by the account's address, and carries key 0's",
+				"/// public half, so a phone that holds nothing else knows which account it",
+				"/// recovers. Measured in `tools/safe-account-spike` on an iPhone (2026-10-19).",
+				"enum YourAccountRecovery {",
+				"    private static let service = \"com.casberi.app.account.recovery\"",
+				"",
+				"    struct Stored: Codable {"
+			],
+			"startLine": 2
+		}
+	]
+}
