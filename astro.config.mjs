@@ -79,7 +79,7 @@ export default defineConfig({
 			// Improve chunking strategy
 			chunkSizeWarningLimit: 1000,
 		},
-		plugins: [codeSnippetHighlight()],
+		plugins: [codeSnippetHighlight(repositoryIndex.files)],
 	},
 	fonts: [
 		{

@@ -61,31 +61,30 @@ export interface StoredSnippetContent {
 }
 
 /**
- * One renderable row of a resolved snippet: either a divider marking omitted
- * source lines between two segments, or a single source line, flagged as
- * `highlighted` when it falls within the referenced range.
+ * A divider between segments or a source line in a resolved snippet.
+ * Code lines inherit the syntax theme's foreground. Plain text keeps the
+ * surrounding text color. Both are highlighted within the referenced range.
+ * Tuples avoid repeating field names for every line in Astro's island props.
  */
 export type SnippetRow =
-	{ type: 'gap' } | { type: 'line'; number: number; html: string; highlighted: boolean }
+	[type: 'gap'] | [type: 'code' | 'text', lineNumber: number, highlighted: boolean, html: string]
 
 /** Type predicate for `SnippetRow`. */
 export function isSnippetRow(row: unknown): row is SnippetRow {
-	if (typeof row !== 'object' || row === null || !('type' in row)) {
+	if (!Array.isArray(row)) {
 		return false
 	}
 
-	if (row.type === 'gap') {
-		return true
+	if (row[0] === 'gap') {
+		return row.length === 1
 	}
 
 	return (
-		row.type === 'line' &&
-		'number' in row &&
-		typeof row.number === 'number' &&
-		'html' in row &&
-		typeof row.html === 'string' &&
-		'highlighted' in row &&
-		typeof row.highlighted === 'boolean'
+		row.length === 4 &&
+		(row[0] === 'code' || row[0] === 'text') &&
+		typeof row[1] === 'number' &&
+		typeof row[2] === 'boolean' &&
+		typeof row[3] === 'string'
 	)
 }
 
