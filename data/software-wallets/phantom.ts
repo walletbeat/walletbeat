@@ -85,7 +85,7 @@ export const phantom: SoftwareWallet = {
 		coinspectId: 'phantom',
 		contributors: [nconsigny, mattmatt, minimalsm],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-16',
+		lastUpdated: '2026-12-18',
 		urls: {
 			docs: ['https://docs.phantom.com/'],
 			extensions: [
@@ -494,7 +494,121 @@ export const phantom: SoftwareWallet = {
 			},
 		},
 		transparency: {
-			operationFees: null,
+			operationFees: {
+				[Variant.BROWSER]: {
+					builtInErc20Swap: supported({
+						ref: [
+							{
+								explanation:
+									'The swap screen shows the network fee in US dollars and states that the quote includes a 0.85% Phantom fee.',
+								file: 'public/references/wallets/phantom/screenshots/2026-12-18-phantom-browser-swap.png',
+								label: 'Phantom extension swap screen for ETH to USDC on Ethereum',
+							},
+							{
+								explanation:
+									'When the user hovers over the network fee, a tooltip states that it is the Ethereum network fee, in US dollars. The tooltip also states that the quote includes a 0.85% Phantom fee.',
+								file: 'public/references/wallets/phantom/screenshots/2026-12-18-phantom-browser-swap-network-fee-hover.png',
+								label: 'Phantom extension network fee tooltip on a USDC to ETH swap on Ethereum',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: true,
+								[FeeType.WALLET_FEE]: true,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.PERCENTAGE,
+									WalletServiceFeeDisplayUnit.FIAT,
+								),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(
+									WalletServiceFeeDisplayUnit.PERCENTAGE,
+									WalletServiceFeeDisplayUnit.FIAT,
+								),
+							},
+						},
+					}),
+					erc20L1Transfer: supported({
+						ref: [
+							{
+								explanation: 'The confirmation screen shows the maximum network fee in US dollars.',
+								file: 'public/references/wallets/phantom/screenshots/2026-12-18-phantom-browser-erc20-send.png',
+								label: 'Phantom extension confirmation screen for a USDC send on Ethereum',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: false,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+					ethL1Transfer: supported({
+						ref: [
+							{
+								explanation: 'The confirmation screen shows the maximum network fee in US dollars.',
+								file: 'public/references/wallets/phantom/screenshots/2026-12-18-phantom-browser-eth-send.png',
+								label: 'Phantom extension confirmation screen for an ETH send on Ethereum',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: false,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+					uniswapUSDCToEtherSwap: supported({
+						ref: [
+							{
+								explanation:
+									'The approval screen shows the maximum network fee in US dollars. No wallet fee is added to transactions from Uniswap.',
+								file: 'public/references/wallets/phantom/screenshots/2026-12-18-phantom-browser-uniswap-swap.png',
+								label: 'Phantom extension approval screen for a Uniswap swap of ETH to USDC',
+							},
+						],
+						fees: {
+							feesInvolved: {
+								[FeeType.NETWORK_FEE]: true,
+								[FeeType.ONCHAIN_APP_FEE]: true,
+								[FeeType.WALLET_FEE]: false,
+							},
+							shownAfterSingleAction: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+							shownByDefault: {
+								comprehensiveness: FeeDisplayLevel.COMPREHENSIVE,
+								units: nonEmptySet(WalletServiceFeeDisplayUnit.FIAT),
+							},
+						},
+					}),
+				},
+				[Variant.MOBILE]: null,
+			},
 			orderflowPractices: null,
 			releaseTransparency: {
 				artifactSigning: null,
