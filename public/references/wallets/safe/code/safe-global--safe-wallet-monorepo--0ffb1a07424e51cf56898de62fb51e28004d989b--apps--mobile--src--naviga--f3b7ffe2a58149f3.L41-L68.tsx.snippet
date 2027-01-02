@@ -1,0 +1,64 @@
+{
+	"highlightRanges": [
+		{
+			"first": 41,
+			"last": 68
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"function useInitialNavigationScreen() {"
+			],
+			"startLine": 15
+		},
+		{
+			"lines": [
+				"  useEffect(() => {",
+				"    if (shouldShowOptIn && !hasShownNotifications) {"
+			],
+			"startLine": 31
+		},
+		{
+			"lines": [
+				"      }, 500)",
+				"    }",
+				"  }, [shouldShowOptIn, hasShownNotifications, dispatch])",
+				"",
+				"  useEffect(() => {",
+				"    // We will navigate only on startup. Any other navigation should not happen here",
+				"    if (navigated) {",
+				"      return",
+				"    }",
+				"",
+				"    // We first check whether the user has seen the current version of the onboarding",
+				"    if (onboardingVersionSeen !== ONBOARDING_VERSION) {",
+				"      router.replace('/onboarding')",
+				"    } else {",
+				"      // If the user has seen the onboarding, we check if they have an active safe",
+				"      // and redirect him to it",
+				"      if (activeSafe) {",
+				"        router.replace('/(tabs)')",
+				"      } else {",
+				"        // if the user doesn't have an active safe what he most probably did is to close",
+				"        // the app on the onboarding screen and started it again. In this case, we show him",
+				"        // again the onboarding, but also on top of it open the \"get started\" screen",
+				"        router.replace('/onboarding')",
+				"        // It makes it a bit nicer if we wait a bit before navigating to the get started screen",
+				"        setTimeout(() => {",
+				"          router.push('/get-started')",
+				"        }, 500)",
+				"      }",
+				"    }",
+				"",
+				"    navigated = true",
+				"  }, [onboardingVersionSeen, activeSafe])",
+				"}",
+				"",
+				"export function NavigationGuardHOC({ children }: { children: React.ReactNode }) {",
+				"  const { requiresForceUpdate, recommendsUpdate, isLoading } = useAppUpdateCheck()"
+			],
+			"startLine": 37
+		}
+	]
+}

@@ -1,0 +1,44 @@
+{
+	"highlightRanges": [
+		{
+			"first": 167,
+			"last": 181
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export const assertWalletChain = async (onboard: OnboardAPI, chainId: string): Promise<ConnectedWallet> => {"
+			],
+			"startLine": 147
+		},
+		{
+			"lines": [
+				"",
+				"  return newWallet",
+				"}",
+				"",
+				"export const getAssertedChainSigner = async (provider: Eip1193Provider): Promise<JsonRpcSigner> => {",
+				"  const browserProvider = createWeb3(provider)",
+				"  return browserProvider.getSigner()",
+				"}",
+				"",
+				"export const getUncheckedSigner = async (provider: Eip1193Provider) => {",
+				"  const browserProvider = createWeb3(provider)",
+				"  return new UncheckedJsonRpcSigner(browserProvider, (await browserProvider.getSigner()).address)",
+				"}",
+				"",
+				"export const getSafeSDKWithSigner = async (provider: Eip1193Provider, scope?: TxSenderScope): Promise<Safe> => {",
+				"  const sdk = getAndValidateSafeSDK(scope)",
+				"",
+				"  return sdk.connect({ provider })",
+				"}",
+				"",
+				"export const tryOffChainTxSigning = async (safeTx: SafeTransaction, sdk: Safe): Promise<SafeTransaction> => {",
+				"  return sdk.signTransaction(safeTx, SigningMethod.ETH_SIGN_TYPED_DATA)",
+				"}"
+			],
+			"startLine": 163
+		}
+	]
+}

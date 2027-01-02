@@ -515,7 +515,37 @@ export const safe: SoftwareWallet = {
 				}),
 				upgradePathAvailable: true,
 			}),
-			duressResistance: null,
+			duressResistance: {
+				[Variant.BROWSER]: {
+					basicUnlock: 'NOT_APPLICABLE',
+					duressMode: notSupportedWithRef({
+						ref: {
+							explanation: 'The web app signs with the wallet that the user connects to it.',
+							label: 'Signer selection in the web app source code',
+							url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/web/src/services/tx/tx-sender/sdk.ts#L167-L181',
+						},
+					}),
+				},
+				[Variant.MOBILE]: {
+					basicUnlock: 'NO_LOCK_MECHANISM',
+					duressMode: notSupportedWithRef({
+						ref: [
+							{
+								explanation:
+									'The mobile app does not ask for biometrics or a passcode when it opens.',
+								label: 'App launch navigation in the mobile app source code',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/src/navigation/NavigationGuardHOC.tsx#L41-L68',
+							},
+							{
+								explanation:
+									'The mobile app asks for biometrics or the phone passcode only when it signs with a key stored in the app.',
+								label: 'Transaction signing in the mobile app source code',
+								url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/0ffb1a07424e51cf56898de62fb51e28004d989b/apps/mobile/src/features/ConfirmTx/components/ReviewAndConfirm/ReviewAndConfirmContainer.tsx#L47-L53',
+							},
+						],
+					}),
+				},
+			},
 			hardwareWalletSupport: {
 				ref: refTodo,
 				wallets: {

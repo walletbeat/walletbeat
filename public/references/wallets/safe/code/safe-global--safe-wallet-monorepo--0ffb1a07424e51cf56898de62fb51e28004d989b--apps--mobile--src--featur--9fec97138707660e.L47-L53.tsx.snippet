@@ -1,0 +1,48 @@
+{
+	"highlightRanges": [
+		{
+			"first": 47,
+			"last": 53
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"export function ReviewAndConfirmContainer() {"
+			],
+			"startLine": 15
+		},
+		{
+			"lines": [
+				"  const handleConfirmPress = async () => {"
+			],
+			"startLine": 32
+		},
+		{
+			"lines": [
+				"    if (activeSigner?.type === 'ledger') {"
+			],
+			"startLine": 39
+		},
+		{
+			"lines": [
+				"      })",
+				"      return",
+				"    }",
+				"",
+				"    if (!isBiometricsEnabled) {",
+				"      router.push({",
+				"        pathname: '/biometrics-opt-in',",
+				"        params: { txId, caller: '/review-and-confirm' },",
+				"      })",
+				"      return",
+				"    }",
+				"",
+				"    try {",
+				"      await executeSign()",
+				"      if (isMounted()) {"
+			],
+			"startLine": 43
+		}
+	]
+}
