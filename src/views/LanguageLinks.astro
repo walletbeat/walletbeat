@@ -1,0 +1,77 @@
+---
+import {
+	getLocaleNativeName,
+	getLocaleSwitchHref,
+	type Locale,
+	LOCALE_METADATA,
+	SUPPORTED_LOCALES,
+} from '@/i18n'
+
+interface Props {
+	locale: Locale
+	isDropdown?: boolean
+}
+
+const { locale, isDropdown = false } = Astro.props
+---
+
+<ul
+	data-list='unstyled'
+	data-locale-picker
+	data-row={isDropdown ? undefined : 'center wrap gap-2'}
+	data-column={isDropdown ? 'gap-1' : undefined}
+>
+	{SUPPORTED_LOCALES.map(target => (
+		<li>
+			<a
+				href={getLocaleSwitchHref(Astro.url.pathname, locale, target)}
+				hreflang={target}
+				lang={target}
+				dir={LOCALE_METADATA[target].dir}
+				aria-current={target === locale ? 'page' : undefined}
+				data-badge={isDropdown ? undefined : 'medium'}
+				data-astro-reload
+			>
+				{getLocaleNativeName(target)}
+			</a>
+		</li>
+	))}
+</ul>
+
+<script>
+	import { DEFAULT_LOCALE, getLocaleSwitchHref, isLocale, LOCALE_STORAGE_KEY } from '@/i18n'
+
+	document.addEventListener('click', event => {
+		if (event.defaultPrevented || !(event.target instanceof Element)) {
+			return
+		}
+
+		const link = event.target.closest('[data-locale-picker] a[hreflang]')
+		const current = document.documentElement.lang
+
+		if (!(link instanceof HTMLAnchorElement) || !isLocale(current) || !isLocale(link.hreflang)) {
+			return
+		}
+
+		const { pathname, search, hash } = window.location
+		const isNotFound = document.documentElement.hasAttribute('data-not-found')
+
+		// Tables can change the path without replacing the navigation. An error page
+		// can be served at any missing URL, so keep its generated destination.
+		if (!isNotFound) {
+			link.pathname = getLocaleSwitchHref(pathname, current, link.hreflang)
+		}
+
+		link.search = search
+		link.hash = hash
+
+		try {
+			localStorage.setItem(LOCALE_STORAGE_KEY, link.hreflang)
+		} catch {
+			// An explicit English choice must survive negotiation even without storage.
+			if (!isNotFound && link.hreflang === DEFAULT_LOCALE) {
+				link.search = `?${LOCALE_STORAGE_KEY}=${DEFAULT_LOCALE}${search ? '&' + search.slice(1) : ''}`
+			}
+		}
+	})
+</script>

@@ -2,6 +2,7 @@
 	_AttributeGroupId extends string
 ">
 	// Types/constants
+	import { type Locale, localizedStageLabel, m } from '@/i18n'
 	import type { WalletLadderEvaluation } from '@/schema/stages'
 	import { stageToColor } from '@/utils/colors'
 
@@ -12,12 +13,16 @@
 		ladderEvaluation,
 		size = 'medium',
 		href,
+		locale,
 	}: {
 		stage: WalletLadderEvaluation<_AttributeGroupId>['stage'] | null
 		ladderEvaluation: WalletLadderEvaluation<string> | null
 		size?: 'small' | 'medium' | 'large'
 		href?: string
+		locale?: Locale
 	} = $props()
+
+	const msgOptions = $derived(locale ? { locale } : undefined)
 
 
 	// Derived
@@ -55,17 +60,17 @@
 <data
 	data-badge={size}
 	value={stageValue === 'QUALIFIED_FOR_NO_STAGES' ? 'NO_STAGES' : stageValue === 'NOT_APPLICABLE' ? 'NOT_APPLICABLE' : stageValue}
-	title={stageValue === 'QUALIFIED_FOR_NO_STAGES' ? 'Wallet did not qualify for any stages' : stageValue === 'NOT_APPLICABLE' ? 'Stage rating not applicable to this wallet' : undefined}
+	title={stageValue === 'QUALIFIED_FOR_NO_STAGES' ? m.stages_noStageTitle({}, msgOptions) : stageValue === 'NOT_APPLICABLE' ? m.stages_notApplicable({}, msgOptions) : undefined}
 	style:--accent={stageColor}
 >
 	{#if stageValue === 'NOT_APPLICABLE'}
 		N/A
 	{:else if stageValue === 'QUALIFIED_FOR_NO_STAGES'}
-		No Stage
+		{m.stages_noStage({}, msgOptions)}
 	{:else if stageValue === 'UNRATED'}
-		Unrated
+		{m.ratings_UNRATED({}, msgOptions)}
 	{:else if stage && typeof stage === 'object'}
-		{stage.label}
+		{localizedStageLabel(stage.id, stage.label, locale)}
 	{/if}
 </data>
 {/snippet}

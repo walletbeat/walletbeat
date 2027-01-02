@@ -1,7 +1,6 @@
 ---
 // Types/constants
 import { allRatedWalletsBySlug, allWallets, isValidWalletSlug } from '@/data/wallets'
-import { defaultNavigationItems } from '@/constants/navigation'
 import { codeSnippetsForWallet } from '@/utils/code-snippet-store'
 import { getWalletIcon, walletOgImage } from '@/utils/wallet-og-image'
 
@@ -57,7 +56,7 @@ import WalletPageContext from '@/views/WalletPageContext.svelte'
 	}}
 	preloadComplexIcons
 >
-	<Navigation slot='nav' navigationItems={defaultNavigationItems} />
+	<Navigation slot='nav' />
 
 	<main data-column-item='flexible'>
 		<WalletPageContext

@@ -254,8 +254,6 @@ const frequentlyAskedQuestions = [
 import Typography from '@/components/Typography.svelte'
 import Layout from '@/layouts/Layout.astro'
 import Navigation from '@/views/Navigation.astro'
-
-import { defaultNavigationItems } from '@/constants/navigation'
 ---
 
 <Layout
@@ -264,7 +262,7 @@ import { defaultNavigationItems } from '@/constants/navigation'
 		keywordsAfter: ['faq'],
 	}}
 >
-	<Navigation slot='nav' navigationItems={defaultNavigationItems} />
+	<Navigation slot='nav' />
 
 	<main
 		data-column-item='flexible'

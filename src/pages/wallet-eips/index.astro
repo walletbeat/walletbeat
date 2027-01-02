@@ -1,7 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro'
 import Navigation from '@/views/Navigation.astro'
-import { defaultNavigationItems } from '@/constants/navigation'
 import WalletEipList from '@/components/WalletEipList.svelte'
 import { eips as trackedEips } from '@/data/eips'
 import { eipDirectoryEntries } from '@/utils/eip-directory'
@@ -17,7 +16,7 @@ const eips = eipDirectoryEntries(trackedEips)
 			'A reference of Ethereum Improvement Proposals (EIPs and ERCs) tracked by Walletbeat — with plain-English explanations of why each one matters for wallets.',
 	}}
 >
-	<Navigation slot='nav' navigationItems={defaultNavigationItems} />
+	<Navigation slot='nav' />
 
 	<main
 		data-column-item='flexible'

@@ -1,0 +1,21 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Navigation from '@/views/Navigation.astro'
+import { Content, frontmatter } from '@/views/walkaway.md'
+---
+
+<Layout metadata={{ title: frontmatter.title, description: frontmatter.description }}>
+	<Navigation slot='nav' />
+	<main data-column-item='flexible' data-sticky-container data-column>
+		<article
+			lang='en'
+			dir='ltr'
+			data-scroll-item='inline-detached padding-match-start'
+			data-column
+			data-prose
+		>
+			<h1>{frontmatter.title}</h1>
+			<Content />
+		</article>
+	</main>
+</Layout>

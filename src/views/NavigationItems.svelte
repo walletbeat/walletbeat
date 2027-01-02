@@ -1,8 +1,8 @@
 <script lang="ts">
-	// Types
+	import { onMount, type Snippet } from 'svelte'
 	import type { NavigationItem } from '@/constants/navigation'
+	import { type Locale, m } from '@/i18n'
 	import { wbIconEmojiSequences, wbIconIDsByEmoji } from '@/styles/wbicons'
-	import type { Snippet } from 'svelte'
 
 	// Icons
 	import { lucideNavigationIcons as LUCIDE_ICONS } from '@/icons/lucide-navigation-icons'
@@ -12,6 +12,7 @@
 	let {
 		groups,
 		currentHref,
+		locale,
 		defaultOpen = false,
 		iconSnippet,
 		afterLabelSnippet,
@@ -19,9 +20,11 @@
 		showSearch = true,
 		showLabels = true,
 		destinationState,
+		hrefPrefix = '',
 	}: {
 		groups: NavigationItem[][]
 		currentHref?: string
+		locale?: Locale
 		defaultOpen?: boolean
 		iconSnippet?: Snippet<[NavigationItem, number]>
 		afterLabelSnippet?: Snippet<[NavigationItem, number]>
@@ -29,12 +32,18 @@
 		showSearch?: boolean
 		showLabels?: boolean
 		destinationState?: (href: string | undefined, link?: boolean) => Record<string, string>
+		hrefPrefix?: string
 	} = $props()
 
 	// State
 	import { SvelteMap } from 'svelte/reactivity'
 
 	let isOpen = $state(new SvelteMap<NavigationItem, boolean>())
+	let isSearchReady = $state(false)
+	onMount(() => {
+		isSearchReady = true
+	})
+
 	let searchValue = $state('')
 	let effectiveSearchValue = $derived(searchValue.trim().toLowerCase())
 
@@ -108,16 +117,16 @@
 	data-sticky-container
 	data-navigation-instance={instanceId}
 >
-	{#if showSearch}
+	{#if showSearch && isSearchReady}
 		<search data-sticky="block backdrop-before backdrop-stuck">
 			<label data-row="gap-0">
 				<span class="search-icon" aria-hidden="true">{@html SearchIcon}</span>
 
 				<input
 					type="search"
-					aria-label="Search navigation"
+					aria-label={m.shell_searchNav({}, locale ? { locale } : undefined)}
 					bind:value={searchValue}
-					placeholder="Search..."
+					placeholder={m.nav_searchPlaceholder({}, locale ? { locale } : undefined)}
 					data-row-item="flexible"
 					{@attach (input: HTMLInputElement) => {
 						const abortController = new AbortController()
@@ -226,7 +235,7 @@
 	{#if item.href}
 		<a
 			{...destinationState?.(item.href, true)}
-			href={item.href}
+			href={hrefPrefix && item.href?.startsWith('/') ? `${hrefPrefix}${item.href}` : item.href}
 			title={item.sliceStyle ? `${Object.entries(wbIconEmojiSequences).find(([id]) => id === item.icon)?.[1] ?? ''} ${item.title}`.trim() : undefined}
 			data-link="camouflaged"
 			{...currentHref === item.href && { 'aria-current': 'page' }}

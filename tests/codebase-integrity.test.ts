@@ -407,6 +407,9 @@ describe('codebase integrity', () => {
 					filesWithBom.push(entry.path)
 				}
 
+				const isTranslationCatalog =
+					entry.path.startsWith('src/i18n/messages/') && entry.path.endsWith('.json')
+
 				const lines = entry.contents.split('\n')
 				const violations: NonAsciiViolation[] = []
 
@@ -441,7 +444,7 @@ describe('codebase integrity', () => {
 							break
 						}
 
-						if (allowedNonAscii.has(char)) {
+						if (isTranslationCatalog || allowedNonAscii.has(char)) {
 							continue
 						}
 
@@ -557,6 +560,7 @@ describe('codebase integrity', () => {
 		const PATH_COMPONENT_WHITELIST = new Set<string>([
 			'eternalsafe.Containerfile',
 			'APPEND_SYSTEM.md',
+			'zh-Hans.json',
 		])
 
 		const componentsFailed: string[] = []

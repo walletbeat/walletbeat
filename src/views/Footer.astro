@@ -1,21 +1,37 @@
 ---
+import { getLocalizedHomePath, type Locale, m, resolveLocale, splitTemplateSlots } from '@/i18n'
 import FarcasterIcon from '@/icons/farcaster.svg?raw'
-import XIcon from '@/icons/x.svg?raw'
 import GitHubIcon from '@/icons/github.svg?raw'
+import XIcon from '@/icons/x.svg?raw'
+
+import LanguageLinks from './LanguageLinks.astro'
+
+interface Props {
+	locale?: Locale
+}
+
+const { locale: explicitLocale } = Astro.props
+
+const locale = explicitLocale ?? resolveLocale(Astro.currentLocale, Astro.url.pathname)
+const options = { locale }
+const contributorsHref = 'https://github.com/walletbeat/walletbeat/graphs/contributors?all=1'
+const madeBySegments = splitTemplateSlots(
+	m.footer_madeByTemplate({ contributors: '{contributors}' }, options),
+)
 
 const socialLinks = [
 	{
-		label: 'Walletbeat on GitHub',
+		label: m.footer_githubLabel({}, options),
 		href: 'https://github.com/walletbeat/walletbeat',
 		icon: GitHubIcon,
 	},
 	{
-		label: 'Walletbeat on X',
+		label: m.footer_xLabel({}, options),
 		href: 'https://x.com/walletbeat',
 		icon: XIcon,
 	},
 	{
-		label: 'Walletbeat on Farcaster',
+		label: m.footer_farcasterLabel({}, options),
 		href: 'https://farcaster.xyz/~/channel/walletbeat',
 		icon: FarcasterIcon,
 	},
@@ -24,10 +40,15 @@ const socialLinks = [
 
 <footer data-column='gap-4' data-scroll-item='inline-detached'>
 	<div data-row='center wrap align-center gap-6'>
-		<a href='/' data-link='camouflaged' data-row-item='wrap-center' aria-label='Walletbeat'>
+		<a
+			href={getLocalizedHomePath(locale)}
+			data-link='camouflaged'
+			data-row-item='wrap-center'
+			aria-label={m.footer_ariaWalletbeat({}, options)}
+		>
 			<img
 				src='/logo.svg'
-				alt='Walletbeat'
+				alt={m.nav_logoAlt({}, options)}
 				width='516'
 				height='126'
 				data-safari='invert-lightness'
@@ -35,17 +56,22 @@ const socialLinks = [
 		</a>
 
 		<p data-row-item='wrap-center basis-6'>
-			Made with 🌸 & 💗 by the{' '}
-			<a
-				href='https://github.com/walletbeat/walletbeat/graphs/contributors?all=1'
-				target='_blank'
-				rel='noreferrer'
-			>
-				Walletbeat contributors
-			</a>
+			{madeBySegments.map(segment =>
+				segment.kind === 'slot' ? (
+					<a href={contributorsHref} target='_blank' rel='noreferrer'>
+						{m.footer_contributors({}, options)}
+					</a>
+				) : (
+					segment.value
+				),
+			)}
 		</p>
 
-		<nav data-row='center' data-row-item='wrap-center' aria-label='Walletbeat links'>
+		<nav
+			data-row='center'
+			data-row-item='wrap-center'
+			aria-label={m.footer_ariaWalletbeatLinks({}, options)}
+		>
 			<ul data-list='unstyled' data-row='center'>
 				{socialLinks.map(link => (
 					<li>
@@ -65,10 +91,17 @@ const socialLinks = [
 		</nav>
 	</div>
 
-	<p class='disclaimer'>
-		Wallets listed on Walletbeat do not represent endorsements and are for informational purposes
-		only.
-	</p>
+	<nav
+		id='languages'
+		tabindex='-1'
+		class='locale-switcher'
+		data-row='center wrap gap-2'
+		aria-label={m.nav_languageLabel({}, options)}
+	>
+		<LanguageLinks {locale} />
+	</nav>
+
+	<p class='disclaimer'>{m.footer_disclaimer({}, options)}</p>
 </footer>
 
 <style>
@@ -94,6 +127,22 @@ const socialLinks = [
 			color: var(--footer-mutedColor);
 			font-size: 0.8125rem;
 			line-height: 1.4;
+		}
+
+		.locale-switcher {
+			max-inline-size: 48rem;
+			margin-inline: auto;
+
+			:global(a[data-badge]) {
+				font-size: max(0.875rem, 13px);
+				min-block-size: 2rem;
+				align-items: center;
+
+				&[aria-current="page"] {
+					background-color: var(--footer-color);
+					color: var(--footer-backgroundColor);
+				}
+			}
 		}
 
 		.disclaimer {
