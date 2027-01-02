@@ -1823,58 +1823,6 @@
 		"hash": "d521162baa9ad9d2c9d179a06c6a4033963b119b33f143ad06b7bd86d20701f2",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-aave-supply.png": {
-		"hash": "5c40818497af446ee27b6634634ddd839786a957a59ccfe5e6018f89d76dc143",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-eip712-struct-and-digests.png": {
-		"hash": "2e8f2f19f5fc0317feceb0aebf536b4dc993d29631b3359c25485506caffb058",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-eoa-batch-approve-supply.png": {
-		"hash": "47f852a6a97f59b6db196bfb20a5e48d5343832af359ee619a6583ac5d0ae151",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-erc1155-transfer.png": {
-		"hash": "9c014d03121f30aafb9236d4c1a153ac11c39c45a678306eb6def7fe474b865d",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-erc20-transfer.png": {
-		"hash": "315a7841e57ec42eb0fde82efc73f4eda5cb0bf5ea330976871e8f4e840ee1c4",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-erc721-transfer.png": {
-		"hash": "91a7261653ad9ccfb890f11d800b35328c4bea708acf4a033ce921b61e5e9de0",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-eth-transfer-details.png": {
-		"hash": "9910dc6373cce1d74a914c766684bb10a469f67842f06c1f56c194c16ec2ba32",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-failing-transaction.png": {
-		"hash": "600552fb409c4702a729412106302cb2a8a7696f2395b37fd6b119012e773fd4",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-safe-multisend-approve-supply.png": {
-		"hash": "959d703afcdf3bf38b6e10119e3ea8e0c02589f313bcf6bf0ab8a3ef04706e99",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-safe-nested-aave-supply.png": {
-		"hash": "661974ac0765c7c4ad28654144e597a9086be932e44a0fb42724006236f5e2de",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-siwe-sign-in.png": {
-		"hash": "9b7a529e05b7df08266dfb61dfee03e068dfeef800b5608f2647113dfed22045",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-usdc-approval-calldata.png": {
-		"hash": "518a958d2bd96dc79b7694eb05ce66a01898d0c07f564fa1ad4587f621ed7bec",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
-	"public/references/wallets/walletchan/screenshots/2026-11-07-walletchan-volatile-outcome.png": {
-		"hash": "df6ec2e00ff4dff1e2fbe58ce473c0007eeeafda020f74d44577c7179ded5288",
-		"passedTests": ["blockiness", "file-format", "png-optimized"]
-	},
 	"public/references/wallets/walletchan/screenshots/2026-12-15-walletchan-browser-biometric-unlock.png": {
 		"hash": "c2146c5dd81cc74dc96268891e826d3c6b0058ebb75adbe84e4b9fb9e92e0d39",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
@@ -1901,6 +1849,50 @@
 	},
 	"public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-uniswap-swap.png": {
 		"hash": "16e0bae6b9a916ec73e5d761895035e1104d27d17737fb1bee6deb2371357d19",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-approve-1-details.png": {
+		"hash": "681470a0ff6e1c67787c547f673bc30b1057233ea5ca070c658efc11022b843f",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-batch.png": {
+		"hash": "80be40784265c86ce6fa993bc6310be2cc8b6a8c7ef64b4262e04602cf83472f",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-eth-details.png": {
+		"hash": "70c9419112d695cec8035dbbba2b2b0485b5080959f6d2d23928acd1803374dd",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-failure.png": {
+		"hash": "10371a9e67e89410dc740c4805bc2e74dfed1d15b1786eaaba45e88f7d89cc85",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-safe-multisend.png": {
+		"hash": "323aa7c9a7a1e3bf69bbc83adae2eb7d42151b1034f16510f5ac4e72ca455b40",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-safe-supply.png": {
+		"hash": "ce1612207759145124bfd1202146fcc6ba628d37adbe002207dde93e551985ed",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-siwe.png": {
+		"hash": "0a1e5e651de2d928cc69501ee2a68576123772644d3f4c61374aea5abc298858",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-supply-1-funded.png": {
+		"hash": "da2f0a8d847b2662838c9c0d17608fe5e4c5271a2cab864d1d7c476c04aaec46",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-transfer-1-funded.png": {
+		"hash": "781cfb726488f3727a5570c11aaa53ee15c642d450da2c67b09cec67f6d31b98",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-typed-details.png": {
+		"hash": "824fde70513d29998e6b863d9d82fca4fc8b0aac2937359161ac4f0697a2a040",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/walletchan/screenshots/2026-12-27-review-zksync-usdc.png": {
+		"hash": "ea2695896a9ddfefb5b3827486d3049150a6d7f98b06095163e6e1eae004c27f",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
 	"public/references/wallets/zerion/screenshots/2026-07-24-zerion-address-book.png": {
