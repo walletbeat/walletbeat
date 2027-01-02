@@ -36,6 +36,7 @@ import { okx } from './software-wallets/okx'
 import { onekeyApp } from './software-wallets/onekey-app'
 import { phantom } from './software-wallets/phantom'
 import { pillarx } from './software-wallets/pillarx'
+import { punicus } from './software-wallets/punicus'
 import { rabby } from './software-wallets/rabby'
 import { railoxide } from './software-wallets/railoxide'
 import { railwayWallet } from './software-wallets/railway-wallet'
@@ -119,6 +120,7 @@ export const softwareWallets = {
 	onekeyApp,
 	phantom,
 	pillarx,
+	punicus,
 	rabby,
 	railoxide,
 	railwayWallet,
