@@ -67,6 +67,7 @@ inkscape_sha256() {
 }
 
 install_inkscape() {
+	: "${GITHUB_PATH:?GitHub Actions must provide its PATH file}"
 	local version="$1"
 	local sha url dmg mount_point
 	sha="$(inkscape_sha256 "$version")" || fail "Unknown Inkscape version '$version'; no checksum available."
@@ -83,18 +84,14 @@ install_inkscape() {
 	fi
 
 	mount_point="$(mktemp -d)"
-	hdiutil attach "$dmg" -nobrowse -mountpoint "$mount_point" >/dev/null
+	hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mount_point" >/dev/null
 	if [[ ! -d "$mount_point/Inkscape.app" ]]; then
 		hdiutil detach "$mount_point" >/dev/null 2>&1 || true
 		rmdir "$mount_point"
 		fail "Inkscape.app not found in DMG."
 	fi
-	rm -rf /Applications/Inkscape.app
-	cp -R "$mount_point/Inkscape.app" /Applications/
-	hdiutil detach "$mount_point" >/dev/null
-	rmdir "$mount_point"
-	# Expose the CLI on PATH so the tests can invoke `inkscape`.
-	ln -sfn "/Applications/Inkscape.app/Contents/MacOS/inkscape" /usr/local/bin/inkscape
+	printf '%s\n' "$mount_point/Inkscape.app/Contents/MacOS" >> "$GITHUB_PATH" ||
+		fail "Could not add Inkscape to the GitHub Actions PATH."
 }
 
 main() {
