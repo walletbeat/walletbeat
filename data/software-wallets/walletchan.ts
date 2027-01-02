@@ -47,6 +47,7 @@ import {
 import {
 	FeeDisplayLevel,
 	FeeType,
+	type OperationFeeDisplay,
 	WalletServiceFeeDisplayUnit,
 } from '@/schema/features/transparency/fee-display'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
@@ -242,18 +243,23 @@ export const walletchan: SoftwareWallet = {
 			},
 		},
 		monetization: {
-			ref: refTodo,
+			ref: {
+				explanation:
+					'WalletChan earns fees on swaps and bridges. Staking the WalletChan token on Base can reduce the wallet fee from 0.40% to 0%.',
+				label: 'WalletChan swap and bridge fee tiers',
+				url: 'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/packages/shared/src/feeTiers.ts#L1-L7',
+			},
 			revenueBreakdownIsPublic: false,
 			strategies: {
-				donations: null,
-				ecosystemGrants: null,
-				governanceTokenLowFloat: null,
-				governanceTokenMostlyDistributed: null,
-				hiddenConvenienceFees: null,
-				publicOffering: null,
-				selfFunded: null,
-				transparentConvenienceFees: null,
-				ventureCapital: null,
+				donations: false,
+				ecosystemGrants: false,
+				governanceTokenLowFloat: false,
+				governanceTokenMostlyDistributed: false,
+				hiddenConvenienceFees: false,
+				publicOffering: false,
+				selfFunded: false,
+				transparentConvenienceFees: true,
+				ventureCapital: false,
 			},
 		},
 		multiAddress: supported({
@@ -636,19 +642,28 @@ export const walletchan: SoftwareWallet = {
 		},
 		transparency: {
 			operationFees: {
-				builtInErc20Swap: supported({
+				builtInErc20Swap: supported<OperationFeeDisplay>({
 					ref: [
 						{
 							explanation:
-								'By default, the swap screen shows the price impact and the minimum amount received, but no fee.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-swap-default.png',
+								'WalletChan shows the 0.40% swap fee by default for the Rookie tier in this replay of a 100 USDC to ETH quote.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-walletchan-browser-swap-default.png',
 							label: 'WalletChan default swap screen for USDC to ETH on Ethereum',
 						},
 						{
 							explanation:
-								'After a tap on "Minimum received", the swap screen shows the 0.1% wallet fee. It also shows how much of it goes to WalletChan and to 0x Protocol, in USDC.',
-							file: 'public/references/wallets/walletchan/screenshots/2026-12-18-walletchan-browser-swap-fee-details.png',
+								'Expanding “Minimum received” shows the 0.40 USDC wallet fee and the selected route.',
+							file: 'public/references/wallets/walletchan/screenshots/2026-12-27-walletchan-browser-swap-fee-details.png',
 							label: 'WalletChan swap screen with fee details expanded for USDC to ETH on Ethereum',
+						},
+						{
+							explanation:
+								'WalletChan v4.5.0 shows the quoted swap fee percentage on the swap form. Expanding the quote shows the fee breakdown.',
+							url: [
+								'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Staking/FeeTiers.tsx#not-line-specific',
+								'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Swap/SwapQuoteDisplay.tsx#not-line-specific',
+								'https://github.com/walletchan/walletchan/blob/9a39eccbeaf1b5531cbaf9fe4051aae3cb58d9d4/apps/extension/src/components/Swap/SwapFormScreen.tsx#not-line-specific',
+							],
 						},
 					],
 					fees: {
@@ -666,7 +681,7 @@ export const walletchan: SoftwareWallet = {
 						},
 						shownByDefault: {
 							comprehensiveness: FeeDisplayLevel.AGGREGATED,
-							units: null,
+							units: nonEmptySet(WalletServiceFeeDisplayUnit.PERCENTAGE),
 						},
 					},
 				}),
