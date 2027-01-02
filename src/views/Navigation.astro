@@ -47,7 +47,12 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 
 			<li>
 				<label data-icon='circle' data-stack title='Toggle color theme'>
-					<input type='checkbox' id='theme-toggle' aria-label='Use opposite color theme' />
+					<input
+						type='checkbox'
+						autocomplete='off'
+						id='theme-toggle'
+						aria-label='Use opposite color theme'
+					/>
 					<span aria-hidden='true' set:html={LuSun} />
 					<span aria-hidden='true' set:html={LuMoon} />
 				</label>
@@ -160,11 +165,19 @@ const { navigationItems, currentHref = Astro.url.pathname } = Astro.props
 						opacity: 0;
 					}
 
+					> span {
+						transition-property: color, rotate, scale;
+					}
+
 					> span:first-of-type {
 						color: light-dark(currentColor, transparent);
+						rotate: calc(var(---theme-dark) * 90deg);
+						scale: calc(1 - var(---theme-dark) * 0.4);
 					}
 					> :last-child {
 						color: light-dark(transparent, currentColor);
+						rotate: calc((var(---theme-dark) - 1) * 90deg);
+						scale: calc(0.6 + var(---theme-dark) * 0.4);
 					}
 				}
 			}

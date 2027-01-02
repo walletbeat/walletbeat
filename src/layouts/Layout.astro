@@ -33,10 +33,26 @@ const {
 	isSpMonoriumPreloadEnabled = false,
 } = Astro.props
 
+// Assets
+import flowerSvg from '../../resources/files/wbicons/wbicons-simple/flower.svg?raw'
+import logoSvg from '../../public/logo.svg?raw'
+
 // Components
 import Metadata from '@/layouts/Metadata.astro'
 import Background from '@/components/Background.svelte'
 import Footer from '@/views/Footer.astro'
+
+const svgMask = (viewBox: string, pathData: string) =>
+	`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"><path d="${pathData}"/></svg>`)}")`
+
+const flowerPath = flowerSvg.match(/<path\b[^>]*?\sd="([^"]+)"/)?.[1]?.split('Z')[0]
+const heartPath = logoSvg.match(/<path\b[^>]*?\sd="([^"]+)"/)?.[1]?.split('z')[0]
+
+if (!flowerPath || !heartPath) {
+	throw new Error('Missing theme portal SVG path')
+}
+
+const portalVarsCss = `:root{--theme-portal-flower:${svgMask('0.5 0.5 59 59', `${flowerPath}Z`)};--theme-portal-heart:${svgMask('-12 0 126 126', `${heartPath}z`)};}`
 ---
 
 <!doctype html>
@@ -54,48 +70,92 @@ import Footer from '@/views/Footer.astro'
 		<Font cssVariable='--fontFamily-avenir' preload />
 
 		<ClientRouter />
+		<style is:global set:html={portalVarsCss} />
 		<script is:inline>
 			;(() => {
 				const systemDark = matchMedia('(prefers-color-scheme: dark)')
+				const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 				let preference = null
+				let activePortal = null
 				try {
 					const stored = localStorage.getItem('theme')
 					if (stored === 'light' || stored === 'dark') {
 						preference = stored
+						document.documentElement.setAttribute('data-theme-base', stored)
 					}
 				} catch {
-					/* Storage may be disabled; native control still works. */
+					/* The checkbox works when storage is unavailable. */
 				}
-				function restoreTheme(doc = document) {
-					const toggle = doc.getElementById('theme-toggle')
-					if (toggle) {
-						if (preference) {
-							toggle.checked = (preference === 'dark') !== systemDark.matches
-						}
-						doc.documentElement.style.removeProperty('color-scheme')
-					} else if (preference) {
-						// First paint precedes the native control. Retire these when it exists.
-						doc.documentElement.style.colorScheme = preference
+				function stopPortal() {
+					const portal = activePortal
+					if (portal) {
+						activePortal = null
+						portal.root.removeAttribute('data-theme-from')
+						portal.root.removeAttribute('data-theme-transition')
+						portal.root.style.removeProperty('--theme-portal-x')
+						portal.root.style.removeProperty('--theme-portal-y')
+						portal.transition?.skipTransition()
 					}
 				}
 				document.addEventListener('change', ({ target }) => {
 					if (!(target instanceof HTMLInputElement) || target.id !== 'theme-toggle') {
 						return
 					}
-					preference = target.checked !== systemDark.matches ? 'dark' : 'light'
+					if (document.activeViewTransition !== activePortal?.transition) {
+						document.activeViewTransition?.skipTransition()
+					}
+					stopPortal()
+					const root = document.documentElement
+					const baseline =
+						root.getAttribute('data-theme-base') ?? (systemDark.matches ? 'dark' : 'light')
+					if (!preference) {
+						root.setAttribute('data-theme-base', baseline)
+					}
+					preference = target.checked !== (baseline === 'dark') ? 'dark' : 'light'
 					try {
 						localStorage.setItem('theme', preference)
 					} catch {
-						/* Retain the choice in this document when storage is unavailable. */
+						/* Keep the choice for navigation when storage is unavailable. */
 					}
-					restoreTheme()
+					if (typeof document.startViewTransition !== 'function' || reducedMotion.matches) {
+						return
+					}
+					const rect = (target.closest('label') ?? target).getBoundingClientRect()
+					const portal = { root, transition: null }
+					activePortal = portal
+					root.style.setProperty('--theme-portal-x', `${(rect.left + rect.width / 2).toFixed(1)}px`)
+					root.style.setProperty('--theme-portal-y', `${(rect.top + rect.height / 2).toFixed(1)}px`)
+					root.setAttribute('data-theme-transition', Math.random() < 0.5 ? 'flower' : 'heart')
+					// Show the old colors for the snapshot without undoing the native input.
+					root.setAttribute('data-theme-from', preference === 'dark' ? 'light' : 'dark')
+					try {
+						portal.transition = document.startViewTransition(() => {
+							if (activePortal === portal) {
+								root.removeAttribute('data-theme-from')
+							}
+						})
+						const finish = () => {
+							if (activePortal === portal) {
+								stopPortal()
+							}
+						}
+						portal.transition.finished.then(finish, finish)
+					} catch {
+						stopPortal()
+					}
 				})
-				systemDark.addEventListener('change', () => restoreTheme())
-				document.addEventListener('DOMContentLoaded', () => restoreTheme(), { once: true })
-				document.addEventListener('astro:before-swap', ({ newDocument }) =>
-					restoreTheme(newDocument),
-				)
-				restoreTheme()
+				systemDark.addEventListener('change', () => {
+					if (!preference) {
+						document.activeViewTransition?.skipTransition()
+					}
+					stopPortal()
+				})
+				document.addEventListener('astro:before-swap', ({ newDocument }) => {
+					stopPortal()
+					if (preference) {
+						newDocument.documentElement.setAttribute('data-theme-base', preference)
+					}
+				})
 			})()
 		</script>
 
