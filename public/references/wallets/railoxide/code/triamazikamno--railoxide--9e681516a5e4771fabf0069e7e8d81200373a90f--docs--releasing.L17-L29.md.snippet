@@ -1,0 +1,36 @@
+{
+	"highlightRanges": [
+		{
+			"first": 17,
+			"last": 29
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"The [macOS](../.github/workflows/macos-release.yml), [Windows](../.github/workflows/windows-release.yml)",
+				"and [Flatpak](../.github/workflows/flatpak-release.yml) workflows check that the",
+				"release tag matches the wallet version and points to a commit on `main`.",
+				"",
+				"Preparation runs online. Cargo checks registry packages and Git revisions against",
+				"`Cargo.lock`. Native builds use the workspace Rust version and trust the",
+				"[rustup distribution manifest](https://rust-lang.github.io/rustup/security.html)",
+				"fetched over HTTPS for component hashes. The build also trusts the runner image,",
+				"SDK and platform tools. CI verifies the pinned wasm-bindgen archive by SHA-256.",
+				"",
+				"Release builds start with fresh compiler caches. Before compiling, each job",
+				"checks that the build process and its children cannot connect to a reachable",
+				"external address. A failed or inconclusive check stops the build.",
+				"",
+				"- [macOS](build-wallet-macos.md#build-a-release-dmg-offline) uses a network sandbox through ad-hoc app signing and DMG creation.",
+				"- [Windows](build-wallet-windows.md#build-a-release-zip-offline) blocks outbound traffic for a temporary build account, including direct DNS packets. The system DNS Client can still resolve names on its behalf.",
+				"- [Flatpak](flatpak.md) builds both variants in isolated network namespaces on x86_64 and aarch64. The installed wallet retains network access.",
+				"",
+				"## Release assets",
+				"",
+				"Find the files for your platform on the [Releases page](https://github.com/triamazikamno/railoxide/releases)."
+			],
+			"startLine": 13
+		}
+	]
+}

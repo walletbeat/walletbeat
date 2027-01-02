@@ -1,0 +1,72 @@
+{
+	"highlightRanges": [
+		{
+			"first": 140,
+			"last": 158
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"jobs:"
+			],
+			"startLine": 14
+		},
+		{
+			"lines": [
+				"  build:"
+			],
+			"startLine": 98
+		},
+		{
+			"lines": [
+				"    steps:"
+			],
+			"startLine": 112
+		},
+		{
+			"lines": [
+				"      - name: Record SDK and verify clean build state"
+			],
+			"startLine": 128
+		},
+		{
+			"lines": [
+				"        run: |"
+			],
+			"startLine": 130
+		},
+		{
+			"lines": [
+				"          [[ ! -e .flatpak-builder/${{ matrix.arch }} ]]",
+				"          printf 'Flatpak %s at %s, SDK 25.08 commit %s, %s.\\n' \\",
+				"            '${{ matrix.arch }}' \"$checkout\" \"$sdk_commit\" \"$(flatpak-builder --version)\" >>\"$GITHUB_STEP_SUMMARY\"",
+				"",
+				"      - name: Build hardware variant",
+				"        run: >-",
+				"          scripts/build-wallet-flatpak",
+				"          --variant hardware",
+				"          --build-record",
+				"          --isolate",
+				"          --arch ${{ matrix.arch }}",
+				"          --cargo-sources out/flatpak/generated/cargo-sources.json",
+				"          --no-install-deps",
+				"",
+				"      - name: Build no-hardware variant",
+				"        run: >-",
+				"          scripts/build-wallet-flatpak",
+				"          --variant no-hardware",
+				"          --build-record",
+				"          --isolate",
+				"          --arch ${{ matrix.arch }}",
+				"          --cargo-sources out/flatpak/generated/cargo-sources.json",
+				"          --no-install-deps",
+				"",
+				"      - name: Upload repositories and build records",
+				"        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4",
+				"        with:"
+			],
+			"startLine": 136
+		}
+	]
+}

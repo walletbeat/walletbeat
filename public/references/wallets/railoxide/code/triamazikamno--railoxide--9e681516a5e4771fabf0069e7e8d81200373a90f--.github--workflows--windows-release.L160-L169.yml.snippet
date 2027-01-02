@@ -1,0 +1,65 @@
+{
+	"highlightRanges": [
+		{
+			"first": 160,
+			"last": 169
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"jobs:"
+			],
+			"startLine": 49
+		},
+		{
+			"lines": [
+				"  build:"
+			],
+			"startLine": 98
+		},
+		{
+			"lines": [
+				"    steps:"
+			],
+			"startLine": 112
+		},
+		{
+			"lines": [
+				"      - name: Enter Visual Studio developer environment",
+				"        run: |"
+			],
+			"startLine": 146
+		},
+		{
+			"lines": [
+				"          foreach ($line in $lines) {"
+			],
+			"startLine": 153
+		},
+		{
+			"lines": [
+				"            if ($null -ne $value -and [Environment]::GetEnvironmentVariable($name) -ne $value) {",
+				"              \"$name=$value\" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV",
+				"            }",
+				"          }",
+				"",
+				"      - name: Package offline",
+				"        run: |",
+				"          $PSNativeCommandUseErrorActionPreference = $true",
+				"          \"Windows SDK $env:WindowsSDKVersion, MSVC $env:VCToolsVersion\" >> $env:GITHUB_STEP_SUMMARY",
+				"          if ($env:GITHUB_EVENT_NAME -ne 'pull_request') {",
+				"            New-Item -ItemType Directory -Path target -Force | Out-Null",
+				"            $env:RAILOXIDE_BUILD_INPUTS = Join-Path $PWD 'target/build-inputs.json'",
+				"            python scripts/collect_build.py start $env:RAILOXIDE_BUILD_INPUTS",
+				"          }",
+				"          ./dev/release/windows-offline.ps1",
+				"",
+				"      - name: Check release assets and packaged imports",
+				"        run: |",
+				"          $PSNativeCommandUseErrorActionPreference = $true"
+			],
+			"startLine": 155
+		}
+	]
+}

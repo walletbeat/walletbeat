@@ -1,0 +1,28 @@
+{
+	"highlightRanges": [
+		{
+			"first": 90,
+			"last": 94
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"",
+				"if [[ -n \"$macos_minimum_version\" ]]; then",
+				"  export MACOSX_DEPLOYMENT_TARGET=\"$macos_minimum_version\"",
+				"fi",
+				"native_args=(build --release --locked -p wallet)",
+				"if [[ -n \"$cargo_features\" ]]; then",
+				"  native_args+=(--features \"$cargo_features\")",
+				"fi",
+				"\"${cargo_command[@]}\" \"${native_args[@]}\"",
+				"if [[ -n \"${RAILOXIDE_BUILD_INPUTS:-}\" ]]; then",
+				"  python3 \"$script_dir/collect_build.py\" capture aarch64-apple-darwin \"${native_args[@]}\"",
+				"fi",
+				"python3 \"$script_dir/verify-browser-extension.py\" \"$binary_src\" \"$RAILOXIDE_EXTENSION_BUNDLE\""
+			],
+			"startLine": 86
+		}
+	]
+}

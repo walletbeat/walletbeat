@@ -1,0 +1,81 @@
+{
+	"highlightRanges": [
+		{
+			"first": 208,
+			"last": 220
+		},
+		{
+			"first": 234,
+			"last": 240
+		},
+		{
+			"first": 245,
+			"last": 245
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"function Remove-BuildAccount($user, $rule, $grants, $scratch) {"
+			],
+			"startLine": 185
+		},
+		{
+			"lines": [
+				"    } finally {"
+			],
+			"startLine": 199
+		},
+		{
+			"lines": [
+				"        if (Test-Path $scratch) { Remove-Item -LiteralPath $scratch -Recurse -Force }",
+				"    }",
+				"}",
+				"",
+				"function Invoke-IsolatedBuild {",
+				"    $name = 'offline-' + [guid]::NewGuid().ToString('N').Substring(0,10)",
+				"    $scratch = \"$env:RUNNER_TEMP\\$name\"",
+				"    $password = ConvertTo-SecureString (\"aB9!\" + [guid]::NewGuid().ToString('N')) -AsPlainText -Force",
+				"    $user = New-LocalUser -Name $name -Password $password",
+				"    $sid = $user.SID.Value",
+				"    $sddl = \"D:(A;;CC;;;$sid)\"",
+				"    $grants = @{}",
+				"    try {",
+				"        Add-LocalGroupMember -SID 'S-1-5-32-545' -Member $user  # Built-in Users",
+				"        $rule = New-NetFirewallRule -Name $name -DisplayName $name -Direction Outbound `",
+				"            -Action Block -Profile Any -Enabled True -LocalUser $sddl",
+				"        Assert-BlockRule $name $sddl",
+				"        New-Item -ItemType Directory -Path $scratch | Out-Null",
+				"        $grants[$scratch] = 'M'",
+				"        $grants[$PWD.Path] = 'RX'",
+				"        # A successful control also proves that the runner remains online with the rule in place."
+			],
+			"startLine": 204
+		},
+		{
+			"lines": [
+				"        $grants[(Join-Path $wasmBin 'wasm-bindgen.exe')] = 'RX'",
+				"        $grants[$pythonBin] = 'RX'",
+				"        $grants[(Get-Item -LiteralPath $env:CARGO_HOME).FullName] = 'M'",
+				"        $grants[(New-Item -ItemType Directory -Path target -Force).FullName] = 'M'",
+				"        Grant-BuildAccess $grants $sid",
+				"        Assert-DatagramBlocks $user $password $scratch",
+				"        $status = Invoke-BuildChild $user $password $scratch",
+				"        Assert-BlockRule $name $sddl",
+				"        return $status",
+				"    } finally {",
+				"        Remove-BuildAccount $user $rule $grants $scratch",
+				"    }",
+				"}",
+				"",
+				"$initialFree = (Get-PSDrive -Name $PWD.Drive.Name).Free",
+				"$status = Invoke-IsolatedBuild",
+				"$free = (Get-PSDrive -Name $PWD.Drive.Name).Free",
+				"\"Windows packaging exited $status. Free checkout volume bytes before $initialFree, after $free.\" >> $env:GITHUB_STEP_SUMMARY",
+				"if ($status -ne 0) { exit $status }",
+				"$output = @(Get-Item -Path \"target\\$target\\release\\build\\wallet\\*\\run\\stdout\")"
+			],
+			"startLine": 230
+		}
+	]
+}

@@ -1,0 +1,83 @@
+{
+	"highlightRanges": [
+		{
+			"first": 176,
+			"last": 199
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"jobs:"
+			],
+			"startLine": 50
+		},
+		{
+			"lines": [
+				"  build:"
+			],
+			"startLine": 101
+		},
+		{
+			"lines": [
+				"    steps:"
+			],
+			"startLine": 114
+		},
+		{
+			"lines": [
+				"      - name: Check cask style"
+			],
+			"startLine": 157
+		},
+		{
+			"lines": [
+				"        run: |"
+			],
+			"startLine": 161
+		},
+		{
+			"lines": [
+				"          python3 scripts/macos-packaging.py render-cask \\"
+			],
+			"startLine": 170
+		},
+		{
+			"lines": [
+				"            --checksums \"$sums\" \\",
+				"            --output \"$(brew --repository railoxide/ci)/Casks/railoxide.rb\"",
+				"          brew style --cask railoxide/ci/railoxide",
+				"",
+				"      - name: Package offline",
+				"        env:",
+				"          CARGO_NET_OFFLINE: 'true'",
+				"          MACOS_MINIMUM_VERSION: '15.0'",
+				"        run: |",
+				"          set -euo pipefail",
+				"          control=\"$RUNNER_TEMP/control.json\"",
+				"          inputs=''",
+				"          if [[ \"$GITHUB_EVENT_NAME\" != pull_request ]]; then",
+				"            inputs=\"$RUNNER_TEMP/build-inputs.json\"",
+				"            python3 scripts/collect_build.py start \"$inputs\"",
+				"          fi",
+				"          python3 dev/release/probe.py control \"$control\" aarch64-apple-darwin",
+				"          echo 'sandbox-exec denies network access with no local IPC exceptions.' >>\"$GITHUB_STEP_SUMMARY\"",
+				"          df -h . >>\"$GITHUB_STEP_SUMMARY\"",
+				"          env -i HOME=\"$HOME\" PATH=\"$PATH\" TMPDIR=\"$TMPDIR\" \\",
+				"            RAILOXIDE_BUILD_INPUTS=\"$inputs\" \\",
+				"            CARGO_HOME=\"$CARGO_HOME\" CARGO_TOOLCHAIN=\"$CARGO_TOOLCHAIN\" \\",
+				"            CARGO_NET_OFFLINE=\"$CARGO_NET_OFFLINE\" MACOS_MINIMUM_VERSION=\"$MACOS_MINIMUM_VERSION\" \\",
+				"            GITHUB_STEP_SUMMARY=\"$GITHUB_STEP_SUMMARY\" \\",
+				"            /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' \\",
+				"              /bin/bash -euc '",
+				"                python3 dev/release/probe.py check \"$1\"",
+				"                exec scripts/package-wallet-macos",
+				"              ' bash \"$control\"",
+				"          df -h . >>\"$GITHUB_STEP_SUMMARY\"",
+				"",
+				"      - name: Check extension ZIP timestamps"
+			],
+			"startLine": 172
+		}
+	]
+}

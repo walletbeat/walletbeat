@@ -1,0 +1,35 @@
+{
+	"highlightRanges": [
+		{
+			"first": 423,
+			"last": 437
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"if [[ \"$isolate\" -eq 0 ]]; then",
+				"  build_and_bundle \"${install_args[@]}\" \"${builder_args[@]}\"",
+				"  exit 0",
+				"fi",
+				"",
+				"require_command unshare",
+				"flatpak-builder --download-only \"${install_args[@]}\" \"${builder_args[@]}\"",
+				"probe=\"$repo_root/dev/release/probe.py\"",
+				"probe_file=\"$temporary_dir/control.json\"",
+				"(cd -- \"$repo_root\" && python3 \"$probe\" control \"$probe_file\" \"flatpak-$arch-$variant\")",
+				"",
+				"# Keep the check, builder and optional unsigned bundle in one network namespace.",
+				"export -f build_and_bundle",
+				"export bundle_path arch runtime_repository repo_dir build_dir app_id branch source_date_epoch",
+				"export build_record repo_root build_inputs generated_manifest",
+				"unshare --net -- bash -euo pipefail -c '",
+				"  python3 \"$1\" check \"$2\"",
+				"  shift 2",
+				"  build_and_bundle --disable-download \"$@\"",
+				"' bash \"$probe\" \"$probe_file\" \"${builder_args[@]}\""
+			],
+			"startLine": 418
+		}
+	]
+}
