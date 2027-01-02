@@ -1,0 +1,73 @@
+{
+	"highlightRanges": [
+		{
+			"first": 66,
+			"last": 102
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const HoldingsRows = ({ rows, safeNames, expandedRowIds }: HoldingsRowsProps): ReactElement => {"
+			],
+			"startLine": 50
+		},
+		{
+			"lines": [
+				"  const hrefOf = (share: SafeShare) => {",
+				"    const shortName = share.chainIds"
+			],
+			"startLine": 59
+		},
+		{
+			"lines": [
+				"      .find(Boolean)",
+				"    return buildSafeHomeUrl(shortName, share.safeAddress, spaceId)",
+				"  }",
+				"",
+				"  const holdersOf = (row: HoldingsRow): AssetHolder[] =>",
+				"    row.safes.map((share) => ({",
+				"      address: share.safeAddress,",
+				"      name: safeNames[share.safeAddress.toLowerCase()],",
+				"      href: hrefOf(share),",
+				"      chains: toChainInfos(share.chainIds, configs),",
+				"      balance: `${formatAmount(share.amount)} ${row.symbol}`,",
+				"      share: toShare(share.share),",
+				"      value: <FiatValue value={share.fiat} precise />,",
+				"      networks: share.networks.map((network) => ({",
+				"        chain: toChainInfos([network.chainId], configs)[0],",
+				"        balance: `${formatAmount(network.amount)} ${row.symbol}`,",
+				"        share: toShare(network.share),",
+				"        value: <FiatValue value={network.fiat} precise />,",
+				"      })),",
+				"    }))",
+				"",
+				"  return (",
+				"    <>",
+				"      {rows.map((row) => (",
+				"        <AssetHoldingRow",
+				"          key={row.id}",
+				"          logo={<AssetLogo src={upgradeCoinGeckoThumbToQuality(row.logoUri, 'small')} />}",
+				"          title={row.name}",
+				"          subtitle={subtitleOf(row)}",
+				"          symbol={row.symbol}",
+				"          chains={toChainInfos(row.chainIds, configs)}",
+				"          price={<FiatValue value={row.price ?? null} precise />}",
+				"          balance={`${formatAmount(row.amount)} ${row.symbol}`}",
+				"          weight={weightOf(row.fiat, base)}",
+				"          value={<FiatValue value={row.fiat} precise />}",
+				"          change={row.change === undefined ? undefined : <FiatChange change={String(row.change)} inline />}",
+				"          holders={holdersOf(row)}",
+				"          expanded={isExpanded(row)}",
+				"          onToggle={() => setToggled((current) => ({ ...current, [row.id]: !isExpanded(row) }))}",
+				"          onOpenHolder={(holder) => holder.href && router.push(holder.href)}",
+				"        />",
+				"      ))}",
+				"    </>",
+				"  )",
+				"}"
+			],
+			"startLine": 62
+		}
+	]
+}

@@ -1,0 +1,52 @@
+{
+	"highlightRanges": [
+		{
+			"first": 184,
+			"last": 193
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const HolderRow = ({ holder, symbol, onOpen, isLast }: HolderRowProps) => {"
+			],
+			"startLine": 143
+		},
+		{
+			"lines": [
+				"  return (",
+				"    <>"
+			],
+			"startLine": 155
+		},
+		{
+			"lines": [
+				"      >"
+			],
+			"startLine": 162
+		},
+		{
+			"lines": [
+				"        </TableCell>",
+				"        <TableCell className={AMOUNT_CELL}>{holder.value}</TableCell>",
+				"      </TableRow>",
+				"",
+				"      {hasNetworks &&",
+				"        holder.networks.map((network, index) => (",
+				"          <HolderNetworkRow",
+				"            key={network.chain.chainId}",
+				"            network={network}",
+				"            symbol={symbol}",
+				"            hasDivider={isLast && index === holder.networks.length - 1}",
+				"          />",
+				"        ))}",
+				"    </>",
+				"  )",
+				"}",
+				"",
+				"type AssetHoldingRowProps = {"
+			],
+			"startLine": 180
+		}
+	]
+}
