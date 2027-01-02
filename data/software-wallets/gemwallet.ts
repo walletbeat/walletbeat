@@ -70,6 +70,7 @@ import { nonEmptySet } from '@/types/utils/non-empty'
 import type { Nullable } from '@/types/utils/nullable'
 
 import { certik } from '../entities/certik'
+import { cure53 } from '../entities/cure53'
 import gemwalletAndroidParsed from './manifests/gemwallet/android.parsed.json'
 import gemwalletIosParsed from './manifests/gemwallet/ios.parsed.json'
 
@@ -83,6 +84,23 @@ const securityAudits: SecurityAudit[] = [
 		},
 		auditDate: '2026-04-08',
 		auditor: certik,
+		unpatchedFlaws: 'ALL_FIXED',
+		variantsScope: 'ALL_VARIANTS',
+	},
+	{
+		ref: {
+			explanation:
+				'Cure53 performed a white-box penetration test and source code audit of the Gem Wallet Rust core. It covered the v4 keystore and the boundary where secrets cross into the apps, the derivation, import, and signing primitives, and the iOS and Android password custody. The report lists no critical or high findings and 6 medium-severity findings. Cure53 verified that all 6 were fixed or mitigated.',
+			label: 'Gem Wallet Cure53 Audit Report (October 2026)',
+			url: 'https://static.gemwallet.com/audits/Gem-Wallet-Cure53-Audit-Report-October-2026.pdf',
+		},
+		auditDate: '2026-10-21',
+		auditor: cure53,
+		codeSnapshot: {
+			commit: 'bc5ba1b5b36b288079d6a008db071f541ce2df95',
+			date: '2026-09-19',
+			tag: '2.114.40',
+		},
 		unpatchedFlaws: 'ALL_FIXED',
 		variantsScope: 'ALL_VARIANTS',
 	},
@@ -112,7 +130,7 @@ export const gemwallet: SoftwareWallet = {
 		coinspectId: 'gem',
 		contributors: [h3rman, minimalsm, ren2140],
 		iconExtension: 'svg',
-		lastUpdated: '2026-11-04',
+		lastUpdated: '2026-12-19',
 		urls: {
 			androidManifestXml:
 				'https://raw.githubusercontent.com/gemwalletcom/wallet/main/android/app/src/raw/AndroidManifest.xml',
@@ -173,13 +191,29 @@ export const gemwallet: SoftwareWallet = {
 						'Gem Wallet supports sending to ENS addresses, but users need to verify which chain they are using.',
 					url: 'https://gemwallet.com',
 				},
+				{
+					explanation:
+						"Gem resolves a name through Gem's own name service, also when the user has set their own node. The service reads the address from the ENS contracts on Ethereum, and the wallet uses the response as it is.",
+					urls: [
+						{
+							label: 'Name lookup in the wallet',
+							url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/core/gemstone/src/services/name/mod.rs#L29-L31',
+						},
+						{
+							label: 'ENS lookup in the name service',
+							url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/core/crates/name_resolver/src/providers/ens/client.rs#L37-L66',
+						},
+					],
+				},
 			],
 			chainSpecificAddressing: {
 				erc7828: notSupported,
 				erc7831: notSupported,
 			},
 			nonChainSpecificEnsResolution: supported<AddressResolutionData>({
-				medium: 'CHAIN_CLIENT',
+				medium: 'OFFCHAIN',
+				offchainDataVerifiability: 'NOT_VERIFIABLE',
+				offchainProviderConnection: 'DIRECT_CONNECTION',
 			}),
 		},
 		chainAbstraction: {
@@ -203,10 +237,11 @@ export const gemwallet: SoftwareWallet = {
 							label: 'Gem details sheet for a bridge from Ethereum to Base',
 						},
 						{
-							explanation: 'Gem takes a 0.25% fee on bridges.',
+							explanation:
+								'Gem takes a 0.5% fee on bridges, or 0.25% on bridges through Across. A few other providers carry a different fee, up to 1%.',
 							url: {
-								label: 'Gem bridge fee',
-								url: 'https://github.com/gemwalletcom/wallet/blob/eb67a811a2748d928e6144b02c1f24a20d2acc72/core/crates/swapper/src/fees/mod.rs#L12',
+								label: 'Gem fee on swaps and bridges',
+								url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/docs/product/swap.md#L104-L117',
 							},
 						},
 					],
@@ -328,7 +363,7 @@ export const gemwallet: SoftwareWallet = {
 				ref: [
 					{
 						explanation: 'Gem Wallet is licensed under the GPL-3.0 license.',
-						url: 'https://github.com/gemwalletcom/gem-ios/blob/ef264f54eacacacba837735ac6ed605c9512f84a/LICENSE#not-line-specific',
+						url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/LICENSE#not-line-specific',
 					},
 				],
 				license: FOSSLicense.GPL_3_0,
@@ -656,8 +691,8 @@ export const gemwallet: SoftwareWallet = {
 				ref: [
 					{
 						explanation:
-							"Gem doesn't show the recipient or the nonce when an app asks to send ETH.",
-						file: 'public/references/wallets/gemwallet/screenshots/2026-11-05-gemwallet-eth-transfer-request.png',
+							"Gem shows the recipient when an app asks to send ETH, but it doesn't show the nonce. The test wallet holds no ETH, so the review also shows balance warnings.",
+						file: 'public/references/wallets/gemwallet/screenshots/2026-12-19-gemwallet-eth-transfer-request.png',
 						label: 'Gem request from an app to send ETH',
 					},
 					{
@@ -926,10 +961,11 @@ export const gemwallet: SoftwareWallet = {
 							label: 'Gem details sheet for a swap from WETH to USDC',
 						},
 						{
-							explanation: 'Gem takes a 0.5% fee on swaps, or 0.25% on swaps between stablecoins.',
+							explanation:
+								'Gem takes a 0.5% fee on swaps, or 0.25% on swaps between stablecoins on one network. A few providers carry a different fee, up to 1%.',
 							url: {
-								label: 'Gem swap fee',
-								url: 'https://github.com/gemwalletcom/wallet/blob/eb67a811a2748d928e6144b02c1f24a20d2acc72/core/crates/swapper/src/fees/mod.rs#L10-L11',
+								label: 'Gem fee on swaps and bridges',
+								url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/docs/product/swap.md#L104-L117',
 							},
 						},
 					],
@@ -1074,7 +1110,30 @@ export const gemwallet: SoftwareWallet = {
 						},
 					],
 				}),
-				dependencyVulnerabilityScanning: notSupported,
+				dependencyVulnerabilityScanning: supported<WithRef<{}>>({
+					ref: [
+						{
+							explanation:
+								'Dependabot opens security updates for the Android Gradle dependencies. A workflow submits the Gradle dependencies of the released app to the GitHub dependency graph on every change, so that known vulnerabilities in them are reported.',
+							urls: [
+								{
+									label: 'Dependabot security updates for Gradle',
+									url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/.github/dependabot.yml#L39-L49',
+								},
+								{
+									label: 'Gradle dependency graph submission',
+									url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/.github/workflows/android-dependency-graph.yml#L38-L44',
+								},
+							],
+						},
+						{
+							explanation:
+								'A Scorecard workflow runs every week and publishes its results. Its checks include known vulnerabilities in dependencies.',
+							label: 'Scorecard workflow',
+							url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/.github/workflows/scorecard.yml#L26-L31',
+						},
+					],
+				}),
 				hasPublicChangelog: supported({
 					ref: 'https://github.com/gemwalletcom/wallet/releases',
 				}),
@@ -1105,7 +1164,28 @@ export const gemwallet: SoftwareWallet = {
 					requiredReview: RepositoryChangeControlState.UNVERIFIABLE,
 					tagsImmutable: RepositoryChangeControlState.VERIFIABLY_ABSENT,
 				},
-				reproducibleBuilds: notSupported,
+				reproducibleBuilds: supported<WithRef<{}>>({
+					ref: [
+						{
+							explanation:
+								'Anyone can rebuild an Android release from its tag in a pinned Docker image and compare it with the published app file. Everything outside the signing block of the file must match byte for byte.',
+							label: 'Reproducible Android builds',
+							url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/android/reproducible/README.md#L1-L35',
+						},
+						{
+							explanation:
+								'F-Droid rebuilds each release from source with the same scripts. It publishes the app file signed by Gem only when its own build matches that file.',
+							label: 'F-Droid build recipe for Gem Wallet',
+							url: 'https://gitlab.com/fdroid/fdroiddata/-/blob/3e2b181cd0334d879646c9c3dfc074d25c795bd8/metadata/com.gemwallet.android.yml',
+						},
+						{
+							explanation:
+								'Anyone with a Mac can rebuild an iOS release from its tag and compare it with the copy that the App Store delivers. The comparison sets aside the code signature, the App Store encryption, and the table order of the asset catalog.',
+							label: 'Reproducible iOS builds',
+							url: 'https://github.com/gemwalletcom/wallet/blob/34c38197f18854b06813637edfa553dade6241f7/ios/reproducible/README.md#L1-L48',
+						},
+					],
+				}),
 			},
 		},
 		walletCall: notSupportedWithRef({

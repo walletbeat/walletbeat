@@ -1,0 +1,52 @@
+{
+	"highlightRanges": [
+		{
+			"first": 39,
+			"last": 49
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"updates:"
+			],
+			"startLine": 3
+		},
+		{
+			"lines": [
+				"  - package-ecosystem: \"cargo\""
+			],
+			"startLine": 9
+		},
+		{
+			"lines": [
+				"    ignore:"
+			],
+			"startLine": 26
+		},
+		{
+			"lines": [
+				"      - dependency-name: \"bitcoin_hashes\"",
+				"      # Moves with bitcoin: the chain address codecs share the copy bitcoin already builds.",
+				"      - dependency-name: \"bech32\"",
+				"",
+				"  # Security updates only: the limit of 0 turns version updates off.",
+				"  - package-ecosystem: \"gradle\"",
+				"    directory: \"/android\"",
+				"    open-pull-requests-limit: 0",
+				"    groups:",
+				"      android-security:",
+				"        applies-to: security-updates",
+				"        patterns:",
+				"          - \"*\"",
+				"    schedule:",
+				"      interval: \"weekly\"",
+				"",
+				"  - package-ecosystem: \"github-actions\"",
+				"    directories:",
+				"      - \"/\""
+			],
+			"startLine": 35
+		}
+	]
+}

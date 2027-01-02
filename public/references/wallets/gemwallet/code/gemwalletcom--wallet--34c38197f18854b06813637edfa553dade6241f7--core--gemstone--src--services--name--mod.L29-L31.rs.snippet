@@ -1,0 +1,32 @@
+{
+	"highlightRanges": [
+		{
+			"first": 29,
+			"last": 31
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl GemNameService {"
+			],
+			"startLine": 23
+		},
+		{
+			"lines": [
+				"    pub fn new(api: Arc<GemDeviceApiClient>, store: Arc<dyn GemAddressStore>) -> Self {",
+				"        Self { api, store }",
+				"    }",
+				"",
+				"    pub async fn get_name_record(&self, name: String, chain: Chain) -> Result<GemNameRecordState, GemServiceError> {",
+				"        let record = self.api.client.get_name_record(name, chain.to_string()).await.map_err(GemApiError::from)?;",
+				"        Ok(rules::resolved(record))",
+				"    }",
+				"}",
+				"",
+				"impl GemNameService {"
+			],
+			"startLine": 25
+		}
+	]
+}
