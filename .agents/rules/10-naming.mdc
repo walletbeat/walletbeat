@@ -1,10 +1,12 @@
 ---
-description: 
-globs: 
+description: Names for Walletbeat code
 alwaysApply: true
 ---
-## Naming Conventions
-- Use PascalCase for type names and interfaces
-- Use camelCase for variables and functions
-- Use UPPER_CASE for constants
-- Suffix type names for UI component props with 'Props' (eg `ButtonProps`)
+
+# Naming conventions
+
+- Use PascalCase for type names and interfaces.
+- Use camelCase for variables and functions.
+- Prefer `event` or `error` to `e`. Expand abbreviations such as `arr`. An index may use `i`.
+- Use UPPER_CASE for constants.
+- End UI component prop types with `Props`, as in `ButtonProps`.
