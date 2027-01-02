@@ -392,6 +392,7 @@
 	import Table, { ColumnAlignment, SortDirection } from '@/components/Table.svelte'
 	import TooltipOrAccordion from '@/components/TooltipOrAccordion.svelte'
 	import WalletStageSummary from './WalletStageSummary.svelte'
+	import WalletFlatTestBadges from '@/views/WalletFlatTestBadges.svelte'
 	import Typography from '@/components/Typography.svelte'
 
 	import WalletAttributeGroupSummary, { WalletAttributeGroupSummaryType } from '@/views/WalletAttributeGroupSummary.svelte'
@@ -930,6 +931,8 @@
 										<h3>
 											<a data-link="camouflaged" href={walletUrl}>{displayName}</a>
 										</h3>
+
+										<WalletFlatTestBadges {wallet} walletName={wallet.metadata.displayName} />
 
 										{#if 'hardware' in wallet.variants}
 											{@const brandModels = allHardwareModels.filter(m => m.brandId === wallet.metadata.id)}
@@ -1579,6 +1582,8 @@
 								/>
 							</span>
 						{/if}
+
+						<WalletFlatTestBadges {wallet} walletName={wallet.metadata.displayName} />
 
 						<div class="mobile-card-variants">
 							{#each cardSupportedVariants as variant}

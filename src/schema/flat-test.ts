@@ -11,8 +11,8 @@ import {
 	type WalletStageCriterion,
 } from './stages'
 
-/** A walkaway test criterion. */
-export interface WalkawayCriterion<
+/** A criterion of a flat test. */
+export interface FlatTestCriterion<
 	_AttributeGroupId extends string,
 > extends WalletStageCriterion<_AttributeGroupId> {
 	/**
@@ -23,73 +23,80 @@ export interface WalkawayCriterion<
 }
 
 /**
- * The walkaway test: whether a wallet keeps working, and keeps its users
- * safe and in control, if its development team and servers disappear.
- *
- * Unlike a stage, the walkaway test is a single flat list of criteria.
+ * A flat test: a pass/fail test that a wallet passes only if it passes every
+ * criterion. Unlike a stage, a flat test is a single flat list of criteria.
  */
-export interface WalletWalkawayTest<_AttributeGroupId extends string> {
-	/** An ID for this walkaway test. */
-	id: `walkaway:${string}`
+export interface WalletFlatTest<_AttributeGroupId extends string> {
+	/** An ID for this test, prefixed by the test family (e.g. `walkaway:`). */
+	id: `${string}:${string}`
 
-	/** A human-readable label for this walkaway test. */
+	/** A human-readable label for this test. */
 	label: string
 
-	/** A description of what this walkaway test represents. */
+	/** Short name shown on wallet badges, e.g. "Walkaway". */
+	badgeLabel: string
+
+	/**
+	 * Test-specific wording for each result.
+	 * Icons and colors come from `stageCriterionRatings`.
+	 */
+	resultLabels: Record<FlatTestResult, { label: string; title: string }>
+
+	/** A description of what this test represents. */
 	description: Content
 
 	/**
-	 * The criteria for this walkaway test.
+	 * The criteria for this test.
 	 * Wallets must `PASS` all of these criteria in order to pass the test.
 	 * Exempt criteria count as passing.
 	 */
-	criteria: NonEmptyArray<WalkawayCriterion<_AttributeGroupId>>
+	criteria: NonEmptyArray<FlatTestCriterion<_AttributeGroupId>>
 
-	/** Returns whether this walkaway test applies to the given wallet. */
+	/** Returns whether this test applies to the given wallet. */
 	applicableTo: (wallet: StageEvaluatableWallet<_AttributeGroupId>) => boolean
 }
 
 /**
- * The overall result of a wallet on the walkaway test.
+ * The overall result of a wallet on a flat test.
  * Uses the stage criterion ratings, except `EXEMPT`: a wallet that the test
  * does not apply to is not evaluated at all.
  */
-export type WalkawayTestResult = Exclude<StageCriterionRating, StageCriterionRating.EXEMPT>
+export type FlatTestResult = Exclude<StageCriterionRating, StageCriterionRating.EXEMPT>
 
-/** All walkaway test results, in display order. */
-export const walkawayTestResults = new Enum<WalkawayTestResult>({
+/** All flat test results, in display order. */
+export const flatTestResults = new Enum<FlatTestResult>({
 	[StageCriterionRating.PASS]: true,
 	[StageCriterionRating.FAIL]: true,
 	[StageCriterionRating.UNRATED]: true,
 })
 
-/** The evaluation of one walkaway test criterion for one wallet. */
-export interface WalkawayCriterionEvaluation<_AttributeGroupId extends string> {
-	criterion: WalkawayCriterion<_AttributeGroupId>
+/** The evaluation of one flat test criterion for one wallet. */
+export interface FlatTestCriterionEvaluation<_AttributeGroupId extends string> {
+	criterion: FlatTestCriterion<_AttributeGroupId>
 	evaluation: StageCriterionEvaluation
 }
 
-/** The result of evaluating a wallet on a walkaway test. */
-export interface WalletWalkawayEvaluation<_AttributeGroupId extends string> {
-	/** The walkaway test the wallet was evaluated on. */
-	test: WalletWalkawayTest<_AttributeGroupId>
+/** The result of evaluating a wallet on a flat test. */
+export interface WalletFlatTestEvaluation<_AttributeGroupId extends string> {
+	/** The test the wallet was evaluated on. */
+	test: WalletFlatTest<_AttributeGroupId>
 
 	/** The overall result. */
-	result: WalkawayTestResult
+	result: FlatTestResult
 
 	/** Per-criterion evaluations, in the order of `test.criteria`. */
-	criteria: NonEmptyArray<WalkawayCriterionEvaluation<_AttributeGroupId>>
+	criteria: NonEmptyArray<FlatTestCriterionEvaluation<_AttributeGroupId>>
 }
 
 /**
- * Evaluate a wallet on a walkaway test.
+ * Evaluate a wallet on a flat test.
  * A failed criterion makes the whole test fail, even if other criteria are
  * unrated. Returns `'NOT_APPLICABLE'` if the test does not apply to the wallet.
  */
-export function evaluateWalletOnWalkawayTest<_AttributeGroupId extends string>(
+export function evaluateWalletOnFlatTest<_AttributeGroupId extends string>(
 	wallet: StageEvaluatableWallet<_AttributeGroupId>,
-	test: WalletWalkawayTest<_AttributeGroupId>,
-): WalletWalkawayEvaluation<_AttributeGroupId> | 'NOT_APPLICABLE' {
+	test: WalletFlatTest<_AttributeGroupId>,
+): WalletFlatTestEvaluation<_AttributeGroupId> | 'NOT_APPLICABLE' {
 	if (!test.applicableTo(wallet)) {
 		return 'NOT_APPLICABLE'
 	}
@@ -98,12 +105,9 @@ export function evaluateWalletOnWalkawayTest<_AttributeGroupId extends string>(
 		try {
 			return { criterion, evaluation: criterion.evaluate(wallet) }
 		} catch (e) {
-			throw new Error(
-				`Walkaway test ${test.id}: criterion ${criterion.id}: ${getErrorMessage(e)}`,
-				{
-					cause: e,
-				},
-			)
+			throw new Error(`Test ${test.id}: criterion ${criterion.id}: ${getErrorMessage(e)}`, {
+				cause: e,
+			})
 		}
 	})
 
