@@ -56,6 +56,13 @@ const intentionalPropagationDifferences = new Set([
 		outcomeId: 'some_non_comprehensive_fees',
 		path: 'transparency.operationFees.builtInErc20Swap.ref',
 	}),
+	// Wallets whose cross-chain bridging aggregates fees by default do not cite their built-in
+	// swap row, as that row shows a comprehensive breakdown by default.
+	propagationDifferenceKey({
+		attributeId: 'feeTransparency',
+		outcomeId: 'comprehensive_fees',
+		path: 'transparency.operationFees.builtInErc20Swap.ref',
+	}),
 	// WalletChan's is its built-in swap, which hides fees until one action. Its transfer and
 	// Uniswap rows show fees by default, so they are not cited.
 	propagationDifferenceKey({
