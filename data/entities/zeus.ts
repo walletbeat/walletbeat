@@ -17,9 +17,7 @@ export const zeusEntity: WalletDeveloper & CorporateEntity = {
 	},
 	crunchbase: { type: 'VERIFIED_NO_CRUNCHBASE_URL_EXISTS' },
 	farcaster: { type: 'NO_FARCASTER_PROFILE' },
-	icon: {
-		extension: 'svg',
-	},
+	icon: 'NO_ICON',
 	jurisdiction: { type: 'UNKNOWN' },
 	linkedin: { type: 'VERIFIED_NO_LINKEDIN_URL_EXISTS' },
 	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
