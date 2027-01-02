@@ -12,6 +12,7 @@ import { defineConfig, fontProviders } from 'astro/config'
 import { assertNonEmptyArray, nonEmptyGet } from './src/types/utils/non-empty'
 
 import { codeSnippetHighlight } from './src/utils/vite-plugin-code-snippet-highlight.mjs'
+import { siteRedirects } from './src/constants/redirects'
 import { crawlRepositoryIndex } from './src/utils/codebase'
 import {
 	createMarkdownStructurePlugin,
@@ -48,11 +49,7 @@ export default defineConfig({
 	base: process.env.BASE_URL ?? '/',
 	site: process.env.SITE_URL ?? 'https://walletbeat.eth.limo', // Set your production site URL here
 	output: 'static',
-	redirects: {
-		'/docs/impact/': '/about/impact/',
-		'/docs/social-proof/': '/about/social-proof/',
-		'/faq/': '/about/faq/',
-	},
+	redirects: siteRedirects,
 	integrations: [svelte()].concat(
 		process.env.WALLETBEAT_DEV === 'true'
 			? []

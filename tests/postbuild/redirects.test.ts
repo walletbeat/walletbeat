@@ -27,7 +27,7 @@ const documentFile = (pathname: string): string =>
  * Extract the target of a `<meta http-equiv="refresh">` content value — the
  * part after `<delay>;url=` — or null when the value has no `url` directive.
  */
-function refreshTarget(content: string): string | null {
+const refreshTarget = (content: string) => {
 	const separator = content.indexOf(';')
 
 	if (separator === -1) {
@@ -93,7 +93,7 @@ const htmlFiles: string[] = readdirSync(dist, { recursive: true, withFileTypes: 
  * specific first. Page routes are directories with an `index.html`; assets are
  * files at their own path.
  */
-function candidateFiles(pathname: string): string[] {
+const candidateFiles = (pathname: string) => {
 	const path = stripSuffix(pathname).replace(/^\/+/, '')
 	const indexFile = path === '' ? 'index.html' : path.replace(/\/?$/, '/') + 'index.html'
 
@@ -115,7 +115,7 @@ type Resolution =
  * decision, so that chains surface as distinct outcomes rather than being
  * flattened away.
  */
-function resolvePathname(pathname: string): Resolution {
+const resolvePathname = (pathname: string): Resolution => {
 	for (const file of candidateFiles(pathname)) {
 		const absolute = join(dist, file)
 
@@ -214,7 +214,7 @@ describe('static redirect stubs', () => {
 })
 
 describe('internal link termination', () => {
-	it('resolves every internal href to a real document directly or through exactly one redirect', () => {
+	it('resolves every internal href to a real document without a redirect hop', () => {
 		const failures: string[] = []
 		let internalHrefCount = 0
 		let redirectHopCount = 0
@@ -270,10 +270,9 @@ describe('internal link termination', () => {
 
 		// Guards against a scan that silently degenerated to matching nothing.
 		expect(internalHrefCount).toBeGreaterThan(0)
-		// External-record documents intentionally link through redirects. A zero
-		// hop count means either the scan degenerated or redirect-reliant content
-		// was dropped; missing-document failures above report the latter.
-		expect(redirectHopCount).toBeGreaterThan(0)
+		// Generation resolves declared redirects, so a published page must not
+		// link to a redirect source.
+		expect(redirectHopCount).toBe(0)
 		expect(failures).toEqual([])
 	})
 })

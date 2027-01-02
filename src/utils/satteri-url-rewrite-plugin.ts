@@ -5,6 +5,7 @@ import { defineHastPlugin } from 'satteri'
 
 import { repositoryUrl } from '@/constants'
 import { githubBlobUrl, githubTreeUrl } from '@/constants/github'
+import { siteRedirects } from '@/constants/redirects'
 import {
 	markdownPageSlug,
 	NON_SERVED_EXTENSIONS,
@@ -25,7 +26,7 @@ const repoRoot = getRepositoryRoot()
  * Implementation extensions of static Astro page routes. Used to test
  * whether an exact path is a page route the site serves.
  */
-const PAGE_IMPLEMENTATION_EXTENSIONS = ['.astro', '.md', '.mdx', '.html', '.ts', '.js']
+const PAGE_IMPLEMENTATION_EXTENSIONS = ['.astro', '.md', '.mdx', '.html', '.ts', '.js'] as const
 
 /**
  * Whether the site itself serves the given repo-root-relative path (no
@@ -34,19 +35,10 @@ const PAGE_IMPLEMENTATION_EXTENSIONS = ['.astro', '.md', '.mdx', '.html', '.ts',
  * enumerated statically; collection routes are handled by
  * URL_REWRITE_MAPPINGS before this is consulted.
  */
-function astroServesPath(rel: string, index: RepositoryIndex): boolean {
-	if (index.files.has(`public/${rel}`)) {
-		return true
-	}
-
-	if (index.directories.has(`src/pages/${rel}`)) {
-		return true
-	}
-
-	return PAGE_IMPLEMENTATION_EXTENSIONS.some(extension =>
-		index.files.has(`src/pages/${rel}${extension}`),
-	)
-}
+const astroServesPath = (rel: string, index: RepositoryIndex) =>
+	index.files.has(`public/${rel}`) ||
+	index.directories.has(`src/pages/${rel}`) ||
+	PAGE_IMPLEMENTATION_EXTENSIONS.some(extension => index.files.has(`src/pages/${rel}${extension}`))
 
 /**
  * Extract the repo-root-relative path (leading `/`) from a GitHub blob/tree
@@ -57,65 +49,31 @@ function astroServesPath(rel: string, index: RepositoryIndex): boolean {
  * boundary is genuinely ambiguous and null is returned, leaving the original
  * URL untouched.
  */
-export function githubInRepoPath(url: string, index: RepositoryIndex): string | null {
-	const blobPrefix = `${repositoryUrl}/blob/`
-	const treePrefix = `${repositoryUrl}/tree/`
-	const prefix = url.startsWith(blobPrefix)
-		? blobPrefix
-		: url.startsWith(treePrefix)
-			? treePrefix
-			: null
+export const githubInRepoPath = (url: string, index: RepositoryIndex) => {
+	const prefix = ([`${repositoryUrl}/blob/`, `${repositoryUrl}/tree/`] as const).find(prefix =>
+		url.startsWith(prefix),
+	)
 
-	if (prefix === null) {
+	if (prefix === undefined) {
 		return null
 	}
 
 	const segments = url.slice(prefix.length).split('/')
-	let matchSplit: number | null = null
+	const splits = segments.flatMap((segment, split) =>
+		split > 0 && index.rootEntries.has(segment.split(/[?#]/, 1)[0]) ? [split] : [],
+	)
 
-	for (let split = 1; split < segments.length; split++) {
-		if (index.rootEntries.has(segments[split].split(/[?#]/, 1)[0])) {
-			if (matchSplit !== null) {
-				return null
-			}
-
-			matchSplit = split
-		}
-	}
-
-	return matchSplit === null ? null : '/' + segments.slice(matchSplit).join('/')
+	return splits.length === 1 ? '/' + segments.slice(splits[0]).join('/') : null
 }
 
-function resolveRelativeUrl(url: string, sourceDir: string): string {
-	const baseParts = sourceDir.split('/').filter(Boolean)
-	const urlParts = url.split('/')
-	const resultParts = [...baseParts]
-	const hasTrailingSlash = url.endsWith('/')
+const resolveRelativeUrl = (url: string, sourceDir: string) => {
+	const resolved = path.posix.join(sourceDir.replace(/^\/+/, ''), url)
 
-	for (const part of urlParts) {
-		if (part === '' || part === '.') {
-			continue
-		}
-
-		if (part === '..') {
-			if (resultParts.length === 0) {
-				throw new Error(`Relative path '${url}' tries to escape repository root`)
-			}
-
-			resultParts.pop()
-			continue
-		}
-
-		resultParts.push(part)
+	if (resolved === '..' || resolved.startsWith('../')) {
+		throw new Error(`Relative path '${url}' tries to escape repository root`)
 	}
 
-	let result = '/' + resultParts.join('/')
-
-	if (hasTrailingSlash && !result.endsWith('/')) {
-		result += '/'
-	}
-
-	return result
+	return path.posix.join('/', resolved)
 }
 
 const markdownPagePath = (path: string) =>
@@ -130,11 +88,11 @@ const markdownPagePath = (path: string) =>
  * (pass-through); the caller is responsible for flagging any such path that
  * is not actually published by the site.
  */
-export function rewriteUrl(
+export const rewriteRepositoryUrl = (
 	url: string,
 	sourceDir: string,
 	index: RepositoryIndex,
-): { url: string; matched: boolean } {
+): { url: string; matched: boolean } => {
 	const rawPathname = url.split(/[?#]/, 1)[0]
 
 	if (!rawPathname || !isRepoRelativeLink(url)) {
@@ -159,8 +117,8 @@ export function rewriteUrl(
 	const extensionName = path.posix.extname(resolved).toLowerCase()
 	const extension = extensionName === '' ? '' : assertStringHasPrefix(extensionName, '.')
 	const rel = resolved.replace(/^\//, '').replace(/\/+$/, '')
-	const isRepoFile = rel !== '' && index.files.has(rel)
-	const isRepoDir = rel !== '' && index.directories.has(rel)
+	const isRepoFile = index.files.has(rel)
+	const isRepoDir = index.directories.has(rel)
 	const passThrough = { url: resolved + suffix, matched: false }
 
 	// Extensions the site never serves are repository references when the file
@@ -184,7 +142,8 @@ export function rewriteUrl(
 		// classification below.
 		if (relativePath !== '' || mapping.kind === 'collection') {
 			// Markdown pages map to their index routes syntactically, including
-			// moved or renamed pages, so that redirects carry old links.
+			// moved or renamed pages. Declared redirects then resolve to the
+			// destination during generation.
 			if (mapping.kind === 'collection' && relativePath.endsWith('.md')) {
 				return { url: mapIt(relativePath), matched: true }
 			}
@@ -205,7 +164,7 @@ export function rewriteUrl(
 				}
 
 				// Nonexistent collection content passes through unmatched, except
-				// Markdown pages (handled above) whose redirects must keep working.
+				// Markdown pages (handled above), which still map to a route.
 				return passThrough
 			}
 
@@ -235,22 +194,38 @@ export function rewriteUrl(
 	// collides with a path the site itself serves (a public asset or a static
 	// page route), the site wins.
 	if ((isRepoFile || isRepoDir) && !astroServesPath(rel, index)) {
-		const githubUrl = isRepoDir ? githubTreeUrl(resolved) : githubBlobUrl(resolved)
-
-		return { url: githubUrl + suffix, matched: true }
+		return {
+			url: (isRepoDir ? githubTreeUrl(resolved) : githubBlobUrl(resolved)) + suffix,
+			matched: true,
+		}
 	}
 
 	return passThrough
 }
 
-export function createUrlRewritePlugin(index: RepositoryIndex) {
-	return defineHastPlugin({
+const redirects = new Map<string, string>(Object.entries(siteRedirects))
+
+/**
+ * Rewrite a repository path to its published pathname, retaining an authored
+ * section link, then resolve a declared redirect to its destination.
+ */
+export const rewriteUrl = (url: string, sourceDir: string, index: RepositoryIndex) => {
+	const rewritten = rewriteRepositoryUrl(url, sourceDir, index)
+	const pathname = rewritten.url.split(/[?#]/, 1)[0]
+	const destination = redirects.get(pathname)
+
+	return destination === undefined
+		? rewritten
+		: { url: destination + rewritten.url.slice(pathname.length), matched: true }
+}
+
+export const createUrlRewritePlugin = (index: RepositoryIndex) =>
+	defineHastPlugin({
 		name: 'rewrite-urls',
 		element: {
 			filter: ['a', 'img'],
 			visit(node, ctx) {
-				const tagName = node.tagName
-				const propKey = tagName === 'a' ? 'href' : 'src'
+				const propKey = node.tagName === 'a' ? 'href' : 'src'
 
 				const url = String(node.properties[propKey] ?? '')
 
@@ -283,19 +258,12 @@ export function createUrlRewritePlugin(index: RepositoryIndex) {
 						// Convert the file URL to an OS-native path (handles Windows drive
 						// letters, where URL pathnames carry a leading slash that would
 						// otherwise break a plain string-prefix comparison).
-						const filePath = fileURLToPath(ctx.fileURL)
-						const relPath = path.relative(repoRoot, filePath)
+						const relPath = path.relative(repoRoot, fileURLToPath(ctx.fileURL))
 
 						// Only derive a source dir when the file lives under the repo root
 						// (i.e. `path.relative` does not escape it or span another drive).
 						if (relPath && !relPath.startsWith('..') && !path.isAbsolute(relPath)) {
-							const dir = path.dirname(relPath).split(path.sep).join('/')
-
-							sourceDir = '/' + dir
-
-							if (!sourceDir.endsWith('/')) {
-								sourceDir += '/'
-							}
+							sourceDir = '/' + path.dirname(relPath).split(path.sep).join('/') + '/'
 						}
 					} catch {
 						// Ignore errors deriving source dir
@@ -310,7 +278,6 @@ export function createUrlRewritePlugin(index: RepositoryIndex) {
 			},
 		},
 	})
-}
 
 export const createMarkdownStructurePlugin = () =>
 	defineHastPlugin({
