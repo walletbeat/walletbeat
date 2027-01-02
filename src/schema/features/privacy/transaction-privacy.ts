@@ -204,6 +204,15 @@ export type StealthAddressSupport = WithRef<{
 		}>
 	>
 
+	/**
+	 * Does the wallet publish its own stealth meta-address to the canonical
+	 * ERC-6538 registry contract, and look up the stealth meta-addresses of
+	 * recipients from it?
+	 * A wallet that only accepts meta-addresses pasted by the user, or that
+	 * uses its own registry, does not support this.
+	 */
+	metaAddressRegistry: WithRef<Support>
+
 	/** When sending transactions, how are fees displayed? */
 	fees: FeeDisplay | 'NO_FEES_CHARGED' | null
 }>
