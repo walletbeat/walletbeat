@@ -17,7 +17,6 @@ const knownUnmappedCoinspect: ReadonlySet<string> = new Set([
 	'coin-98',
 	'coin-wallet',
 	'ctrl-wallet',
-	'fox',
 	'okto',
 	'token-pocket',
 	'tomo',

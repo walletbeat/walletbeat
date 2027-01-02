@@ -1,0 +1,14 @@
+{
+	"contentScripts": "HTTP_AND_HTTPS",
+	"externallyConnectable": "NOT_DECLARED",
+	"hostPermissions": "HTTPS_ONLY",
+	"permissions": [
+		"storage",
+		"clipboardWrite",
+		"unlimitedStorage",
+		"tabs",
+		"offscreen",
+		"sidePanel"
+	],
+	"webAccessibleResources": "HTTP_AND_HTTPS"
+}
