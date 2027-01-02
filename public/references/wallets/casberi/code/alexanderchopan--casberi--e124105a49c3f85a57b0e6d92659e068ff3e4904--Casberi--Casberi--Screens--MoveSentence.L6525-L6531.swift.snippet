@@ -1,0 +1,42 @@
+{
+	"highlightRanges": [
+		{
+			"first": 6525,
+			"last": 6531
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"struct MoveSentence: View, Equatable {"
+			],
+			"startLine": 25
+		},
+		{
+			"lines": [
+				"    private var withList: some View {"
+			],
+			"startLine": 6490
+		},
+		{
+			"lines": [
+				"        // richest first, its tokens by worth, each row its amount.",
+				"        let netOrder = Dictionary(grouping: rows, by: { $0.net.chainId })",
+				"            .map { (id: $0.key, worth: $0.value.reduce(0.0) { $0 + ($1.held.usd ?? 0) }) }",
+				"            .sorted { $0.worth > $1.worth }.map(\\.id)",
+				"        let publicPlaces = netOrder.compactMap { id -> MoveTokenPlace? in",
+				"            let here = rows.filter { $0.net.chainId == id }",
+				"            guard let net = here.first?.net else { return nil }",
+				"            // What the place's line says when the list folds (prd §2016): how",
+				"            // many tokens are there, and what they are worth.",
+				"            let worth = here.reduce(0.0) { $0 + ($1.held.usd ?? 0) }",
+				"            let count = here.count == 1 ? String(localized: \"1 token\") : String(localized: \"\\(here.count) tokens\")",
+				"            return MoveTokenPlace(id: \"public|\\(id)\", title: net.name, group: String(localized: \"Public\"), choices: here.map { row in",
+				"                let h = row.held",
+				"                return MoveTokenChoice(id: row.key, symbol: h.token.symbol, network: row.net.name, badge: Self.networkMark(row.net),",
+				"                                       sub: h.usd.map { Self.money($0, whole: true) } ?? Op.spoken(left(h), decimals: h.token.decimals),"
+			],
+			"startLine": 6521
+		}
+	]
+}

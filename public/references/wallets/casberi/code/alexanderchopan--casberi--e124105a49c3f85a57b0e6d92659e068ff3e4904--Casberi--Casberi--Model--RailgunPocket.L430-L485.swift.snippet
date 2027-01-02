@@ -1,0 +1,91 @@
+{
+	"highlightRanges": [
+		{
+			"first": 430,
+			"last": 485
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum RailgunPocket {"
+			],
+			"startLine": 27
+		},
+		{
+			"lines": [
+				"    private static func findSenders(_ root: String) async throws {"
+			],
+			"startLine": 413
+		},
+		{
+			"lines": [
+				"        UserDefaults.standard.set(next, forKey: senderKey(root))",
+				"        NSLog(\"railgunPocket| senders found | %d used\", next)",
+				"    }",
+				"",
+				"    /// Sends `amount` of `token` from your Railgun wallet to `to` with no",
+				"    /// broadcaster: a fresh sender, its gas a relayed withdrawal of your",
+				"    /// private ETH (the pool to the sender: nothing names your account),",
+				"    /// submits the proved unshield. Face ID for the proof and the gas. The",
+				"    /// gas sent and not yet landed throws `gasOnItsWay`: the next try finds",
+				"    /// it there and goes on. A new sender after each send.",
+				"    static func sendFromFresh(token: String, amount: String, to: String, unlocked: @MainActor () -> Void = {},",
+				"                              stage: @escaping @MainActor (String) -> Void) async throws -> String {",
+				"        guard YourAccountKey.address != nil else { throw Failure.noAccount }",
+				"        guard PrivateMoney.isAddress(to), let hexAmount = PrivateMoney.hex(amount) else { throw Failure.notWritten }",
+				"        guard let (need, network) = await senderGasCost(), let ethPool = network.yieldPool(for: PrivateMove.eth) else {",
+				"            throw Failure.noPrivateGas",
+				"        }",
+				"        let sender = try await senderAddress()",
+				"        try await PrivateRootKey.unlock(reason: String(localized: \"Send from Railgun\"))",
+				"        unlocked()",
+				"        // The gas first, so the proof is made against the pool as it is when",
+				"        // it goes.",
+				"        let held = Decimal(string: try await PrivateRPC.decimal(network, \"eth_getBalance\", [sender.address, \"latest\"])) ?? 0",
+				"        if held < need {",
+				"            let short = need - held",
+				"            let fee = Decimal(string: await PrivateMove.relayerFee(ethPool, network: network) ?? \"\") ?? 0",
+				"            let spendable = Decimal(string: PrivateMoneyStore.shared.spendable(chainId: network.chainId, symbol: \"ETH\")) ?? 0",
+				"            guard fee > 0, spendable >= short + fee else { throw Failure.noPrivateGas }",
+				"            stage(String(localized: \"Paying its gas from your private ETH…\"))",
+				"            let tx = try await PrivateOnEthereum.send(token: PrivateMove.eth, amount: PrivateMoney.plain(short), to: sender.address,",
+				"                                                      reason: String(localized: \"Send from Railgun\"))",
+				"            NSLog(\"railgunPocket| sender gas | %@ | %@ wei | %@\", YourAccount.short(sender.address), PrivateMoney.plain(short), tx)",
+				"            guard try await FreshSigner.landed(tx, on: network) else { throw Failure.gasOnItsWay }",
+				"        }",
+				"        stage(String(localized: \"Proving on this iPhone…\"))",
+				"        try await open(reason: nil)",
+				"        let synced = try await sync()",
+				"        guard let have = synced.balances.first(where: { $0.token.lowercased() == token.lowercased() }),",
+				"              let spendable = Decimal(string: PrivateMoney.decimal(hex: have.spendable)),",
+				"              let wanted = Decimal(string: amount), wanted > 0, wanted <= spendable else { throw Failure.nothingSpendable }",
+				"        let u = try await RailgunEngine.shared.prepareUnshield(token: token, amount: hexAmount, to: to, forSafe: true)",
+				"        guard u.tx.to.lowercased() == proxy, u.type != 4, u.delegate == nil, u.to.lowercased() == to.lowercased(),",
+				"              u.tx.data.lowercased().hasPrefix(FreshTx.railgunTransact), PrivateMoney.decimal(hex: u.tx.value) == \"0\" else {",
+				"            throw Failure.notRailgun",
+				"        }",
+				"        let fees = try await PrivateRPC.fees(network)",
+				"        let estimate = Int(try await PrivateRPC.decimal(network, \"eth_estimateGas\",",
+				"                                                        [[\"from\": sender.address, \"to\": u.tx.to, \"data\": u.tx.data, \"value\": \"0x0\"]])) ?? 0",
+				"        guard estimate > 0, estimate <= FreshTx.railgunSendGas else { throw Failure.notRailgun }",
+				"        stage(String(localized: \"Sending…\"))",
+				"        PrivateSendSteps.shared.mark(.sent, from: .railgun)",
+				"        let hash = try await FreshSigner.send(to: u.tx.to, data: u.tx.data, value: \"0x0\", index: sender.index, root: sender.root,",
+				"                                              from: sender.address, network: network, gas: FreshTx.railgunSendGas,",
+				"                                              tip: fees.tip, maxFee: fees.maxFee) { _, _ in",
+				"            // Sent: the next send takes a new sender, whatever this one does.",
+				"            UserDefaults.standard.set(Int(sender.index - FreshAddress.senderBase) + 1, forKey: senderKey(sender.root))",
+				"        }",
+				"        NSLog(\"railgunPocket| sent from a fresh sender | %@ | %@ of %@ to %@ | proof %d ms\", hash, amount, token, YourAccount.short(to), u.proofMs)",
+				"        return hash",
+				"    }",
+				"",
+				"    /// A little ETH into your Railgun wallet as WETH, for broadcasters' fees:",
+				"    /// wrap, approve and shield, one Face ID operation from your account.",
+				"    static func addFees(wei: String,"
+			],
+			"startLine": 426
+		}
+	]
+}

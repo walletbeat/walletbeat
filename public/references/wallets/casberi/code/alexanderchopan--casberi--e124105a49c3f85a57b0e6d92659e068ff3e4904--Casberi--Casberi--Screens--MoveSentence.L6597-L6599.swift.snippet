@@ -1,0 +1,38 @@
+{
+	"highlightRanges": [
+		{
+			"first": 6597,
+			"last": 6599
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"struct MoveSentence: View, Equatable {"
+			],
+			"startLine": 25
+		},
+		{
+			"lines": [
+				"    private var withList: some View {"
+			],
+			"startLine": 6490
+		},
+		{
+			"lines": [
+				"        let worthOf: [String: Double] = [",
+				"            \"aztec\": (held[FeedScreen.homeAztecPlace] ?? nil) ?? -1, \"pools\": (held[FeedScreen.homePoolsPlace] ?? nil) ?? -1,",
+				"            \"railgun\": (held[FeedScreen.homeRailgunPlace] ?? nil) ?? -1, \"tacit\": (held[FeedScreen.homeTacitPlace] ?? nil) ?? -1,",
+				"        ]",
+				"        // **PRIVATE FIRST (user, 2026-12-07):** private is the default, so",
+				"        // its places lead and Public follows, one tap away.",
+				"        let places = privatePlaces.sorted { (worthOf[$0.id] ?? -1) > (worthOf[$1.id] ?? -1) } + publicPlaces",
+				"        // **EVERY PLACE ARRIVES FOLDED (prd §2016, user, 2026-11-28: \"it",
+				"        // should show under public Base, Ethereum, Robinhood collapsible like",
+				"        // Aztec, Privacy Pools, Railgun and Tacit are\").** Public's networks",
+				"        // fold as Private's places do; typing opens them all."
+			],
+			"startLine": 6593
+		}
+	]
+}

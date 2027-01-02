@@ -1,0 +1,91 @@
+{
+	"highlightRanges": [
+		{
+			"first": 630,
+			"last": 685
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum RailgunPocket {"
+			],
+			"startLine": 27
+		},
+		{
+			"lines": [
+				"    static func swapFromFresh(_ plan: SwapPlan, unlocked: @MainActor () -> Void = {},"
+			],
+			"startLine": 586
+		},
+		{
+			"lines": [
+				"        NSLog(\"railgunPocket| swapped from a fresh sender | %@ | %@ for %@ | proof %d ms\", hash, wire.token, wire.buyToken, p.proofMs)",
+				"        return hash",
+				"    }",
+				"",
+				"    // MARK: - Send to a private address (prd §1877)",
+				"",
+				"    /// A private send ready to go: what moves, and how it is carried.",
+				"    struct TransferPlan: Equatable, Sendable {",
+				"        let wire: RailgunEngineWire.Transfer",
+				"        /// The broadcaster's quote, or nil: a fresh sender carries it.",
+				"        let broadcast: RailgunEngineWire.TransferQuote?",
+				"    }",
+				"",
+				"    /// Prices sending `amount` (base units, decimal) of `token` from your",
+				"    /// Railgun wallet to the private address `to`, inside Railgun: the",
+				"    /// broadcaster's fee, or the fresh sender's gas found. Reads only.",
+				"    static func quoteTransfer(token: String, amount: String, to: String, memo: String?) async throws -> TransferPlan {",
+				"        guard RailgunSwap.isPrivateAddress(to), let hexAmount = PrivateMoney.hex(amount),",
+				"              let wanted = Decimal(string: amount), wanted > 0 else { throw Failure.notWritten }",
+				"        let opened = try await open(reason: nil)",
+				"        // Your own 0zk address says so, never \"could not be written\" (prd §1988).",
+				"        guard to.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() != opened.address.lowercased() else { throw Failure.ownAddress }",
+				"        let synced = try await sync()",
+				"        var spendable: [String: Decimal] = [:]",
+				"        for b in synced.balances { spendable[b.token.lowercased()] = Decimal(string: PrivateMoney.decimal(hex: b.spendable)) ?? 0 }",
+				"        guard wanted <= spendable[token.lowercased()] ?? 0 else { throw Failure.nothingSpendable }",
+				"        let note = memo?.trimmingCharacters(in: .whitespacesAndNewlines)",
+				"        var wire = RailgunEngineWire.Transfer(token: token.lowercased(), amount: hexAmount,",
+				"                                              to: to.trimmingCharacters(in: .whitespacesAndNewlines),",
+				"                                              memo: note?.isEmpty == false ? String(note!.prefix(140)) : nil)",
+				"        var broadcast: RailgunEngineWire.TransferQuote?",
+				"        if let taken = try? await RailgunEngine.shared.broadcasters(), !taken.isEmpty,",
+				"           let feeToken = RailgunRouting.feeToken(sending: token.lowercased(), taken: taken.map(\\.token), spendable: spendable) {",
+				"            var asked = wire",
+				"            asked.feeToken = feeToken",
+				"            if let q = try? await RailgunEngine.shared.quoteTransfer(asked),",
+				"               RailgunRouting.covers(amount: wanted, of: token.lowercased(), fee: Decimal(string: PrivateMoney.decimal(hex: q.fee)) ?? 0,",
+				"                                     in: feeToken, spendable: spendable) {",
+				"                asked.fee = q.fee",
+				"                wire = asked",
+				"                broadcast = q",
+				"            }",
+				"        }",
+				"        if broadcast == nil, !(await privateGasCovers()) { throw Failure.noPrivateGas }",
+				"        NSLog(\"railgunPocket| transfer quoted | %@ of %@ | %@\", amount, token,",
+				"              broadcast.map { \"fee \\(PrivateMoney.decimal(hex: $0.fee)) of \\($0.feeToken)\" } ?? \"fresh sender\")",
+				"        return TransferPlan(wire: wire, broadcast: broadcast)",
+				"    }",
+				"",
+				"    /// Sends the quoted private send through its broadcaster: Face ID, the",
+				"    /// proof on this phone, your account nowhere. Returns the hash.",
+				"    static func transfer(_ plan: TransferPlan, unlocked: @MainActor () -> Void = {}) async throws -> String {",
+				"        guard YourAccountKey.address != nil else { throw Failure.noAccount }",
+				"        guard plan.broadcast != nil, plan.wire.fee != nil else { throw Failure.noBroadcaster }",
+				"        try await PrivateRootKey.unlock(reason: String(localized: \"Send from Railgun\"))",
+				"        unlocked()",
+				"        let sent = try await RailgunEngine.shared.broadcastTransfer(plan.wire)",
+				"        NSLog(\"railgunPocket| sent privately | %@ | %@ of %@ | proof %d ms\", sent.txHash, plan.wire.amount, plan.wire.token, sent.proofMs)",
+				"        return sent.txHash",
+				"    }",
+				"",
+				"    /// The same send with no broadcaster: a fresh sender, its gas a relayed",
+				"    /// withdrawal of your private ETH, sends the proved transfer to Railgun.",
+				"    static func transferFromFresh(_ plan: TransferPlan, unlocked: @MainActor () -> Void = {},"
+			],
+			"startLine": 626
+		}
+	]
+}

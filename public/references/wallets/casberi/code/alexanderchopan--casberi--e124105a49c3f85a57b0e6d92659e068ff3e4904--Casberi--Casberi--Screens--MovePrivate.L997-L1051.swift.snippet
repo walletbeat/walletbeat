@@ -1,0 +1,91 @@
+{
+	"highlightRanges": [
+		{
+			"first": 997,
+			"last": 1051
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"struct MovePrivateSentence<Head: View>: View {"
+			],
+			"startLine": 36
+		},
+		{
+			"lines": [
+				"    @ViewBuilder private var footWord: some View {"
+			],
+			"startLine": 966
+		},
+		{
+			"lines": [
+				"        default:",
+				"            MoveFootWord(word: footVerb, ink: DS.textSecondary, glyph: move.stage == .opening ? \"faceid\" : nil)",
+				"        }",
+				"    }",
+				"",
+				"    /// **HOW HIDDEN, WHERE YOU SEND (prd §1738; was a section on the Privacy",
+				"    /// Pools pick, §1614).** The deposits this money sits among, or \"Wait a",
+				"    /// day\" while its newest deposit is under a day old and a send from it is",
+				"    /// easy to tie back. It advises and never blocks. Nothing where 0xBow",
+				"    /// publishes no count (off Ethereum) and nothing was just deposited.",
+				"    struct HiddenWords: Equatable {",
+				"        let text: String",
+				"        let soon: Bool",
+				"    }",
+				"",
+				"    private func hiddenWords() -> HiddenWords? {",
+				"        guard move.mode == .send else { return nil }",
+				"        #if DEBUG",
+				"        // `-moveHiddenPreview soon|<count>`: the line drawn with no private",
+				"        // money to read, which a simulator never has (NSLogs `moveHidden:`).",
+				"        if let raw = UserDefaults.standard.string(forKey: \"moveHiddenPreview\"), !raw.isEmpty {",
+				"            hiddenPreview = true",
+				"            NSLog(\"[Casberi] moveHidden: preview %@\", raw)",
+				"            if let count = Int(raw) {",
+				"                return HiddenWords(text: String(localized: \"Hidden among \\(count.formatted()) deposits\"), soon: false)",
+				"            }",
+				"            return HiddenWords(text: String(localized: \"Wait a day\"), soon: true)",
+				"        }",
+				"        #endif",
+				"        let chain = move.network.chainId",
+				"        let notes = store.shownNotes.filter {",
+				"            $0.symbol == move.symbol && $0.chainId == chain && PrivateMoney.kind($0.status) != .refused",
+				"        }",
+				"        if PrivacyPoolsCrowd.tooSoon(newest: notes.map(\\.at).max()) {",
+				"            return HiddenWords(text: String(localized: \"Wait a day\"), soon: true)",
+				"        }",
+				"        let counts = PrivacyPoolsCrowd.counts()",
+				"        // The smallest crowd any of its notes is in: the honest one.",
+				"        guard let crowd = notes.compactMap({",
+				"            PrivacyPoolsCrowd.crowd(symbol: move.symbol, chainId: chain, share: $0.share,",
+				"                                    plain: $0.share == nil, counts: counts)",
+				"        }).min() else { return nil }",
+				"        return HiddenWords(text: String(localized: \"Hidden among \\(crowd.formatted()) deposits\"), soon: false)",
+				"    }",
+				"",
+				"    private func hiddenLine(_ hidden: HiddenWords) -> some View {",
+				"        VStack(alignment: .leading, spacing: 2) {",
+				"            Text(verbatim: hidden.text)",
+				"                .dsText(.body17)",
+				"                .foregroundStyle(hidden.soon ? DS.attentionInk : DS.textSecondary)",
+				"            if hidden.soon {",
+				"                Text(\"Your newest deposit is under a day old, so a send is easy to tie to it.\")",
+				"                    .dsText(.label12)",
+				"                    .foregroundStyle(DS.textSecondary)",
+				"            }",
+				"        }",
+				"        .frame(maxWidth: .infinity, alignment: .leading)",
+				"        .padding(.bottom, DS.Space.s2)",
+				"        .accessibilityElement(children: .combine)",
+				"    }",
+				"",
+				"    /// Each stage in the foot's own words, as Move's verb says its own.",
+				"    private var footVerb: String {",
+				"        switch move.stage {"
+			],
+			"startLine": 992
+		}
+	]
+}

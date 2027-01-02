@@ -1,0 +1,43 @@
+{
+	"highlightRanges": [
+		{
+			"first": 11136,
+			"last": 11137
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"struct MoveSentence: View, Equatable {"
+			],
+			"startLine": 25
+		},
+		{
+			"lines": [
+				"    private func landHoldings(_ found: [Int: [Tokens.Held]], failed: Set<Int>) {"
+			],
+			"startLine": 11125
+		},
+		{
+			"lines": [
+				"        if let w = with, !failed.contains(network.chainId) {"
+			],
+			"startLine": 11130
+		},
+		{
+			"lines": [
+				"            if now != w { with = now }",
+				"        }",
+				"    }",
+				"",
+				"    private func readLists() async {",
+				"        // Nothing is picked for you (§1438c): the lists lead with where you",
+				"        // hold the most, and the sentence waits for your picks.",
+				"        var lists: [Int: [Tokens.Listed]] = [:]",
+				"        await withTaskGroup(of: (Int, [Tokens.Listed]).self) { group in",
+				"            for net in Op.networks {"
+			],
+			"startLine": 11132
+		}
+	]
+}

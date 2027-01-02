@@ -1,0 +1,44 @@
+{
+	"highlightRanges": [
+		{
+			"first": 5,
+			"last": 25
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"import Foundation",
+				"import LocalAuthentication",
+				"import Security",
+				"",
+				"/// **THE ROOT OF YOUR PRIVATE MONEY, IN iCLOUD KEYCHAIN (prd §1562).**",
+				"///",
+				"/// One random 32-byte root (`PrivateRoot` derives the private account's",
+				"/// seed, its owner and the fresh addresses from it), stored as the recovery",
+				"/// key is (prd §1421): a synchronizable generic password, end-to-end",
+				"/// encrypted by iCloud Keychain, `AfterFirstUnlock` (a synchronizable item",
+				"/// cannot be `ThisDeviceOnly` or carry a biometric access control), in the",
+				"/// app id's shared group so the Mac reads what the iPhone wrote. A phone",
+				"/// signed in to the same Apple ID holds it, so a lost phone loses nothing",
+				"/// private.",
+				"///",
+				"/// **Never overwritten.** Each root is its own item, named by its public id",
+				"/// (`PrivateRoot.id`), so a root made on a new phone before iCloud Keychain",
+				"/// has brought the old one cannot replace it: both are read, each account's",
+				"/// notes are found, and the OLDEST root is the one new money goes to.",
+				"///",
+				"/// **What asks for you.** Reading the root asks nothing: the app reads it",
+				"/// to find your notes and to move what a fresh address was paid INTO your",
+				"/// private balance, which only you can spend, in the background too. What",
+				"/// spends asks for the device owner first (`unlock`): Face ID, Touch ID or",
+				"/// the passcode.",
+				"enum PrivateRootKey {",
+				"    private static let service = \"com.casberi.app.private-money.root\"",
+				"",
+				"    struct Stored: Codable {"
+			],
+			"startLine": 1
+		}
+	]
+}

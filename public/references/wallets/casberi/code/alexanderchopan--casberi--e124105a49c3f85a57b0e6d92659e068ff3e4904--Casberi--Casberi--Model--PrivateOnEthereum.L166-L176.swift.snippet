@@ -1,0 +1,46 @@
+{
+	"highlightRanges": [
+		{
+			"first": 166,
+			"last": 176
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"enum PrivateOnEthereum {"
+			],
+			"startLine": 31
+		},
+		{
+			"lines": [
+				"    static func deposit(token: String, budget: String, context: ModelContext?,"
+			],
+			"startLine": 110
+		},
+		{
+			"lines": [
+				"        if case .pending = sent.outcome { return Deposited(tx: nil, commitment: d.commitment, pending: true) }",
+				"        return Deposited(tx: hash, commitment: d.commitment, pending: false)",
+				"    }",
+				"",
+				"    // MARK: - From your private balance",
+				"",
+				"    /// Sends `amount` (base units of the token) from the root's approved",
+				"    /// private balance to `to`, through 0xBow's relayer, which posts it and",
+				"    /// pays the gas for a fee taken in shares. To a plain address the router",
+				"    /// pays the token out (native ETH for ETH); to an address whose owner has",
+				"    /// a private account of their own (`balanceToBalance`, prd §1567) it is",
+				"    /// a transfer inside the pool, balance to balance, nothing paid out.",
+				"    /// Asks for the device owner first. Returns the relayer's transaction",
+				"    /// hash. The whole of it runs alone through the engine (finding 8): no",
+				"    /// other flow can open another account between the proof and the relay.",
+				"    static func send(token: String, amount: String, to: String, balanceToBalance: Bool = false,",
+				"                     reason: String = String(localized: \"Send from Privacy Pools\"),",
+				"                     announce: Bool = false,",
+				"                     upTo: Bool = false,"
+			],
+			"startLine": 162
+		}
+	]
+}
